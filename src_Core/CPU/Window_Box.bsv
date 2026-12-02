@@ -56,6 +56,8 @@ module mkWindow_Box (Window_Box_IFC);
    Reg #(Bit #(72)) rg_ser_win   <- mkReg (0);
    Reg #(Bit #(2))  rg_ser_phase <- mkReg (0);
 
+   // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
+   // One-shot DWire pulses hang Stage2 if it misses the pulse cycle.
    Reg #(Bool)   dw_valid  <- mkDWire (False);
    Reg #(WordXL) dw_result <- mkDWire (?);
 

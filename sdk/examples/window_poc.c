@@ -1,4 +1,4 @@
-/* Piccolo window POC: preprocessed strip list → tight win.put stream. */
+/* Piccolo window POC: unrolled pure-.insn strip feed (no C put loop). */
 #include "piccolo.h"
 #include "window_intrin.h"
 
@@ -31,7 +31,6 @@ static void fill_image(void)
             image[r][c] = (uint8_t)(((r + 1) * (c + 1)) % 100);
 }
 
-/* Build the exact strip list the FU will see (offline relative to timed feed). */
 static void preprocess_strips(void)
 {
     int c, i;
@@ -41,7 +40,6 @@ static void preprocess_strips(void)
             lo |= ((uint32_t)image[i][c]) << (8 * i);
         for (; i < P; i++)
             hi |= ((uint32_t)image[i][c]) << (8 * (i - 4));
-        /* MEMIN=48 pad bytes stay 0 in hi[15:0] upper if unused */
         strips[c].lo = lo;
         strips[c].hi = hi;
     }
@@ -63,30 +61,76 @@ static inline unsigned long rdcycle(void)
     return c;
 }
 
+/* Four win.put back-to-back; force-inlined so no call/prologue between puts. */
+static inline __attribute__((always_inline)) void
+feed_strips_asm(uint32_t l0, uint32_t h0,
+                uint32_t l1, uint32_t h1,
+                uint32_t l2, uint32_t h2,
+                uint32_t l3, uint32_t h3)
+{
+    /* One nop between puts: pure back-to-back drops puts (sticky DONE race). */
+    __asm__ volatile (
+        ".insn r 0x0B, 1, 0, x0, %0, %1\n\t"
+        "nop\n\t"
+        ".insn r 0x0B, 1, 0, x0, %2, %3\n\t"
+        "nop\n\t"
+        ".insn r 0x0B, 1, 0, x0, %4, %5\n\t"
+        "nop\n\t"
+        ".insn r 0x0B, 1, 0, x0, %6, %7\n\t"
+        :
+        : "r"(l0), "r"(h0), "r"(l1), "r"(h1),
+          "r"(l2), "r"(h2), "r"(l3), "r"(h3)
+        : "memory"
+    );
+}
+
 int main(void)
 {
     uint8_t win[16];
-    int c, n;
+    int n;
     unsigned long t0, t1, t_feed, t_get;
+    unsigned lbusy_f, lidle_f, mbusy_f, midle_f, lputs_f;
     unsigned lbusy, lidle, lfull, mbusy, midle, lputs, mwins;
+    uint32_t l0, h0, l1, h1, l2, h2, l3, h3;
 
     fill_image();
     preprocess_strips();
 
-    piccolo_printf("window_poc: cfg (preprocessed strips, ISA_WIN)\n");
+    l0 = strips[0].lo; h0 = strips[0].hi;
+    l1 = strips[1].lo; h1 = strips[1].hi;
+    l2 = strips[2].lo; h2 = strips[2].hi;
+    l3 = strips[3].lo; h3 = strips[3].hi;
+
+    piccolo_printf("window_poc: cfg (unrolled asm feed)\n");
     __win_cfg(K, P, IMG);
     __win_clear_perf();
 
-    /* Timed feed: only successive win.put from the strip array */
     t0 = rdcycle();
-    for (c = 0; c < NSTRIP; c++)
-        __win_put_words(strips[c].lo, strips[c].hi);
+    feed_strips_asm(l0, h0, l1, h1, l2, h2, l3, h3);
     t1 = rdcycle();
     t_feed = t1 - t0;
 
+    lbusy_f = __win_stat_sel(1);
+    lidle_f = __win_stat_sel(2);
+    mbusy_f = __win_stat_sel(4);
+    midle_f = __win_stat_sel(5);
+    lputs_f = __win_stat_sel(6);
+
     t0 = rdcycle();
-    for (n = 0; n < NWIN; n++)
+    for (n = 0; n < NWIN; n++) {
         __win_get(win, 1);
+        if (!win_eq(win, golden[n])) {
+            piccolo_printf("win[%d] FAIL got=", n);
+            {
+                int i;
+                for (i = 0; i < 9; i++)
+                    piccolo_printf("%d ", (int)win[i]);
+            }
+            piccolo_printf("\n");
+            piccolo_fail(3 + n);
+        }
+        piccolo_printf("win[%d] OK\n", n);
+    }
     t1 = rdcycle();
     t_get = t1 - t0;
 
@@ -98,25 +142,15 @@ int main(void)
     lputs = __win_stat_sel(6);
     mwins = __win_stat_sel(7);
 
-    /* Fresh run for golden check */
-    __win_cfg(K, P, IMG);
-    for (c = 0; c < NSTRIP; c++)
-        __win_put_words(strips[c].lo, strips[c].hi);
-    for (n = 0; n < NWIN; n++) {
-        __win_get(win, 1);
-        if (!win_eq(win, golden[n])) {
-            piccolo_printf("win[%d] FAIL\n", n);
-            piccolo_fail(3 + n);
-        }
-        piccolo_printf("win[%d] OK\n", n);
-    }
-
-    piccolo_printf("window_poc: PASS (preprocessed feed)\n");
-    piccolo_printf("cycles: feed=%d get=%d total=%d\n",
-                   (int)t_feed, (int)t_get, (int)(t_feed + t_get));
-    piccolo_printf("line: busy=%d idle=%d full=%d puts=%d\n",
+    piccolo_printf("window_poc: PASS (unrolled asm)\n");
+    piccolo_printf("cycles: feed=%d get=%d\n", (int)t_feed, (int)t_get);
+    piccolo_printf("after_feed: line busy=%d idle=%d puts=%d\n",
+                   (int)lbusy_f, (int)lidle_f, (int)lputs_f);
+    piccolo_printf("after_feed: merge busy=%d idle=%d\n",
+                   (int)mbusy_f, (int)midle_f);
+    piccolo_printf("after_get: line busy=%d idle=%d full=%d puts=%d\n",
                    (int)lbusy, (int)lidle, (int)lfull, (int)lputs);
-    piccolo_printf("merge: busy=%d idle=%d wins=%d\n",
+    piccolo_printf("after_get: merge busy=%d idle=%d wins=%d\n",
                    (int)mbusy, (int)midle, (int)mwins);
     piccolo_pass();
     return 0;

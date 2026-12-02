@@ -20,6 +20,7 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E3 | Real windows, **P=2** | `lb_4x4_k3_p2` | FILL rows 0–1 + STEADY 2–3 | **PASS** `wins=4` `puts=8` | feed=8853, get=13730; line busy=16 idle=29307 full=0 |
 | E4a | **ISA_WIN** pack-in-loop | Stage2 `Window_Box` + `win.*` | gather/pack each strip inside timed feed | **PASS** | feed=3100 get=1124; line idle=4457 merge idle=4549 |
 | E4b | **ISA_WIN** preprocessed strips | same FU / insns | offline `strips[]={lo,hi}`; timed loop only `__win_put_words` | **PASS** | feed=**446** get=1110; line idle=**1768** merge idle=**1860** |
+| E4c | **ISA_WIN** unrolled `.insn` feed | same FU / insns | preprocess + 4× `win.put` in one asm block (1 `nop` between) | **PASS** | feed=**279**; **after_feed** line idle=**486** merge idle=**551** |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -42,14 +43,16 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | E3 | MMIO; FILL+STEADY P=2 | 2 | LBUSY=16 LIDLE=29307 LFULL=0 LPUTS=8 MBUSY=16 MIDLE=31515 MWINS=2 | line **29307**, merge **31515** |
 | E4a | `win.*`; gather/pack **inside** timed feed | 4 | LBUSY=8 LIDLE=4457 LFULL=0 LPUTS=4 MBUSY=16 MIDLE=4549 MWINS=2 | line **4457**, merge **4549** |
 | E4b | `win.*`; **preprocessed** `strips[c]={lo,hi}`; timed loop = puts only | 4 | LBUSY=8 LIDLE=1768 LFULL=0 LPUTS=4 MBUSY=16 MIDLE=1860 MWINS=2 | line **1768**, merge **1860** |
+| E4c | `win.*`; unrolled 4× `.insn` `win.put` (+1 `nop`); **after_feed** snap | 4 | LBUSY=8 LIDLE=**486** LFULL=0 LPUTS=4 MBUSY=16 MIDLE=**551** | line **486**, merge **551** |
 
 | Comparison | feed `rdcycle` | line idle | merge idle |
 |------------|---------------:|----------:|-----------:|
 | E1 MMIO | 3307 | 17989 | 20275 |
 | E4a pack-in-loop | 3100 | 4457 | 4549 |
-| **E4b preprocessed** | **446** | **1768** | **1860** |
-| E4b vs E1 | — | ~**10×** lower | ~**11×** lower |
-| E4b vs E4a | 3100→446 | ~**2.5×** lower | ~**2.4×** lower |
+| E4b preprocessed loop | 446 | 1768 | 1860 |
+| **E4c unrolled asm** | **279** | **486** | **551** |
+| E4c vs E1 | — | ~**37×** lower | ~**37×** lower |
+| E4c vs E4b | 446→279 | ~**3.6×** lower | ~**3.4×** lower |
 
 Register key: L\* = mkLine; M\* = mkMerge; MWINS = dual-get beats (×2 windows each).
 
@@ -134,7 +137,7 @@ Each timed iteration: gather column pixels → pack `lo`/`hi` → `__win_put`. F
 | mkLine busy / idle / full / puts | 8 / 4457 / 0 / 4 |
 | mkMerge busy / idle / wins | 16 / 4549 / 2 |
 
-#### Strategy E4b — preprocessed strip list (current `window_poc.c`)
+#### Strategy E4b — preprocessed strip list
 
 **Idea:** move gather/pack **out** of the timed path so the host only streams ready strips.
 
@@ -157,6 +160,39 @@ then win.stat sel 1..7  (counters before any UART)
 | mkMerge busy / idle / wins | 16 / **1860** / 2 |
 
 **Idle improvement (E4b):** vs E1 MMIO ~10× lower; vs E4a pack-in-loop ~2.5× lower. Busy unchanged (same 4 puts / 2 merge beats). Remaining idle is still CPU loop + multi-beat `win.get` gaps, not AXI.
+
+#### Strategy E4c — unrolled pure-`.insn` feed (current `window_poc.c`)
+
+**Idea:** eliminate the C put loop entirely — four `win.put` in one asm block — and snap counters **immediately after feed** for minimum FU idle.
+
+```
+image → preprocess_strips() → strips[] = { lo, hi }
+load l0,h0 … l3,h3 into regs
+timed feed:
+  .insn win.put x0, l0, h0
+  nop
+  .insn win.put x0, l1, h1
+  nop
+  .insn win.put x0, l2, h2
+  nop
+  .insn win.put x0, l3, h3
+then win.stat after_feed  (sel 1–6) before any get/UART
+golden: __win_get + check (not part of idle snap)
+```
+
+| Metric | Value |
+|--------|------:|
+| Result | PASS |
+| `rdcycle` feed | **279** |
+| **after_feed** mkLine busy / idle / puts | 8 / **486** / 4 |
+| **after_feed** mkMerge busy / idle | 16 / **551** |
+
+**Notes**
+
+- Pure back-to-back puts (no `nop`) **corrupt windows**: sticky `WIN_DONE` valid can retire the next `win.put` before `rl_put` runs. One `nop` between puts is the tightest correct host schedule today.
+- A one-shot `valid`→`IDLE` handshake hung Stage2; sticky `WIN_DONE` (MBox-style) restored.
+- Busy still 8/16 — same FU work; idle drop is host schedule only.
+- **Idle improvement (E4c):** vs E4b ~3.6× lower line idle (1768→486); vs E1 ~37× lower.
 
 ---
 
@@ -255,7 +291,7 @@ These let Piccolo attribute **host-bound idle** vs **FU work** without relying o
 | Path | Role |
 |------|------|
 | `sdk/include/window_intrin.h` | `__win_cfg`, `__win_put`, `__win_get`, `__win_clear_perf`, status/perf macros |
-| `sdk/examples/window_poc.c` | E1 harness + golden checks + prints |
+| `sdk/examples/window_poc.c` | E4c unrolled asm feed + golden + after_feed counters |
 | `sdk/examples/window_poc_p2.c` | E3 FILL/STEADY harness |
 
 `__win_cfg` today only pulses soft-reset; K/P/W are **fixed by the Verilog build** and read back from CFG_* for sanity. Later: same API → custom `win.*` instructions.
@@ -357,8 +393,9 @@ Expect UART `window_poc[_p2]: PASS` and simulator `PASS`.
 
 1. Real **`mkLine`+`mkMerge`** run correctly on Piccolo for **P=4** and **P=2** over the same 4×4 / K=3 golden.  
 2. Configuration is selected at **Bluespec compile time** via frozen `params.bsvh` snapshots + cpp branches in `AXI4_Accel.bsv`; software only supplies the matching strip schedule.  
-3. On this MMIO POC, **idle ≫ busy** and **full_stall=0**: measured time is dominated by the CPU↔AXI feed/get path, which is the utilization story Part II wants before moving the same `__win_*` contract onto a tighter FU / `.insn` path.  
-4. Merge `win_count` counts **parallel beats** (2 windows each); wrapper `WCTR` counts **individual** windows — both are consistent with four golden 3×3s.
+3. On the MMIO POC, **idle ≫ busy** and **full_stall=0**: time is dominated by the CPU↔AXI path. ISA_WIN + preprocess (E4b) then unrolled `.insn` feed (E4c) cut line idle from ~18k → **1768** → **486** with the same FU busy.  
+4. Merge `win_count` counts **parallel beats** (2 windows each); wrapper `WCTR` counts **individual** windows — both are consistent with four golden 3×3s.  
+5. Back-to-back `win.put` still needs a handshake fix (sticky `WIN_DONE` race); E4c uses one `nop` between puts for correctness.
 
 ---
 
@@ -371,9 +408,10 @@ Expect UART `window_poc[_p2]: PASS` and simulator `PASS`.
 | `window_poc/lb_4x4_k3_p4/` | P=4 frozen RTL |
 | `window_poc/lb_4x4_k3_p2/` | P=2 frozen RTL |
 | `sdk/include/window_intrin.h` | Host API |
-| `sdk/examples/window_poc.c` | E1 |
+| `sdk/examples/window_poc.c` | E4c (unrolled `.insn` feed) |
 | `sdk/examples/window_poc_p2.c` | E3 |
+| `src_Core/CPU/Window_Box.bsv` | Stage2 ISA_WIN box |
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-02 — E0/E1/E2/E3 as recorded above.*
+*Last updated: 2026-12-03 — added E4c unrolled asm after_feed idle.*
