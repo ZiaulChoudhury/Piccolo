@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Compile a freestanding C program for the default Piccolo Verilator SoC (RV32).
+set -euo pipefail
+
+SDK_ROOT="$(cd "$(dirname "$0")" && pwd)"
+PICCOLO_ROOT="$(cd "${SDK_ROOT}/.." && pwd)"
+
+CLANG="${PICCOLO_CLANG:-${CLANG:-}}"
+if [[ -z "${CLANG}" ]]; then
+  if [[ -x /Users/ziaulchoudhury/llvm-src/build/bin/clang ]]; then
+    CLANG=/Users/ziaulchoudhury/llvm-src/build/bin/clang
+  else
+    CLANG="$(command -v clang)"
+  fi
+fi
+
+TARGET="${PICCOLO_TARGET:-riscv32-unknown-elf}"
+MARCH="${PICCOLO_MARCH:-rv32imac}"
+MABI="${PICCOLO_MABI:-ilp32}"
+
+usage() {
+  cat <<EOF
+Usage: $(basename "$0") [clang-args...] -o <out.elf> <sources.c...>
+
+Always links Piccolo crt0 + syscalls and uses sdk/link.ld.
+Env overrides: PICCOLO_CLANG, PICCOLO_TARGET, PICCOLO_MARCH, PICCOLO_MABI
+
+Example:
+  ./piccolo-clang examples/hello.c -o examples/hello.elf
+EOF
+}
+
+if [[ $# -eq 0 || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+exec "${CLANG}" \
+  --target="${TARGET}" \
+  -march="${MARCH}" \
+  -mabi="${MABI}" \
+  -mcmodel=medany \
+  -mno-relax \
+  -nostdlib \
+  -nodefaultlibs \
+  -ffreestanding \
+  -fno-builtin \
+  -fno-stack-protector \
+  -fuse-ld=lld \
+  -I"${SDK_ROOT}/include" \
+  -T"${SDK_ROOT}/link.ld" \
+  "${SDK_ROOT}/crt0.S" \
+  "${SDK_ROOT}/syscalls.c" \
+  "$@"

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Convert ELF → Mem.hex and run the Piccolo Verilator simulator.
+set -euo pipefail
+
+SDK_ROOT="$(cd "$(dirname "$0")" && pwd)"
+PICCOLO_ROOT="$(cd "${SDK_ROOT}/.." && pwd)"
+WORKSPACE="$(cd "${PICCOLO_ROOT}/.." && pwd)"
+
+BUILD_DIR="${PICCOLO_BUILD:-${PICCOLO_ROOT}/builds/RV32ACIMU_Piccolo_verilator}"
+SIM="${PICCOLO_SIM:-${BUILD_DIR}/exe_HW_sim}"
+
+ELF_TO_HEX="${PICCOLO_ELF_TO_HEX:-}"
+if [[ -z "${ELF_TO_HEX}" ]]; then
+  if [[ -x "${PICCOLO_ROOT}/Tests/elf_to_hex/elf_to_hex" ]]; then
+    ELF_TO_HEX="${PICCOLO_ROOT}/Tests/elf_to_hex/elf_to_hex"
+  elif [[ -x "${HOME}/Tooba/Tests/elf_to_hex/elf_to_hex" ]]; then
+    ELF_TO_HEX="${HOME}/Tooba/Tests/elf_to_hex/elf_to_hex"
+  elif [[ -x "${WORKSPACE}/../Tooba/Tests/elf_to_hex/elf_to_hex" ]]; then
+    ELF_TO_HEX="${WORKSPACE}/../Tooba/Tests/elf_to_hex/elf_to_hex"
+  else
+    echo "elf_to_hex not found. Build Piccolo/Tests/elf_to_hex or set PICCOLO_ELF_TO_HEX." >&2
+    exit 1
+  fi
+fi
+
+VERBOSITY="${PICCOLO_VERBOSITY:-+v0}"
+
+usage() {
+  cat <<EOF
+Usage: $(basename "$0") <program.elf>
+
+Runs: elf_to_hex → ./exe_HW_sim ${VERBOSITY} +tohost
+Env: PICCOLO_BUILD, PICCOLO_SIM, PICCOLO_ELF_TO_HEX, PICCOLO_VERBOSITY
+EOF
+}
+
+if [[ $# -ne 1 || "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+
+ELF="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+if [[ ! -f "${ELF}" ]]; then
+  echo "ELF not found: $1" >&2
+  exit 1
+fi
+if [[ ! -x "${SIM}" ]]; then
+  echo "Simulator not found: ${SIM}" >&2
+  echo "Build with: make -C ${BUILD_DIR} simulator" >&2
+  exit 1
+fi
+
+cd "${BUILD_DIR}"
+"${ELF_TO_HEX}" "${ELF}" Mem.hex
+exec "${SIM}" "${VERBOSITY}" +tohost

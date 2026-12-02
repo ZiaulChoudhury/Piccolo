@@ -1,0 +1,2 @@
+# Append to builds/RV32ACIMU_Piccolo_verilator/Makefile (or pass on command line):
+BSC_COMPILATION_FLAGS += -D INCLUDE_ACCEL0

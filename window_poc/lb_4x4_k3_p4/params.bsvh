@@ -1,0 +1,48 @@
+//Datatype size of the hardware
+#define B 8
+//Replication Window, this is the total number of windows that can be generated in parallel.
+#define REPL 4
+//Replication with padding for KERNEL-1+REPL consideration this is needed for P+Kernel_max-1 factor.
+#define REPLPADD 6
+//Line buffer in and out bits size.
+#define MEMIN  48
+#define MEMOUT 48
+
+//The Barallel shifter shifting capacity. when 6, the shifter can shift between 0 to 2^6 any values.
+#define SHIFT 10
+
+//The wordsize needs to be (K_max-1)*B bits
+#define WORDSIZE 32
+
+// merge tree bit length across the levels
+#define BWIDTH0 8
+#define BWIDTH1 16
+#define BWIDTH2 24
+#define BWIDTH3 32
+#define BWIDTH4 40
+#define BWIDTH5 48
+#define BWIDTH6 56
+#define BWIDTH7 64
+#define BWIDTH8 72
+
+
+//---------------------- DERIVED PARAMETERS -----------------------------
+#define IMG 4
+#define KERNL 3
+#define RX 4
+
+// Total output
+#define TOUT (((IMG-KERNL+1)/RX) * (IMG-KERNL+1)) - 1
+#define ROUT ((IMG-KERNL+1)/RX) + 1
+#define WIN   KERNL*KERNL
+
+//This is set to the vector lengths processed internally
+#define VLEN REPL 
+
+#define L0 REPL
+
+//Maximum Window Size in bits = MAX_KERNEL_SIZE * B
+#define OutBits 256
+
+//only needed for test harness
+#define MAX_WINDOW 32
