@@ -30,7 +30,22 @@ Golden window pack order (columns right→left, each top→bottom) — same for 
 
 ---
 
-## 2. Recorded data (detail)
+## 2. Results table (Piccolo accel counters)
+
+Functional runs on Verilator with real `mkLine`+`mkMerge`. Counter reads are MMIO at end of test (`0x28`–`0x4C`). Idle is FU-side (`LIDLE` / `MIDLE`).
+
+| Exp | Input | P | Accel counter reads | FU idle cycles |
+|-----|--------|--:|---------------------|----------------|
+| E1 | 4×4 image, K=3; **1** width sweep of vertical strips height 4 (4 PUTs, MEMIN=48) | 4 | CTR=4, WCTR=4, LBUSY=8, LIDLE=17989, LFULL=0, LPUTS=4, MBUSY=16, MIDLE=20275, MWINS=2 | line **17989**, merge **20275** |
+| E3 | 4×4 image, K=3; **FILL** rows 0–1 then **STEADY** rows 2–3 (8 PUTs × 2 els, MEMIN=32) | 2 | CTR=8, WCTR=4, LBUSY=16, LIDLE=29307, LFULL=0, LPUTS=8, MBUSY=16, MIDLE=31515, MWINS=2 | line **29307**, merge **31515** |
+
+Host `rdcycle` (not accel regs): E1 feed=3307 get=3233; E3 feed=8853 get=13730.
+
+Register key: CTR/WCTR = wrapper puts/windows; L\* = mkLine; M\* = mkMerge; MWINS = dual-get beats (×2 windows each).
+
+---
+
+## 3. Recorded data (detail)
 
 ### E0 — Stub (`AXI4_Accel` without LineBuffer)
 
@@ -94,9 +109,9 @@ Earlier feed-only timing (before perf MMIO, same functional PASS): feed=2265, ge
 
 ---
 
-## 3. Changes to Piccolo (full detail)
+## 4. Changes to Piccolo (full detail)
 
-### 3.1 Reused stock SoC hooks (unchanged map)
+### 4.1 Reused stock SoC hooks (unchanged map)
 
 Piccolo already had an optional accelerator port gated by `-D INCLUDE_ACCEL0`:
 
@@ -109,7 +124,7 @@ Piccolo already had an optional accelerator port gated by `-D INCLUDE_ACCEL0`:
 
 No CPU decode / ISA change yet: Part II Stage 0 uses **fabric MMIO**, keeping the same `__win_*` names planned for later `.insn` FU.
 
-### 3.2 Build flags (`RV32ACIMU_Piccolo_verilator/Makefile`)
+### 4.2 Build flags (`RV32ACIMU_Piccolo_verilator/Makefile`)
 
 ```make
 WINDOW_LB ?= lb_4x4_k3_p4
@@ -124,7 +139,7 @@ BSC_COMPILATION_FLAGS += -D INCLUDE_ACCEL0 -cpp -Xcpp -I$(REPO)/window_poc/$(WIN
 
 **Cpp note:** BSV `'hXX` hex literals break the C preprocessor (`'` starts a char constant). Accel register compares use **decimal** offsets (e.g. `off == 24` for PUT_LO).
 
-### 3.3 `AXI4_Accel.bsv` — window MMIO front-end
+### 4.3 `AXI4_Accel.bsv` — window MMIO front-end
 
 Replaced the stock / stub accel with a wrapper that:
 
@@ -164,7 +179,7 @@ CPU load GET × 3                  → 9-byte window (72b serialized)
 
 **CTRL:** bit0 soft-reset (`clean_line`, clear FIFOs/counters, re-run configure); bit1 `clear_perf` only.
 
-### 3.4 Frozen LineBuffer snapshots
+### 4.4 Frozen LineBuffer snapshots
 
 Copied from `LineBuffer/paper_code` (via `testbench.sh` sizing), **not** live-edited from Piccolo builds:
 
@@ -175,7 +190,7 @@ Copied from `LineBuffer/paper_code` (via `testbench.sh` sizing), **not** live-ed
 
 Both snapshots include **perf methods** mirrored from paper_code: `busy_cycles`, `idle_cycles`, (`full_stall_cycles` on line), `put_count` / `win_count`, `clear_perf`.
 
-### 3.5 LineBuffer paper_code (shared with Piccolo snapshots)
+### 4.5 LineBuffer paper_code (shared with Piccolo snapshots)
 
 Added on-FU accounting used by E1/E3:
 
@@ -184,7 +199,7 @@ Added on-FU accounting used by E1/E3:
 
 These let Piccolo attribute **host-bound idle** vs **FU work** without relying only on `rdcycle` around MMIO loops.
 
-### 3.6 SDK / host API
+### 4.6 SDK / host API
 
 | Path | Role |
 |------|------|
@@ -196,7 +211,7 @@ These let Piccolo attribute **host-bound idle** vs **FU work** without relying o
 
 `__win_put(strip, h)` packs up to 6 bytes into LO/HI and always writes both registers (safe for P=2 because HI is ignored).
 
-### 3.7 Evolution of the interface (what changed over time)
+### 4.7 Evolution of the interface (what changed over time)
 
 1. **Stub accel** — prove map + API (E0).  
 2. **Link real `mkLine`/`mkMerge` at P=4** — CUSTOM_DIRS snapshot, configure, LO+HI put, window golden (E1).  
@@ -206,9 +221,9 @@ These let Piccolo attribute **host-bound idle** vs **FU work** without relying o
 
 ---
 
-## 4. How configurations differ
+## 5. How configurations differ
 
-### 4.1 Side-by-side
+### 5.1 Side-by-side
 
 | | P=4 (E1) | P=2 (E3) |
 |--|----------|----------|
@@ -220,7 +235,7 @@ These let Piccolo attribute **host-bound idle** vs **FU work** without relying o
 | When windows appear | After enough columns in the single sweep | After STEADY sweep (fill primes the buffer) |
 | Software | `window_poc.c` | `window_poc_p2.c` |
 
-### 4.2 Host strip pictures
+### 5.2 Host strip pictures
 
 **P=4 — one sweep**
 
@@ -238,7 +253,7 @@ STEADY: for c in 0..3:  put [ image[2][c], image[3][c] ]
 then get four 3×3 windows (two per merge beat, serialized on GET)
 ```
 
-### 4.3 Register map (`0xC0002000`)
+### 5.3 Register map (`0xC0002000`)
 
 | Off | Name | R/W | Meaning |
 |-----|------|-----|---------|
@@ -263,7 +278,7 @@ then get four 3×3 windows (two per merge beat, serialized on GET)
 
 ---
 
-## 5. Reproduce
+## 6. Reproduce
 
 ```sh
 # --- E1 P=4 ---
@@ -287,7 +302,7 @@ Expect UART `window_poc[_p2]: PASS` and simulator `PASS`.
 
 ---
 
-## 6. Takeaways for Part II
+## 7. Takeaways for Part II
 
 1. Real **`mkLine`+`mkMerge`** run correctly on Piccolo for **P=4** and **P=2** over the same 4×4 / K=3 golden.  
 2. Configuration is selected at **Bluespec compile time** via frozen `params.bsvh` snapshots + cpp branches in `AXI4_Accel.bsv`; software only supplies the matching strip schedule.  
@@ -296,7 +311,7 @@ Expect UART `window_poc[_p2]: PASS` and simulator `PASS`.
 
 ---
 
-## 7. File index
+## 8. File index
 
 | Path | Purpose |
 |------|---------|
