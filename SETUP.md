@@ -1,6 +1,9 @@
 # Piccolo setup in this workspace
 
-This directory is a clone of [bluespec/Piccolo](https://github.com/bluespec/Piccolo) (3-stage in-order RV32/RV64 core). Toooba (if needed) lives at `~/Tooba`, outside this `processor/` workspace.
+Working tree: [ZiaulChoudhury/Piccolo](https://github.com/ZiaulChoudhury/Piccolo) (`origin`).  
+Upstream Bluespec core: [bluespec/Piccolo](https://github.com/bluespec/Piccolo) (`upstream` remote).
+
+3-stage in-order RV32/RV64. Window-buffer Part II work lives under `window_poc/`, `sdk/`, and `piccolo_experiments.md`. Toooba (if needed) is at `~/Tooba`, outside this `processor/` workspace.
 
 ## Prerequisites
 
