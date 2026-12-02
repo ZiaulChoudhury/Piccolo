@@ -196,12 +196,12 @@ module mkRISCV_MBox(CLK,
   wire [31 : 0] MUX_dw_result$wset_1__VAL_2,
 		MUX_intDiv_rg_denom2$write_1__VAL_1,
 		MUX_intDiv_rg_denom2$write_1__VAL_2,
-		MUX_intDiv_rg_denom2$write_1__VAL_3,
 		MUX_intDiv_rg_n$write_1__VAL_1,
 		MUX_intDiv_rg_n$write_1__VAL_2,
 		MUX_intDiv_rg_quo$write_1__VAL_1,
 		MUX_rg_v1$write_1__VAL_2,
-		MUX_rg_v1$write_1__VAL_3;
+		MUX_rg_v1$write_1__VAL_3,
+		MUX_rg_v2$write_1__VAL_2;
   wire [1 : 0] MUX_rg_state$write_1__VAL_1;
   wire MUX_intDiv_rg_denom2$write_1__SEL_1,
        MUX_intDiv_rg_denom2$write_1__SEL_2,
@@ -209,7 +209,8 @@ module mkRISCV_MBox(CLK,
        MUX_intDiv_rg_state$write_1__SEL_1,
        MUX_intDiv_rg_state$write_1__SEL_2,
        MUX_intDiv_rg_state$write_1__SEL_3,
-       MUX_rg_v1$write_1__SEL_2;
+       MUX_rg_v1$write_1__SEL_2,
+       MUX_rg_v2$write_1__SEL_2;
 
   // declarations used by system tasks
   // synopsys translate_off
@@ -294,12 +295,8 @@ module mkRISCV_MBox(CLK,
 	     CAN_FIRE_RL_intDiv_rl_start_overflow ;
 
   // rule RL_intDiv_rl_start_s
-  assign CAN_FIRE_RL_intDiv_rl_start_s =
-	     intDiv_rg_state == 3'd1 && rg_v2 != 32'd0 &&
-	     (!intDiv_rg_numer_is_signed || rg_v1 != 32'h80000000 ||
-	      !intDiv_rg_denom_is_signed ||
-	      rg_v2 != 32'hFFFFFFFF) ;
-  assign WILL_FIRE_RL_intDiv_rl_start_s = CAN_FIRE_RL_intDiv_rl_start_s ;
+  assign CAN_FIRE_RL_intDiv_rl_start_s = MUX_rg_v2$write_1__SEL_2 ;
+  assign WILL_FIRE_RL_intDiv_rl_start_s = MUX_rg_v2$write_1__SEL_2 ;
 
   // rule RL_intDiv_rl_loop1
   assign CAN_FIRE_RL_intDiv_rl_loop1 = intDiv_rg_state == 3'd2 ;
@@ -307,7 +304,7 @@ module mkRISCV_MBox(CLK,
 
   // rule RL_intDiv_rl_loop2
   assign CAN_FIRE_RL_intDiv_rl_loop2 = intDiv_rg_state == 3'd3 ;
-  assign WILL_FIRE_RL_intDiv_rl_loop2 = CAN_FIRE_RL_intDiv_rl_loop2 ;
+  assign WILL_FIRE_RL_intDiv_rl_loop2 = intDiv_rg_state == 3'd3 ;
 
   // inputs to muxes for submodule ports
   assign MUX_intDiv_rg_denom2$write_1__SEL_1 =
@@ -330,15 +327,16 @@ module mkRISCV_MBox(CLK,
 	     WILL_FIRE_RL_intDiv_rl_loop2 &&
 	     (rg_v1_ULT_rg_v2___d55 && intDiv_rg_remIsNeg ||
 	      !rg_v1_ULT_rg_v2___d55 && !rg_v1_ULT_intDiv_rg_denom2_4___d59) ;
+  assign MUX_rg_v2$write_1__SEL_2 =
+	     intDiv_rg_state == 3'd1 && rg_v2 != 32'd0 &&
+	     (!intDiv_rg_numer_is_signed || rg_v1 != 32'h80000000 ||
+	      !intDiv_rg_denom_is_signed ||
+	      rg_v2 != 32'hFFFFFFFF) ;
   assign MUX_dw_result$wset_1__VAL_2 = rg_f3[1] ? rg_v1 : intDiv_rg_quo ;
   assign MUX_intDiv_rg_denom2$write_1__VAL_1 =
 	     { intDiv_rg_denom2[30:0], 1'd0 } ;
   assign MUX_intDiv_rg_denom2$write_1__VAL_2 =
 	     { 1'd0, intDiv_rg_denom2[31:1] } ;
-  assign MUX_intDiv_rg_denom2$write_1__VAL_3 =
-	     (intDiv_rg_numer_is_signed && intDiv_rg_denom_is_signed) ?
-	       denom___1__h698 :
-	       _theResult___snd_fst__h760 ;
   assign MUX_intDiv_rg_n$write_1__VAL_1 = { intDiv_rg_n[30:0], 1'd0 } ;
   assign MUX_intDiv_rg_n$write_1__VAL_2 = { 1'd0, intDiv_rg_n[31:1] } ;
   assign MUX_intDiv_rg_quo$write_1__VAL_1 =
@@ -348,6 +346,10 @@ module mkRISCV_MBox(CLK,
 	     rg_v1_ULT_rg_v2___d55 ? x__h2815 : x__h2652 ;
   assign MUX_rg_v1$write_1__VAL_3 =
 	     intDiv_rg_numer_is_signed ? numer___1__h697 : rg_v1 ;
+  assign MUX_rg_v2$write_1__VAL_2 =
+	     (intDiv_rg_numer_is_signed && intDiv_rg_denom_is_signed) ?
+	       denom___1__h698 :
+	       _theResult___snd_fst__h760 ;
 
   // inlined wires
   assign dw_valid$whas = WILL_FIRE_RL_rg_div_rem || WILL_FIRE_RL_rl_mul2 ;
@@ -361,8 +363,7 @@ module mkRISCV_MBox(CLK,
 	  MUX_intDiv_rg_denom2$write_1__VAL_1 or
 	  MUX_intDiv_rg_denom2$write_1__SEL_2 or
 	  MUX_intDiv_rg_denom2$write_1__VAL_2 or
-	  WILL_FIRE_RL_intDiv_rl_start_s or
-	  MUX_intDiv_rg_denom2$write_1__VAL_3)
+	  WILL_FIRE_RL_intDiv_rl_start_s or MUX_rg_v2$write_1__VAL_2)
   begin
     case (1'b1) // synopsys parallel_case
       MUX_intDiv_rg_denom2$write_1__SEL_1:
@@ -370,7 +371,7 @@ module mkRISCV_MBox(CLK,
       MUX_intDiv_rg_denom2$write_1__SEL_2:
 	  intDiv_rg_denom2$D_IN = MUX_intDiv_rg_denom2$write_1__VAL_2;
       WILL_FIRE_RL_intDiv_rl_start_s:
-	  intDiv_rg_denom2$D_IN = MUX_intDiv_rg_denom2$write_1__VAL_3;
+	  intDiv_rg_denom2$D_IN = MUX_rg_v2$write_1__VAL_2;
       default: intDiv_rg_denom2$D_IN = 32'hAAAAAAAA /* unspecified value */ ;
     endcase
   end
@@ -440,14 +441,14 @@ module mkRISCV_MBox(CLK,
 	     (intDiv_rg_numer_is_signed && intDiv_rg_denom_is_signed) ?
 	       rg_v1[31] != rg_v2[31] :
 	       IF_intDiv_rg_numer_is_signed_THEN_rg_v1_BIT_31_ETC___d39 ;
-  assign intDiv_rg_quoIsNeg$EN = CAN_FIRE_RL_intDiv_rl_start_s ;
+  assign intDiv_rg_quoIsNeg$EN = MUX_rg_v2$write_1__SEL_2 ;
 
   // register intDiv_rg_remIsNeg
   assign intDiv_rg_remIsNeg$D_IN =
 	     (intDiv_rg_numer_is_signed && intDiv_rg_denom_is_signed) ?
 	       rg_v1[31] :
 	       intDiv_rg_numer_is_signed && rg_v1[31] ;
-  assign intDiv_rg_remIsNeg$EN = CAN_FIRE_RL_intDiv_rl_start_s ;
+  assign intDiv_rg_remIsNeg$EN = MUX_rg_v2$write_1__SEL_2 ;
 
   // register intDiv_rg_state
   always@(MUX_intDiv_rg_state$write_1__SEL_1 or
@@ -514,7 +515,7 @@ module mkRISCV_MBox(CLK,
 	     WILL_FIRE_RL_intDiv_rl_start_overflow ;
 
   // register rg_v2
-  assign rg_v2$D_IN = EN_req ? req_v2 : MUX_intDiv_rg_denom2$write_1__VAL_3 ;
+  assign rg_v2$D_IN = EN_req ? req_v2 : MUX_rg_v2$write_1__VAL_2 ;
   assign rg_v2$EN = EN_req || WILL_FIRE_RL_intDiv_rl_start_s ;
 
   // remaining internal signals

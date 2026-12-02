@@ -22,7 +22,9 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E4b | **ISA_WIN** preprocessed strips | same FU / insns | offline `strips[]={lo,hi}`; timed loop only `__win_put_words` | **PASS** | feed=**446** get=1110; line idle=**1768** merge idle=**1860** |
 | E4c | **ISA_WIN** unrolled `.insn` feed | same FU / insns | preprocess + 4× `win.put` in one asm block (1 `nop` between) | **PASS** | feed=**279**; **after_feed** line idle=**486** merge idle=**551** |
 | E5a | **ISA_WIN** `win.putptr` | same + Stage2→D$ bridge | 4× pointer puts (FU loads `{lo,hi}` per strip) | **PASS** | feed=**159**; after_feed line idle=**341** merge idle=**381** |
-| E5b | **ISA_WIN** `win.start` | same D$ bridge | one descriptor: base+count; autonomous strip stream | **PASS** | feed=**96**; after_feed line idle=**211** merge idle=**228** |
+| E5b | **ISA_WIN** `win.start` | same D$ bridge | one descriptor: base+count; autonomous strip stream | **PASS** | feed=**96**; after_feed line idle=**211** merge idle=**228** (2 D$ beats/strip) |
+| E5b′ | **ISA_WIN** `win.start` 1×D$/strip | same; `word64` carries lo\|hi | one 8B-aligned load per strip | **PASS** | feed=**84**; after_feed line idle=**199** merge idle=**216** |
+| E5c | **ISA_WIN** `win.start` overlap | depth-2 strip buf; put∥next fetch | same host as E5b′; FSM overlaps D$ with put | **PASS** | feed=**80**; after_feed line idle=**195** merge idle=**212** |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -48,6 +50,7 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | E4c | `win.*`; unrolled 4× `.insn` `win.put` (+1 `nop`); **after_feed** snap | 4 | LBUSY=8 LIDLE=**486** LFULL=0 LPUTS=4 MBUSY=16 MIDLE=**551** | line **486**, merge **551** |
 | E5a | `win.putptr` ×4 via D$; after_feed snap | 4 | LBUSY=8 LIDLE=**341** LPUTS=4 MIDLE=**381** | line **341**, merge **381** |
 | E5b | `win.start(base,4)` autonomous D$ stream; after_feed snap | 4 | LBUSY=8 LIDLE=**211** LPUTS=4 MIDLE=**228** | line **211**, merge **228** |
+| E5c | `win.start` + depth-2 overlap (put ∥ prefetch) | 4 | LBUSY=8 LIDLE=**195** LPUTS=4 MIDLE=**212** | line **195**, merge **212** |
 
 | Comparison | feed `rdcycle` | line idle | merge idle |
 |------------|---------------:|----------:|-----------:|
@@ -56,9 +59,12 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | E4b preprocessed loop | 446 | 1768 | 1860 |
 | E4c unrolled asm | 279 | 486 | 551 |
 | E5a putptr (D$) | 159 | 341 | 381 |
-| **E5b start (D$)** | **96** | **211** | **228** |
-| E5b vs E4c | 279→96 | ~**2.3×** lower | ~**2.4×** lower |
-| E5b vs E5a | 159→96 | ~**1.6×** lower | ~**1.7×** lower |
+| E5b start (2 D$/strip) | 96 | 211 | 228 |
+| E5b′ start (1 D$/strip) | 84 | 199 | 216 |
+| **E5c start + overlap** | **80** | **195** | **212** |
+| E5c vs E5b′ | 84→80 | 199→**195** | ~1 cycle/strip (put∥rsp) |
+| E5b′ vs E4c | 279→84 | ~**2.4×** lower | ~**2.6×** lower |
+| E5b′ vs E5b | 96→84 | 211→**199** | modest (FSM/arm still) |
 
 Register key: L\* = mkLine; M\* = mkMerge; MWINS = dual-get beats (×2 windows each).
 
@@ -212,6 +218,19 @@ golden: __win_get + check (not part of idle snap)
 **Pick: E5b `win.start`** (lower FU idle and feed `rdcycle`). Busy still 8 — same four puts; idle drop is host/memory scheduling.
 
 **HW notes:** `funct3=4/5` in `Window_Box`; Stage2 bridges `CACHE_LD` onto `dmem` while a WIN op is in flight. Stage2-local mem rules lose to `rl_pipe` on `dcache.req` — service must run via `stage2.win_mem_tick` from `rl_pipe`.
+
+#### Strategy E5c — overlap D$ fetch with put
+
+**Idea:** replace serial `MEM_REQ → PUT_WAIT → next` with a **depth-2 strip buffer**: D$ responses enqueue; `mkLine.put` dequeues when `put_ready`. Same-cycle rsp+put when ready; prefetch next beat while a strip sits in the buf.
+
+| | feed | line idle | merge idle |
+|--|-----:|----------:|-----------:|
+| E5b′ (serial) | 84 | 199 | 216 |
+| **E5c (overlap)** | **80** | **195** | **212** |
+
+**Notes:** ~1 cycle/strip saved (put no longer waits a state turn). Same-cycle **D$ re-issue** on rsp hung Near_Mem — left as one-outstanding + arm. Busy still 8.
+
+**Outstanding loads:** Piccolo `MMU_Cache` D$ is **strictly 1-outstanding** (single `req` → wait `valid`). True multi-MSHR strip fetches need Near_Mem changes. E5c’s depth-2 buf is the client-side stand-in (hold strip N while D$ fills N+1). Dropping arm corrupted windows (stale `valid`); credit/`mem_issue` experiments hung. Next real step = MSHR/private DMA port, not more FU queue depth.
 
 ---
 
@@ -443,9 +462,10 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 
 1. Real **`mkLine`+`mkMerge`** run correctly on Piccolo for **P=4** and **P=2** over the same 4×4 / K=3 golden.  
 2. Configuration is selected at **Bluespec compile time** via frozen `params.bsvh` snapshots + cpp branches in `AXI4_Accel.bsv`; software only supplies the matching strip schedule.  
-3. Idle path: MMIO ~18k → ISA put (E4b/c) **1768/486** → D$ `putptr` **341** → D$ **`win.start` 211** (chosen). Same FU busy=8 throughout.  
+3. Idle path: MMIO ~18k → ISA put (E4b/c) **1768/486** → D$ `putptr` **341** → D$ **`win.start` 211→199 (1-beat)→195 (E5c overlap)**. Same FU busy=8 throughout.  
 4. Merge `win_count` counts **parallel beats** (2 windows each); wrapper `WCTR` counts **individual** windows — both are consistent with four golden 3×3s.  
-5. Back-to-back register `win.put` still needs a handshake fix (sticky `WIN_DONE` race); E5b avoids per-strip host puts.
+5. Back-to-back register `win.put` still needs a handshake fix (sticky `WIN_DONE` race); E5b avoids per-strip host puts.  
+6. E5c overlap helps modestly; remaining cost is per-beat **issue→arm→rsp** with one D$ outstanding.
 
 ---
 
@@ -470,4 +490,4 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-03 — freeze per-exp hosts; E5 D$ pick win.start.*
+*Last updated: 2026-12-03 — E5c overlap (depth-2 strip buf); pick win.start.*

@@ -134,6 +134,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 
 `ifdef ISA_WIN
    Window_Box_IFC winbox <- mkWindow_Box;
+   // D$ is 1-outstanding; issued gates the single in-flight beat.
    Reg #(Bool)      rg_win_mem_issued <- mkReg (False);
    Reg #(Bool)      rg_win_mem_armed  <- mkReg (False);
    Reg #(WordXL)    rg_win_mem_addr   <- mkRegU;
@@ -700,6 +701,8 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
       action
 	 if (rg_full && (rg_stage2.op_stage2 == OP_Stage2_WIN)) begin
 	    Bool do_req = winbox.mem_req_valid && (! rg_win_mem_issued);
+	    // Arm one cycle after issue — avoids sampling stale dcache.valid
+	    // (D$ stays RUNNING and can keep pulsing valid for the prior addr).
 	    Bool do_arm = rg_win_mem_issued && (! rg_win_mem_armed);
 	    Bool do_rsp = rg_win_mem_issued && rg_win_mem_armed && dcache.valid;
 
@@ -711,14 +714,13 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 	       rg_win_mem_armed  <= False;
 	    end
 	    else if (do_rsp) begin
-	       Bit #(32) data = 0;
+	       Bit #(64) data = 0;
 	       if (dcache.exc)
 		  $display ("ERROR: WIN mem rsp exc code %0d addr 0x%0h",
 			    dcache.exc_code, rg_win_mem_addr);
 	       else
-		  data = truncate (fn_extract_and_extend_bytes (f3_LW,
-								rg_win_mem_addr,
-								dcache.word64));
+		  // One aligned beat: full 64b holds lo|hi for the strip
+		  data = dcache.word64;
 	       winbox.mem_rsp (data);
 	       rg_win_mem_issued <= False;
 	       rg_win_mem_armed  <= False;

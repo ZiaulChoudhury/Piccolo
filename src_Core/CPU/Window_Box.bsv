@@ -1,6 +1,11 @@
 // Copyright (c) 2026 — Near_Mem-class window FU for Piccolo
 // Stage2 box: mkLine + mkMerge behind win.cfg / win.put / win.get / win.stat
 //             + win.putptr / win.start (D$ strip fetch via Stage2 sideband)
+//             E5c: overlap next D$ beat with current put (depth-2 strip buf)
+//
+// Note: Piccolo MMU_Cache D$ is strictly 1-outstanding. "Outstanding" on the
+// FU side means prefetch into this strip buf while a prior beat is in flight
+// at the cache (issued) — depth-2 is the safe client queue on top of that.
 
 package Window_Box;
 
@@ -21,18 +26,18 @@ interface Window_Box_IFC;
    method Bool    valid;
    method WordXL  word;
 
-   // D$ sideband: Stage2 issues CACHE_LD while these are asserted / accepted
+   // D$ sideband: Stage2 issues one CACHE_LD per 8B-aligned strip; word64 carries lo|hi
    method Bool    mem_req_valid;
    method WordXL  mem_addr;
-   method Action  mem_rsp (Bit #(32) data);
+   method Action  mem_rsp (Bit #(64) data);
 endinterface
 
 typedef enum {
    WIN_IDLE,
    WIN_CFG_RESET,
    WIN_CFG_WAIT,
-   WIN_MEM_REQ,
-   WIN_PUT_WAIT,
+   WIN_STREAM,       // putptr/start: fetch||put overlapped
+   WIN_PUT_WAIT,     // GPR win.put only
    WIN_GET_WAIT,
    WIN_STAT_SNAP,
    WIN_DONE
@@ -55,10 +60,17 @@ module mkWindow_Box (Window_Box_IFC);
    // Strip stream (putptr count=1, start count=N)
    Reg #(WordXL)    rg_base      <- mkReg (0);
    Reg #(Bit #(32)) rg_count     <- mkReg (0);
-   Reg #(Bit #(32)) rg_idx       <- mkReg (0);
-   Reg #(Bit #(1))  rg_phase     <- mkReg (0);    // 0=load lo, 1=load hi
-   Reg #(WordXL)    rg_v1        <- mkReg (0);    // strip lo
-   Reg #(WordXL)    rg_v2        <- mkReg (0);    // strip hi
+   Reg #(Bit #(32)) rg_fetch_idx <- mkReg (0);   // next strip index to request from D$
+   Reg #(Bit #(32)) rg_put_idx   <- mkReg (0);   // next strip index to put into mkLine
+   Reg #(WordXL)    rg_v1        <- mkReg (0);    // GPR put: strip lo
+   Reg #(WordXL)    rg_v2        <- mkReg (0);    // GPR put: strip hi
+
+   // Depth-2 strip buf: slot0 = next put, slot1 = prefetch. RWire absorbs D$
+   // rsp so one rule can enq+put same cycle without FIFOF port conflicts.
+   RWire #(Bit #(64)) rw_mem_rsp <- mkRWire;
+   Reg #(Bit #(2))    rg_n       <- mkReg (0);
+   Reg #(Bit #(64))   rg_s0      <- mkRegU;
+   Reg #(Bit #(64))   rg_s1      <- mkRegU;
 
    FIFOF #(Bit #(72)) f_win <- mkSizedFIFOF (16);
    Reg #(Bool)        rg_hold_valid <- mkReg (False);
@@ -76,8 +88,18 @@ module mkWindow_Box (Window_Box_IFC);
       return rg_ser_valid || f_win.notEmpty;
    endfunction
 
-   function WordXL fn_strip_addr;
-      return rg_base + (rg_idx << 3) + (zeroExtend (rg_phase) << 2);
+   function Action fa_strip_put (Bit #(64) data);
+      action
+	 Bit #(32) lo = truncate (data);
+	 Bit #(32) hi = truncate (data >> 32);
+#if (MEMIN <= 32)
+	 px.put (truncate (lo));
+#else
+	 Bit #(MEMIN) strip = { hi [15:0], lo };
+	 px.put (strip);
+#endif
+	 rg_put_count <= rg_put_count + 1;
+      endaction
    endfunction
 
    function Action fa_configure;
@@ -105,6 +127,7 @@ module mkWindow_Box (Window_Box_IFC);
 	 rg_hold_valid  <= False;
 	 rg_ser_valid   <= False;
 	 rg_ser_phase   <= 0;
+	 rg_n           <= 0;
 	 if (f_win.notEmpty) f_win.clear;
       endaction
    endfunction
@@ -174,6 +197,7 @@ module mkWindow_Box (Window_Box_IFC);
 		cur_cycle, IMG, KERNL, REPL, MEMIN);
    endrule
 
+   // GPR win.put
    rule rl_put (rg_state == WIN_PUT_WAIT && px.put_ready);
       Bit #(32) lo = truncate (rg_v1);
       Bit #(32) hi = truncate (rg_v2);
@@ -184,15 +208,45 @@ module mkWindow_Box (Window_Box_IFC);
       px.put (strip);
 #endif
       rg_put_count <= rg_put_count + 1;
-      if (rg_idx + 1 < rg_count) begin
-	 rg_idx   <= rg_idx + 1;
-	 rg_phase <= 0;
-	 rg_state <= WIN_MEM_REQ;
+      rg_result <= 0;
+      rg_state  <= WIN_DONE;
+   endrule
+
+   // One rule: absorb D$ rsp into depth-2 buf and/or put head into mkLine.
+   rule rl_stream_tick (rg_state == WIN_STREAM &&
+			(isValid (rw_mem_rsp.wget) ||
+			 (rg_n != 0 && px.put_ready)));
+      Bool have_rsp = isValid (rw_mem_rsp.wget);
+      Bit #(64) rsp_d = fromMaybe (?, rw_mem_rsp.wget);
+
+      Bit #(2)  n  = rg_n;
+      Bit #(64) a  = rg_s0;
+      Bit #(64) b  = rg_s1;
+
+      if (have_rsp) begin
+	 if (n == 0)
+	    a = rsp_d;
+	 else
+	    b = rsp_d;    // n == 1 (n == 2 must not request)
+	 n = n + 1;
+	 rg_fetch_idx <= rg_fetch_idx + 1;
       end
-      else begin
-	 rg_result <= 0;
-	 rg_state  <= WIN_DONE;
+
+      if ((n != 0) && px.put_ready) begin
+	 fa_strip_put (a);
+	 a = b;
+	 n = n - 1;
+	 if (rg_put_idx + 1 < rg_count)
+	    rg_put_idx <= rg_put_idx + 1;
+	 else begin
+	    rg_result <= 0;
+	    rg_state  <= WIN_DONE;
+	 end
       end
+
+      rg_n  <= n;
+      rg_s0 <= a;
+      rg_s1 <= b;
    endrule
 
    rule rl_get (rg_state == WIN_GET_WAIT && fn_get_ready);
@@ -235,28 +289,28 @@ module mkWindow_Box (Window_Box_IFC);
       else if (f3 == f3_WIN_PUT) begin
 	 rg_v1    <= v1;
 	 rg_v2    <= v2;
-	 rg_count <= 1;
-	 rg_idx   <= 0;
 	 rg_state <= WIN_PUT_WAIT;
       end
       else if (f3 == f3_WIN_PUTPTR) begin
-	 rg_base  <= v1;
-	 rg_count <= 1;
-	 rg_idx   <= 0;
-	 rg_phase <= 0;
-	 rg_state <= WIN_MEM_REQ;
+	 rg_base      <= v1;
+	 rg_count     <= 1;
+	 rg_fetch_idx <= 0;
+	 rg_put_idx   <= 0;
+	 rg_n         <= 0;
+	 rg_state     <= WIN_STREAM;
       end
       else if (f3 == f3_WIN_START) begin
-	 rg_base  <= v1;
-	 rg_count <= truncate (v2);
-	 rg_idx   <= 0;
-	 rg_phase <= 0;
+	 rg_base      <= v1;
+	 rg_count     <= truncate (v2);
+	 rg_fetch_idx <= 0;
+	 rg_put_idx   <= 0;
+	 rg_n         <= 0;
 	 if (v2 == 0) begin
 	    rg_result <= 0;
 	    rg_state  <= WIN_DONE;
 	 end
 	 else
-	    rg_state <= WIN_MEM_REQ;
+	    rg_state <= WIN_STREAM;
       end
       else if (f3 == f3_WIN_GET)
 	 rg_state <= WIN_GET_WAIT;
@@ -274,19 +328,14 @@ module mkWindow_Box (Window_Box_IFC);
    method Bool   valid = dw_valid;
    method WordXL word  = dw_result;
 
-   method Bool mem_req_valid = (rg_state == WIN_MEM_REQ);
-   method WordXL mem_addr    = fn_strip_addr;
+   // Room for one more beat (depth 2). Stage2 still allows only one D$ outstanding.
+   method Bool mem_req_valid =
+      (rg_state == WIN_STREAM) && (rg_fetch_idx < rg_count) && (rg_n < 2);
 
-   method Action mem_rsp (Bit #(32) data);
-      if (rg_phase == 0) begin
-	 rg_v1    <= zeroExtend (data);
-	 rg_phase <= 1;
-	 // stay in WIN_MEM_REQ for hi word
-      end
-      else begin
-	 rg_v2    <= zeroExtend (data);
-	 rg_state <= WIN_PUT_WAIT;
-      end
+   method WordXL mem_addr = rg_base + (rg_fetch_idx << 3);
+
+   method Action mem_rsp (Bit #(64) data);
+      rw_mem_rsp.wset (data);
    endmethod
 endmodule
 
