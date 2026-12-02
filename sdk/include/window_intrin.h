@@ -2,9 +2,11 @@
  *
  * Encoding (R-type, opcode custom-0 = 0x0B):
  *   funct3 0 = win.cfg
- *   funct3 1 = win.put   rs1=lo rs2=hi
- *   funct3 2 = win.get   rd=chunk
- *   funct3 3 = win.stat  rs1=sel, rd=value
+ *   funct3 1 = win.put     rs1=lo rs2=hi
+ *   funct3 2 = win.get     rd=chunk
+ *   funct3 3 = win.stat    rs1=sel, rd=value
+ *   funct3 4 = win.putptr  rs1=&{lo,hi}  (FU loads strip via D$)
+ *   funct3 5 = win.start   rs1=base rs2=count (autonomous D$ strip stream)
  *     sel 0 ready, 1 lbusy, 2 lidle, 3 lfull, 4 mbusy, 5 midle,
  *         6 lputs, 7 mwins, 8 clear_perf
  */
@@ -54,6 +56,20 @@ static inline void __win_put_words(uint32_t lo, uint32_t hi)
 {
     __asm__ volatile (".insn r 0x0B, 1, 0, x0, %0, %1"
                       : : "r"(lo), "r"(hi) : "memory");
+}
+
+/* Mode 1: FU loads one packed strip {lo,hi} from D$ at addr. */
+static inline void __win_putptr(const void *strip8)
+{
+    __asm__ volatile (".insn r 0x0B, 4, 0, x0, %0, x0"
+                      : : "r"(strip8) : "memory");
+}
+
+/* Mode 2: FU streams count packed strips from base via D$. */
+static inline void __win_start(const void *base, unsigned count)
+{
+    __asm__ volatile (".insn r 0x0B, 5, 0, x0, %0, %1"
+                      : : "r"(base), "r"(count) : "memory");
 }
 
 static inline void __win_put(const void *strip, int h)

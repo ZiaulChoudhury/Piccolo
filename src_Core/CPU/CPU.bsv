@@ -633,12 +633,14 @@ module mkCPU (CPU_IFC);
       // ----------------
       // Move instruction from Stage1 to Stage2
 
+      Bool stage2_enq_fire = False;
       if (   (! halting)
 	  && (! stage2_full)
 	  && (stage1.out.ostatus == OSTATUS_PIPE))
 	 begin
 	    stage2.enq (stage1.out.data_to_stage2);  stage2_full = True;
 	    stage1.deq;                              stage1_full = False;
+	    stage2_enq_fire = True;
 	 end
 
       // ----------------
@@ -654,6 +656,12 @@ module mkCPU (CPU_IFC);
       stage3.set_full (stage3_full);
       stage2.set_full (stage2_full);
       stage1.set_full (stage1_full);    fa_step_check;
+`ifdef ISA_WIN
+      // Service Window_Box D$ strip fetches in-pipe (not same cycle as stage2.enq —
+      // both touch win-mem state / dcache.req).
+      if (! stage2_enq_fire)
+	 stage2.win_mem_tick;
+`endif
    endrule: rl_pipe
 
    // ================================================================

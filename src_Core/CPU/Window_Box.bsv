@@ -1,5 +1,6 @@
 // Copyright (c) 2026 — Near_Mem-class window FU for Piccolo
 // Stage2 box: mkLine + mkMerge behind win.cfg / win.put / win.get / win.stat
+//             + win.putptr / win.start (D$ strip fetch via Stage2 sideband)
 
 package Window_Box;
 
@@ -19,12 +20,18 @@ interface Window_Box_IFC;
    method Action  req (Bit #(3) f3, WordXL v1, WordXL v2);
    method Bool    valid;
    method WordXL  word;
+
+   // D$ sideband: Stage2 issues CACHE_LD while these are asserted / accepted
+   method Bool    mem_req_valid;
+   method WordXL  mem_addr;
+   method Action  mem_rsp (Bit #(32) data);
 endinterface
 
 typedef enum {
    WIN_IDLE,
    WIN_CFG_RESET,
    WIN_CFG_WAIT,
+   WIN_MEM_REQ,
    WIN_PUT_WAIT,
    WIN_GET_WAIT,
    WIN_STAT_SNAP,
@@ -38,15 +45,20 @@ module mkWindow_Box (Window_Box_IFC);
    Merge mx <- mkMerge;
 
    Reg #(WinState)  rg_state     <- mkReg (WIN_IDLE);
-   Reg #(Bit #(3))  rg_f3        <- mkRegU;
-   Reg #(WordXL)    rg_v1        <- mkRegU;
-   Reg #(WordXL)    rg_v2        <- mkRegU;
    Reg #(Bit #(32)) rg_stat_sel  <- mkReg (0);
    Reg #(WordXL)    rg_result    <- mkReg (0);
 
    Reg #(Bool)      rg_cfg_done  <- mkReg (False);
    Reg #(Bit #(32)) rg_put_count <- mkReg (0);
    Reg #(Bit #(32)) rg_win_count <- mkReg (0);
+
+   // Strip stream (putptr count=1, start count=N)
+   Reg #(WordXL)    rg_base      <- mkReg (0);
+   Reg #(Bit #(32)) rg_count     <- mkReg (0);
+   Reg #(Bit #(32)) rg_idx       <- mkReg (0);
+   Reg #(Bit #(1))  rg_phase     <- mkReg (0);    // 0=load lo, 1=load hi
+   Reg #(WordXL)    rg_v1        <- mkReg (0);    // strip lo
+   Reg #(WordXL)    rg_v2        <- mkReg (0);    // strip hi
 
    FIFOF #(Bit #(72)) f_win <- mkSizedFIFOF (16);
    Reg #(Bool)        rg_hold_valid <- mkReg (False);
@@ -57,12 +69,15 @@ module mkWindow_Box (Window_Box_IFC);
    Reg #(Bit #(2))  rg_ser_phase <- mkReg (0);
 
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
-   // One-shot DWire pulses hang Stage2 if it misses the pulse cycle.
    Reg #(Bool)   dw_valid  <- mkDWire (False);
    Reg #(WordXL) dw_result <- mkDWire (?);
 
    function Bool fn_get_ready;
       return rg_ser_valid || f_win.notEmpty;
+   endfunction
+
+   function WordXL fn_strip_addr;
+      return rg_base + (rg_idx << 3) + (zeroExtend (rg_phase) << 2);
    endfunction
 
    function Action fa_configure;
@@ -124,7 +139,6 @@ module mkWindow_Box (Window_Box_IFC);
       endactionvalue
    endfunction
 
-   // Background data path (same as AXI4_Accel)
    rule rl_line_to_merge;
       let d <- px.get;
       mx.put (d);
@@ -170,8 +184,15 @@ module mkWindow_Box (Window_Box_IFC);
       px.put (strip);
 #endif
       rg_put_count <= rg_put_count + 1;
-      rg_result    <= 0;
-      rg_state     <= WIN_DONE;
+      if (rg_idx + 1 < rg_count) begin
+	 rg_idx   <= rg_idx + 1;
+	 rg_phase <= 0;
+	 rg_state <= WIN_MEM_REQ;
+      end
+      else begin
+	 rg_result <= 0;
+	 rg_state  <= WIN_DONE;
+      end
    endrule
 
    rule rl_get (rg_state == WIN_GET_WAIT && fn_get_ready);
@@ -180,7 +201,6 @@ module mkWindow_Box (Window_Box_IFC);
       rg_state  <= WIN_DONE;
    endrule
 
-   // Snapshot counters in a rule (not in method req) to avoid G0095.
    rule rl_stat_snap (rg_state == WIN_STAT_SNAP);
       Bit #(32) sel = rg_stat_sel;
       Bit #(32) st  = 0;
@@ -210,13 +230,34 @@ module mkWindow_Box (Window_Box_IFC);
    endrule
 
    method Action req (Bit #(3) f3, WordXL v1, WordXL v2);
-      rg_f3 <= f3;
-      rg_v1 <= v1;
-      rg_v2 <= v2;
       if (f3 == f3_WIN_CFG)
 	 rg_state <= WIN_CFG_RESET;
-      else if (f3 == f3_WIN_PUT)
+      else if (f3 == f3_WIN_PUT) begin
+	 rg_v1    <= v1;
+	 rg_v2    <= v2;
+	 rg_count <= 1;
+	 rg_idx   <= 0;
 	 rg_state <= WIN_PUT_WAIT;
+      end
+      else if (f3 == f3_WIN_PUTPTR) begin
+	 rg_base  <= v1;
+	 rg_count <= 1;
+	 rg_idx   <= 0;
+	 rg_phase <= 0;
+	 rg_state <= WIN_MEM_REQ;
+      end
+      else if (f3 == f3_WIN_START) begin
+	 rg_base  <= v1;
+	 rg_count <= truncate (v2);
+	 rg_idx   <= 0;
+	 rg_phase <= 0;
+	 if (v2 == 0) begin
+	    rg_result <= 0;
+	    rg_state  <= WIN_DONE;
+	 end
+	 else
+	    rg_state <= WIN_MEM_REQ;
+      end
       else if (f3 == f3_WIN_GET)
 	 rg_state <= WIN_GET_WAIT;
       else if (f3 == f3_WIN_STAT) begin
@@ -232,6 +273,21 @@ module mkWindow_Box (Window_Box_IFC);
 
    method Bool   valid = dw_valid;
    method WordXL word  = dw_result;
+
+   method Bool mem_req_valid = (rg_state == WIN_MEM_REQ);
+   method WordXL mem_addr    = fn_strip_addr;
+
+   method Action mem_rsp (Bit #(32) data);
+      if (rg_phase == 0) begin
+	 rg_v1    <= zeroExtend (data);
+	 rg_phase <= 1;
+	 // stay in WIN_MEM_REQ for hi word
+      end
+      else begin
+	 rg_v2    <= zeroExtend (data);
+	 rg_state <= WIN_PUT_WAIT;
+      end
+   endmethod
 endmodule
 
 endpackage

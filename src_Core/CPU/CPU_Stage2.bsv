@@ -88,6 +88,12 @@ interface CPU_Stage2_IFC;
 
    (* always_ready *)
    method Action set_full (Bool full);
+
+`ifdef ISA_WIN
+   // Called from CPU rl_pipe so D$ strip fetches are not starved by rl_pipe.
+   (* always_ready *)
+   method Action win_mem_tick;
+`endif
 endinterface
 
 // ================================================================
@@ -128,6 +134,9 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 
 `ifdef ISA_WIN
    Window_Box_IFC winbox <- mkWindow_Box;
+   Reg #(Bool)      rg_win_mem_issued <- mkReg (False);
+   Reg #(Bool)      rg_win_mem_armed  <- mkReg (False);
+   Reg #(WordXL)    rg_win_mem_addr   <- mkRegU;
 `endif
 
    // ----------------
@@ -650,10 +659,77 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 `ifdef ISA_WIN
 	 else if (x.op_stage2 == OP_Stage2_WIN) begin
 	    winbox.req (funct3, x.val1, x.val2);
+	    rg_win_mem_issued <= False;
+	    rg_win_mem_armed  <= False;
 	 end
 `endif
       endaction
    endfunction
+
+`ifdef ISA_WIN
+   // Bridge Window_Box strip fetches onto the Near_Mem D$ port (idle during WIN).
+   // Must run inside CPU rl_pipe (via win_mem_tick) — a Stage2 rule loses to rl_pipe
+   // on dcache.req and never fires.
+   function Action fa_win_dmem_req (WordXL addr);
+      action
+	 WordXL   mstatus     = csr_regfile.read_mstatus;
+`ifdef ISA_PRIV_S
+	 Bit #(1) sstatus_SUM = (csr_regfile.read_sstatus) [18];
+`else
+	 Bit #(1) sstatus_SUM = 0;
+`endif
+	 Bit #(1) mstatus_MXR = mstatus [19];
+	 Priv_Mode mem_priv = rg_stage2.priv;
+	 if (mstatus [17] == 1'b1)
+	    mem_priv = mstatus [12:11];
+	 dcache.req (CACHE_LD,
+		     f3_LW,
+`ifdef ISA_A
+		     0,
+`endif
+		     addr,
+		     0,
+		     mem_priv,
+		     sstatus_SUM,
+		     mstatus_MXR,
+		     csr_regfile.read_satp);
+      endaction
+   endfunction
+
+   function Action fa_win_mem_tick;
+      action
+	 if (rg_full && (rg_stage2.op_stage2 == OP_Stage2_WIN)) begin
+	    Bool do_req = winbox.mem_req_valid && (! rg_win_mem_issued);
+	    Bool do_arm = rg_win_mem_issued && (! rg_win_mem_armed);
+	    Bool do_rsp = rg_win_mem_issued && rg_win_mem_armed && dcache.valid;
+
+	    if (do_req) begin
+	       let addr = winbox.mem_addr;
+	       fa_win_dmem_req (addr);
+	       rg_win_mem_addr   <= addr;
+	       rg_win_mem_issued <= True;
+	       rg_win_mem_armed  <= False;
+	    end
+	    else if (do_rsp) begin
+	       Bit #(32) data = 0;
+	       if (dcache.exc)
+		  $display ("ERROR: WIN mem rsp exc code %0d addr 0x%0h",
+			    dcache.exc_code, rg_win_mem_addr);
+	       else
+		  data = truncate (fn_extract_and_extend_bytes (f3_LW,
+								rg_win_mem_addr,
+								dcache.word64));
+	       winbox.mem_rsp (data);
+	       rg_win_mem_issued <= False;
+	       rg_win_mem_armed  <= False;
+	    end
+	    else if (do_arm) begin
+	       rg_win_mem_armed <= True;
+	    end
+	 end
+      endaction
+   endfunction
+`endif
 
    // ----------------------------------------------------------------
    // INTERFACE
@@ -681,6 +757,12 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    method Action set_full (Bool full);
       rg_full <= full;
    endmethod
+
+`ifdef ISA_WIN
+   method Action win_mem_tick;
+      fa_win_mem_tick;
+   endmethod
+`endif
 endmodule
 
 // ================================================================
