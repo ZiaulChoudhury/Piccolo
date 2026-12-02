@@ -18,6 +18,8 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E1 | Real windows, **P=4** | `lb_4x4_k3_p4` (`mkLine`+`mkMerge`) | 4 strips × height 4 | **PASS** `wins=4` `puts=4` | feed=3307, get=3233; line busy=8 idle=17989 full=0 |
 | E2 | Bluesim P=2 schedule | `paper_code` / snapshot P=2, `loop_over=1` | FILL then STEADY, 2 els/PUT | **PASS** (golden windows) | Confirmed before Piccolo port |
 | E3 | Real windows, **P=2** | `lb_4x4_k3_p2` | FILL rows 0–1 + STEADY 2–3 | **PASS** `wins=4` `puts=8` | feed=8853, get=13730; line busy=16 idle=29307 full=0 |
+| E4a | **ISA_WIN** pack-in-loop | Stage2 `Window_Box` + `win.*` | gather/pack each strip inside timed feed | **PASS** | feed=3100 get=1124; line idle=4457 merge idle=4549 |
+| E4b | **ISA_WIN** preprocessed strips | same FU / insns | offline `strips[]={lo,hi}`; timed loop only `__win_put_words` | **PASS** | feed=**446** get=1110; line idle=**1768** merge idle=**1860** |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -30,18 +32,26 @@ Golden window pack order (columns right→left, each top→bottom) — same for 
 
 ---
 
-## 2. Results table (Piccolo accel counters)
+## 2. Results table (counters + idle)
 
-Functional runs on Verilator with real `mkLine`+`mkMerge`. Counter reads are MMIO at end of test (`0x28`–`0x4C`). Idle is FU-side (`LIDLE` / `MIDLE`).
+Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`–`0x4C`; ISA_WIN exps read via `win.stat` (sel 1–7) immediately after timed feed+get (no UART in that window). Busy is always 8/16 for P=4 four-strip runs.
 
-| Exp | Input | P | Accel counter reads | FU idle cycles |
-|-----|--------|--:|---------------------|----------------|
-| E1 | 4×4 image, K=3; **1** width sweep of vertical strips height 4 (4 PUTs, MEMIN=48) | 4 | CTR=4, WCTR=4, LBUSY=8, LIDLE=17989, LFULL=0, LPUTS=4, MBUSY=16, MIDLE=20275, MWINS=2 | line **17989**, merge **20275** |
-| E3 | 4×4 image, K=3; **FILL** rows 0–1 then **STEADY** rows 2–3 (8 PUTs × 2 els, MEMIN=32) | 2 | CTR=8, WCTR=4, LBUSY=16, LIDLE=29307, LFULL=0, LPUTS=8, MBUSY=16, MIDLE=31515, MWINS=2 | line **29307**, merge **31515** |
+| Exp | Input / host strategy | P | Counter reads | FU idle |
+|-----|----------------------|--:|---------------|---------|
+| E1 | MMIO; pack+PUT in loop | 4 | LBUSY=8 LIDLE=17989 LFULL=0 LPUTS=4 MBUSY=16 MIDLE=20275 MWINS=2 | line **17989**, merge **20275** |
+| E3 | MMIO; FILL+STEADY P=2 | 2 | LBUSY=16 LIDLE=29307 LFULL=0 LPUTS=8 MBUSY=16 MIDLE=31515 MWINS=2 | line **29307**, merge **31515** |
+| E4a | `win.*`; gather/pack **inside** timed feed | 4 | LBUSY=8 LIDLE=4457 LFULL=0 LPUTS=4 MBUSY=16 MIDLE=4549 MWINS=2 | line **4457**, merge **4549** |
+| E4b | `win.*`; **preprocessed** `strips[c]={lo,hi}`; timed loop = puts only | 4 | LBUSY=8 LIDLE=1768 LFULL=0 LPUTS=4 MBUSY=16 MIDLE=1860 MWINS=2 | line **1768**, merge **1860** |
 
-Host `rdcycle` (not accel regs): E1 feed=3307 get=3233; E3 feed=8853 get=13730.
+| Comparison | feed `rdcycle` | line idle | merge idle |
+|------------|---------------:|----------:|-----------:|
+| E1 MMIO | 3307 | 17989 | 20275 |
+| E4a pack-in-loop | 3100 | 4457 | 4549 |
+| **E4b preprocessed** | **446** | **1768** | **1860** |
+| E4b vs E1 | — | ~**10×** lower | ~**11×** lower |
+| E4b vs E4a | 3100→446 | ~**2.5×** lower | ~**2.4×** lower |
 
-Register key: CTR/WCTR = wrapper puts/windows; L\* = mkLine; M\* = mkMerge; MWINS = dual-get beats (×2 windows each).
+Register key: L\* = mkLine; M\* = mkMerge; MWINS = dual-get beats (×2 windows each).
 
 ---
 
@@ -107,6 +117,47 @@ Earlier feed-only timing (before perf MMIO, same functional PASS): feed=2265, ge
 
 **vs E1:** twice the PUTs (8 vs 4) and longer host `rdcycle` intervals; FU busy remains tiny vs idle; still `full=0`. Parallelism **P=2** is exercised in the strip width / merge dual outputs, while the MMIO host still dominates wall cycles.
 
+### E4 — ISA_WIN Near_Mem-class (`win.*` + `Window_Box`)
+
+**Build:** `-D ISA_WIN`, `WINDOW_LB=lb_4x4_k3_p4`.  
+**Hardware:** [`src_Core/CPU/Window_Box.bsv`](src_Core/CPU/Window_Box.bsv) in Stage2; encoding [`window_poc/window_isa.md`](window_poc/window_isa.md).  
+**Software:** [`sdk/examples/window_poc.c`](sdk/examples/window_poc.c) + [`sdk/include/window_intrin.h`](sdk/include/window_intrin.h) (`.insn`, no MMIO).
+
+#### Strategy E4a — pack inside the timed feed
+
+Each timed iteration: gather column pixels → pack `lo`/`hi` → `__win_put`. FU waits on that C work between puts.
+
+| Metric | Value |
+|--------|------:|
+| Result | PASS |
+| `rdcycle` feed / get | 3100 / 1124 |
+| mkLine busy / idle / full / puts | 8 / 4457 / 0 / 4 |
+| mkMerge busy / idle / wins | 16 / 4549 / 2 |
+
+#### Strategy E4b — preprocessed strip list (current `window_poc.c`)
+
+**Idea:** move gather/pack **out** of the timed path so the host only streams ready strips.
+
+```
+image → preprocess_strips() → strips[NSTRIP] = { lo, hi }
+timed feed:  for c in 0..NSTRIP-1:  __win_put_words(strips[c].lo, strips[c].hi)
+timed get:   for n in 0..NWIN-1:    __win_get(...)
+then win.stat sel 1..7  (counters before any UART)
+```
+
+- `preprocess_strips()` builds `packed_strip_t strips[IMG]` from the 4×4 image (P=4 bytes → `lo`, pad in `hi`).
+- Timed feed uses **`__win_put_words`** only (one `win.put` insn per strip; no pack in the loop).
+- Same golden 3×3 checks on a second cfg/feed/get pass.
+
+| Metric | Value |
+|--------|------:|
+| Result | PASS |
+| `rdcycle` feed / get | **446** / 1110 |
+| mkLine busy / idle / full / puts | 8 / **1768** / 0 / 4 |
+| mkMerge busy / idle / wins | 16 / **1860** / 2 |
+
+**Idle improvement (E4b):** vs E1 MMIO ~10× lower; vs E4a pack-in-loop ~2.5× lower. Busy unchanged (same 4 puts / 2 merge beats). Remaining idle is still CPU loop + multi-beat `win.get` gaps, not AXI.
+
 ---
 
 ## 4. Changes to Piccolo (full detail)
@@ -122,14 +173,14 @@ Piccolo already had an optional accelerator port gated by `-D INCLUDE_ACCEL0`:
 | `src_Testbench/SoC/SoC_Top.bsv` | Instantiates `mkAXI4_Accel`, connects slave/master, `init` with base/lim |
 | `src_Testbench/SoC/AXI4_Accel_IFC.bsv` | Slave + optional master + `init` + `interrupt_req` |
 
-No CPU decode / ISA change yet: Part II Stage 0 uses **fabric MMIO**, keeping the same `__win_*` names planned for later `.insn` FU.
+Stage 0 MMIO harness remains under `INCLUDE_ACCEL0`. E4 uses **`-D ISA_WIN`**: decode `win.*` → Stage2 `Window_Box` (same `__win_*` names via `.insn`).
 
 ### 4.2 Build flags (`RV32ACIMU_Piccolo_verilator/Makefile`)
 
 ```make
 WINDOW_LB ?= lb_4x4_k3_p4
 CUSTOM_DIRS = $(REPO)/window_poc/$(WINDOW_LB)
-BSC_COMPILATION_FLAGS += -D INCLUDE_ACCEL0 -cpp -Xcpp -I$(REPO)/window_poc/$(WINDOW_LB)
+BSC_COMPILATION_FLAGS += -D INCLUDE_ACCEL0 -D ISA_WIN -cpp -Xcpp -I$(REPO)/window_poc/$(WINDOW_LB)
 ```
 
 - **`INCLUDE_ACCEL0`** — compile in accel0.

@@ -9,6 +9,10 @@
 // RDY_get_0                      O     1
 // get_1                          O   256 reg
 // RDY_get_1                      O     1 const
+// get_2                          O   256 reg
+// RDY_get_2                      O     1 const
+// get_3                          O   256 reg
+// RDY_get_3                      O     1 const
 // RDY_configure                  O     1 const
 // busy_cycles                    O    32 reg
 // RDY_busy_cycles                O     1 const
@@ -21,7 +25,7 @@
 // RDY_clear_perf                 O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    32 reg
+// put_datas                      I    48 reg
 // configure_a                    I     6 reg
 // configure_i                    I     4 reg
 // configure_m                    I     8 reg
@@ -33,6 +37,8 @@
 // EN_clear_perf                  I     1
 // EN_get_0                       I     1
 // EN_get_1                       I     1 unused
+// EN_get_2                       I     1 unused
+// EN_get_3                       I     1 unused
 //
 // Combinational paths from inputs to outputs:
 //   EN_get_0 -> RDY_put
@@ -67,6 +73,14 @@ module mkMerge(CLK,
 	       get_1,
 	       RDY_get_1,
 
+	       EN_get_2,
+	       get_2,
+	       RDY_get_2,
+
+	       EN_get_3,
+	       get_3,
+	       RDY_get_3,
+
 	       configure_a,
 	       configure_i,
 	       configure_m,
@@ -94,7 +108,7 @@ module mkMerge(CLK,
   input  RST_N;
 
   // action method put
-  input  [31 : 0] put_datas;
+  input  [47 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
@@ -107,6 +121,16 @@ module mkMerge(CLK,
   input  EN_get_1;
   output [255 : 0] get_1;
   output RDY_get_1;
+
+  // actionvalue method get_2
+  input  EN_get_2;
+  output [255 : 0] get_2;
+  output RDY_get_2;
+
+  // actionvalue method get_3
+  input  EN_get_3;
+  output [255 : 0] get_3;
+  output RDY_get_3;
 
   // action method configure
   input  [5 : 0] configure_a;
@@ -139,13 +163,15 @@ module mkMerge(CLK,
   output RDY_clear_perf;
 
   // signals for module outputs
-  wire [255 : 0] get_0, get_1;
+  wire [255 : 0] get_0, get_1, get_2, get_3;
   wire [31 : 0] busy_cycles, idle_cycles, put_count, win_count;
   wire RDY_busy_cycles,
        RDY_clear_perf,
        RDY_configure,
        RDY_get_0,
        RDY_get_1,
+       RDY_get_2,
+       RDY_get_3,
        RDY_idle_cycles,
        RDY_put,
        RDY_put_count,
@@ -165,8 +191,8 @@ module mkMerge(CLK,
   wire pw_active$whas, pxx_0_rv$EN_port1__write, pxx_1_rv$EN_port1__write;
 
   // register _unnamed_
-  reg [31 : 0] _unnamed_;
-  wire [31 : 0] _unnamed_$D_IN;
+  reg [47 : 0] _unnamed_;
+  wire [47 : 0] _unnamed_$D_IN;
   wire _unnamed_$EN;
 
   // register _unnamed__0_1
@@ -229,10 +255,40 @@ module mkMerge(CLK,
   wire [7 : 0] _unnamed__4$D_IN;
   wire _unnamed__4$EN;
 
+  // register _unnamed__4_1
+  reg [15 : 0] _unnamed__4_1;
+  wire [15 : 0] _unnamed__4_1$D_IN;
+  wire _unnamed__4_1$EN;
+
+  // register _unnamed__4_2
+  reg [23 : 0] _unnamed__4_2;
+  wire [23 : 0] _unnamed__4_2$D_IN;
+  wire _unnamed__4_2$EN;
+
   // register _unnamed__5
   reg [7 : 0] _unnamed__5;
   wire [7 : 0] _unnamed__5$D_IN;
   wire _unnamed__5$EN;
+
+  // register _unnamed__5_1
+  reg [15 : 0] _unnamed__5_1;
+  wire [15 : 0] _unnamed__5_1$D_IN;
+  wire _unnamed__5_1$EN;
+
+  // register _unnamed__5_2
+  reg [23 : 0] _unnamed__5_2;
+  wire [23 : 0] _unnamed__5_2$D_IN;
+  wire _unnamed__5_2$EN;
+
+  // register _unnamed__6
+  reg [7 : 0] _unnamed__6;
+  wire [7 : 0] _unnamed__6$D_IN;
+  wire _unnamed__6$EN;
+
+  // register _unnamed__7
+  reg [7 : 0] _unnamed__7;
+  wire [7 : 0] _unnamed__7$D_IN;
+  wire _unnamed__7$EN;
 
   // register b
   reg [3 : 0] b;
@@ -248,6 +304,16 @@ module mkMerge(CLK,
   reg [255 : 0] coax_1;
   wire [255 : 0] coax_1$D_IN;
   wire coax_1$EN;
+
+  // register coax_2
+  reg [255 : 0] coax_2;
+  wire [255 : 0] coax_2$D_IN;
+  wire coax_2$EN;
+
+  // register coax_3
+  reg [255 : 0] coax_3;
+  wire [255 : 0] coax_3$D_IN;
+  wire coax_3$EN;
 
   // register col_counter
   reg [15 : 0] col_counter;
@@ -280,8 +346,8 @@ module mkMerge(CLK,
   wire mx$EN;
 
   // register out
-  reg [31 : 0] out;
-  wire [31 : 0] out$D_IN;
+  reg [47 : 0] out;
+  wire [47 : 0] out$D_IN;
   wire out$EN;
 
   // register p0_rv
@@ -344,6 +410,16 @@ module mkMerge(CLK,
   wire [1 : 0] pxx_1_rv$D_IN;
   wire pxx_1_rv$EN;
 
+  // register pxx_2_rv
+  reg [1 : 0] pxx_2_rv;
+  wire [1 : 0] pxx_2_rv$D_IN;
+  wire pxx_2_rv$EN;
+
+  // register pxx_3_rv
+  reg [1 : 0] pxx_3_rv;
+  wire [1 : 0] pxx_3_rv$D_IN;
+  wire pxx_3_rv$EN;
+
   // register rg_busy
   reg [31 : 0] rg_busy;
   wire [31 : 0] rg_busy$D_IN;
@@ -379,7 +455,7 @@ module mkMerge(CLK,
   wire width$EN;
 
   // ports of submodule barrel_shift
-  wire [31 : 0] barrel_shift$get, barrel_shift$put_datas;
+  wire [47 : 0] barrel_shift$get, barrel_shift$put_datas;
   wire [9 : 0] barrel_shift$configure_mx;
   wire barrel_shift$EN_clean,
        barrel_shift$EN_configure,
@@ -400,6 +476,8 @@ module mkMerge(CLK,
        CAN_FIRE_configure,
        CAN_FIRE_get_0,
        CAN_FIRE_get_1,
+       CAN_FIRE_get_2,
+       CAN_FIRE_get_3,
        CAN_FIRE_put,
        WILL_FIRE_RL__Load,
        WILL_FIRE_RL__Load2,
@@ -412,6 +490,8 @@ module mkMerge(CLK,
        WILL_FIRE_configure,
        WILL_FIRE_get_0,
        WILL_FIRE_get_1,
+       WILL_FIRE_get_2,
+       WILL_FIRE_get_3,
        WILL_FIRE_put;
 
   // inputs to muxes for submodule ports
@@ -421,7 +501,7 @@ module mkMerge(CLK,
 		MUX_rg_wins$write_1__VAL_2;
 
   // remaining internal signals
-  wire count_8_ULT_0_CONCAT_iter_9_0___d21, cx_1_EQ_width_2_MINUS_1_3___d34;
+  wire count_2_ULT_0_CONCAT_iter_3_4___d25, cx_5_EQ_width_6_MINUS_1_7___d38;
 
   // action method put
   assign RDY_put = barrel_shift$RDY_put ;
@@ -439,6 +519,18 @@ module mkMerge(CLK,
   assign RDY_get_1 = 1'd1 ;
   assign CAN_FIRE_get_1 = 1'd1 ;
   assign WILL_FIRE_get_1 = EN_get_1 ;
+
+  // actionvalue method get_2
+  assign get_2 = coax_2 ;
+  assign RDY_get_2 = 1'd1 ;
+  assign CAN_FIRE_get_2 = 1'd1 ;
+  assign WILL_FIRE_get_2 = EN_get_2 ;
+
+  // actionvalue method get_3
+  assign get_3 = coax_3 ;
+  assign RDY_get_3 = 1'd1 ;
+  assign CAN_FIRE_get_3 = 1'd1 ;
+  assign WILL_FIRE_get_3 = EN_get_3 ;
 
   // action method configure
   assign RDY_configure = 1'd1 ;
@@ -488,7 +580,7 @@ module mkMerge(CLK,
   // rule RL__activate11
   assign CAN_FIRE_RL__activate11 =
 	     p3_rv[1] &&
-	     (count_8_ULT_0_CONCAT_iter_9_0___d21 ||
+	     (count_2_ULT_0_CONCAT_iter_3_4___d25 ||
 	      !pxx_0_rv$port1__read[1] && !pxx_1_rv$port1__read[1]) ;
   assign WILL_FIRE_RL__activate11 = CAN_FIRE_RL__activate11 ;
 
@@ -539,13 +631,13 @@ module mkMerge(CLK,
   assign pxx_0_rv$port1__read = EN_get_0 ? 2'd0 : pxx_0_rv ;
   assign pxx_0_rv$EN_port1__write =
 	     WILL_FIRE_RL__activate11 &&
-	     !count_8_ULT_0_CONCAT_iter_9_0___d21 ;
+	     !count_2_ULT_0_CONCAT_iter_3_4___d25 ;
   assign pxx_0_rv$port2__read =
 	     pxx_0_rv$EN_port1__write ? 2'd3 : pxx_0_rv$port1__read ;
   assign pxx_1_rv$port1__read = EN_get_0 ? 2'd0 : pxx_1_rv ;
   assign pxx_1_rv$EN_port1__write =
 	     WILL_FIRE_RL__activate11 &&
-	     !count_8_ULT_0_CONCAT_iter_9_0___d21 ;
+	     !count_2_ULT_0_CONCAT_iter_3_4___d25 ;
   assign pxx_1_rv$port2__read =
 	     pxx_1_rv$EN_port1__write ? 2'd3 : pxx_1_rv$port1__read ;
 
@@ -582,8 +674,8 @@ module mkMerge(CLK,
   assign _unnamed__2_1$EN = 1'b0 ;
 
   // register _unnamed__2_2
-  assign _unnamed__2_2$D_IN = 24'h0 ;
-  assign _unnamed__2_2$EN = 1'b0 ;
+  assign _unnamed__2_2$D_IN = { _unnamed__6, _unnamed__5, _unnamed__4 } ;
+  assign _unnamed__2_2$EN = 1'd1 ;
 
   // register _unnamed__3
   assign _unnamed__3$D_IN = _unnamed_[15:8] ;
@@ -594,16 +686,40 @@ module mkMerge(CLK,
   assign _unnamed__3_1$EN = 1'b0 ;
 
   // register _unnamed__3_2
-  assign _unnamed__3_2$D_IN = 24'h0 ;
-  assign _unnamed__3_2$EN = 1'b0 ;
+  assign _unnamed__3_2$D_IN = { _unnamed__7, _unnamed__6, _unnamed__5 } ;
+  assign _unnamed__3_2$EN = 1'd1 ;
 
   // register _unnamed__4
   assign _unnamed__4$D_IN = _unnamed_[23:16] ;
   assign _unnamed__4$EN = WILL_FIRE_RL__Load2 ;
 
+  // register _unnamed__4_1
+  assign _unnamed__4_1$D_IN = 16'h0 ;
+  assign _unnamed__4_1$EN = 1'b0 ;
+
+  // register _unnamed__4_2
+  assign _unnamed__4_2$D_IN = 24'h0 ;
+  assign _unnamed__4_2$EN = 1'b0 ;
+
   // register _unnamed__5
   assign _unnamed__5$D_IN = _unnamed_[31:24] ;
   assign _unnamed__5$EN = WILL_FIRE_RL__Load2 ;
+
+  // register _unnamed__5_1
+  assign _unnamed__5_1$D_IN = 16'h0 ;
+  assign _unnamed__5_1$EN = 1'b0 ;
+
+  // register _unnamed__5_2
+  assign _unnamed__5_2$D_IN = 24'h0 ;
+  assign _unnamed__5_2$EN = 1'b0 ;
+
+  // register _unnamed__6
+  assign _unnamed__6$D_IN = _unnamed_[39:32] ;
+  assign _unnamed__6$EN = WILL_FIRE_RL__Load2 ;
+
+  // register _unnamed__7
+  assign _unnamed__7$D_IN = _unnamed_[47:40] ;
+  assign _unnamed__7$EN = WILL_FIRE_RL__Load2 ;
 
   // register b
   assign b$D_IN = 4'h0 ;
@@ -617,17 +733,25 @@ module mkMerge(CLK,
   assign coax_1$D_IN = { coax_1[231:0], _unnamed__1_2 } ;
   assign coax_1$EN = CAN_FIRE_RL__activate11 ;
 
+  // register coax_2
+  assign coax_2$D_IN = { coax_2[231:0], _unnamed__2_2 } ;
+  assign coax_2$EN = CAN_FIRE_RL__activate11 ;
+
+  // register coax_3
+  assign coax_3$D_IN = { coax_3[231:0], _unnamed__3_2 } ;
+  assign coax_3$EN = CAN_FIRE_RL__activate11 ;
+
   // register col_counter
   assign col_counter$D_IN = 16'h0 ;
   assign col_counter$EN = 1'b0 ;
 
   // register count
   assign count$D_IN =
-	     cx_1_EQ_width_2_MINUS_1_3___d34 ? 16'd0 : count + 16'd1 ;
+	     cx_5_EQ_width_6_MINUS_1_7___d38 ? 16'd0 : count + 16'd1 ;
   assign count$EN = CAN_FIRE_RL__activate11 ;
 
   // register cx
-  assign cx$D_IN = cx_1_EQ_width_2_MINUS_1_3___d34 ? 16'd0 : cx + 16'd1 ;
+  assign cx$D_IN = cx_5_EQ_width_6_MINUS_1_7___d38 ? 16'd0 : cx + 16'd1 ;
   assign cx$EN = CAN_FIRE_RL__activate11 ;
 
   // register iter
@@ -643,7 +767,7 @@ module mkMerge(CLK,
   assign mx$EN = EN_configure ;
 
   // register out
-  assign out$D_IN = 32'h0 ;
+  assign out$D_IN = 48'h0 ;
   assign out$EN = 1'b0 ;
 
   // register p0_rv
@@ -694,6 +818,14 @@ module mkMerge(CLK,
   assign pxx_1_rv$D_IN = pxx_1_rv$port2__read ;
   assign pxx_1_rv$EN = 1'b1 ;
 
+  // register pxx_2_rv
+  assign pxx_2_rv$D_IN = pxx_2_rv ;
+  assign pxx_2_rv$EN = 1'b1 ;
+
+  // register pxx_3_rv
+  assign pxx_3_rv$D_IN = pxx_3_rv ;
+  assign pxx_3_rv$EN = 1'b1 ;
+
   // register rg_busy
   assign rg_busy$D_IN = EN_clear_perf ? 32'd0 : MUX_rg_busy$write_1__VAL_2 ;
   assign rg_busy$EN = rg_configured && pw_active$whas || EN_clear_perf ;
@@ -731,8 +863,8 @@ module mkMerge(CLK,
   assign barrel_shift$EN_clean = 1'b0 ;
 
   // remaining internal signals
-  assign count_8_ULT_0_CONCAT_iter_9_0___d21 = count < { 12'd0, iter } ;
-  assign cx_1_EQ_width_2_MINUS_1_3___d34 = cx == width - 16'd1 ;
+  assign count_2_ULT_0_CONCAT_iter_3_4___d25 = count < { 12'd0, iter } ;
+  assign cx_5_EQ_width_6_MINUS_1_7___d38 = cx == width - 16'd1 ;
 
   // handling of inlined registers
 
@@ -740,7 +872,7 @@ module mkMerge(CLK,
   begin
     if (RST_N == `BSV_RESET_VALUE)
       begin
-        _unnamed_ <= `BSV_ASSIGNMENT_DELAY 32'd0;
+        _unnamed_ <= `BSV_ASSIGNMENT_DELAY 48'd0;
 	_unnamed__0_1 <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	_unnamed__0_2 <= `BSV_ASSIGNMENT_DELAY 24'd0;
 	_unnamed__1 <= `BSV_ASSIGNMENT_DELAY 32'd0;
@@ -753,17 +885,25 @@ module mkMerge(CLK,
 	_unnamed__3_1 <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	_unnamed__3_2 <= `BSV_ASSIGNMENT_DELAY 24'd0;
 	_unnamed__4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	_unnamed__4_1 <= `BSV_ASSIGNMENT_DELAY 16'd0;
+	_unnamed__4_2 <= `BSV_ASSIGNMENT_DELAY 24'd0;
 	_unnamed__5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	_unnamed__5_1 <= `BSV_ASSIGNMENT_DELAY 16'd0;
+	_unnamed__5_2 <= `BSV_ASSIGNMENT_DELAY 24'd0;
+	_unnamed__6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	_unnamed__7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	b <= `BSV_ASSIGNMENT_DELAY 4'd0;
 	coax_0 <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	coax_1 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_2 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_3 <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	col_counter <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	count <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	cx <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	iter <= `BSV_ASSIGNMENT_DELAY 4'd0;
 	kernel <= `BSV_ASSIGNMENT_DELAY 6'd0;
 	mx <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	out <= `BSV_ASSIGNMENT_DELAY 32'd0;
+	out <= `BSV_ASSIGNMENT_DELAY 48'd0;
 	p0_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
 	p1_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
 	p2_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
@@ -776,6 +916,8 @@ module mkMerge(CLK,
 	p9_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
 	pxx_0_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
 	pxx_1_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
+	pxx_2_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
+	pxx_3_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
 	rg_busy <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_configured <= `BSV_ASSIGNMENT_DELAY 1'd0;
 	rg_idle <= `BSV_ASSIGNMENT_DELAY 32'd0;
@@ -811,11 +953,25 @@ module mkMerge(CLK,
 	  _unnamed__3_2 <= `BSV_ASSIGNMENT_DELAY _unnamed__3_2$D_IN;
 	if (_unnamed__4$EN)
 	  _unnamed__4 <= `BSV_ASSIGNMENT_DELAY _unnamed__4$D_IN;
+	if (_unnamed__4_1$EN)
+	  _unnamed__4_1 <= `BSV_ASSIGNMENT_DELAY _unnamed__4_1$D_IN;
+	if (_unnamed__4_2$EN)
+	  _unnamed__4_2 <= `BSV_ASSIGNMENT_DELAY _unnamed__4_2$D_IN;
 	if (_unnamed__5$EN)
 	  _unnamed__5 <= `BSV_ASSIGNMENT_DELAY _unnamed__5$D_IN;
+	if (_unnamed__5_1$EN)
+	  _unnamed__5_1 <= `BSV_ASSIGNMENT_DELAY _unnamed__5_1$D_IN;
+	if (_unnamed__5_2$EN)
+	  _unnamed__5_2 <= `BSV_ASSIGNMENT_DELAY _unnamed__5_2$D_IN;
+	if (_unnamed__6$EN)
+	  _unnamed__6 <= `BSV_ASSIGNMENT_DELAY _unnamed__6$D_IN;
+	if (_unnamed__7$EN)
+	  _unnamed__7 <= `BSV_ASSIGNMENT_DELAY _unnamed__7$D_IN;
 	if (b$EN) b <= `BSV_ASSIGNMENT_DELAY b$D_IN;
 	if (coax_0$EN) coax_0 <= `BSV_ASSIGNMENT_DELAY coax_0$D_IN;
 	if (coax_1$EN) coax_1 <= `BSV_ASSIGNMENT_DELAY coax_1$D_IN;
+	if (coax_2$EN) coax_2 <= `BSV_ASSIGNMENT_DELAY coax_2$D_IN;
+	if (coax_3$EN) coax_3 <= `BSV_ASSIGNMENT_DELAY coax_3$D_IN;
 	if (col_counter$EN)
 	  col_counter <= `BSV_ASSIGNMENT_DELAY col_counter$D_IN;
 	if (count$EN) count <= `BSV_ASSIGNMENT_DELAY count$D_IN;
@@ -836,6 +992,8 @@ module mkMerge(CLK,
 	if (p9_rv$EN) p9_rv <= `BSV_ASSIGNMENT_DELAY p9_rv$D_IN;
 	if (pxx_0_rv$EN) pxx_0_rv <= `BSV_ASSIGNMENT_DELAY pxx_0_rv$D_IN;
 	if (pxx_1_rv$EN) pxx_1_rv <= `BSV_ASSIGNMENT_DELAY pxx_1_rv$D_IN;
+	if (pxx_2_rv$EN) pxx_2_rv <= `BSV_ASSIGNMENT_DELAY pxx_2_rv$D_IN;
+	if (pxx_3_rv$EN) pxx_3_rv <= `BSV_ASSIGNMENT_DELAY pxx_3_rv$D_IN;
 	if (rg_busy$EN) rg_busy <= `BSV_ASSIGNMENT_DELAY rg_busy$D_IN;
 	if (rg_configured$EN)
 	  rg_configured <= `BSV_ASSIGNMENT_DELAY rg_configured$D_IN;
@@ -853,7 +1011,7 @@ module mkMerge(CLK,
   `else // not BSV_NO_INITIAL_BLOCKS
   initial
   begin
-    _unnamed_ = 32'hAAAAAAAA;
+    _unnamed_ = 48'hAAAAAAAAAAAA;
     _unnamed__0_1 = 16'hAAAA;
     _unnamed__0_2 = 24'hAAAAAA;
     _unnamed__1 = 32'hAAAAAAAA;
@@ -866,11 +1024,21 @@ module mkMerge(CLK,
     _unnamed__3_1 = 16'hAAAA;
     _unnamed__3_2 = 24'hAAAAAA;
     _unnamed__4 = 8'hAA;
+    _unnamed__4_1 = 16'hAAAA;
+    _unnamed__4_2 = 24'hAAAAAA;
     _unnamed__5 = 8'hAA;
+    _unnamed__5_1 = 16'hAAAA;
+    _unnamed__5_2 = 24'hAAAAAA;
+    _unnamed__6 = 8'hAA;
+    _unnamed__7 = 8'hAA;
     b = 4'hA;
     coax_0 =
 	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     coax_1 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_2 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_3 =
 	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     col_counter = 16'hAAAA;
     count = 16'hAAAA;
@@ -878,7 +1046,7 @@ module mkMerge(CLK,
     iter = 4'hA;
     kernel = 6'h2A;
     mx = 8'hAA;
-    out = 32'hAAAAAAAA;
+    out = 48'hAAAAAAAAAAAA;
     p0_rv = 2'h2;
     p1_rv = 2'h2;
     p2_rv = 2'h2;
@@ -891,6 +1059,8 @@ module mkMerge(CLK,
     p9_rv = 2'h2;
     pxx_0_rv = 2'h2;
     pxx_1_rv = 2'h2;
+    pxx_2_rv = 2'h2;
+    pxx_3_rv = 2'h2;
     rg_busy = 32'hAAAAAAAA;
     rg_configured = 1'h0;
     rg_idle = 32'hAAAAAAAA;

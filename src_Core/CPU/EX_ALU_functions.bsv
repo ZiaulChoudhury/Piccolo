@@ -1222,6 +1222,38 @@ function ALU_Outputs fv_ALU (ALU_Inputs inputs);
    */
 `endif
 
+`ifdef ISA_WIN
+   // custom-0 window FU: win.cfg / win.put / win.get / win.stat
+   else if (inputs.decoded_instr.opcode == op_CUSTOM_0) begin
+      let f3 = inputs.decoded_instr.funct3;
+      if (   (f3 == f3_WIN_CFG)
+	  || (f3 == f3_WIN_PUT)
+	  || (f3 == f3_WIN_GET)
+	  || (f3 == f3_WIN_STAT)) begin
+	 alu_outputs.op_stage2 = OP_Stage2_WIN;
+	 alu_outputs.rd        = inputs.decoded_instr.rd;
+	 alu_outputs.val1      = inputs.rs1_val;
+	 alu_outputs.val2      = inputs.rs2_val;
+`ifdef INCLUDE_TANDEM_VERIF
+	 alu_outputs.trace_data = mkTrace_I_RD (fall_through_pc (inputs),
+						fv_trace_isize (inputs),
+						fv_trace_instr (inputs),
+						inputs.decoded_instr.rd,
+						?);
+`endif
+      end
+      else begin
+	 alu_outputs.control = CONTROL_TRAP;
+`ifdef INCLUDE_TANDEM_VERIF
+	 alu_outputs.trace_data = mkTrace_TRAP (fall_through_pc (inputs),
+						fv_trace_isize (inputs),
+						fv_trace_instr (inputs),
+						?, ?, ?, ?, ?);
+`endif
+      end
+   end
+`endif
+
    else begin
       alu_outputs.control = CONTROL_TRAP;
 

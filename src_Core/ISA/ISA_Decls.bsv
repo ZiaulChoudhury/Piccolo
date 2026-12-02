@@ -565,6 +565,14 @@ Bit #(6)  msbs6_SRAI = 6'b_01_0000;
 
 Opcode op_OP = 7'b01_100_11;
 
+// Custom-0: window FU (ISA_WIN) — R-type, funct3 selects op
+Opcode op_CUSTOM_0 = 7'b00_010_11;    // 7'b0001011
+
+Bit #(3) f3_WIN_CFG  = 3'b000;
+Bit #(3) f3_WIN_PUT  = 3'b001;
+Bit #(3) f3_WIN_GET  = 3'b010;
+Bit #(3) f3_WIN_STAT = 3'b011;
+
 Bit #(10) f10_ADD    = 10'b000_0000_000;
 Bit #(10) f10_SUB    = 10'b010_0000_000;
 Bit #(10) f10_SLL    = 10'b000_0000_001;

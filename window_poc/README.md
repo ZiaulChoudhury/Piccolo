@@ -1,8 +1,9 @@
 # Window buffer ↔ Piccolo POC (real `mkLine` + `mkMerge`)
 
-**Experiment log (all configs + measured cycles):** [`../piccolo_experiments.md`](../piccolo_experiments.md).
+**Experiment log (all configs + measured cycles):** [`../piccolo_experiments.md`](../piccolo_experiments.md).  
+**ISA encoding:** [`window_isa.md`](window_isa.md) — Near_Mem-class `Window_Box` + `win.*` (E4).
 
-**What this is:** Piccolo `accel0` MMIO wraps the paper LineBuffer modules and runs a **3×3 sliding window over a 4×4 image**.
+**What this is:** Piccolo wraps the paper LineBuffer modules for a **3×3 sliding window over a 4×4 image**. Path A: fabric MMIO `accel0`. Path B (`-D ISA_WIN`): Stage2 `Window_Box` + `__win_*` `.insn`.
 
 **Linked modules** (from `LineBuffer/paper_code` via `testbench.sh 4 3 4`):
 

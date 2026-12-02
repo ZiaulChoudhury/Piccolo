@@ -695,7 +695,7 @@ module mkMMU_Cache(CLK,
        MUX_master_xactor_f_rd_addr$enq_1__SEL_1,
        MUX_ram_state_and_ctag_cset$a_put_1__SEL_1,
        MUX_ram_state_and_ctag_cset$b_put_1__SEL_1,
-       MUX_ram_word64_set$a_put_2__SEL_1,
+       MUX_ram_word64_set$a_put_1__SEL_1,
        MUX_ram_word64_set$b_put_1__SEL_2,
        MUX_rg_error_during_refill$write_1__SEL_1,
        MUX_rg_exc_code$write_1__SEL_1,
@@ -706,7 +706,10 @@ module mkMMU_Cache(CLK,
        MUX_rg_state$write_1__SEL_10,
        MUX_rg_state$write_1__SEL_12,
        MUX_rg_state$write_1__SEL_13,
-       MUX_rg_state$write_1__SEL_2;
+       MUX_rg_state$write_1__SEL_2,
+       MUX_rg_state$write_1__SEL_3,
+       MUX_rg_state$write_1__SEL_4,
+       MUX_rg_state$write_1__SEL_5;
 
   // declarations used by system tasks
   // synopsys translate_off
@@ -938,8 +941,8 @@ module mkMMU_Cache(CLK,
 		ld_val2780_BITS_47_TO_32__q43,
 		ld_val2780_BITS_63_TO_48__q47,
 		master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2,
-		master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6,
-		master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9,
+		master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7,
+		master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q5,
 		master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13,
 		word64142_BITS_15_TO_0__q16,
 		word64142_BITS_31_TO_16__q20,
@@ -955,9 +958,9 @@ module mkMMU_Cache(CLK,
 	       ld_val2780_BITS_7_TO_0__q35,
 	       master_xactor_f_rd_dataD_OUT_BITS_10_TO_3__q1,
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4,
-	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5,
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7,
-	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8,
+	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6,
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8,
+	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q9,
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11,
 	       master_xactor_f_rd_dataD_OUT_BITS_58_TO_51__q12,
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_59__q14,
@@ -1435,8 +1438,7 @@ module mkMMU_Cache(CLK,
   assign CAN_FIRE_RL_rl_io_AMO_SC_req =
 	     rg_state == 4'd12 && rg_op == 2'd2 &&
 	     rg_amo_funct7[6:2] == 5'b00011 ;
-  assign WILL_FIRE_RL_rl_io_AMO_SC_req =
-	     CAN_FIRE_RL_rl_io_AMO_SC_req && !WILL_FIRE_RL_rl_start_reset ;
+  assign WILL_FIRE_RL_rl_io_AMO_SC_req = MUX_rg_state$write_1__SEL_5 ;
 
   // rule RL_rl_io_AMO_op_req
   assign CAN_FIRE_RL_rl_io_AMO_op_req =
@@ -1444,8 +1446,7 @@ module mkMMU_Cache(CLK,
 	     rg_op == 2'd2 &&
 	     rg_amo_funct7[6:2] != 5'b00010 &&
 	     rg_amo_funct7[6:2] != 5'b00011 ;
-  assign WILL_FIRE_RL_rl_io_AMO_op_req =
-	     CAN_FIRE_RL_rl_io_AMO_op_req && !WILL_FIRE_RL_rl_start_reset ;
+  assign WILL_FIRE_RL_rl_io_AMO_op_req = MUX_rg_state$write_1__SEL_4 ;
 
   // rule RL_rl_io_AMO_read_rsp
   assign CAN_FIRE_RL_rl_io_AMO_read_rsp =
@@ -1453,8 +1454,7 @@ module mkMMU_Cache(CLK,
 	     (master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 ||
 	      f_fabric_write_reqs$FULL_N) &&
 	     rg_state == 4'd15 ;
-  assign WILL_FIRE_RL_rl_io_AMO_read_rsp =
-	     CAN_FIRE_RL_rl_io_AMO_read_rsp && !WILL_FIRE_RL_rl_start_reset ;
+  assign WILL_FIRE_RL_rl_io_AMO_read_rsp = MUX_rg_state$write_1__SEL_3 ;
 
   // rule RL_rl_discard_write_rsp
   assign CAN_FIRE_RL_rl_discard_write_rsp =
@@ -1497,7 +1497,7 @@ module mkMMU_Cache(CLK,
   assign MUX_ram_state_and_ctag_cset$b_put_1__SEL_1 =
 	     EN_req &&
 	     req_f3_BITS_1_TO_0_64_EQ_0b0_65_OR_req_f3_BITS_ETC___d894 ;
-  assign MUX_ram_word64_set$a_put_2__SEL_1 =
+  assign MUX_ram_word64_set$a_put_1__SEL_1 =
 	     WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	     master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 ;
   assign MUX_ram_word64_set$b_put_1__SEL_2 =
@@ -1524,6 +1524,12 @@ module mkMMU_Cache(CLK,
 	     rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d164 ;
   assign MUX_rg_state$write_1__SEL_2 =
 	     f_reset_reqs$EMPTY_N && rg_state != 4'd1 ;
+  assign MUX_rg_state$write_1__SEL_3 =
+	     CAN_FIRE_RL_rl_io_AMO_read_rsp && !WILL_FIRE_RL_rl_start_reset ;
+  assign MUX_rg_state$write_1__SEL_4 =
+	     CAN_FIRE_RL_rl_io_AMO_op_req && !WILL_FIRE_RL_rl_start_reset ;
+  assign MUX_rg_state$write_1__SEL_5 =
+	     CAN_FIRE_RL_rl_io_AMO_SC_req && !WILL_FIRE_RL_rl_start_reset ;
   assign MUX_rg_state$write_1__SEL_10 =
 	     WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	     rg_word64_set_in_cache[1:0] == 2'd3 ;
@@ -1939,7 +1945,7 @@ module mkMMU_Cache(CLK,
 
   // submodule ram_word64_set
   assign ram_word64_set$ADDRA =
-	     MUX_ram_word64_set$a_put_2__SEL_1 ?
+	     MUX_ram_word64_set$a_put_1__SEL_1 ?
 	       rg_word64_set_in_cache :
 	       rg_addr[11:3] ;
   always@(MUX_ram_state_and_ctag_cset$b_put_1__SEL_1 or
@@ -1963,7 +1969,7 @@ module mkMMU_Cache(CLK,
     endcase
   end
   assign ram_word64_set$DIA =
-	     MUX_ram_word64_set$a_put_2__SEL_1 ?
+	     MUX_ram_word64_set$a_put_1__SEL_1 ?
 	       master_xactor_f_rd_data$D_OUT[66:3] :
 	       MUX_ram_word64_set$a_put_3__VAL_2 ;
   always@(MUX_ram_state_and_ctag_cset$b_put_1__SEL_1 or
@@ -2201,17 +2207,17 @@ module mkMMU_Cache(CLK,
 	     master_xactor_f_rd_data$D_OUT[18:11] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2 =
 	     master_xactor_f_rd_data$D_OUT[18:3] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6 =
 	     master_xactor_f_rd_data$D_OUT[26:19] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7 =
 	     master_xactor_f_rd_data$D_OUT[34:19] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8 =
 	     master_xactor_f_rd_data$D_OUT[34:27] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_3__q3 =
 	     master_xactor_f_rd_data$D_OUT[34:3] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q9 =
 	     master_xactor_f_rd_data$D_OUT[42:35] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q5 =
 	     master_xactor_f_rd_data$D_OUT[50:35] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11 =
 	     master_xactor_f_rd_data$D_OUT[50:43] ;
@@ -2361,14 +2367,14 @@ module mkMMU_Cache(CLK,
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4 } ;
   assign result__h22906 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6 } ;
   assign result__h22933 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8 } ;
   assign result__h22960 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q9[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q9 } ;
   assign result__h22987 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11 } ;
@@ -2390,11 +2396,11 @@ module mkMMU_Cache(CLK,
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2 } ;
   assign result__h23345 =
-	     { {48{master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6[15]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6 } ;
+	     { {48{master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7[15]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7 } ;
   assign result__h23372 =
-	     { {48{master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9[15]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9 } ;
+	     { {48{master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q5[15]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q5 } ;
   assign result__h23399 =
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13 } ;
@@ -2602,41 +2608,6 @@ module mkMMU_Cache(CLK,
     endcase
   end
   always@(rg_addr or
-	  result__h11733 or
-	  result__h11761 or
-	  result__h11789 or
-	  result__h11817 or
-	  result__h11845 or
-	  result__h11873 or result__h11901 or result__h11929)
-  begin
-    case (rg_addr[2:0])
-      3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11733;
-      3'h1:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11761;
-      3'h2:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11789;
-      3'h3:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11817;
-      3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11845;
-      3'h5:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11873;
-      3'h6:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11901;
-      3'h7:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11929;
-    endcase
-  end
-  always@(rg_addr or
 	  result__h11974 or
 	  result__h12002 or
 	  result__h12030 or
@@ -2669,6 +2640,41 @@ module mkMMU_Cache(CLK,
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
 	      result__h12170;
+    endcase
+  end
+  always@(rg_addr or
+	  result__h11733 or
+	  result__h11761 or
+	  result__h11789 or
+	  result__h11817 or
+	  result__h11845 or
+	  result__h11873 or result__h11901 or result__h11929)
+  begin
+    case (rg_addr[2:0])
+      3'h0:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11733;
+      3'h1:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11761;
+      3'h2:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11789;
+      3'h3:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11817;
+      3'h4:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11845;
+      3'h5:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11873;
+      3'h6:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11901;
+      3'h7:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
+	      result__h11929;
     endcase
   end
   always@(rg_addr or
@@ -2828,6 +2834,41 @@ module mkMMU_Cache(CLK,
 		   ram_word64_set$DOB;
     endcase
   end
+  always@(rg_f3 or
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 or
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 or
+	  IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30 or
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290 or
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 or
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 or
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288)
+  begin
+    case (rg_f3)
+      3'b0:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237;
+      3'b001:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267;
+      3'b010:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      { {32{IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30[31]}},
+		IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30 };
+      3'b011:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290;
+      3'b100:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254;
+      3'b101:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276;
+      3'b110:
+	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
+	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288;
+      3'd7: IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 = 64'd0;
+    endcase
+  end
   always@(rg_addr or ram_word64_set$DOB or rg_st_amo_val)
   begin
     case (rg_addr[2:0])
@@ -2867,41 +2908,6 @@ module mkMMU_Cache(CLK,
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d377 =
 	      { rg_st_amo_val[7:0], ram_word64_set$DOB[55:0] };
-    endcase
-  end
-  always@(rg_f3 or
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 or
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 or
-	  IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30 or
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290 or
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 or
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 or
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288)
-  begin
-    case (rg_f3)
-      3'b0:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237;
-      3'b001:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267;
-      3'b010:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      { {32{IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30[31]}},
-		IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30 };
-      3'b011:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290;
-      3'b100:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254;
-      3'b101:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276;
-      3'b110:
-	  IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 =
-	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288;
-      3'd7: IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 = 64'd0;
     endcase
   end
   always@(rg_amo_funct7 or
@@ -3027,27 +3033,6 @@ module mkMMU_Cache(CLK,
     endcase
   end
   always@(rg_addr or
-	  result__h23439 or
-	  result__h23466 or result__h23493 or result__h23520)
-  begin
-    case (rg_addr[2:0])
-      3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23439;
-      3'h2:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23466;
-      3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23493;
-      3'h6:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23520;
-      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-		   64'd0;
-    endcase
-  end
-  always@(rg_addr or
 	  result__h23318 or
 	  result__h23345 or result__h23372 or result__h23399)
   begin
@@ -3065,6 +3050,27 @@ module mkMMU_Cache(CLK,
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
 	      result__h23399;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
+		   64'd0;
+    endcase
+  end
+  always@(rg_addr or
+	  result__h23439 or
+	  result__h23466 or result__h23493 or result__h23520)
+  begin
+    case (rg_addr[2:0])
+      3'h0:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
+	      result__h23439;
+      3'h2:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
+	      result__h23466;
+      3'h4:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
+	      result__h23493;
+      3'h6:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
+	      result__h23520;
+      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
 		   64'd0;
     endcase
   end
@@ -3215,27 +3221,6 @@ module mkMMU_Cache(CLK,
     endcase
   end
   always@(rg_addr or
-	  result__h26611 or
-	  result__h26639 or result__h26667 or result__h26695)
-  begin
-    case (rg_addr[2:0])
-      3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26611;
-      3'h2:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26639;
-      3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26667;
-      3'h6:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26695;
-      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-		   64'd0;
-    endcase
-  end
-  always@(rg_addr or
 	  result__h26736 or
 	  result__h26764 or result__h26792 or result__h26820)
   begin
@@ -3253,6 +3238,27 @@ module mkMMU_Cache(CLK,
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
 	      result__h26820;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
+		   64'd0;
+    endcase
+  end
+  always@(rg_addr or
+	  result__h26611 or
+	  result__h26639 or result__h26667 or result__h26695)
+  begin
+    case (rg_addr[2:0])
+      3'h0:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26611;
+      3'h2:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26639;
+      3'h4:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26667;
+      3'h6:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26695;
+      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
 		   64'd0;
     endcase
   end

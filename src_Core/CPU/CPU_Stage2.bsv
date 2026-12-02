@@ -64,6 +64,10 @@ import FBox_Top    :: *;
 import FBox_Core   :: *;   // For fv_nanbox function
 `endif
 
+`ifdef ISA_WIN
+import Window_Box  :: *;
+`endif
+
 // ================================================================
 // Interface
 
@@ -120,6 +124,10 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 
 `ifdef ISA_F
    FBox_Top_IFC fbox <- mkFBox_Top (0);
+`endif
+
+`ifdef ISA_WIN
+   Window_Box_IFC winbox <- mkWindow_Box;
 `endif
 
    // ----------------
@@ -430,6 +438,39 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
       end
 `endif
 
+`ifdef ISA_WIN
+      // This stage is doing a window FU op (win.cfg/put/get/stat)
+      else if (rg_stage2.op_stage2 == OP_Stage2_WIN) begin
+	 let ostatus = ((! winbox.valid) ? OSTATUS_BUSY : OSTATUS_PIPE);
+
+	 let result = winbox.word;
+
+	 let data_to_stage3 = data_to_stage3_base;
+	 // put/cfg may use rd=x0; still fine to mark valid
+	 data_to_stage3.rd_valid = (ostatus == OSTATUS_PIPE);
+	 data_to_stage3.rd_val   = result;
+
+	 let bypass = bypass_base;
+	 bypass.bypass_state = ((ostatus == OSTATUS_PIPE) ? BYPASS_RD_RDVAL : BYPASS_RD);
+	 bypass.rd_val       = result;
+
+`ifdef INCLUDE_TANDEM_VERIF
+	 let trace_data            = rg_stage2.trace_data;
+	 trace_data.word1          = result;
+	 data_to_stage3.trace_data = trace_data;
+`endif
+
+	 output_stage2 = Output_Stage2 {ostatus         : ostatus,
+					trap_info       : ?,
+					data_to_stage3  : data_to_stage3,
+					bypass          : bypass
+`ifdef ISA_F
+					, fbypass         : no_fbypass
+`endif
+					};
+      end
+`endif
+
 `ifdef ISA_F
       // This stage is doing a floating point op
       else if (rg_stage2.op_stage2 == OP_Stage2_FD) begin
@@ -604,6 +645,12 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 		      extend (x.fval2),
 		      extend (x.fval3));
          end
+`endif
+
+`ifdef ISA_WIN
+	 else if (x.op_stage2 == OP_Stage2_WIN) begin
+	    winbox.req (funct3, x.val1, x.val2);
+	 end
 `endif
       endaction
    endfunction

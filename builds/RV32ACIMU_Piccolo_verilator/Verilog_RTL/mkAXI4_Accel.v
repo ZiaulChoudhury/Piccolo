@@ -547,7 +547,8 @@ module mkAXI4_Accel(CLK,
 
   // ports of submodule mx
   wire [255 : 0] mx$get_0, mx$get_1;
-  wire [31 : 0] mx$busy_cycles, mx$idle_cycles, mx$put_datas, mx$win_count;
+  wire [47 : 0] mx$put_datas;
+  wire [31 : 0] mx$busy_cycles, mx$idle_cycles, mx$win_count;
   wire [15 : 0] mx$configure_wx;
   wire [9 : 0] mx$configure_br;
   wire [7 : 0] mx$configure_m;
@@ -557,17 +558,18 @@ module mkAXI4_Accel(CLK,
        mx$EN_configure,
        mx$EN_get_0,
        mx$EN_get_1,
+       mx$EN_get_2,
+       mx$EN_get_3,
        mx$EN_put,
        mx$RDY_get_0,
        mx$RDY_put;
 
   // ports of submodule px
+  wire [47 : 0] px$get, px$put_datas;
   wire [31 : 0] px$busy_cycles,
 		px$full_stall_cycles,
-		px$get,
 		px$idle_cycles,
-		px$put_count,
-		px$put_datas;
+		px$put_count;
   wire [9 : 0] px$configure__s1,
 	       px$configure__s2,
 	       px$configure__s3,
@@ -674,26 +676,26 @@ module mkAXI4_Accel(CLK,
        MUX_rg_ser_valid$write_1__SEL_1;
 
   // remaining internal signals
-  reg [31 : 0] v__h2985, y_avValue_fst__h3451;
-  reg [1 : 0] CASE_rg_ser_phase_0_1_1_2_0__q1, v__h2215, y_avValue_snd__h3452;
-  wire [63 : 0] off__h2175, off__h2870, rdr_rdata__h3476;
-  wire [31 : 0] IF_slave_xactor_f_rd_addr_first__9_BIT_31_21_O_ETC___d177,
+  reg [31 : 0] v__h3023, y_avValue_fst__h3489;
+  reg [1 : 0] CASE_rg_ser_phase_0_1_1_2_0__q1, v__h2233, y_avValue_snd__h3490;
+  wire [63 : 0] off__h2193, off__h2908, rdr_rdata__h3514;
+  wire [31 : 0] IF_slave_xactor_f_rd_addr_first__3_BIT_31_25_O_ETC___d181,
 		IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55,
-		_theResult____h3508,
-		rdata___1__h3509,
-		st__h3511,
-		v__h2969,
-		v__h3110,
-		v__h3227,
-		x__h3506;
-  wire [1 : 0] rdr_rresp__h3477;
-  wire NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d101,
-       NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d118,
+		_theResult____h3546,
+		rdata___1__h3547,
+		st__h3549,
+		v__h3007,
+		v__h3148,
+		v__h3265,
+		x__h3544;
+  wire [1 : 0] rdr_rresp__h3515;
+  wire NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d105,
+       NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d122,
        _dand1mx$EN_clear_perf,
        _dand1px$EN_clear_perf,
-       slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d115,
-       slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81,
-       slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82,
+       slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d119,
+       slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85,
+       slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86,
        slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34,
        slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36,
        slave_xactor_f_wr_resp_i_notFull__0_AND_slave__ETC___d45;
@@ -891,6 +893,8 @@ module mkAXI4_Accel(CLK,
 	     .EN_put(mx$EN_put),
 	     .EN_get_0(mx$EN_get_0),
 	     .EN_get_1(mx$EN_get_1),
+	     .EN_get_2(mx$EN_get_2),
+	     .EN_get_3(mx$EN_get_3),
 	     .EN_configure(mx$EN_configure),
 	     .EN_clear_perf(mx$EN_clear_perf),
 	     .RDY_put(mx$RDY_put),
@@ -898,6 +902,10 @@ module mkAXI4_Accel(CLK,
 	     .RDY_get_0(mx$RDY_get_0),
 	     .get_1(mx$get_1),
 	     .RDY_get_1(),
+	     .get_2(),
+	     .RDY_get_2(),
+	     .get_3(),
+	     .RDY_get_3(),
 	     .RDY_configure(),
 	     .busy_cycles(mx$busy_cycles),
 	     .RDY_busy_cycles(),
@@ -1007,7 +1015,7 @@ module mkAXI4_Accel(CLK,
 	     CAN_FIRE_RL_rl_drain_merge && !rg_reset_req ;
 
   // rule RL_rl_line_to_merge
-  assign CAN_FIRE_RL_rl_line_to_merge = mx$RDY_put && px$RDY_get ;
+  assign CAN_FIRE_RL_rl_line_to_merge = px$RDY_get && mx$RDY_put ;
   assign WILL_FIRE_RL_rl_line_to_merge = CAN_FIRE_RL_rl_line_to_merge ;
 
   // rule RL_rl_flush_hold
@@ -1044,28 +1052,28 @@ module mkAXI4_Accel(CLK,
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     (off__h2175 == 64'd24 || off__h2175 == 64'd28) ;
+	     (off__h2193 == 64'd24 || off__h2193 == 64'd28) ;
   assign MUX_rg_hold_valid$write_1__SEL_1 =
 	     WILL_FIRE_RL_rl_flush_hold || rg_reset_req ;
   assign MUX_rg_put_count$write_1__SEL_1 =
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     off__h2175 == 64'd24 ;
+	     off__h2193 == 64'd28 ;
   assign MUX_rg_reset_req$write_1__SEL_2 =
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     off__h2175 == 64'd0 &&
+	     off__h2193 == 64'd0 &&
 	     IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55[0] ;
   assign MUX_rg_ser_phase$write_1__SEL_1 =
 	     WILL_FIRE_RL_rl_rd &&
-	     NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d101 ;
+	     NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d105 ;
   assign MUX_rg_ser_valid$write_1__SEL_1 =
 	     WILL_FIRE_RL_rl_rd &&
-	     !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 &&
-	     slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82 &&
-	     slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d115 ;
+	     !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 &&
+	     slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86 &&
+	     slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d119 ;
   assign MUX_rg_checksum$write_1__VAL_1 =
 	     rg_checksum +
 	     IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55 ;
@@ -1095,7 +1103,7 @@ module mkAXI4_Accel(CLK,
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     (off__h2175 == 64'd24 || off__h2175 == 64'd28) ||
+	     (off__h2193 == 64'd24 || off__h2193 == 64'd28) ||
 	     rg_reset_req ;
 
   // register rg_hold_valid
@@ -1117,13 +1125,17 @@ module mkAXI4_Accel(CLK,
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     off__h2175 == 64'd24 ||
+	     off__h2193 == 64'd28 ||
 	     rg_reset_req ;
 
   // register rg_put_lo
   assign rg_put_lo$D_IN =
 	     IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55 ;
-  assign rg_put_lo$EN = MUX_rg_put_count$write_1__SEL_1 ;
+  assign rg_put_lo$EN =
+	     WILL_FIRE_RL_rl_wr &&
+	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
+	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
+	     off__h2193 == 64'd24 ;
 
   // register rg_reset_req
   assign rg_reset_req$D_IN = EN_init || MUX_rg_reset_req$write_1__SEL_2 ;
@@ -1137,7 +1149,7 @@ module mkAXI4_Accel(CLK,
 	       2'd0 ;
   assign rg_ser_phase$EN =
 	     WILL_FIRE_RL_rl_rd &&
-	     NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d101 ||
+	     NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d105 ||
 	     rg_reset_req ;
 
   // register rg_ser_valid
@@ -1145,16 +1157,16 @@ module mkAXI4_Accel(CLK,
 	     MUX_rg_ser_valid$write_1__SEL_1 && !rg_ser_valid ;
   assign rg_ser_valid$EN =
 	     WILL_FIRE_RL_rl_rd &&
-	     !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 &&
-	     slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82 &&
-	     slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d115 ||
+	     !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 &&
+	     slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86 &&
+	     slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d119 ||
 	     rg_reset_req ;
 
   // register rg_ser_win
   assign rg_ser_win$D_IN = f_win$D_OUT ;
   assign rg_ser_win$EN =
 	     WILL_FIRE_RL_rl_rd &&
-	     NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d118 ;
+	     NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d122 ;
 
   // register rg_win_count
   assign rg_win_count$D_IN =
@@ -1170,7 +1182,7 @@ module mkAXI4_Accel(CLK,
 	     WILL_FIRE_RL_rl_drain_merge || WILL_FIRE_RL_rl_flush_hold ;
   assign f_win$DEQ =
 	     WILL_FIRE_RL_rl_rd &&
-	     NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d118 ;
+	     NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d122 ;
   assign f_win$CLR = rg_reset_req && f_win$EMPTY_N ;
 
   // submodule mx
@@ -1184,20 +1196,23 @@ module mkAXI4_Accel(CLK,
   assign mx$EN_put = CAN_FIRE_RL_rl_line_to_merge ;
   assign mx$EN_get_0 = WILL_FIRE_RL_rl_drain_merge ;
   assign mx$EN_get_1 = WILL_FIRE_RL_rl_drain_merge ;
+  assign mx$EN_get_2 = 1'b0 ;
+  assign mx$EN_get_3 = 1'b0 ;
   assign mx$EN_configure = CAN_FIRE_RL_rl_do_cfg ;
   assign mx$EN_clear_perf =
 	     _dand1mx$EN_clear_perf || WILL_FIRE_RL_rl_do_cfg ||
 	     rg_reset_req ;
 
   // submodule px
-  assign px$configure__s1 = 10'd1 ;
+  assign px$configure__s1 = 10'd0 ;
   assign px$configure__s2 = 10'd2 ;
-  assign px$configure__s3 = 10'd2 ;
+  assign px$configure__s3 = 10'd4 ;
   assign px$configure__s4 = 10'd2 ;
   assign px$configure_ix = 10'd4 ;
-  assign px$configure_tx = 2'd1 ;
+  assign px$configure_tx = 2'd0 ;
   assign px$put_datas =
-	     IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55 ;
+	     { IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55[15:0],
+	       rg_put_lo } ;
   assign px$EN_put = MUX_rg_put_count$write_1__SEL_1 ;
   assign px$EN_get = CAN_FIRE_RL_rl_line_to_merge ;
   assign px$EN_clean_line = rg_reset_req ;
@@ -1220,16 +1235,22 @@ module mkAXI4_Accel(CLK,
 	       slave_arregion } ;
   assign slave_xactor_f_rd_addr$ENQ =
 	     slave_arvalid && slave_xactor_f_rd_addr$FULL_N ;
-  assign slave_xactor_f_rd_addr$DEQ = WILL_FIRE_RL_rl_rd ;
+  assign slave_xactor_f_rd_addr$DEQ =
+	     CAN_FIRE_RL_rl_rd && !WILL_FIRE_RL_rl_flush_hold &&
+	     !WILL_FIRE_RL_rl_drain_merge &&
+	     !rg_reset_req ;
   assign slave_xactor_f_rd_addr$CLR = EN_init ;
 
   // submodule slave_xactor_f_rd_data
   assign slave_xactor_f_rd_data$D_IN =
 	     { slave_xactor_f_rd_addr$D_OUT[96:93],
-	       rdr_rdata__h3476,
-	       rdr_rresp__h3477,
+	       rdr_rdata__h3514,
+	       rdr_rresp__h3515,
 	       1'd1 } ;
-  assign slave_xactor_f_rd_data$ENQ = WILL_FIRE_RL_rl_rd ;
+  assign slave_xactor_f_rd_data$ENQ =
+	     CAN_FIRE_RL_rl_rd && !WILL_FIRE_RL_rl_flush_hold &&
+	     !WILL_FIRE_RL_rl_drain_merge &&
+	     !rg_reset_req ;
   assign slave_xactor_f_rd_data$DEQ =
 	     slave_rready && slave_xactor_f_rd_data$EMPTY_N ;
   assign slave_xactor_f_rd_data$CLR = EN_init ;
@@ -1248,7 +1269,8 @@ module mkAXI4_Accel(CLK,
 	       slave_awregion } ;
   assign slave_xactor_f_wr_addr$ENQ =
 	     slave_awvalid && slave_xactor_f_wr_addr$FULL_N ;
-  assign slave_xactor_f_wr_addr$DEQ = WILL_FIRE_RL_rl_wr ;
+  assign slave_xactor_f_wr_addr$DEQ =
+	     CAN_FIRE_RL_rl_wr && !WILL_FIRE_RL_rl_do_cfg && !rg_reset_req ;
   assign slave_xactor_f_wr_addr$CLR = EN_init ;
 
   // submodule slave_xactor_f_wr_data
@@ -1256,7 +1278,8 @@ module mkAXI4_Accel(CLK,
 	     { slave_wdata, slave_wstrb, slave_wlast } ;
   assign slave_xactor_f_wr_data$ENQ =
 	     slave_wvalid && slave_xactor_f_wr_data$FULL_N ;
-  assign slave_xactor_f_wr_data$DEQ = WILL_FIRE_RL_rl_wr ;
+  assign slave_xactor_f_wr_data$DEQ =
+	     CAN_FIRE_RL_rl_wr && !WILL_FIRE_RL_rl_do_cfg && !rg_reset_req ;
   assign slave_xactor_f_wr_data$CLR = EN_init ;
 
   // submodule slave_xactor_f_wr_resp
@@ -1265,68 +1288,69 @@ module mkAXI4_Accel(CLK,
 	       (slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 ||
 		!slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36) ?
 		 2'b11 :
-		 v__h2215 } ;
-  assign slave_xactor_f_wr_resp$ENQ = WILL_FIRE_RL_rl_wr ;
+		 v__h2233 } ;
+  assign slave_xactor_f_wr_resp$ENQ =
+	     CAN_FIRE_RL_rl_wr && !WILL_FIRE_RL_rl_do_cfg && !rg_reset_req ;
   assign slave_xactor_f_wr_resp$DEQ =
 	     slave_bready && slave_xactor_f_wr_resp$EMPTY_N ;
   assign slave_xactor_f_wr_resp$CLR = EN_init ;
 
   // remaining internal signals
-  assign IF_slave_xactor_f_rd_addr_first__9_BIT_31_21_O_ETC___d177 =
+  assign IF_slave_xactor_f_rd_addr_first__3_BIT_31_25_O_ETC___d181 =
 	     (slave_xactor_f_rd_addr$D_OUT[31] ||
-	      slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 ||
-	      !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82) ?
+	      slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 ||
+	      !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86) ?
 	       32'd0 :
-	       y_avValue_fst__h3451 ;
+	       y_avValue_fst__h3489 ;
   assign IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55 =
 	     slave_xactor_f_wr_addr$D_OUT[31] ?
 	       slave_xactor_f_wr_data$D_OUT[72:41] :
 	       slave_xactor_f_wr_data$D_OUT[40:9] ;
-  assign NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d101 =
-	     !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 &&
-	     slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82 &&
-	     off__h2870 == 64'd36 &&
+  assign NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d105 =
+	     !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 &&
+	     slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86 &&
+	     off__h2908 == 64'd36 &&
 	     (rg_ser_valid || f_win$EMPTY_N) ;
-  assign NOT_slave_xactor_f_rd_addr_first__9_BITS_92_TO_ETC___d118 =
-	     !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 &&
-	     slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82 &&
-	     off__h2870 == 64'd36 &&
+  assign NOT_slave_xactor_f_rd_addr_first__3_BITS_92_TO_ETC___d122 =
+	     !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 &&
+	     slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86 &&
+	     off__h2908 == 64'd36 &&
 	     !rg_ser_valid &&
 	     f_win$EMPTY_N ;
   assign _dand1mx$EN_clear_perf =
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     off__h2175 == 64'd0 &&
+	     off__h2193 == 64'd0 &&
 	     IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55[1] ;
   assign _dand1px$EN_clear_perf =
 	     WILL_FIRE_RL_rl_wr &&
 	     !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 &&
 	     slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 &&
-	     off__h2175 == 64'd0 &&
+	     off__h2193 == 64'd0 &&
 	     IF_slave_xactor_f_wr_addr_first__1_BIT_31_1_TH_ETC___d55[1] ;
-  assign _theResult____h3508 = px$put_ready ? 32'd1 : 32'd0 ;
-  assign off__h2175 = slave_xactor_f_wr_addr$D_OUT[92:29] - rg_addr_base ;
-  assign off__h2870 = slave_xactor_f_rd_addr$D_OUT[92:29] - rg_addr_base ;
-  assign rdata___1__h3509 =
+  assign _theResult____h3546 = px$put_ready ? 32'd1 : 32'd0 ;
+  assign off__h2193 = slave_xactor_f_wr_addr$D_OUT[92:29] - rg_addr_base ;
+  assign off__h2908 = slave_xactor_f_rd_addr$D_OUT[92:29] - rg_addr_base ;
+  assign rdata___1__h3547 =
 	     (rg_ser_valid || f_win$EMPTY_N) ?
-	       st__h3511 :
-	       _theResult____h3508 ;
-  assign rdr_rdata__h3476 =
-	     { slave_xactor_f_rd_addr$D_OUT[31] ? x__h3506 : 32'd0,
-	       IF_slave_xactor_f_rd_addr_first__9_BIT_31_21_O_ETC___d177 } ;
-  assign rdr_rresp__h3477 =
-	     (slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 ||
-	      !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82) ?
+	       st__h3549 :
+	       _theResult____h3546 ;
+  assign rdr_rdata__h3514 =
+	     { slave_xactor_f_rd_addr$D_OUT[31] ? x__h3544 : 32'd0,
+	       IF_slave_xactor_f_rd_addr_first__3_BIT_31_25_O_ETC___d181 } ;
+  assign rdr_rresp__h3515 =
+	     (slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 ||
+	      !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86) ?
 	       2'b11 :
-	       y_avValue_snd__h3452 ;
-  assign slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d115 =
-	     off__h2870 == 64'd36 &&
+	       y_avValue_snd__h3490 ;
+  assign slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d119 =
+	     off__h2908 == 64'd36 &&
 	     (rg_ser_valid && rg_ser_phase != 2'd0 && rg_ser_phase != 2'd1 ||
 	      !rg_ser_valid && f_win$EMPTY_N) ;
-  assign slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 =
+  assign slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 =
 	     slave_xactor_f_rd_addr$D_OUT[92:29] < rg_addr_base ;
-  assign slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82 =
+  assign slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86 =
 	     slave_xactor_f_rd_addr$D_OUT[92:29] < rg_addr_lim ;
   assign slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 =
 	     slave_xactor_f_wr_addr$D_OUT[92:29] < rg_addr_base ;
@@ -1336,36 +1360,36 @@ module mkAXI4_Accel(CLK,
 	     slave_xactor_f_wr_resp$FULL_N &&
 	     (slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d34 ||
 	      !slave_xactor_f_wr_addr_first__1_BITS_92_TO_29__ETC___d36 ||
-	      off__h2175 != 64'd24 ||
+	      off__h2193 != 64'd28 ||
 	      px$RDY_put) ;
-  assign st__h3511 =
-	     { _theResult____h3508[31:2], 1'd1, _theResult____h3508[0] } ;
-  assign v__h2969 = rg_ser_valid ? v__h2985 : v__h3227 ;
-  assign v__h3110 = { 24'd0, rg_ser_win[71:64] } ;
-  assign v__h3227 = f_win$EMPTY_N ? f_win$D_OUT[31:0] : 32'd0 ;
-  assign x__h3506 =
-	     (slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d81 ||
-	      !slave_xactor_f_rd_addr_first__9_BITS_92_TO_29__ETC___d82) ?
+  assign st__h3549 =
+	     { _theResult____h3546[31:2], 1'd1, _theResult____h3546[0] } ;
+  assign v__h3007 = rg_ser_valid ? v__h3023 : v__h3265 ;
+  assign v__h3148 = { 24'd0, rg_ser_win[71:64] } ;
+  assign v__h3265 = f_win$EMPTY_N ? f_win$D_OUT[31:0] : 32'd0 ;
+  assign x__h3544 =
+	     (slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d85 ||
+	      !slave_xactor_f_rd_addr_first__3_BITS_92_TO_29__ETC___d86) ?
 	       32'd0 :
-	       y_avValue_fst__h3451 ;
-  always@(rg_ser_phase or v__h3110 or rg_ser_win)
+	       y_avValue_fst__h3489 ;
+  always@(rg_ser_phase or v__h3148 or rg_ser_win)
   begin
     case (rg_ser_phase)
-      2'd0: v__h2985 = rg_ser_win[31:0];
-      2'd1: v__h2985 = rg_ser_win[63:32];
-      default: v__h2985 = v__h3110;
+      2'd0: v__h3023 = rg_ser_win[31:0];
+      2'd1: v__h3023 = rg_ser_win[63:32];
+      default: v__h3023 = v__h3148;
     endcase
   end
-  always@(off__h2175)
+  always@(off__h2193)
   begin
-    case (off__h2175)
-      64'd0, 64'd24, 64'd28: v__h2215 = 2'b0;
-      default: v__h2215 = 2'b11;
+    case (off__h2193)
+      64'd0, 64'd24, 64'd28: v__h2233 = 2'b0;
+      default: v__h2233 = 2'b11;
     endcase
   end
-  always@(off__h2870)
+  always@(off__h2908)
   begin
-    case (off__h2870)
+    case (off__h2908)
       64'd4,
       64'd8,
       64'd12,
@@ -1381,13 +1405,13 @@ module mkAXI4_Accel(CLK,
       64'd68,
       64'd72,
       64'd76:
-	  y_avValue_snd__h3452 = 2'b0;
-      default: y_avValue_snd__h3452 = 2'b11;
+	  y_avValue_snd__h3490 = 2'b0;
+      default: y_avValue_snd__h3490 = 2'b11;
     endcase
   end
-  always@(off__h2870 or
-	  rdata___1__h3509 or
-	  v__h2969 or
+  always@(off__h2908 or
+	  rdata___1__h3547 or
+	  v__h3007 or
 	  rg_put_count or
 	  rg_checksum or
 	  rg_win_count or
@@ -1396,23 +1420,22 @@ module mkAXI4_Accel(CLK,
 	  px$full_stall_cycles or
 	  mx$busy_cycles or mx$idle_cycles or px$put_count or mx$win_count)
   begin
-    case (off__h2870)
-      64'd4: y_avValue_fst__h3451 = rdata___1__h3509;
-      64'd8: y_avValue_fst__h3451 = 32'd3;
-      64'd12: y_avValue_fst__h3451 = 32'd2;
-      64'd16: y_avValue_fst__h3451 = 32'd4;
-      64'd36: y_avValue_fst__h3451 = v__h2969;
-      64'd40: y_avValue_fst__h3451 = rg_put_count;
-      64'd44: y_avValue_fst__h3451 = rg_checksum;
-      64'd48: y_avValue_fst__h3451 = rg_win_count;
-      64'd52: y_avValue_fst__h3451 = px$busy_cycles;
-      64'd56: y_avValue_fst__h3451 = px$idle_cycles;
-      64'd60: y_avValue_fst__h3451 = px$full_stall_cycles;
-      64'd64: y_avValue_fst__h3451 = mx$busy_cycles;
-      64'd68: y_avValue_fst__h3451 = mx$idle_cycles;
-      64'd72: y_avValue_fst__h3451 = px$put_count;
-      64'd76: y_avValue_fst__h3451 = mx$win_count;
-      default: y_avValue_fst__h3451 = 32'd0;
+    case (off__h2908)
+      64'd4: y_avValue_fst__h3489 = rdata___1__h3547;
+      64'd8: y_avValue_fst__h3489 = 32'd3;
+      64'd12, 64'd16: y_avValue_fst__h3489 = 32'd4;
+      64'd36: y_avValue_fst__h3489 = v__h3007;
+      64'd40: y_avValue_fst__h3489 = rg_put_count;
+      64'd44: y_avValue_fst__h3489 = rg_checksum;
+      64'd48: y_avValue_fst__h3489 = rg_win_count;
+      64'd52: y_avValue_fst__h3489 = px$busy_cycles;
+      64'd56: y_avValue_fst__h3489 = px$idle_cycles;
+      64'd60: y_avValue_fst__h3489 = px$full_stall_cycles;
+      64'd64: y_avValue_fst__h3489 = mx$busy_cycles;
+      64'd68: y_avValue_fst__h3489 = mx$idle_cycles;
+      64'd72: y_avValue_fst__h3489 = px$put_count;
+      64'd76: y_avValue_fst__h3489 = mx$win_count;
+      default: y_avValue_fst__h3489 = 32'd0;
     endcase
   end
   always@(rg_ser_phase)
@@ -1506,8 +1529,8 @@ module mkAXI4_Accel(CLK,
 		 init_addr_lim,
 		 $signed(32'd4),
 		 $signed(32'd3),
-		 $signed(32'd2),
-		 $signed(32'd32));
+		 $signed(32'd4),
+		 $signed(32'd48));
   end
   // synopsys translate_on
 endmodule  // mkAXI4_Accel

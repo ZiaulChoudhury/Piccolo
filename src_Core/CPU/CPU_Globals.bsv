@@ -297,6 +297,10 @@ typedef enum {  OP_Stage2_ALU         // Pass-through (non mem, M, FD, AMO)
 `ifdef ISA_F
 	      , OP_Stage2_FD
 `endif
+
+`ifdef ISA_WIN
+	      , OP_Stage2_WIN      // Window FU: win.cfg / put / get / stat
+`endif
    } Op_Stage2
 deriving (Eq, Bits, FShow);
 
@@ -311,9 +315,11 @@ typedef struct {
                                  // Mem ops and AMOs: mem addr
    WordXL     val1;              // OP_Stage2_ALU: rd_val
                                  // OP_Stage2_M
+                                 // OP_Stage2_WIN: rs1 (put lo / unused)
 
    WordXL     val2;              // OP_Stage2_ST: store-val;
                                  // OP_Stage2_M and OP_Stage2_FD: arg2
+                                 // OP_Stage2_WIN: rs2 (put hi / unused)
 
 `ifdef ISA_F
    // Floating point fields

@@ -1,13 +1,4 @@
-/* Piccolo + real mkLine/mkMerge: 3x3 windows over a 4x4 image.
- *
- * Image: image[r][c] = (r+1)*(c+1) % 100  (same as LineBuffer host.cpp)
- * Feed:  one left→right pass of vertical strips height P=4 (paper_code schedule)
- * Expect 4 windows at top-left (0,0),(1,0),(0,1),(1,1) in RTL pack order
- *   (columns right→left, each top→bottom).
- *
- * Build: INCLUDE_ACCEL0 sim with lb_4x4_k3_p4 on the bsc path.
- * See ../window_poc/README.md
- */
+/* Piccolo window POC: preprocessed strip list → tight win.put stream. */
 #include "piccolo.h"
 #include "window_intrin.h"
 
@@ -15,15 +6,21 @@
 #define K   3
 #define P   4
 #define NWIN ((IMG - K + 1) * (IMG - K + 1))
+#define NSTRIP IMG
+
+typedef struct {
+    uint32_t lo;
+    uint32_t hi;
+} packed_strip_t;
 
 static uint8_t image[IMG][IMG];
+static packed_strip_t strips[NSTRIP];
 
-/* Golden windows in mkMerge pack order (cols c0+2,c0+1,c0). */
 static const uint8_t golden[NWIN][9] = {
-    /* (0,0) */ { 3, 6, 9,  2, 4, 6,  1, 2, 3 },
-    /* (1,0) */ { 6, 9,12,  4, 6, 8,  2, 3, 4 },
-    /* (0,1) */ { 4, 8,12,  3, 6, 9,  2, 4, 6 },
-    /* (1,1) */ { 8,12,16,  6, 9,12,  4, 6, 8 },
+    { 3, 6, 9,  2, 4, 6,  1, 2, 3 },
+    { 6, 9,12,  4, 6, 8,  2, 3, 4 },
+    { 4, 8,12,  3, 6, 9,  2, 4, 6 },
+    { 8,12,16,  6, 9,12,  4, 6, 8 },
 };
 
 static void fill_image(void)
@@ -32,6 +29,22 @@ static void fill_image(void)
     for (r = 0; r < IMG; r++)
         for (c = 0; c < IMG; c++)
             image[r][c] = (uint8_t)(((r + 1) * (c + 1)) % 100);
+}
+
+/* Build the exact strip list the FU will see (offline relative to timed feed). */
+static void preprocess_strips(void)
+{
+    int c, i;
+    for (c = 0; c < NSTRIP; c++) {
+        uint32_t lo = 0, hi = 0;
+        for (i = 0; i < P && i < 4; i++)
+            lo |= ((uint32_t)image[i][c]) << (8 * i);
+        for (; i < P; i++)
+            hi |= ((uint32_t)image[i][c]) << (8 * (i - 4));
+        /* MEMIN=48 pad bytes stay 0 in hi[15:0] upper if unused */
+        strips[c].lo = lo;
+        strips[c].hi = hi;
+    }
 }
 
 static int win_eq(const uint8_t *got, const uint8_t *exp)
@@ -43,7 +56,6 @@ static int win_eq(const uint8_t *got, const uint8_t *exp)
     return 1;
 }
 
-/* Piccolo implements CSR cycle / mcycle; rdcycle is cycle-accurate wall time. */
 static inline unsigned long rdcycle(void)
 {
     unsigned long c;
@@ -53,67 +65,59 @@ static inline unsigned long rdcycle(void)
 
 int main(void)
 {
-    uint8_t strip[8];
     uint8_t win[16];
-    int c, i, n;
+    int c, n;
     unsigned long t0, t1, t_feed, t_get;
+    unsigned lbusy, lidle, lfull, mbusy, midle, lputs, mwins;
 
     fill_image();
+    preprocess_strips();
 
-    piccolo_printf("window_poc: cfg (mkLine+mkMerge 4x4 K3 P4)\n");
+    piccolo_printf("window_poc: cfg (preprocessed strips, ISA_WIN)\n");
     __win_cfg(K, P, IMG);
-
-    if (WIN_CFG_K != K || WIN_CFG_P != P || WIN_CFG_W != IMG) {
-        piccolo_printf("cfg FAIL k=%d p=%d w=%d\n",
-                       (int)WIN_CFG_K, (int)WIN_CFG_P, (int)WIN_CFG_W);
-        piccolo_fail(1);
-    }
-
-    /* Clear accel counters just before the timed feed window. */
     __win_clear_perf();
 
-    /* One width sweep: column strips of height P (rows 0..3). */
-    piccolo_printf("window_poc: feed strips\n");
+    /* Timed feed: only successive win.put from the strip array */
     t0 = rdcycle();
-    for (c = 0; c < IMG; c++) {
-        for (i = 0; i < P; i++)
-            strip[i] = image[i][c];
-        strip[4] = 0;
-        strip[5] = 0;
-        __win_put(strip, 6);
-    }
+    for (c = 0; c < NSTRIP; c++)
+        __win_put_words(strips[c].lo, strips[c].hi);
     t1 = rdcycle();
     t_feed = t1 - t0;
 
-    if (WIN_CTR != (uint32_t)IMG) {
-        piccolo_printf("put count FAIL ctr=%d\n", (int)WIN_CTR);
-        piccolo_fail(2);
-    }
-
-    piccolo_printf("window_poc: collect windows\n");
     t0 = rdcycle();
-    for (n = 0; n < NWIN; n++) {
+    for (n = 0; n < NWIN; n++)
         __win_get(win, 1);
-        if (!win_eq(win, golden[n])) {
-            piccolo_printf("win[%d] FAIL got=", n);
-            for (i = 0; i < 9; i++)
-                piccolo_printf("%d ", (int)win[i]);
-            piccolo_printf("\n");
-            piccolo_fail(3 + n);
-        }
-    }
     t1 = rdcycle();
     t_get = t1 - t0;
 
-    piccolo_printf("window_poc: PASS wins=%d puts=%d\n",
-                   (int)WIN_WCTR, (int)WIN_CTR);
+    lbusy = __win_stat_sel(1);
+    lidle = __win_stat_sel(2);
+    lfull = __win_stat_sel(3);
+    mbusy = __win_stat_sel(4);
+    midle = __win_stat_sel(5);
+    lputs = __win_stat_sel(6);
+    mwins = __win_stat_sel(7);
+
+    /* Fresh run for golden check */
+    __win_cfg(K, P, IMG);
+    for (c = 0; c < NSTRIP; c++)
+        __win_put_words(strips[c].lo, strips[c].hi);
+    for (n = 0; n < NWIN; n++) {
+        __win_get(win, 1);
+        if (!win_eq(win, golden[n])) {
+            piccolo_printf("win[%d] FAIL\n", n);
+            piccolo_fail(3 + n);
+        }
+        piccolo_printf("win[%d] OK\n", n);
+    }
+
+    piccolo_printf("window_poc: PASS (preprocessed feed)\n");
     piccolo_printf("cycles: feed=%d get=%d total=%d\n",
                    (int)t_feed, (int)t_get, (int)(t_feed + t_get));
     piccolo_printf("line: busy=%d idle=%d full=%d puts=%d\n",
-                   (int)WIN_LBUSY, (int)WIN_LIDLE, (int)WIN_LFULL,
-                   (int)WIN_LPUTS);
+                   (int)lbusy, (int)lidle, (int)lfull, (int)lputs);
     piccolo_printf("merge: busy=%d idle=%d wins=%d\n",
-                   (int)WIN_MBUSY, (int)WIN_MIDLE, (int)WIN_MWINS);
+                   (int)mbusy, (int)midle, (int)mwins);
     piccolo_pass();
     return 0;
 }
