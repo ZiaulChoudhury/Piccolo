@@ -5,7 +5,7 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1 reg
-// get                            O    48 reg
+// get                            O    80 reg
 // RDY_get                        O     1 reg
 // RDY_clean_line                 O     1 const
 // RDY_configure                  O     1 const
@@ -26,7 +26,7 @@
 // RDY_clear_perf                 O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    48 reg
+// put_datas                      I    80 reg
 // configure_ix                   I    10 reg
 // configure_tx                   I     2 reg
 // configure__s1                  I    10
@@ -106,13 +106,13 @@ module mkLine(CLK,
   input  RST_N;
 
   // action method put
-  input  [47 : 0] put_datas;
+  input  [79 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get
   input  EN_get;
-  output [47 : 0] get;
+  output [79 : 0] get;
   output RDY_get;
 
   // action method clean_line
@@ -162,7 +162,7 @@ module mkLine(CLK,
   output RDY_clear_perf;
 
   // signals for module outputs
-  wire [47 : 0] get;
+  wire [79 : 0] get;
   wire [31 : 0] busy_cycles,
 		full_stall_cycles,
 		get_count,
@@ -274,7 +274,7 @@ module mkLine(CLK,
   wire th$EN;
 
   // ports of submodule inQ
-  wire [47 : 0] inQ$D_IN, inQ$D_OUT;
+  wire [79 : 0] inQ$D_IN, inQ$D_OUT;
   wire inQ$CLR, inQ$DEQ, inQ$EMPTY_N, inQ$ENQ, inQ$FULL_N;
 
   // ports of submodule mem_memory
@@ -283,7 +283,7 @@ module mkLine(CLK,
   wire mem_memory$ENA, mem_memory$ENB, mem_memory$WEA, mem_memory$WEB;
 
   // ports of submodule shift_left
-  wire [47 : 0] shift_left$get, shift_left$put_datas;
+  wire [79 : 0] shift_left$get, shift_left$put_datas;
   wire [9 : 0] shift_left$configure_mx;
   wire shift_left$EN_clean,
        shift_left$EN_configure,
@@ -293,7 +293,7 @@ module mkLine(CLK,
        shift_left$RDY_put;
 
   // ports of submodule shift_right
-  wire [47 : 0] shift_right$get, shift_right$put_datas;
+  wire [79 : 0] shift_right$get, shift_right$put_datas;
   wire [9 : 0] shift_right$configure_mx;
   wire shift_right$EN_clean,
        shift_right$EN_configure,
@@ -303,7 +303,7 @@ module mkLine(CLK,
        shift_right$RDY_put;
 
   // ports of submodule shift_right2
-  wire [47 : 0] shift_right2$get, shift_right2$put_datas;
+  wire [79 : 0] shift_right2$get, shift_right2$put_datas;
   wire [9 : 0] shift_right2$configure_mx;
   wire shift_right2$EN_clean,
        shift_right2$EN_configure,
@@ -313,7 +313,7 @@ module mkLine(CLK,
        shift_right2$RDY_put;
 
   // ports of submodule shorOut0
-  wire [47 : 0] shorOut0$D_IN, shorOut0$D_OUT;
+  wire [79 : 0] shorOut0$D_IN, shorOut0$D_OUT;
   wire shorOut0$CLR,
        shorOut0$DEQ,
        shorOut0$EMPTY_N,
@@ -357,7 +357,7 @@ module mkLine(CLK,
        WILL_FIRE_put;
 
   // inputs to muxes for submodule ports
-  wire [47 : 0] MUX_shorOut0$enq_1__VAL_2;
+  wire [79 : 0] MUX_shorOut0$enq_1__VAL_2;
   wire [31 : 0] MUX_mem_wDataIn$wset_1__VAL_4,
 		MUX_rg_busy$write_1__VAL_2,
 		MUX_rg_full_stall$write_1__VAL_2,
@@ -377,7 +377,7 @@ module mkLine(CLK,
 
   // remaining internal signals
   reg [31 : 0] x_wget__h462;
-  wire [47 : 0] _d2__h2502, x__h2575;
+  wire [79 : 0] _d2__h2502, x__h2575;
   wire [31 : 0] d2__h1924, x3__h680, x_wget__h563;
   wire [13 : 0] x__h763, x__h852;
   wire [9 : 0] image_width_9_MINUS_1___d83;
@@ -444,7 +444,7 @@ module mkLine(CLK,
   assign WILL_FIRE_clear_perf = EN_clear_perf ;
 
   // submodule inQ
-  SizedFIFO #(.p1width(32'd48),
+  SizedFIFO #(.p1width(32'd80),
 	      .p2depth(32'd32),
 	      .p3cntr_width(32'd5),
 	      .guarded(1'd1)) inQ(.RST(RST_N),
@@ -520,7 +520,7 @@ module mkLine(CLK,
 			 .RDY_clean());
 
   // submodule shorOut0
-  SizedFIFO #(.p1width(32'd48),
+  SizedFIFO #(.p1width(32'd80),
 	      .p2depth(32'd32),
 	      .p3cntr_width(32'd5),
 	      .guarded(1'd1)) shorOut0(.RST(RST_N),
@@ -646,7 +646,7 @@ module mkLine(CLK,
   assign MUX_rg_puts$write_1__VAL_2 = rg_puts + 32'd1 ;
   assign MUX_s1$write_1__VAL_3 = s1 + s1 ;
   assign MUX_shorOut0$enq_1__VAL_2 =
-	     shift_left$get | { 16'd0, x_wget__h563 } ;
+	     shift_left$get | { 48'd0, x_wget__h563 } ;
   assign MUX_tag$write_1__VAL_3 =
 	     th_05_PLUS_1_06_EQ_loop_over_0___d108 ? 4'd1 : 4'd4 ;
   assign MUX_tag$write_1__VAL_4 = tag + 4'd1 ;
@@ -869,7 +869,7 @@ module mkLine(CLK,
   assign image_width_9_MINUS_1___d83 = image_width - 10'd1 ;
   assign th_05_PLUS_1_06_EQ_loop_over_0___d108 = th + 2'd1 == loop_over ;
   assign x3__h680 = mem_wDataIn$whas ? x_wget__h462 : 32'd0 ;
-  assign x__h2575 = { 35'd0, s1, 3'd0 } ;
+  assign x__h2575 = { 67'd0, s1, 3'd0 } ;
   assign x__h763 = mem_rWrPtr + 14'd1 ;
   assign x__h852 = mem_rRdPtr + 14'd1 ;
   assign x_wget__h563 = d2__h1924 ;

@@ -179,8 +179,11 @@ module mkAXI4_Accel (AXI4_Accel_IFC);
       else if (off == 28) begin
 	 Bit #(32) hi = fn_wdata32 (wrd.wdata, wra.awaddr);
 	 rg_checksum <= rg_checksum + hi;
-#if (MEMIN > 32)
+#if (MEMIN > 32) && (MEMIN <= 48)
 	 Bit #(MEMIN) strip = { hi[15:0], rg_put_lo };
+	 fa_do_put (strip);
+#elif (MEMIN > 48)
+	 Bit #(MEMIN) strip = zeroExtend ({ hi, rg_put_lo });
 	 fa_do_put (strip);
 #endif
 	 // MEMIN<=32: HI is ignored (OK) so one software path can always write both

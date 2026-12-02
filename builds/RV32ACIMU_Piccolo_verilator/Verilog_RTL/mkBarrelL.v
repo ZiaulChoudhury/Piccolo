@@ -5,13 +5,13 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1
-// get                            O    48 reg
+// get                            O    80 reg
 // RDY_get                        O     1
 // RDY_configure                  O     1 const
 // RDY_clean                      O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    48 reg
+// put_datas                      I    80 reg
 // configure_mx                   I    10 reg
 // EN_put                         I     1
 // EN_configure                   I     1
@@ -57,13 +57,13 @@ module mkBarrelL(CLK,
   input  RST_N;
 
   // action method put
-  input  [47 : 0] put_datas;
+  input  [79 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get
   input  EN_get;
-  output [47 : 0] get;
+  output [79 : 0] get;
   output RDY_get;
 
   // action method configure
@@ -76,7 +76,7 @@ module mkBarrelL(CLK,
   output RDY_clean;
 
   // signals for module outputs
-  wire [47 : 0] get;
+  wire [79 : 0] get;
   wire RDY_clean, RDY_configure, RDY_get, RDY_put;
 
   // inlined wires
@@ -204,6 +204,26 @@ module mkBarrelL(CLK,
   wire [7 : 0] s_0_5$D_IN;
   wire s_0_5$EN;
 
+  // register s_0_6
+  reg [7 : 0] s_0_6;
+  wire [7 : 0] s_0_6$D_IN;
+  wire s_0_6$EN;
+
+  // register s_0_7
+  reg [7 : 0] s_0_7;
+  wire [7 : 0] s_0_7$D_IN;
+  wire s_0_7$EN;
+
+  // register s_0_8
+  reg [7 : 0] s_0_8;
+  wire [7 : 0] s_0_8$D_IN;
+  wire s_0_8$EN;
+
+  // register s_0_9
+  reg [7 : 0] s_0_9;
+  wire [7 : 0] s_0_9$D_IN;
+  wire s_0_9$EN;
+
   // register s_10_0
   reg [7 : 0] s_10_0;
   wire [7 : 0] s_10_0$D_IN;
@@ -233,6 +253,26 @@ module mkBarrelL(CLK,
   reg [7 : 0] s_10_5;
   wire [7 : 0] s_10_5$D_IN;
   wire s_10_5$EN;
+
+  // register s_10_6
+  reg [7 : 0] s_10_6;
+  wire [7 : 0] s_10_6$D_IN;
+  wire s_10_6$EN;
+
+  // register s_10_7
+  reg [7 : 0] s_10_7;
+  wire [7 : 0] s_10_7$D_IN;
+  wire s_10_7$EN;
+
+  // register s_10_8
+  reg [7 : 0] s_10_8;
+  wire [7 : 0] s_10_8$D_IN;
+  wire s_10_8$EN;
+
+  // register s_10_9
+  reg [7 : 0] s_10_9;
+  wire [7 : 0] s_10_9$D_IN;
+  wire s_10_9$EN;
 
   // register s_1_0
   reg [7 : 0] s_1_0;
@@ -264,6 +304,26 @@ module mkBarrelL(CLK,
   wire [7 : 0] s_1_5$D_IN;
   wire s_1_5$EN;
 
+  // register s_1_6
+  reg [7 : 0] s_1_6;
+  wire [7 : 0] s_1_6$D_IN;
+  wire s_1_6$EN;
+
+  // register s_1_7
+  reg [7 : 0] s_1_7;
+  wire [7 : 0] s_1_7$D_IN;
+  wire s_1_7$EN;
+
+  // register s_1_8
+  reg [7 : 0] s_1_8;
+  wire [7 : 0] s_1_8$D_IN;
+  wire s_1_8$EN;
+
+  // register s_1_9
+  reg [7 : 0] s_1_9;
+  wire [7 : 0] s_1_9$D_IN;
+  wire s_1_9$EN;
+
   // register s_2_0
   reg [7 : 0] s_2_0;
   wire [7 : 0] s_2_0$D_IN;
@@ -293,6 +353,26 @@ module mkBarrelL(CLK,
   reg [7 : 0] s_2_5;
   wire [7 : 0] s_2_5$D_IN;
   wire s_2_5$EN;
+
+  // register s_2_6
+  reg [7 : 0] s_2_6;
+  wire [7 : 0] s_2_6$D_IN;
+  wire s_2_6$EN;
+
+  // register s_2_7
+  reg [7 : 0] s_2_7;
+  wire [7 : 0] s_2_7$D_IN;
+  wire s_2_7$EN;
+
+  // register s_2_8
+  reg [7 : 0] s_2_8;
+  wire [7 : 0] s_2_8$D_IN;
+  wire s_2_8$EN;
+
+  // register s_2_9
+  reg [7 : 0] s_2_9;
+  wire [7 : 0] s_2_9$D_IN;
+  wire s_2_9$EN;
 
   // register s_3_0
   reg [7 : 0] s_3_0;
@@ -324,6 +404,26 @@ module mkBarrelL(CLK,
   wire [7 : 0] s_3_5$D_IN;
   wire s_3_5$EN;
 
+  // register s_3_6
+  reg [7 : 0] s_3_6;
+  wire [7 : 0] s_3_6$D_IN;
+  wire s_3_6$EN;
+
+  // register s_3_7
+  reg [7 : 0] s_3_7;
+  wire [7 : 0] s_3_7$D_IN;
+  wire s_3_7$EN;
+
+  // register s_3_8
+  reg [7 : 0] s_3_8;
+  wire [7 : 0] s_3_8$D_IN;
+  wire s_3_8$EN;
+
+  // register s_3_9
+  reg [7 : 0] s_3_9;
+  wire [7 : 0] s_3_9$D_IN;
+  wire s_3_9$EN;
+
   // register s_4_0
   reg [7 : 0] s_4_0;
   wire [7 : 0] s_4_0$D_IN;
@@ -353,6 +453,26 @@ module mkBarrelL(CLK,
   reg [7 : 0] s_4_5;
   wire [7 : 0] s_4_5$D_IN;
   wire s_4_5$EN;
+
+  // register s_4_6
+  reg [7 : 0] s_4_6;
+  wire [7 : 0] s_4_6$D_IN;
+  wire s_4_6$EN;
+
+  // register s_4_7
+  reg [7 : 0] s_4_7;
+  wire [7 : 0] s_4_7$D_IN;
+  wire s_4_7$EN;
+
+  // register s_4_8
+  reg [7 : 0] s_4_8;
+  wire [7 : 0] s_4_8$D_IN;
+  wire s_4_8$EN;
+
+  // register s_4_9
+  reg [7 : 0] s_4_9;
+  wire [7 : 0] s_4_9$D_IN;
+  wire s_4_9$EN;
 
   // register s_5_0
   reg [7 : 0] s_5_0;
@@ -384,6 +504,26 @@ module mkBarrelL(CLK,
   wire [7 : 0] s_5_5$D_IN;
   wire s_5_5$EN;
 
+  // register s_5_6
+  reg [7 : 0] s_5_6;
+  wire [7 : 0] s_5_6$D_IN;
+  wire s_5_6$EN;
+
+  // register s_5_7
+  reg [7 : 0] s_5_7;
+  wire [7 : 0] s_5_7$D_IN;
+  wire s_5_7$EN;
+
+  // register s_5_8
+  reg [7 : 0] s_5_8;
+  wire [7 : 0] s_5_8$D_IN;
+  wire s_5_8$EN;
+
+  // register s_5_9
+  reg [7 : 0] s_5_9;
+  wire [7 : 0] s_5_9$D_IN;
+  wire s_5_9$EN;
+
   // register s_6_0
   reg [7 : 0] s_6_0;
   wire [7 : 0] s_6_0$D_IN;
@@ -413,6 +553,26 @@ module mkBarrelL(CLK,
   reg [7 : 0] s_6_5;
   wire [7 : 0] s_6_5$D_IN;
   wire s_6_5$EN;
+
+  // register s_6_6
+  reg [7 : 0] s_6_6;
+  wire [7 : 0] s_6_6$D_IN;
+  wire s_6_6$EN;
+
+  // register s_6_7
+  reg [7 : 0] s_6_7;
+  wire [7 : 0] s_6_7$D_IN;
+  wire s_6_7$EN;
+
+  // register s_6_8
+  reg [7 : 0] s_6_8;
+  wire [7 : 0] s_6_8$D_IN;
+  wire s_6_8$EN;
+
+  // register s_6_9
+  reg [7 : 0] s_6_9;
+  wire [7 : 0] s_6_9$D_IN;
+  wire s_6_9$EN;
 
   // register s_7_0
   reg [7 : 0] s_7_0;
@@ -444,6 +604,26 @@ module mkBarrelL(CLK,
   wire [7 : 0] s_7_5$D_IN;
   wire s_7_5$EN;
 
+  // register s_7_6
+  reg [7 : 0] s_7_6;
+  wire [7 : 0] s_7_6$D_IN;
+  wire s_7_6$EN;
+
+  // register s_7_7
+  reg [7 : 0] s_7_7;
+  wire [7 : 0] s_7_7$D_IN;
+  wire s_7_7$EN;
+
+  // register s_7_8
+  reg [7 : 0] s_7_8;
+  wire [7 : 0] s_7_8$D_IN;
+  wire s_7_8$EN;
+
+  // register s_7_9
+  reg [7 : 0] s_7_9;
+  wire [7 : 0] s_7_9$D_IN;
+  wire s_7_9$EN;
+
   // register s_8_0
   reg [7 : 0] s_8_0;
   wire [7 : 0] s_8_0$D_IN;
@@ -474,6 +654,26 @@ module mkBarrelL(CLK,
   wire [7 : 0] s_8_5$D_IN;
   wire s_8_5$EN;
 
+  // register s_8_6
+  reg [7 : 0] s_8_6;
+  wire [7 : 0] s_8_6$D_IN;
+  wire s_8_6$EN;
+
+  // register s_8_7
+  reg [7 : 0] s_8_7;
+  wire [7 : 0] s_8_7$D_IN;
+  wire s_8_7$EN;
+
+  // register s_8_8
+  reg [7 : 0] s_8_8;
+  wire [7 : 0] s_8_8$D_IN;
+  wire s_8_8$EN;
+
+  // register s_8_9
+  reg [7 : 0] s_8_9;
+  wire [7 : 0] s_8_9$D_IN;
+  wire s_8_9$EN;
+
   // register s_9_0
   reg [7 : 0] s_9_0;
   wire [7 : 0] s_9_0$D_IN;
@@ -503,6 +703,26 @@ module mkBarrelL(CLK,
   reg [7 : 0] s_9_5;
   wire [7 : 0] s_9_5$D_IN;
   wire s_9_5$EN;
+
+  // register s_9_6
+  reg [7 : 0] s_9_6;
+  wire [7 : 0] s_9_6$D_IN;
+  wire s_9_6$EN;
+
+  // register s_9_7
+  reg [7 : 0] s_9_7;
+  wire [7 : 0] s_9_7$D_IN;
+  wire s_9_7$EN;
+
+  // register s_9_8
+  reg [7 : 0] s_9_8;
+  wire [7 : 0] s_9_8$D_IN;
+  wire s_9_8$EN;
+
+  // register s_9_9
+  reg [7 : 0] s_9_9;
+  wire [7 : 0] s_9_9$D_IN;
+  wire s_9_9$EN;
 
   // rule scheduling signals
   wire CAN_FIRE_RL__Q_no_shift,
@@ -580,7 +800,17 @@ module mkBarrelL(CLK,
   assign WILL_FIRE_put = EN_put ;
 
   // actionvalue method get
-  assign get = { s_10_5, s_10_4, s_10_3, s_10_2, s_10_1, s_10_0 } ;
+  assign get =
+	     { s_10_9,
+	       s_10_8,
+	       s_10_7,
+	       s_10_6,
+	       s_10_5,
+	       s_10_4,
+	       s_10_3,
+	       s_10_2,
+	       s_10_1,
+	       s_10_0 } ;
   assign RDY_get = p_10_rv[1] ;
   assign CAN_FIRE_get = p_10_rv[1] ;
   assign WILL_FIRE_get = EN_get ;
@@ -823,6 +1053,22 @@ module mkBarrelL(CLK,
   assign s_0_5$D_IN = put_datas[47:40] ;
   assign s_0_5$EN = EN_put ;
 
+  // register s_0_6
+  assign s_0_6$D_IN = put_datas[55:48] ;
+  assign s_0_6$EN = EN_put ;
+
+  // register s_0_7
+  assign s_0_7$D_IN = put_datas[63:56] ;
+  assign s_0_7$EN = EN_put ;
+
+  // register s_0_8
+  assign s_0_8$D_IN = put_datas[71:64] ;
+  assign s_0_8$EN = EN_put ;
+
+  // register s_0_9
+  assign s_0_9$D_IN = put_datas[79:72] ;
+  assign s_0_9$EN = EN_put ;
+
   // register s_10_0
   assign s_10_0$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_0 : 8'd0 ;
   assign s_10_0$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
@@ -846,6 +1092,22 @@ module mkBarrelL(CLK,
   // register s_10_5
   assign s_10_5$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_5 : 8'd0 ;
   assign s_10_5$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
+
+  // register s_10_6
+  assign s_10_6$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_6 : 8'd0 ;
+  assign s_10_6$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
+
+  // register s_10_7
+  assign s_10_7$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_7 : 8'd0 ;
+  assign s_10_7$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
+
+  // register s_10_8
+  assign s_10_8$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_8 : 8'd0 ;
+  assign s_10_8$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
+
+  // register s_10_9
+  assign s_10_9$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_9 : 8'd0 ;
+  assign s_10_9$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
 
   // register s_1_0
   assign s_1_0$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_0 : 8'd0 ;
@@ -871,6 +1133,22 @@ module mkBarrelL(CLK,
   assign s_1_5$D_IN = m[0] ? s_0_4 : s_0_5 ;
   assign s_1_5$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
 
+  // register s_1_6
+  assign s_1_6$D_IN = m[0] ? s_0_5 : s_0_6 ;
+  assign s_1_6$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
+
+  // register s_1_7
+  assign s_1_7$D_IN = m[0] ? s_0_6 : s_0_7 ;
+  assign s_1_7$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
+
+  // register s_1_8
+  assign s_1_8$D_IN = m[0] ? s_0_7 : s_0_8 ;
+  assign s_1_8$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
+
+  // register s_1_9
+  assign s_1_9$D_IN = m[0] ? s_0_8 : s_0_9 ;
+  assign s_1_9$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
+
   // register s_2_0
   assign s_2_0$D_IN = WILL_FIRE_RL__Q_no_shift_1 ? s_1_0 : 8'd0 ;
   assign s_2_0$EN = WILL_FIRE_RL__Q_no_shift_1 || m[1] ;
@@ -894,6 +1172,22 @@ module mkBarrelL(CLK,
   // register s_2_5
   assign s_2_5$D_IN = m[1] ? s_1_3 : s_1_5 ;
   assign s_2_5$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
+
+  // register s_2_6
+  assign s_2_6$D_IN = m[1] ? s_1_4 : s_1_6 ;
+  assign s_2_6$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
+
+  // register s_2_7
+  assign s_2_7$D_IN = m[1] ? s_1_5 : s_1_7 ;
+  assign s_2_7$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
+
+  // register s_2_8
+  assign s_2_8$D_IN = m[1] ? s_1_6 : s_1_8 ;
+  assign s_2_8$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
+
+  // register s_2_9
+  assign s_2_9$D_IN = m[1] ? s_1_7 : s_1_9 ;
+  assign s_2_9$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
 
   // register s_3_0
   assign s_3_0$D_IN = WILL_FIRE_RL__Q_no_shift_2 ? s_2_0 : 8'd0 ;
@@ -919,6 +1213,22 @@ module mkBarrelL(CLK,
   assign s_3_5$D_IN = m[2] ? s_2_1 : s_2_5 ;
   assign s_3_5$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
 
+  // register s_3_6
+  assign s_3_6$D_IN = m[2] ? s_2_2 : s_2_6 ;
+  assign s_3_6$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
+
+  // register s_3_7
+  assign s_3_7$D_IN = m[2] ? s_2_3 : s_2_7 ;
+  assign s_3_7$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
+
+  // register s_3_8
+  assign s_3_8$D_IN = m[2] ? s_2_4 : s_2_8 ;
+  assign s_3_8$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
+
+  // register s_3_9
+  assign s_3_9$D_IN = m[2] ? s_2_5 : s_2_9 ;
+  assign s_3_9$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
+
   // register s_4_0
   assign s_4_0$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_0 : 8'd0 ;
   assign s_4_0$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
@@ -942,6 +1252,22 @@ module mkBarrelL(CLK,
   // register s_4_5
   assign s_4_5$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_5 : 8'd0 ;
   assign s_4_5$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
+
+  // register s_4_6
+  assign s_4_6$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_6 : 8'd0 ;
+  assign s_4_6$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
+
+  // register s_4_7
+  assign s_4_7$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_7 : 8'd0 ;
+  assign s_4_7$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
+
+  // register s_4_8
+  assign s_4_8$D_IN = m[3] ? s_3_0 : s_3_8 ;
+  assign s_4_8$EN = m[3] || WILL_FIRE_RL__Q_no_shift_3 ;
+
+  // register s_4_9
+  assign s_4_9$D_IN = m[3] ? s_3_1 : s_3_9 ;
+  assign s_4_9$EN = m[3] || WILL_FIRE_RL__Q_no_shift_3 ;
 
   // register s_5_0
   assign s_5_0$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_0 : 8'd0 ;
@@ -967,6 +1293,22 @@ module mkBarrelL(CLK,
   assign s_5_5$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_5 : 8'd0 ;
   assign s_5_5$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
 
+  // register s_5_6
+  assign s_5_6$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_6 : 8'd0 ;
+  assign s_5_6$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
+
+  // register s_5_7
+  assign s_5_7$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_7 : 8'd0 ;
+  assign s_5_7$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
+
+  // register s_5_8
+  assign s_5_8$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_8 : 8'd0 ;
+  assign s_5_8$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
+
+  // register s_5_9
+  assign s_5_9$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_9 : 8'd0 ;
+  assign s_5_9$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
+
   // register s_6_0
   assign s_6_0$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_0 : 8'd0 ;
   assign s_6_0$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
@@ -990,6 +1332,22 @@ module mkBarrelL(CLK,
   // register s_6_5
   assign s_6_5$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_5 : 8'd0 ;
   assign s_6_5$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
+
+  // register s_6_6
+  assign s_6_6$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_6 : 8'd0 ;
+  assign s_6_6$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
+
+  // register s_6_7
+  assign s_6_7$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_7 : 8'd0 ;
+  assign s_6_7$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
+
+  // register s_6_8
+  assign s_6_8$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_8 : 8'd0 ;
+  assign s_6_8$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
+
+  // register s_6_9
+  assign s_6_9$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_9 : 8'd0 ;
+  assign s_6_9$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
 
   // register s_7_0
   assign s_7_0$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_0 : 8'd0 ;
@@ -1015,6 +1373,22 @@ module mkBarrelL(CLK,
   assign s_7_5$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_5 : 8'd0 ;
   assign s_7_5$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
 
+  // register s_7_6
+  assign s_7_6$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_6 : 8'd0 ;
+  assign s_7_6$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
+
+  // register s_7_7
+  assign s_7_7$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_7 : 8'd0 ;
+  assign s_7_7$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
+
+  // register s_7_8
+  assign s_7_8$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_8 : 8'd0 ;
+  assign s_7_8$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
+
+  // register s_7_9
+  assign s_7_9$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_9 : 8'd0 ;
+  assign s_7_9$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
+
   // register s_8_0
   assign s_8_0$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_0 : 8'd0 ;
   assign s_8_0$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
@@ -1038,6 +1412,22 @@ module mkBarrelL(CLK,
   // register s_8_5
   assign s_8_5$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_5 : 8'd0 ;
   assign s_8_5$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
+
+  // register s_8_6
+  assign s_8_6$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_6 : 8'd0 ;
+  assign s_8_6$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
+
+  // register s_8_7
+  assign s_8_7$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_7 : 8'd0 ;
+  assign s_8_7$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
+
+  // register s_8_8
+  assign s_8_8$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_8 : 8'd0 ;
+  assign s_8_8$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
+
+  // register s_8_9
+  assign s_8_9$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_9 : 8'd0 ;
+  assign s_8_9$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
 
   // register s_9_0
   assign s_9_0$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_0 : 8'd0 ;
@@ -1063,6 +1453,22 @@ module mkBarrelL(CLK,
   assign s_9_5$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_5 : 8'd0 ;
   assign s_9_5$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
 
+  // register s_9_6
+  assign s_9_6$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_6 : 8'd0 ;
+  assign s_9_6$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
+
+  // register s_9_7
+  assign s_9_7$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_7 : 8'd0 ;
+  assign s_9_7$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
+
+  // register s_9_8
+  assign s_9_8$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_8 : 8'd0 ;
+  assign s_9_8$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
+
+  // register s_9_9
+  assign s_9_9$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_9 : 8'd0 ;
+  assign s_9_9$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
+
   // handling of inlined registers
 
   always@(posedge CLK)
@@ -1087,66 +1493,110 @@ module mkBarrelL(CLK,
 	s_0_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_0_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_0_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_0_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_0_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_0_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_0_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_10_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_10_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_10_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_10_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_10_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_10_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_10_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_10_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_10_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_10_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_1_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_1_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_1_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_1_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_1_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_1_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_1_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_1_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_1_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_1_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_2_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_2_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_2_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_2_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_2_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_2_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_2_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_2_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_2_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_2_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_3_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_3_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_3_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_3_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_3_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_3_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_3_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_3_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_3_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_3_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_4_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_4_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_4_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_4_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_4_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_4_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_4_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_4_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_4_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_4_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_5_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_5_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_5_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_5_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_5_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_5_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_5_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_5_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_5_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_5_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_6_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_6_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_6_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_6_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_6_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_6_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_6_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_6_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_6_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_6_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_7_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_7_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_7_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_7_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_7_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_7_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_7_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_7_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_7_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_7_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_8_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_8_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_8_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_8_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_8_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_8_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_8_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_8_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_8_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_8_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_9_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_9_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_9_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_9_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_9_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	s_9_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_9_6 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_9_7 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_9_8 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	s_9_9 <= `BSV_ASSIGNMENT_DELAY 8'd0;
       end
     else
       begin
@@ -1168,66 +1618,110 @@ module mkBarrelL(CLK,
 	if (s_0_3$EN) s_0_3 <= `BSV_ASSIGNMENT_DELAY s_0_3$D_IN;
 	if (s_0_4$EN) s_0_4 <= `BSV_ASSIGNMENT_DELAY s_0_4$D_IN;
 	if (s_0_5$EN) s_0_5 <= `BSV_ASSIGNMENT_DELAY s_0_5$D_IN;
+	if (s_0_6$EN) s_0_6 <= `BSV_ASSIGNMENT_DELAY s_0_6$D_IN;
+	if (s_0_7$EN) s_0_7 <= `BSV_ASSIGNMENT_DELAY s_0_7$D_IN;
+	if (s_0_8$EN) s_0_8 <= `BSV_ASSIGNMENT_DELAY s_0_8$D_IN;
+	if (s_0_9$EN) s_0_9 <= `BSV_ASSIGNMENT_DELAY s_0_9$D_IN;
 	if (s_10_0$EN) s_10_0 <= `BSV_ASSIGNMENT_DELAY s_10_0$D_IN;
 	if (s_10_1$EN) s_10_1 <= `BSV_ASSIGNMENT_DELAY s_10_1$D_IN;
 	if (s_10_2$EN) s_10_2 <= `BSV_ASSIGNMENT_DELAY s_10_2$D_IN;
 	if (s_10_3$EN) s_10_3 <= `BSV_ASSIGNMENT_DELAY s_10_3$D_IN;
 	if (s_10_4$EN) s_10_4 <= `BSV_ASSIGNMENT_DELAY s_10_4$D_IN;
 	if (s_10_5$EN) s_10_5 <= `BSV_ASSIGNMENT_DELAY s_10_5$D_IN;
+	if (s_10_6$EN) s_10_6 <= `BSV_ASSIGNMENT_DELAY s_10_6$D_IN;
+	if (s_10_7$EN) s_10_7 <= `BSV_ASSIGNMENT_DELAY s_10_7$D_IN;
+	if (s_10_8$EN) s_10_8 <= `BSV_ASSIGNMENT_DELAY s_10_8$D_IN;
+	if (s_10_9$EN) s_10_9 <= `BSV_ASSIGNMENT_DELAY s_10_9$D_IN;
 	if (s_1_0$EN) s_1_0 <= `BSV_ASSIGNMENT_DELAY s_1_0$D_IN;
 	if (s_1_1$EN) s_1_1 <= `BSV_ASSIGNMENT_DELAY s_1_1$D_IN;
 	if (s_1_2$EN) s_1_2 <= `BSV_ASSIGNMENT_DELAY s_1_2$D_IN;
 	if (s_1_3$EN) s_1_3 <= `BSV_ASSIGNMENT_DELAY s_1_3$D_IN;
 	if (s_1_4$EN) s_1_4 <= `BSV_ASSIGNMENT_DELAY s_1_4$D_IN;
 	if (s_1_5$EN) s_1_5 <= `BSV_ASSIGNMENT_DELAY s_1_5$D_IN;
+	if (s_1_6$EN) s_1_6 <= `BSV_ASSIGNMENT_DELAY s_1_6$D_IN;
+	if (s_1_7$EN) s_1_7 <= `BSV_ASSIGNMENT_DELAY s_1_7$D_IN;
+	if (s_1_8$EN) s_1_8 <= `BSV_ASSIGNMENT_DELAY s_1_8$D_IN;
+	if (s_1_9$EN) s_1_9 <= `BSV_ASSIGNMENT_DELAY s_1_9$D_IN;
 	if (s_2_0$EN) s_2_0 <= `BSV_ASSIGNMENT_DELAY s_2_0$D_IN;
 	if (s_2_1$EN) s_2_1 <= `BSV_ASSIGNMENT_DELAY s_2_1$D_IN;
 	if (s_2_2$EN) s_2_2 <= `BSV_ASSIGNMENT_DELAY s_2_2$D_IN;
 	if (s_2_3$EN) s_2_3 <= `BSV_ASSIGNMENT_DELAY s_2_3$D_IN;
 	if (s_2_4$EN) s_2_4 <= `BSV_ASSIGNMENT_DELAY s_2_4$D_IN;
 	if (s_2_5$EN) s_2_5 <= `BSV_ASSIGNMENT_DELAY s_2_5$D_IN;
+	if (s_2_6$EN) s_2_6 <= `BSV_ASSIGNMENT_DELAY s_2_6$D_IN;
+	if (s_2_7$EN) s_2_7 <= `BSV_ASSIGNMENT_DELAY s_2_7$D_IN;
+	if (s_2_8$EN) s_2_8 <= `BSV_ASSIGNMENT_DELAY s_2_8$D_IN;
+	if (s_2_9$EN) s_2_9 <= `BSV_ASSIGNMENT_DELAY s_2_9$D_IN;
 	if (s_3_0$EN) s_3_0 <= `BSV_ASSIGNMENT_DELAY s_3_0$D_IN;
 	if (s_3_1$EN) s_3_1 <= `BSV_ASSIGNMENT_DELAY s_3_1$D_IN;
 	if (s_3_2$EN) s_3_2 <= `BSV_ASSIGNMENT_DELAY s_3_2$D_IN;
 	if (s_3_3$EN) s_3_3 <= `BSV_ASSIGNMENT_DELAY s_3_3$D_IN;
 	if (s_3_4$EN) s_3_4 <= `BSV_ASSIGNMENT_DELAY s_3_4$D_IN;
 	if (s_3_5$EN) s_3_5 <= `BSV_ASSIGNMENT_DELAY s_3_5$D_IN;
+	if (s_3_6$EN) s_3_6 <= `BSV_ASSIGNMENT_DELAY s_3_6$D_IN;
+	if (s_3_7$EN) s_3_7 <= `BSV_ASSIGNMENT_DELAY s_3_7$D_IN;
+	if (s_3_8$EN) s_3_8 <= `BSV_ASSIGNMENT_DELAY s_3_8$D_IN;
+	if (s_3_9$EN) s_3_9 <= `BSV_ASSIGNMENT_DELAY s_3_9$D_IN;
 	if (s_4_0$EN) s_4_0 <= `BSV_ASSIGNMENT_DELAY s_4_0$D_IN;
 	if (s_4_1$EN) s_4_1 <= `BSV_ASSIGNMENT_DELAY s_4_1$D_IN;
 	if (s_4_2$EN) s_4_2 <= `BSV_ASSIGNMENT_DELAY s_4_2$D_IN;
 	if (s_4_3$EN) s_4_3 <= `BSV_ASSIGNMENT_DELAY s_4_3$D_IN;
 	if (s_4_4$EN) s_4_4 <= `BSV_ASSIGNMENT_DELAY s_4_4$D_IN;
 	if (s_4_5$EN) s_4_5 <= `BSV_ASSIGNMENT_DELAY s_4_5$D_IN;
+	if (s_4_6$EN) s_4_6 <= `BSV_ASSIGNMENT_DELAY s_4_6$D_IN;
+	if (s_4_7$EN) s_4_7 <= `BSV_ASSIGNMENT_DELAY s_4_7$D_IN;
+	if (s_4_8$EN) s_4_8 <= `BSV_ASSIGNMENT_DELAY s_4_8$D_IN;
+	if (s_4_9$EN) s_4_9 <= `BSV_ASSIGNMENT_DELAY s_4_9$D_IN;
 	if (s_5_0$EN) s_5_0 <= `BSV_ASSIGNMENT_DELAY s_5_0$D_IN;
 	if (s_5_1$EN) s_5_1 <= `BSV_ASSIGNMENT_DELAY s_5_1$D_IN;
 	if (s_5_2$EN) s_5_2 <= `BSV_ASSIGNMENT_DELAY s_5_2$D_IN;
 	if (s_5_3$EN) s_5_3 <= `BSV_ASSIGNMENT_DELAY s_5_3$D_IN;
 	if (s_5_4$EN) s_5_4 <= `BSV_ASSIGNMENT_DELAY s_5_4$D_IN;
 	if (s_5_5$EN) s_5_5 <= `BSV_ASSIGNMENT_DELAY s_5_5$D_IN;
+	if (s_5_6$EN) s_5_6 <= `BSV_ASSIGNMENT_DELAY s_5_6$D_IN;
+	if (s_5_7$EN) s_5_7 <= `BSV_ASSIGNMENT_DELAY s_5_7$D_IN;
+	if (s_5_8$EN) s_5_8 <= `BSV_ASSIGNMENT_DELAY s_5_8$D_IN;
+	if (s_5_9$EN) s_5_9 <= `BSV_ASSIGNMENT_DELAY s_5_9$D_IN;
 	if (s_6_0$EN) s_6_0 <= `BSV_ASSIGNMENT_DELAY s_6_0$D_IN;
 	if (s_6_1$EN) s_6_1 <= `BSV_ASSIGNMENT_DELAY s_6_1$D_IN;
 	if (s_6_2$EN) s_6_2 <= `BSV_ASSIGNMENT_DELAY s_6_2$D_IN;
 	if (s_6_3$EN) s_6_3 <= `BSV_ASSIGNMENT_DELAY s_6_3$D_IN;
 	if (s_6_4$EN) s_6_4 <= `BSV_ASSIGNMENT_DELAY s_6_4$D_IN;
 	if (s_6_5$EN) s_6_5 <= `BSV_ASSIGNMENT_DELAY s_6_5$D_IN;
+	if (s_6_6$EN) s_6_6 <= `BSV_ASSIGNMENT_DELAY s_6_6$D_IN;
+	if (s_6_7$EN) s_6_7 <= `BSV_ASSIGNMENT_DELAY s_6_7$D_IN;
+	if (s_6_8$EN) s_6_8 <= `BSV_ASSIGNMENT_DELAY s_6_8$D_IN;
+	if (s_6_9$EN) s_6_9 <= `BSV_ASSIGNMENT_DELAY s_6_9$D_IN;
 	if (s_7_0$EN) s_7_0 <= `BSV_ASSIGNMENT_DELAY s_7_0$D_IN;
 	if (s_7_1$EN) s_7_1 <= `BSV_ASSIGNMENT_DELAY s_7_1$D_IN;
 	if (s_7_2$EN) s_7_2 <= `BSV_ASSIGNMENT_DELAY s_7_2$D_IN;
 	if (s_7_3$EN) s_7_3 <= `BSV_ASSIGNMENT_DELAY s_7_3$D_IN;
 	if (s_7_4$EN) s_7_4 <= `BSV_ASSIGNMENT_DELAY s_7_4$D_IN;
 	if (s_7_5$EN) s_7_5 <= `BSV_ASSIGNMENT_DELAY s_7_5$D_IN;
+	if (s_7_6$EN) s_7_6 <= `BSV_ASSIGNMENT_DELAY s_7_6$D_IN;
+	if (s_7_7$EN) s_7_7 <= `BSV_ASSIGNMENT_DELAY s_7_7$D_IN;
+	if (s_7_8$EN) s_7_8 <= `BSV_ASSIGNMENT_DELAY s_7_8$D_IN;
+	if (s_7_9$EN) s_7_9 <= `BSV_ASSIGNMENT_DELAY s_7_9$D_IN;
 	if (s_8_0$EN) s_8_0 <= `BSV_ASSIGNMENT_DELAY s_8_0$D_IN;
 	if (s_8_1$EN) s_8_1 <= `BSV_ASSIGNMENT_DELAY s_8_1$D_IN;
 	if (s_8_2$EN) s_8_2 <= `BSV_ASSIGNMENT_DELAY s_8_2$D_IN;
 	if (s_8_3$EN) s_8_3 <= `BSV_ASSIGNMENT_DELAY s_8_3$D_IN;
 	if (s_8_4$EN) s_8_4 <= `BSV_ASSIGNMENT_DELAY s_8_4$D_IN;
 	if (s_8_5$EN) s_8_5 <= `BSV_ASSIGNMENT_DELAY s_8_5$D_IN;
+	if (s_8_6$EN) s_8_6 <= `BSV_ASSIGNMENT_DELAY s_8_6$D_IN;
+	if (s_8_7$EN) s_8_7 <= `BSV_ASSIGNMENT_DELAY s_8_7$D_IN;
+	if (s_8_8$EN) s_8_8 <= `BSV_ASSIGNMENT_DELAY s_8_8$D_IN;
+	if (s_8_9$EN) s_8_9 <= `BSV_ASSIGNMENT_DELAY s_8_9$D_IN;
 	if (s_9_0$EN) s_9_0 <= `BSV_ASSIGNMENT_DELAY s_9_0$D_IN;
 	if (s_9_1$EN) s_9_1 <= `BSV_ASSIGNMENT_DELAY s_9_1$D_IN;
 	if (s_9_2$EN) s_9_2 <= `BSV_ASSIGNMENT_DELAY s_9_2$D_IN;
 	if (s_9_3$EN) s_9_3 <= `BSV_ASSIGNMENT_DELAY s_9_3$D_IN;
 	if (s_9_4$EN) s_9_4 <= `BSV_ASSIGNMENT_DELAY s_9_4$D_IN;
 	if (s_9_5$EN) s_9_5 <= `BSV_ASSIGNMENT_DELAY s_9_5$D_IN;
+	if (s_9_6$EN) s_9_6 <= `BSV_ASSIGNMENT_DELAY s_9_6$D_IN;
+	if (s_9_7$EN) s_9_7 <= `BSV_ASSIGNMENT_DELAY s_9_7$D_IN;
+	if (s_9_8$EN) s_9_8 <= `BSV_ASSIGNMENT_DELAY s_9_8$D_IN;
+	if (s_9_9$EN) s_9_9 <= `BSV_ASSIGNMENT_DELAY s_9_9$D_IN;
       end
   end
 
@@ -1254,66 +1748,110 @@ module mkBarrelL(CLK,
     s_0_3 = 8'hAA;
     s_0_4 = 8'hAA;
     s_0_5 = 8'hAA;
+    s_0_6 = 8'hAA;
+    s_0_7 = 8'hAA;
+    s_0_8 = 8'hAA;
+    s_0_9 = 8'hAA;
     s_10_0 = 8'hAA;
     s_10_1 = 8'hAA;
     s_10_2 = 8'hAA;
     s_10_3 = 8'hAA;
     s_10_4 = 8'hAA;
     s_10_5 = 8'hAA;
+    s_10_6 = 8'hAA;
+    s_10_7 = 8'hAA;
+    s_10_8 = 8'hAA;
+    s_10_9 = 8'hAA;
     s_1_0 = 8'hAA;
     s_1_1 = 8'hAA;
     s_1_2 = 8'hAA;
     s_1_3 = 8'hAA;
     s_1_4 = 8'hAA;
     s_1_5 = 8'hAA;
+    s_1_6 = 8'hAA;
+    s_1_7 = 8'hAA;
+    s_1_8 = 8'hAA;
+    s_1_9 = 8'hAA;
     s_2_0 = 8'hAA;
     s_2_1 = 8'hAA;
     s_2_2 = 8'hAA;
     s_2_3 = 8'hAA;
     s_2_4 = 8'hAA;
     s_2_5 = 8'hAA;
+    s_2_6 = 8'hAA;
+    s_2_7 = 8'hAA;
+    s_2_8 = 8'hAA;
+    s_2_9 = 8'hAA;
     s_3_0 = 8'hAA;
     s_3_1 = 8'hAA;
     s_3_2 = 8'hAA;
     s_3_3 = 8'hAA;
     s_3_4 = 8'hAA;
     s_3_5 = 8'hAA;
+    s_3_6 = 8'hAA;
+    s_3_7 = 8'hAA;
+    s_3_8 = 8'hAA;
+    s_3_9 = 8'hAA;
     s_4_0 = 8'hAA;
     s_4_1 = 8'hAA;
     s_4_2 = 8'hAA;
     s_4_3 = 8'hAA;
     s_4_4 = 8'hAA;
     s_4_5 = 8'hAA;
+    s_4_6 = 8'hAA;
+    s_4_7 = 8'hAA;
+    s_4_8 = 8'hAA;
+    s_4_9 = 8'hAA;
     s_5_0 = 8'hAA;
     s_5_1 = 8'hAA;
     s_5_2 = 8'hAA;
     s_5_3 = 8'hAA;
     s_5_4 = 8'hAA;
     s_5_5 = 8'hAA;
+    s_5_6 = 8'hAA;
+    s_5_7 = 8'hAA;
+    s_5_8 = 8'hAA;
+    s_5_9 = 8'hAA;
     s_6_0 = 8'hAA;
     s_6_1 = 8'hAA;
     s_6_2 = 8'hAA;
     s_6_3 = 8'hAA;
     s_6_4 = 8'hAA;
     s_6_5 = 8'hAA;
+    s_6_6 = 8'hAA;
+    s_6_7 = 8'hAA;
+    s_6_8 = 8'hAA;
+    s_6_9 = 8'hAA;
     s_7_0 = 8'hAA;
     s_7_1 = 8'hAA;
     s_7_2 = 8'hAA;
     s_7_3 = 8'hAA;
     s_7_4 = 8'hAA;
     s_7_5 = 8'hAA;
+    s_7_6 = 8'hAA;
+    s_7_7 = 8'hAA;
+    s_7_8 = 8'hAA;
+    s_7_9 = 8'hAA;
     s_8_0 = 8'hAA;
     s_8_1 = 8'hAA;
     s_8_2 = 8'hAA;
     s_8_3 = 8'hAA;
     s_8_4 = 8'hAA;
     s_8_5 = 8'hAA;
+    s_8_6 = 8'hAA;
+    s_8_7 = 8'hAA;
+    s_8_8 = 8'hAA;
+    s_8_9 = 8'hAA;
     s_9_0 = 8'hAA;
     s_9_1 = 8'hAA;
     s_9_2 = 8'hAA;
     s_9_3 = 8'hAA;
     s_9_4 = 8'hAA;
     s_9_5 = 8'hAA;
+    s_9_6 = 8'hAA;
+    s_9_7 = 8'hAA;
+    s_9_8 = 8'hAA;
+    s_9_9 = 8'hAA;
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on

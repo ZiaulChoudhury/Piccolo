@@ -25,6 +25,7 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E5b | **ISA_WIN** `win.start` | same D$ bridge | one descriptor: base+count; autonomous strip stream | **PASS** | feed=**96**; after_feed line idle=**211** merge idle=**228** (2 D$ beats/strip) |
 | E5b′ | **ISA_WIN** `win.start` 1×D$/strip | same; `word64` carries lo\|hi | one 8B-aligned load per strip | **PASS** | feed=**84**; after_feed line idle=**199** merge idle=**216** |
 | E5c | **ISA_WIN** `win.start` overlap | depth-2 strip buf; put∥next fetch | same host as E5b′; FSM overlaps D$ with put | **PASS** | feed=**80**; after_feed line idle=**195** merge idle=**212** |
+| E6 | **ISA_WIN** 16×16 **P=8** | `lb_16x16_k3_p8` (MEMIN=80) | 2×16 strips via `win.start`; NWIN=196 | idle **OK**; golden fail @win[18] | feed=**408**; line busy=**80** idle=**494** full=0 puts=32; merge idle=**644** |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -62,7 +63,9 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | E5b start (2 D$/strip) | 96 | 211 | 228 |
 | E5b′ start (1 D$/strip) | 84 | 199 | 216 |
 | **E5c start + overlap** | **80** | **195** | **212** |
+| **E6 16×16 P=8** | **408** | **494** | **644** |
 | E5c vs E5b′ | 84→80 | 199→**195** | ~1 cycle/strip (put∥rsp) |
+| E6 vs E5c (puts 4→32) | 80→408 | 195→**494** | busy 8→80; idle grows slower than puts |
 | E5b′ vs E4c | 279→84 | ~**2.4×** lower | ~**2.6×** lower |
 | E5b′ vs E5b | 96→84 | 211→**199** | modest (FSM/arm still) |
 

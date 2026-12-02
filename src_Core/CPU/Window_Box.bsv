@@ -94,8 +94,12 @@ module mkWindow_Box (Window_Box_IFC);
 	 Bit #(32) hi = truncate (data >> 32);
 #if (MEMIN <= 32)
 	 px.put (truncate (lo));
-#else
+#elif (MEMIN <= 48)
 	 Bit #(MEMIN) strip = { hi [15:0], lo };
+	 px.put (strip);
+#else
+	 // P=8: D$ beat is 64b (8 pixels); zero-pad to MEMIN (REPLPADD*B)
+	 Bit #(MEMIN) strip = zeroExtend (data);
 	 px.put (strip);
 #endif
 	 rg_put_count <= rg_put_count + 1;
@@ -203,8 +207,11 @@ module mkWindow_Box (Window_Box_IFC);
       Bit #(32) hi = truncate (rg_v2);
 #if (MEMIN <= 32)
       px.put (truncate (lo));
-#else
+#elif (MEMIN <= 48)
       Bit #(MEMIN) strip = { hi [15:0], lo };
+      px.put (strip);
+#else
+      Bit #(MEMIN) strip = zeroExtend ({ hi, lo });
       px.put (strip);
 #endif
       rg_put_count <= rg_put_count + 1;
