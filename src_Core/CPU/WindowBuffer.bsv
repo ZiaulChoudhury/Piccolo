@@ -13,8 +13,10 @@ package WindowBuffer;
 export WindowBuffer_IFC (..), mkWindowBuffer;
 
 import FIFOF        :: *;
+import BRAMFIFO     :: *;
 import ConfigReg    :: *;
 import RegFile      :: *;
+import Vector       :: *;
 
 import Cur_Cycle  :: *;
 import ISA_Decls  :: *;
@@ -22,6 +24,9 @@ import ISA_Decls  :: *;
 import linebuffer :: *;
 import merger     :: *;
 #include "params.bsvh"
+
+// 64b DRAM beats needed to carry REPL pixels (zero-padded to MEMIN in HW).
+#define STRIP_BEATS ((REPL + 7) / 8)
 
 interface WindowBuffer_IFC;
    method Action  req (Bit #(3) f3, WordXL v1, WordXL v2);
@@ -80,28 +85,27 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bit #(64))   rg_s0      <- mkRegU;
    Reg #(Bit #(64))   rg_s1      <- mkRegU;
 
-   // Deep enough that lstart can feed without win.get draining mid-stream.
-   FIFOF #(Bit #(72)) f_win <- mkSizedFIFOF (256);
-   // Merge beat → up to REPL windows; shift-register flush into f_win.
-   Reg #(Bit #(72))   rg_pend0 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend1 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend2 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend3 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend4 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend5 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend6 <- mkReg (0);
-   Reg #(Bit #(72))   rg_pend7 <- mkReg (0);
-   Reg #(Bit #(4))    rg_pend_n <- mkReg (0);
-   // Completed early (REPL1) merge beats; then switch to STEADY (REPL2=P).
+   // Pixel windows for small PoCs (IMG<=32). Large matrix uses sumQ only.
+   FIFOF #(Bit #(OutBits)) f_win <- mkSizedFIFOF (256);
+   // Paper-style ordered window sums (host compares like check.sh).
+   FIFOF #(Bit #(32)) sumQ <- mkSizedBRAMFIFOF (65536);
+
+   Reg #(Bit #(OutBits)) rg_pend[32];
+   for (Integer i = 0; i < 32; i = i + 1)
+      rg_pend[i] <- mkReg (0);
+   Reg #(Bit #(6))    rg_pend_n <- mkReg (0);
+   Reg #(Bit #(6))    rg_pend_i <- mkReg (0);
    Reg #(UInt #(16))  rg_init_cols <- mkReg (0);
-   // Pace puts into mkLine/mkMerge. Merge BARRELR has SHIFT+1 (=11) pipe
-   // stages; putting faster than that under backpressure drops columns on
-   // P=8 (pace 8 fails, pace 12+ passes). Gap = SHIFT+2.
+   // Pace puts: BARRELR SHIFT+1 pipe; gap SHIFT+2.
    Reg #(Bit #(5))    rg_lpace     <- mkReg (0);
 
-   Reg #(Bool)      rg_ser_valid <- mkReg (False);
-   Reg #(Bit #(72)) rg_ser_win   <- mkReg (0);
-   Reg #(Bit #(2))  rg_ser_phase <- mkReg (0);
+   // Assemble STRIP_BEATS×64b into one MEMIN put (P>8).
+   Reg #(Bit #(MEMIN)) rg_strip_acc <- mkReg (0);
+   Reg #(Bit #(4))     rg_strip_n   <- mkReg (0);
+
+   Reg #(Bool)         rg_ser_valid <- mkReg (False);
+   Reg #(Bit #(OutBits)) rg_ser_win <- mkReg (0);
+   Reg #(Bit #(4))     rg_ser_phase <- mkReg (0);
 
    // After last stream put: keep counting while line/merge drain outputs,
    // then freeze idle/busy so post-feed software time is not included.
@@ -118,21 +122,52 @@ module mkWindowBuffer (WindowBuffer_IFC);
       return rg_ser_valid || f_win.notEmpty;
    endfunction
 
+   function Bool fn_sum_ready;
+      return sumQ.notEmpty;
+   endfunction
+
+   function Bit #(32) fn_win_sum (Bit #(OutBits) w);
+      Bit #(32) s = 0;
+      for (Integer i = 0; i < WIN; i = i + 1) begin
+	 Bit #(8) pix = truncate (w >> fromInteger (i * 8));
+	 s = s + zeroExtend (pix);
+      end
+      return s;
+   endfunction
+
    function Action fa_strip_put (Bit #(64) data);
       action
+#if (STRIP_BEATS <= 1)
+#  if (MEMIN <= 32)
+	 px.put (truncate (data));
+#  elif (MEMIN <= 48)
 	 Bit #(32) lo = truncate (data);
 	 Bit #(32) hi = truncate (data >> 32);
-#if (MEMIN <= 32)
-	 px.put (truncate (lo));
-#elif (MEMIN <= 48)
 	 Bit #(MEMIN) strip = { hi [15:0], lo };
 	 px.put (strip);
-#else
-	 // P=8: D$ beat is 64b (8 pixels); zero-pad to MEMIN (REPLPADD*B)
-	 Bit #(MEMIN) strip = zeroExtend (data);
-	 px.put (strip);
-#endif
+#  else
+	 px.put (zeroExtend (data));
+#  endif
 	 rg_put_count <= rg_put_count + 1;
+	 if ((rg_put_count & 32'h7f) == 0)
+	    $display ("%0d: WindowBuffer: put#%0d (stream probe)",
+		      cur_cycle, rg_put_count + 1);
+#else
+	 Bit #(MEMIN) acc = rg_strip_acc | (zeroExtend (data) << (rg_strip_n * 64));
+	 if (rg_strip_n == fromInteger (STRIP_BEATS - 1)) begin
+	    px.put (acc);
+	    rg_strip_acc <= 0;
+	    rg_strip_n   <= 0;
+	    rg_put_count <= rg_put_count + 1;
+	    if ((rg_put_count & 32'h7f) == 0)
+	       $display ("%0d: WindowBuffer: put#%0d (stream probe)",
+			 cur_cycle, rg_put_count + 1);
+	 end
+	 else begin
+	    rg_strip_acc <= acc;
+	    rg_strip_n   <= rg_strip_n + 1;
+	 end
+#endif
       endaction
    endfunction
 
@@ -143,7 +178,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 #else
 	 px.configure (IMG, 0, 0, REPL - KERNL + 1, REPLPADD - KERNL + 1, KERNL - 1);
 #endif
-	 mx.configure (KERNL, KERNL - 1, 3, 0, 0, IMG);
+	 mx.configure (KERNL, KERNL - 1, fromInteger ((2 ** KERNL) - 1), 0, 0, IMG);
 	 px.clear_perf;
 	 mx.clear_perf;
 	 rg_cfg_done <= True;
@@ -160,35 +195,36 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_win_count    <= 0;
 	 rg_cfg_done     <= False;
 	 rg_pend_n       <= 0;
+	 rg_pend_i       <= 0;
 	 rg_init_cols    <= 0;
 	 rg_lpace        <= 0;
+	 rg_strip_acc    <= 0;
+	 rg_strip_n      <= 0;
 	 rg_ser_valid    <= False;
 	 rg_ser_phase    <= 0;
 	 rg_n            <= 0;
 	 rg_feed_closing <= False;
 	 rg_quiet_cy     <= 0;
 	 rg_sram_filled  <= 0;
-	 if (f_win.notEmpty) f_win.clear;
+	 f_win.clear;
+	 sumQ.clear;
       endaction
    endfunction
 
    function ActionValue #(Bit #(32)) fav_take_get_chunk;
       actionvalue
 	 Bit #(32) rdata = 0;
+	 Integer nchunk = (WIN + 3) / 4;
 	 if (rg_ser_valid) begin
-	    if (rg_ser_phase == 0) begin
-	       rdata = truncate (rg_ser_win);
-	       rg_ser_phase <= 1;
-	    end
-	    else if (rg_ser_phase == 1) begin
-	       rdata = truncate (rg_ser_win >> 32);
-	       rg_ser_phase <= 2;
-	    end
-	    else begin
-	       rdata = zeroExtend (rg_ser_win [71:64]);
+	    Bit #(4) ph = rg_ser_phase;
+	    Bit #(9) sh = { zeroExtend (ph), 5'b0 };  // ph * 32
+	    rdata = truncate (rg_ser_win >> sh);
+	    if (ph + 1 >= fromInteger (nchunk)) begin
 	       rg_ser_valid <= False;
 	       rg_ser_phase <= 0;
 	    end
+	    else
+	       rg_ser_phase <= ph + 1;
 	 end
 	 else begin
 	    let w = f_win.first;
@@ -212,7 +248,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    // later beats emit REPL2=P (STEADY). P<K always emits REPL per beat.
    rule rl_drain_merge (rg_pend_n == 0);
       let beat <- mx.get_beat;
-      Bit #(4) n;
+      Bit #(6) n;
 #if (REPL < KERNL)
       n = fromInteger (REPL);
 #else
@@ -223,42 +259,24 @@ module mkWindowBuffer (WindowBuffer_IFC);
       else
 	 n = fromInteger (REPL);
 #endif
-      rg_pend0 <= truncate (beat[0]);
-#if (REPL > 1)
-      rg_pend1 <= truncate (beat[1]);
-#endif
-#if (REPL > 2)
-      rg_pend2 <= truncate (beat[2]);
-#endif
-#if (REPL > 3)
-      rg_pend3 <= truncate (beat[3]);
-#endif
-#if (REPL > 4)
-      rg_pend4 <= truncate (beat[4]);
-#endif
-#if (REPL > 5)
-      rg_pend5 <= truncate (beat[5]);
-#endif
-#if (REPL > 6)
-      rg_pend6 <= truncate (beat[6]);
-#endif
-#if (REPL > 7)
-      rg_pend7 <= truncate (beat[7]);
-#endif
+      for (Integer i = 0; i < REPL; i = i + 1)
+	 rg_pend[i] <= beat[i];
       rg_pend_n <= n;
+      rg_pend_i <= 0;
       pw_box_out.send;
    endrule
 
-   rule rl_flush_pend (rg_pend_n != 0 && f_win.notFull);
-      f_win.enq (rg_pend0);
-      rg_pend0 <= rg_pend1;
-      rg_pend1 <= rg_pend2;
-      rg_pend2 <= rg_pend3;
-      rg_pend3 <= rg_pend4;
-      rg_pend4 <= rg_pend5;
-      rg_pend5 <= rg_pend6;
-      rg_pend6 <= rg_pend7;
-      rg_pend7 <= 0;
+   rule rl_flush_pend (rg_pend_n != 0 && sumQ.notFull
+#if (IMG <= 32)
+		       && f_win.notFull
+#endif
+		       );
+      let w = rg_pend[rg_pend_i];
+      sumQ.enq (fn_win_sum (w));
+#if (IMG <= 32)
+      f_win.enq (w);
+#endif
+      rg_pend_i <= rg_pend_i + 1;
       rg_pend_n <= rg_pend_n - 1;
       rg_win_count <= rg_win_count + 1;
       pw_box_out.send;
@@ -324,10 +342,20 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_state  <= WIN_DONE;
    endrule
 
+   // True when this 64b beat completes a MEMIN strip and needs px.put.
+   function Bool fn_beat_needs_put;
+#if (STRIP_BEATS <= 1)
+      return True;
+#else
+      return (rg_strip_n == fromInteger (STRIP_BEATS - 1));
+#endif
+   endfunction
+
    // One rule: absorb D$ rsp into depth-2 buf and/or put head into mkLine.
    rule rl_stream_tick (rg_state == WIN_STREAM &&
 			(isValid (rw_mem_rsp.wget) ||
-			 (rg_n != 0 && px.put_ready && (rg_lpace == 0))));
+			 (rg_n != 0 && (rg_lpace == 0) &&
+			  ((! fn_beat_needs_put) || px.put_ready))));
       Bool have_rsp = isValid (rw_mem_rsp.wget);
       Bit #(64) rsp_d = fromMaybe (?, rw_mem_rsp.wget);
 
@@ -344,9 +372,11 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_fetch_idx <= rg_fetch_idx + 1;
       end
 
-      if ((n != 0) && px.put_ready && (rg_lpace == 0)) begin
+      if ((n != 0) && (rg_lpace == 0) &&
+	  ((! fn_beat_needs_put) || px.put_ready)) begin
 	 fa_strip_put (a);
-	 rg_lpace <= fromInteger (SHIFT + 2);
+	 if (fn_beat_needs_put)
+	    rg_lpace <= fromInteger (SHIFT + 2);
 	 a = b;
 	 n = n - 1;
 	 if (rg_put_idx + 1 < rg_count)
@@ -409,11 +439,13 @@ module mkWindowBuffer (WindowBuffer_IFC);
    endrule
 
    // win.lstart: put from local SRAM, same pace as dstart.
-   rule rl_lstream_put (rg_state == WIN_LSTREAM && px.put_ready && (rg_lpace == 0));
+   rule rl_lstream_put (rg_state == WIN_LSTREAM && (rg_lpace == 0) &&
+			((! fn_beat_needs_put) || px.put_ready));
       Bit #(32) idx = rg_put_idx;
       Bit #(64) data = rf_sram.sub (truncate (idx));
       fa_strip_put (data);
-      rg_lpace <= fromInteger (SHIFT + 2);
+      if (fn_beat_needs_put)
+	 rg_lpace <= fromInteger (SHIFT + 2);
       if (idx + 1 < rg_count)
 	 rg_put_idx <= idx + 1;
       else begin
@@ -450,6 +482,18 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_feed_closing <= False;
 	 rg_quiet_cy     <= 0;
 	 st = 0;
+      end
+      else if (sel == 9) begin
+	 // pop next paper-style window sum (ordered)
+	 if (sumQ.notEmpty) begin
+	    st = sumQ.first;
+	    sumQ.deq;
+	 end
+      end
+      else if (sel == 10) begin
+	 if (sumQ.notEmpty) st = st | 1;
+	 if (fn_get_ready)  st = st | 2;
+	 st = st | (rg_win_count << 8);
       end
       rg_result <= zeroExtend (st);
       rg_state  <= WIN_DONE;

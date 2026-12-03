@@ -10,7 +10,7 @@
  *   funct3 6 = win.preload rs1=base rs2=count (D$ → local strip SRAM)
  *   funct3 7 = win.lstart  rs2=count (local SRAM → mkLine, no D$)
  *     sel 0 ready, 1 lbusy, 2 lidle, 3 lfull, 4 mbusy, 5 midle,
- *         6 lputs, 7 mwins, 8 clear_perf
+ *         6 lputs, 7 mwins, 8 clear_perf, 9 pop window-sum, 10 sum-status
  */
 #ifndef WINDOW_INTRIN_H
 #define WINDOW_INTRIN_H
