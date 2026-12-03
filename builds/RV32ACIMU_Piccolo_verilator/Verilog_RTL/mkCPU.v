@@ -3131,7 +3131,7 @@ module mkCPU(CLK,
   assign near_mem$dmem_req_f3 =
 	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1334 ?
 	       x_out_data_to_stage2_instr__h13250[14:12] :
-	       3'b010 ;
+	       3'b011 ;
   assign near_mem$dmem_req_mstatus_MXR = csr_regfile$read_mstatus[19] ;
   assign near_mem$dmem_req_op =
 	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1334 ?

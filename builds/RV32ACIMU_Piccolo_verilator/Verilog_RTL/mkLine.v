@@ -5,7 +5,7 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1 reg
-// get                            O    80
+// get                            O    48
 // RDY_get                        O     1
 // RDY_clean_line                 O     1 const
 // RDY_configure                  O     1 const
@@ -29,7 +29,7 @@
 // RDY_freeze_perf                O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    80
+// put_datas                      I    48
 // configure_ix                   I    10 reg
 // configure_tx                   I     2 reg
 // configure__s1                  I    10
@@ -120,13 +120,13 @@ module mkLine(CLK,
   input  RST_N;
 
   // action method put
-  input  [79 : 0] put_datas;
+  input  [47 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get
   input  EN_get;
-  output [79 : 0] get;
+  output [47 : 0] get;
   output RDY_get;
 
   // action method clean_line
@@ -184,7 +184,7 @@ module mkLine(CLK,
   output RDY_freeze_perf;
 
   // signals for module outputs
-  wire [79 : 0] get;
+  wire [47 : 0] get;
   wire [31 : 0] busy_cycles,
 		full_stall_cycles,
 		get_count,
@@ -311,7 +311,7 @@ module mkLine(CLK,
   wire inQ_beforeEnq$D_IN, inQ_beforeEnq$EN, inQ_beforeEnq$Q_OUT;
 
   // ports of submodule inQ_ff
-  wire [79 : 0] inQ_ff$D_IN, inQ_ff$D_OUT;
+  wire [47 : 0] inQ_ff$D_IN, inQ_ff$D_OUT;
   wire inQ_ff$CLR, inQ_ff$DEQ, inQ_ff$EMPTY_N, inQ_ff$ENQ, inQ_ff$FULL_N;
 
   // ports of submodule mem_memory
@@ -320,7 +320,7 @@ module mkLine(CLK,
   wire mem_memory$ENA, mem_memory$ENB, mem_memory$WEA, mem_memory$WEB;
 
   // ports of submodule shift_left
-  wire [79 : 0] shift_left$get, shift_left$put_datas;
+  wire [47 : 0] shift_left$get, shift_left$put_datas;
   wire [9 : 0] shift_left$configure_mx;
   wire shift_left$EN_clean,
        shift_left$EN_configure,
@@ -330,7 +330,7 @@ module mkLine(CLK,
        shift_left$RDY_put;
 
   // ports of submodule shift_right
-  wire [79 : 0] shift_right$get, shift_right$put_datas;
+  wire [47 : 0] shift_right$get, shift_right$put_datas;
   wire [9 : 0] shift_right$configure_mx;
   wire shift_right$EN_clean,
        shift_right$EN_configure,
@@ -340,7 +340,7 @@ module mkLine(CLK,
        shift_right$RDY_put;
 
   // ports of submodule shift_right2
-  wire [79 : 0] shift_right2$get, shift_right2$put_datas;
+  wire [47 : 0] shift_right2$get, shift_right2$put_datas;
   wire [9 : 0] shift_right2$configure_mx;
   wire shift_right2$EN_clean,
        shift_right2$EN_configure,
@@ -358,7 +358,7 @@ module mkLine(CLK,
   wire shorOut0_beforeEnq$D_IN, shorOut0_beforeEnq$EN;
 
   // ports of submodule shorOut0_ff
-  wire [79 : 0] shorOut0_ff$D_IN, shorOut0_ff$D_OUT;
+  wire [47 : 0] shorOut0_ff$D_IN, shorOut0_ff$D_OUT;
   wire shorOut0_ff$CLR,
        shorOut0_ff$DEQ,
        shorOut0_ff$EMPTY_N,
@@ -412,14 +412,14 @@ module mkLine(CLK,
        WILL_FIRE_put;
 
   // inputs to muxes for submodule ports
-  wire [79 : 0] MUX_shorOut0_enqw$wset_1__VAL_2;
+  wire [47 : 0] MUX_shorOut0_enqw$wset_1__VAL_2;
   wire [31 : 0] MUX_mem_wDataIn$wset_1__VAL_4,
 		MUX_rg_busy$write_1__VAL_2,
 		MUX_rg_full_stall$write_1__VAL_2,
 		MUX_rg_gets$write_1__VAL_2,
 		MUX_rg_idle$write_1__VAL_2,
 		MUX_rg_puts$write_1__VAL_2;
-  wire [9 : 0] MUX_cx0$write_1__VAL_3,
+  wire [9 : 0] MUX_cx0$write_1__VAL_2,
 	       MUX_cx1$write_1__VAL_2,
 	       MUX_cx2$write_1__VAL_2,
 	       MUX_s1$write_1__VAL_3;
@@ -432,7 +432,7 @@ module mkLine(CLK,
 
   // remaining internal signals
   reg [31 : 0] x_wget__h462;
-  wire [79 : 0] _d2__h3201, datas__h2645, x__h1269, x__h3274;
+  wire [47 : 0] _d2__h3201, datas__h2645, x__h1269, x__h3274;
   wire [31 : 0] d2__h2457, x3__h680, x_wget__h563;
   wire [13 : 0] x__h763, x__h852;
   wire [9 : 0] image_width_7_MINUS_1___d104;
@@ -524,7 +524,7 @@ module mkLine(CLK,
 							.Q_OUT(inQ_beforeEnq$Q_OUT));
 
   // submodule inQ_ff
-  SizedFIFO #(.p1width(32'd80),
+  SizedFIFO #(.p1width(32'd48),
 	      .p2depth(32'd32),
 	      .p3cntr_width(32'd5),
 	      .guarded(1'd0)) inQ_ff(.RST(RST_N),
@@ -612,7 +612,7 @@ module mkLine(CLK,
 							     .Q_OUT());
 
   // submodule shorOut0_ff
-  SizedFIFO #(.p1width(32'd80),
+  SizedFIFO #(.p1width(32'd48),
 	      .p2depth(32'd64),
 	      .p3cntr_width(32'd6),
 	      .guarded(1'd0)) shorOut0_ff(.RST(RST_N),
@@ -750,7 +750,7 @@ module mkLine(CLK,
   assign MUX_tag$write_1__SEL_4 =
 	     WILL_FIRE_RL_load_when_P_more_K &&
 	     cx2_03_EQ_image_width_7_MINUS_1_04___d105 ;
-  assign MUX_cx0$write_1__VAL_3 = cx0 + 10'd1 ;
+  assign MUX_cx0$write_1__VAL_2 = cx0 + 10'd1 ;
   assign MUX_cx1$write_1__VAL_2 =
 	     cx1_22_EQ_image_width_7_MINUS_1_04___d123 ? 10'd0 : cx1 + 10'd1 ;
   assign MUX_cx2$write_1__VAL_2 =
@@ -763,7 +763,7 @@ module mkLine(CLK,
   assign MUX_rg_puts$write_1__VAL_2 = rg_puts + 32'd1 ;
   assign MUX_s1$write_1__VAL_3 = s1 + s1 ;
   assign MUX_shorOut0_enqw$wset_1__VAL_2 =
-	     shift_left$get | { 48'd0, x_wget__h563 } ;
+	     shift_left$get | { 16'd0, x_wget__h563 } ;
   assign MUX_tag$write_1__VAL_3 =
 	     th_26_PLUS_1_27_EQ_loop_over_1___d129 ? 4'd1 : 4'd4 ;
   assign MUX_tag$write_1__VAL_4 = tag + 4'd1 ;
@@ -803,13 +803,13 @@ module mkLine(CLK,
   // register cx0
   always@(EN_clean_line or
 	  WILL_FIRE_RL_load_when_P_less_K or
-	  MUX_cx0$write_1__VAL_3 or
+	  MUX_cx0$write_1__VAL_2 or
 	  WILL_FIRE_RL_load_when_P_more_K_store_overlap)
   case (1'b1)
     EN_clean_line: cx0$D_IN = 10'd0;
-    WILL_FIRE_RL_load_when_P_less_K: cx0$D_IN = MUX_cx0$write_1__VAL_3;
+    WILL_FIRE_RL_load_when_P_less_K: cx0$D_IN = MUX_cx0$write_1__VAL_2;
     WILL_FIRE_RL_load_when_P_more_K_store_overlap:
-	cx0$D_IN = MUX_cx0$write_1__VAL_3;
+	cx0$D_IN = MUX_cx0$write_1__VAL_2;
     default: cx0$D_IN = 10'b1010101010 /* unspecified value */ ;
   endcase
   assign cx0$EN =
@@ -1016,7 +1016,7 @@ module mkLine(CLK,
 	     WILL_FIRE_RL_load_when_P_more_K ?
 	       datas__h2645 :
 	       MUX_shorOut0_enqw$wset_1__VAL_2 ;
-  assign x__h3274 = { 67'd0, s1, 3'd0 } ;
+  assign x__h3274 = { 35'd0, s1, 3'd0 } ;
   assign x__h763 = mem_rWrPtr + 14'd1 ;
   assign x__h852 = mem_rRdPtr + 14'd1 ;
   assign x_wget__h563 = d2__h2457 ;

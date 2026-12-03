@@ -12,10 +12,7 @@ import barrelr::*;
 
 interface Merge;
 method Action put(Bit#(MEMOUT) datas);
-method ActionValue#(Bit#(OutBits)) get_0;
-method ActionValue#(Bit#(OutBits)) get_1;
-method ActionValue#(Bit#(OutBits)) get_2;
-method ActionValue#(Bit#(OutBits)) get_3;
+method ActionValue#(Vector#(REPL, Bit#(OutBits))) get_beat;
 method Action configure(UInt#(6) a, UInt#(4) i, Bit#(8) m, Bit#(4) bx, Bit#(SHIFT) br, UInt#(16) wx);
 // Accel-side performance counters (Part II / Piccolo feed study)
 method Bit#(32) busy_cycles;
@@ -24,6 +21,7 @@ method Bit#(32) put_count;
 method Bit#(32) win_count;   // get_0 consumptions (window groups)
 method Action   clear_perf;
 method Action   freeze_perf;
+method Action   clear_state; // soft-reset pipeline between win.cfg passes
 endinterface
 
 (*synthesize*)
@@ -62,6 +60,8 @@ Reg#(Bit#(4))   b <- mkReg(0);
 for(int i=0; i<REPL; i = i + 1) begin
     coax[i] <- mkReg(0);
 end
+// Queue of parallel-window beats (not a 1-deep ready flag + live coax).
+FIFOF#(Vector#(REPL, Bit#(OutBits))) winQ <- mkSizedFIFOF(32);
 
 Reg#(UInt#(16)) row_counter <- mkReg(2);
 Reg#(UInt#(16)) col_counter <- mkReg(0);
@@ -81,9 +81,6 @@ FIFOF#(Bit#(1)) p6 <- mkPipelineFIFOF;
 FIFOF#(Bit#(1)) p7 <- mkPipelineFIFOF;
 FIFOF#(Bit#(1)) p8 <- mkPipelineFIFOF;
 FIFOF#(Bit#(1)) p9 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) pxx[REPL];
-for(int i = 0; i < REPL; i = i + 1)
-    pxx[i] <- mkPipelineFIFOF;
 
 rule _Q1;
     for(int i=0;i< REPL; i = i + 1) begin
@@ -110,17 +107,16 @@ rule _activate11;
         cx <= cx + 1;
         count <= count + 1;
     end
-    if(count >= extend(iter)) begin
-        pxx[0].enq(1);
-        pxx[1].enq(1);
-    end
-
+    Vector#(REPL, Bit#(OutBits)) beat = newVector;
     for(int i=0; i<REPL; i = i + 1) begin
         UInt#(256) a = zeroExtend(kernel);
         Bit#(OutBits) z = (coax[i] << (3 * B));
         Bit#(OutBits) y = z | zeroExtend(_L3[i]);
         coax[i] <= y;
+        beat[i] = y;
     end
+    if(count >= extend(iter))
+        winQ.enq(beat);
     pw_active.send;
 endrule
 
@@ -161,32 +157,11 @@ method Action configure(UInt#(6) a, UInt#(4) i, Bit#(8) m, Bit#(4) bx, Bit#(SHIF
     rg_configured <= True;
 endmethod
 
-method ActionValue#(Bit#(OutBits)) get_0;
-    pxx[0].deq;
-    pxx[1].deq;
+method ActionValue#(Vector#(REPL, Bit#(OutBits))) get_beat;
+    let v = winQ.first;
+    winQ.deq;
     rg_wins <= rg_wins + 1;
-    return coax[0];
-endmethod
-
-method ActionValue#(Bit#(OutBits)) get_1;
-    if(REPL > 1)
-        return coax[1];
-    else
-        return coax[0];
-endmethod
-
-method ActionValue#(Bit#(OutBits)) get_2;
-    if(REPL > 2)
-        return coax[2];
-    else
-        return coax[0];
-endmethod
-
-method ActionValue#(Bit#(OutBits)) get_3;
-    if(REPL > 3)
-        return coax[3];
-    else
-        return coax[0];
+    return v;
 endmethod
 
 method Bit#(32) busy_cycles = rg_busy;
@@ -202,6 +177,18 @@ method Action clear_perf;
 endmethod
 method Action freeze_perf;
     rg_perf_enable <= False;
+endmethod
+
+method Action clear_state;
+    count <= 0;
+    cx    <= 0;
+    for (int i = 0; i < REPL; i = i + 1)
+	coax[i] <= 0;
+    p0.clear; p1.clear; p2.clear; p3.clear; p4.clear;
+    p5.clear; p6.clear; p7.clear; p8.clear; p9.clear;
+    winQ.clear;
+    barrel_shift.clean;
+    rg_configured <= False;
 endmethod
 
 endmodule

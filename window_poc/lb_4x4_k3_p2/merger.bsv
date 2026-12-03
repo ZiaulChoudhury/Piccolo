@@ -12,8 +12,7 @@ import barrelr::*;
 
 interface Merge;
 method Action put(Bit#(MEMOUT) datas);
-method ActionValue#(Bit#(OutBits)) get_0;
-method ActionValue#(Bit#(OutBits)) get_1;
+method ActionValue#(Vector#(REPL, Bit#(OutBits))) get_beat;
 method Action configure(UInt#(6) a, UInt#(4) i, Bit#(8) m, Bit#(4) bx, Bit#(SHIFT) br, UInt#(16) wx);
 method Bit#(32) busy_cycles;
 method Bit#(32) idle_cycles;
@@ -21,6 +20,7 @@ method Bit#(32) put_count;
 method Bit#(32) win_count;
 method Action   clear_perf;
 method Action   freeze_perf;
+method Action   clear_state;
 endinterface
 
 (*synthesize*)
@@ -158,18 +158,14 @@ method Action configure(UInt#(6) a, UInt#(4) i, Bit#(8) m, Bit#(4) bx, Bit#(SHIF
     rg_configured <= True;
 endmethod
 
-method ActionValue#(Bit#(OutBits)) get_0;
+method ActionValue#(Vector#(REPL, Bit#(OutBits))) get_beat;
     pxx[0].deq;
     pxx[1].deq;
     rg_wins <= rg_wins + 1;
-    return coax[0];
-endmethod
-
-method ActionValue#(Bit#(OutBits)) get_1;
-    if(REPL > 1)
-        return coax[1];
-    else
-        return coax[0];
+    Vector#(REPL, Bit#(OutBits)) v = newVector;
+    for (int i = 0; i < REPL; i = i + 1)
+	v[i] = coax[i];
+    return v;
 endmethod
 
 method Bit#(32) busy_cycles = rg_busy;
@@ -185,6 +181,19 @@ method Action clear_perf;
 endmethod
 method Action freeze_perf;
     rg_perf_enable <= False;
+endmethod
+
+method Action clear_state;
+    count <= 0;
+    cx    <= 0;
+    for (int i = 0; i < REPL; i = i + 1)
+	coax[i] <= 0;
+    p0.clear; p1.clear; p2.clear; p3.clear; p4.clear;
+    p5.clear; p6.clear; p7.clear; p8.clear; p9.clear;
+    for (int i = 0; i < REPL; i = i + 1)
+	pxx[i].clear;
+    barrel_shift.clean;
+    rg_configured <= False;
 endmethod
 
 endmodule

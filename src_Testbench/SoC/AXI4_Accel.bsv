@@ -137,12 +137,15 @@ module mkAXI4_Accel (AXI4_Accel_IFC);
    endrule
 
    rule rl_drain_merge (f_win.notFull && (! rg_hold_valid));
-      let d0 <- mx.get_0;
-      let d1 <- mx.get_1;
-      f_win.enq (truncate (d0));
-      rg_hold_win   <= truncate (d1);
+      let beat <- mx.get_beat;
+      f_win.enq (truncate (beat[0]));
+#if (REPL > 1)
+      rg_hold_win   <= truncate (beat[1]);
       rg_hold_valid <= True;
       rg_win_count  <= rg_win_count + 2;
+#else
+      rg_win_count  <= rg_win_count + 1;
+#endif
    endrule
 
    rule rl_flush_hold (rg_hold_valid && f_win.notFull);

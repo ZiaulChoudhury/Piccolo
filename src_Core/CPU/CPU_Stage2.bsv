@@ -683,8 +683,9 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 	 Priv_Mode mem_priv = rg_stage2.priv;
 	 if (mstatus [17] == 1'b1)
 	    mem_priv = mstatus [12:11];
+	 // f3_LD: need full 64b strip {hi,lo}; f3_LW zeros the upper 32b.
 	 dcache.req (CACHE_LD,
-		     f3_LW,
+		     f3_LD,
 `ifdef ISA_A
 		     0,
 `endif

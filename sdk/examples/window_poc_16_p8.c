@@ -31,23 +31,37 @@ static void fill_image(void)
             image[r][c] = (uint8_t)(((r + 1) * (c + 1)) % 100);
 }
 
-/* Pixel pack: columns right→left, top→bottom.
- * Emit order: merge get_0/get_1 = two row origins per column, then next col;
- * row-pairs advance by 2 (matches 4x4: (0,0),(1,0),(0,1),(1,1),…).
+/* Pixel pack: columns right→left, top→bottom within each column.
+ * Emit order matches paper host.cpp:
+ *   FILL:  for col, for r in 0..REPL1-1  (REPL1 = P-K+1)
+ *   STEADY: for row0 = REPL1; row0 < nrows; row0 += REPL2(=P),
+ *           for col, for r in 0..REPL2-1
  */
+#define REPL1 (P - K + 1)
+#define REPL2 P
+
 static void build_golden(void)
 {
-    int wr0, wr, wc, n, col, row, k;
+    int n, j, r, i, col, row, k;
     int nrows = IMG - K + 1;
     int ncols = IMG - K + 1;
     n = 0;
-    for (wr0 = 0; wr0 < nrows; wr0 += 2) {
-        for (wc = 0; wc < ncols; wc++) {
-            for (wr = wr0; wr < wr0 + 2 && wr < nrows; wr++) {
+    for (j = 0; j < ncols; j++) {
+        for (r = 0; r < REPL1; r++) {
+            k = 0;
+            for (col = K - 1; col >= 0; col--)
+                for (row = 0; row < K; row++)
+                    golden[n][k++] = image[r + row][j + col];
+            n++;
+        }
+    }
+    for (i = REPL1; i < nrows; i += REPL2) {
+        for (j = 0; j < ncols; j++) {
+            for (r = 0; r < REPL2; r++) {
                 k = 0;
                 for (col = K - 1; col >= 0; col--)
                     for (row = 0; row < K; row++)
-                        golden[n][k++] = image[wr + row][wc + col];
+                        golden[n][k++] = image[i + r + row][j + col];
                 n++;
             }
         }
@@ -92,11 +106,17 @@ static inline unsigned long rdcycle(void)
 static int check_golden(void)
 {
     uint8_t win[16];
-    int n;
+    int n, i;
     for (n = 0; n < NWIN; n++) {
         __win_get(win, 1);
         if (!win_eq(win, golden[n])) {
-            piccolo_printf("win[%d] FAIL\n", n);
+            piccolo_printf("win[%d] FAIL got=", n);
+            for (i = 0; i < 9; i++)
+                piccolo_printf("%d ", (int)win[i]);
+            piccolo_printf("exp=");
+            for (i = 0; i < 9; i++)
+                piccolo_printf("%d ", (int)golden[n][i]);
+            piccolo_printf("\n");
             return 3 + (n < 200 ? n : 200);
         }
     }

@@ -82,8 +82,22 @@ module mkWindowBuffer (WindowBuffer_IFC);
 
    // Deep enough that lstart can feed without win.get draining mid-stream.
    FIFOF #(Bit #(72)) f_win <- mkSizedFIFOF (256);
-   Reg #(Bool)        rg_hold_valid <- mkReg (False);
-   Reg #(Bit #(72))   rg_hold_win   <- mkReg (0);
+   // Merge beat → up to REPL windows; shift-register flush into f_win.
+   Reg #(Bit #(72))   rg_pend0 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend1 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend2 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend3 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend4 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend5 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend6 <- mkReg (0);
+   Reg #(Bit #(72))   rg_pend7 <- mkReg (0);
+   Reg #(Bit #(4))    rg_pend_n <- mkReg (0);
+   // Completed early (REPL1) merge beats; then switch to STEADY (REPL2=P).
+   Reg #(UInt #(16))  rg_init_cols <- mkReg (0);
+   // Pace puts into mkLine/mkMerge. Merge BARRELR has SHIFT+1 (=11) pipe
+   // stages; putting faster than that under backpressure drops columns on
+   // P=8 (pace 8 fails, pace 12+ passes). Gap = SHIFT+2.
+   Reg #(Bit #(5))    rg_lpace     <- mkReg (0);
 
    Reg #(Bool)      rg_ser_valid <- mkReg (False);
    Reg #(Bit #(72)) rg_ser_win   <- mkReg (0);
@@ -139,12 +153,15 @@ module mkWindowBuffer (WindowBuffer_IFC);
    function Action fa_soft_reset;
       action
 	 px.clean_line;
+	 mx.clear_state;
 	 px.clear_perf;
 	 mx.clear_perf;
 	 rg_put_count    <= 0;
 	 rg_win_count    <= 0;
 	 rg_cfg_done     <= False;
-	 rg_hold_valid   <= False;
+	 rg_pend_n       <= 0;
+	 rg_init_cols    <= 0;
+	 rg_lpace        <= 0;
 	 rg_ser_valid    <= False;
 	 rg_ser_phase    <= 0;
 	 rg_n            <= 0;
@@ -191,19 +208,59 @@ module mkWindowBuffer (WindowBuffer_IFC);
       pw_box_out.send;
    endrule
 
-   rule rl_drain_merge (f_win.notFull && (! rg_hold_valid));
-      let d0 <- mx.get_0;
-      let d1 <- mx.get_1;
-      f_win.enq (truncate (d0));
-      rg_hold_win   <= truncate (d1);
-      rg_hold_valid <= True;
-      rg_win_count  <= rg_win_count + 2;
+   // Paper contract: first (IMG-K+1) beats emit REPL1=P-K+1 windows (FILL);
+   // later beats emit REPL2=P (STEADY). P<K always emits REPL per beat.
+   rule rl_drain_merge (rg_pend_n == 0);
+      let beat <- mx.get_beat;
+      Bit #(4) n;
+#if (REPL < KERNL)
+      n = fromInteger (REPL);
+#else
+      if (rg_init_cols < fromInteger (IMG - KERNL + 1)) begin
+	 n = fromInteger (REPL - KERNL + 1);
+	 rg_init_cols <= rg_init_cols + 1;
+      end
+      else
+	 n = fromInteger (REPL);
+#endif
+      rg_pend0 <= truncate (beat[0]);
+#if (REPL > 1)
+      rg_pend1 <= truncate (beat[1]);
+#endif
+#if (REPL > 2)
+      rg_pend2 <= truncate (beat[2]);
+#endif
+#if (REPL > 3)
+      rg_pend3 <= truncate (beat[3]);
+#endif
+#if (REPL > 4)
+      rg_pend4 <= truncate (beat[4]);
+#endif
+#if (REPL > 5)
+      rg_pend5 <= truncate (beat[5]);
+#endif
+#if (REPL > 6)
+      rg_pend6 <= truncate (beat[6]);
+#endif
+#if (REPL > 7)
+      rg_pend7 <= truncate (beat[7]);
+#endif
+      rg_pend_n <= n;
       pw_box_out.send;
    endrule
 
-   rule rl_flush_hold (rg_hold_valid && f_win.notFull);
-      f_win.enq (rg_hold_win);
-      rg_hold_valid <= False;
+   rule rl_flush_pend (rg_pend_n != 0 && f_win.notFull);
+      f_win.enq (rg_pend0);
+      rg_pend0 <= rg_pend1;
+      rg_pend1 <= rg_pend2;
+      rg_pend2 <= rg_pend3;
+      rg_pend3 <= rg_pend4;
+      rg_pend4 <= rg_pend5;
+      rg_pend5 <= rg_pend6;
+      rg_pend6 <= rg_pend7;
+      rg_pend7 <= 0;
+      rg_pend_n <= rg_pend_n - 1;
+      rg_win_count <= rg_win_count + 1;
       pw_box_out.send;
    endrule
 
@@ -211,7 +268,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    // Do NOT wait on px.get_ready: unread windows sitting in the line/merge
    // output FIFOs would block freeze forever (E6) and keep idle ticking.
    rule rl_feed_quiet_track (rg_feed_closing && (rg_quiet_cy != 2));
-      Bool active = (rg_hold_valid || px.has_input || pw_box_out);
+      Bool active = ((rg_pend_n != 0) || px.has_input || pw_box_out);
       if (active)
 	 rg_quiet_cy <= 0;
       else
@@ -270,7 +327,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    // One rule: absorb D$ rsp into depth-2 buf and/or put head into mkLine.
    rule rl_stream_tick (rg_state == WIN_STREAM &&
 			(isValid (rw_mem_rsp.wget) ||
-			 (rg_n != 0 && px.put_ready)));
+			 (rg_n != 0 && px.put_ready && (rg_lpace == 0))));
       Bool have_rsp = isValid (rw_mem_rsp.wget);
       Bit #(64) rsp_d = fromMaybe (?, rw_mem_rsp.wget);
 
@@ -287,8 +344,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_fetch_idx <= rg_fetch_idx + 1;
       end
 
-      if ((n != 0) && px.put_ready) begin
+      if ((n != 0) && px.put_ready && (rg_lpace == 0)) begin
 	 fa_strip_put (a);
+	 rg_lpace <= fromInteger (SHIFT + 2);
 	 a = b;
 	 n = n - 1;
 	 if (rg_put_idx + 1 < rg_count)
@@ -304,6 +362,11 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_n  <= n;
       rg_s0 <= a;
       rg_s1 <= b;
+   endrule
+
+   rule rl_stream_pace ((rg_state == WIN_STREAM || rg_state == WIN_LSTREAM)
+			&& (rg_lpace != 0));
+      rg_lpace <= rg_lpace - 1;
    endrule
 
    // win.preload: D$ beats → local SRAM (no mkLine put).
@@ -345,11 +408,12 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_s1 <= b;
    endrule
 
-   // win.lstart: put from local SRAM at put_ready rate (no D$).
-   rule rl_lstream_put (rg_state == WIN_LSTREAM && px.put_ready);
+   // win.lstart: put from local SRAM, same pace as dstart.
+   rule rl_lstream_put (rg_state == WIN_LSTREAM && px.put_ready && (rg_lpace == 0));
       Bit #(32) idx = rg_put_idx;
       Bit #(64) data = rf_sram.sub (truncate (idx));
       fa_strip_put (data);
+      rg_lpace <= fromInteger (SHIFT + 2);
       if (idx + 1 < rg_count)
 	 rg_put_idx <= idx + 1;
       else begin
@@ -418,6 +482,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_fetch_idx <= 0;
 	 rg_put_idx   <= 0;
 	 rg_n         <= 0;
+	 rg_lpace     <= 0;
 	 if (v2 == 0) begin
 	    rg_result       <= 0;
 	    rg_state        <= WIN_DONE;
@@ -444,6 +509,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
       else if (f3 == f3_WIN_LSTART) begin
 	 rg_count   <= truncate (v2);
 	 rg_put_idx <= 0;
+	 rg_lpace   <= 0;
 	 if (v2 == 0) begin
 	    rg_result       <= 0;
 	    rg_state        <= WIN_DONE;

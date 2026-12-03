@@ -25,9 +25,9 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E5b | **ISA_WIN** `win.start` | same D$ bridge | one descriptor: base+count; autonomous strip stream | **PASS** | feed=**96**; after_feed line idle=**211** merge idle=**228** (2 D$ beats/strip) |
 | E5b′ | **ISA_WIN** `win.start` 1×D$/strip | same; `word64` carries lo\|hi | one 8B-aligned load per strip | **PASS** | feed=**84**; after_feed line idle=**199** merge idle=**216** |
 | E5c | **ISA_WIN** `win.start` overlap | depth-2 strip buf; put∥next fetch | same host as E5b′; FSM overlaps D$ with put | **PASS** | feed=**80**; after_feed line idle=**195** merge idle=**212** |
-| E6 | **ISA_WIN** 16×16 **P=8** | `lb_16x16_k3_p8` (MEMIN=80) | 2×16 strips via `win.start`; NWIN=196 | idle **OK**; golden fail @win[18] | feed=**408**; line busy=**80** idle=**494** full=0 puts=32; merge idle=**644** |
+| E6 | **ISA_WIN** 16×16 **P=8** | `lb_16x16_k3_p8` (MEMIN=80) | 2×16 strips via `win.start`; NWIN=196 | **PASS** (golden) | paced start; REPL1/REPL2 drain; `f3_LD` 64b strips |
 | E7a | **ISA_WIN** private SRAM 4×4 | `WindowBuffer` RegFile + bypass `inQ` | `preload` (untimed D$) → `clear` → timed `lstart` | **PASS** | FU **N=7** (busy=4 idle=3); eff=**14.2%**; host feed rdcycle=135 |
-| E7b | **ISA_WIN** private SRAM 16×16 | same; `lb_16x16_k3_p8` | same protocol; NSTRIP=32 NWIN=196 | FU idle **OK**; golden fail @win[0] | FU **N=68** (busy=67 idle=1); eff=**36.0%**; host feed=98; vs E6 D$ N~482 / eff~5% |
+| E7b | **ISA_WIN** private SRAM 16×16 | same; `lb_16x16_k3_p8` | preload+lstart; NSTRIP=32 NWIN=196 | **PASS** (golden) | paced lstart (SHIFT+2); winQ beat FIFO; eff lower than unpaced E7b due to correctness pace |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -264,7 +264,7 @@ golden: __win_get + check (not part of idle snap)
 
 **Hosts:** `sdk/examples/window_poc_trace.c` (4×4), `sdk/examples/window_poc_16_p8.c` (16×16; prints `dstart` baseline then `lstart`).  
 **ISA:** [`window_poc/window_isa.md`](window_poc/window_isa.md).  
-**Note:** 16×16 golden still fails (schedule/order); FU feed/eff numbers are still valid.
+**Note:** 16×16 golden **PASS** after REPL1/REPL2 drain, `f3_LD` 64b strip loads, merge `winQ` beat FIFO, and put pacing ≥ `SHIFT+2`.
 
 ---
 
@@ -450,7 +450,7 @@ then get four 3×3 windows (two per merge beat, serialized on GET)
 | E4c | `sdk/examples/window_poc_e4c.c` | same | unrolled `win.put` + nop |
 | E5a/b | `sdk/examples/window_poc_e5.c` | same + D$ bridge | putptr vs start; **pick start** |
 | E7a | `sdk/examples/window_poc_trace.c` | same + SRAM preload/lstart | prints dstart vs lstart + eff% |
-| E6/E7b | `sdk/examples/window_poc_16_p8.c` | `WINDOW_LB=lb_16x16_k3_p8` | dstart vs lstart; golden may FAIL |
+| E6/E7b | `sdk/examples/window_poc_16_p8.c` | `WINDOW_LB=lb_16x16_k3_p8` | dstart vs lstart; golden PASS |
 | default | `sdk/examples/window_poc.c` | same as E5 | alias of E5 |
 
 Code changes for ISA_WIN + D$ / SRAM live in: `WindowBuffer.bsv`, `CPU_Stage2.bsv`, `CPU.bsv`, `EX_ALU_functions.bsv`, `ISA_Decls.bsv`, `window_intrin.h`, `window_isa.md`, `window_poc/lb_*/linebuffer.bsv`.
