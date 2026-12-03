@@ -103,47 +103,59 @@ static int check_golden(void)
     return 0;
 }
 
+static void print_eff(const char *tag, unsigned long feed,
+                      unsigned lbusy, unsigned lidle, unsigned lputs,
+                      unsigned midle, unsigned mwins)
+{
+    unsigned M = NWIN;
+    unsigned N = lbusy + lidle;
+    unsigned eff_x10 = N ? (M * 1000) / (N * (unsigned)P) : 0;
+    piccolo_printf("%s: feed=%d line busy=%d idle=%d puts=%d N=%d merge idle=%d wins=%d\n",
+                   tag, (int)feed, (int)lbusy, (int)lidle, (int)lputs, (int)N,
+                   (int)midle, (int)mwins);
+    piccolo_printf("%s: eff M=%d N=%d P=%d  (M/N)/P*100 = %d.%d%%\n",
+                   tag, (int)M, (int)N, P, (int)(eff_x10 / 10), (int)(eff_x10 % 10));
+}
+
 int main(void)
 {
-    unsigned long t0, t1, t_feed;
-    unsigned lbusy, lidle, lfull, lputs, mbusy, midle, mwins;
+    unsigned long t0, t1;
+    unsigned lbusy, lidle, lputs, midle, mwins;
     int rc;
 
     fill_image();
     build_golden();
     preprocess_strips();
 
-    piccolo_printf("E6: 16x16 K=3 P=8 win.start NSTRIP=%d NWIN=%d\n",
-                   NSTRIP, NWIN);
+    piccolo_printf("E6: 16x16 K=3 P=8 NSTRIP=%d NWIN=%d\n", NSTRIP, NWIN);
+
+    /* Baseline: timed D$ win.start */
     __win_cfg(K, P, IMG);
     __win_clear_perf();
-
     t0 = rdcycle();
     __win_start(strips, NSTRIP);
     t1 = rdcycle();
-    t_feed = t1 - t0;
+    print_eff("dstart", t1 - t0,
+              __win_stat_sel(1), __win_stat_sel(2), __win_stat_sel(6),
+              __win_stat_sel(5), __win_stat_sel(7));
 
+    /* Private SRAM: preload (untimed) then timed lstart */
+    __win_cfg(K, P, IMG);
+    __win_preload(strips, NSTRIP);
+    __win_clear_perf();
+    t0 = rdcycle();
+    __win_lstart(NSTRIP);
+    t1 = rdcycle();
     lbusy = __win_stat_sel(1);
     lidle = __win_stat_sel(2);
-    lfull = __win_stat_sel(3);
-    mbusy = __win_stat_sel(4);
-    midle = __win_stat_sel(5);
     lputs = __win_stat_sel(6);
+    midle = __win_stat_sel(5);
     mwins = __win_stat_sel(7);
-
-    piccolo_printf("after_feed: feed=%d line busy=%d idle=%d full=%d puts=%d\n",
-                   (int)t_feed, (int)lbusy, (int)lidle, (int)lfull, (int)lputs);
-    piccolo_printf("after_feed: merge busy=%d idle=%d wins=%d\n",
-                   (int)mbusy, (int)midle, (int)mwins);
-
-    piccolo_printf("E6: feed=%d line busy=%d idle=%d full=%d puts=%d merge idle=%d wins=%d\n",
-                   (int)t_feed, (int)lbusy, (int)lidle, (int)lfull,
-                   (int)lputs, (int)midle, (int)mwins);
+    print_eff("lstart", t1 - t0, lbusy, lidle, lputs, midle, mwins);
 
     rc = check_golden();
     if (rc) {
         piccolo_printf("window_poc_16_p8: IDLE_OK golden FAIL rc=%d\n", rc);
-        /* Idle snapshot above is still valid; golden order/schedule TBD for 16x16. */
         piccolo_fail(rc);
     }
 

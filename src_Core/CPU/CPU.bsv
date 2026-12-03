@@ -657,7 +657,7 @@ module mkCPU (CPU_IFC);
       stage2.set_full (stage2_full);
       stage1.set_full (stage1_full);    fa_step_check;
 `ifdef ISA_WIN
-      // Service Window_Box D$ strip fetches in-pipe (not same cycle as stage2.enq —
+      // Service WindowBuffer D$ strip fetches in-pipe (not same cycle as stage2.enq —
       // both touch win-mem state / dcache.req).
       if (! stage2_enq_fire)
 	 stage2.win_mem_tick;

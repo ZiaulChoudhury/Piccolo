@@ -711,7 +711,9 @@ module mkMMU_Cache(CLK,
        MUX_rg_state$write_1__SEL_4,
        MUX_rg_state$write_1__SEL_5,
        MUX_rg_state$write_1__SEL_6,
-       MUX_rg_state$write_1__SEL_7;
+       MUX_rg_state$write_1__SEL_7,
+       MUX_rg_state$write_1__SEL_8,
+       MUX_rg_state$write_1__SEL_9;
 
   // declarations used by system tasks
   // synopsys translate_off
@@ -943,7 +945,7 @@ module mkMMU_Cache(CLK,
 		ld_val2780_BITS_47_TO_32__q43,
 		ld_val2780_BITS_63_TO_48__q47,
 		master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2,
-		master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7,
+		master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6,
 		master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9,
 		master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13,
 		word64142_BITS_15_TO_0__q16,
@@ -960,9 +962,9 @@ module mkMMU_Cache(CLK,
 	       ld_val2780_BITS_7_TO_0__q35,
 	       master_xactor_f_rd_dataD_OUT_BITS_10_TO_3__q1,
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4,
-	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6,
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8,
-	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5,
+	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5,
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7,
+	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8,
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11,
 	       master_xactor_f_rd_dataD_OUT_BITS_58_TO_51__q12,
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_59__q14,
@@ -1008,6 +1010,7 @@ module mkMMU_Cache(CLK,
        NOT_rg_op_4_EQ_2_6_30_OR_NOT_rg_amo_funct7_7_B_ETC___d491,
        NOT_rg_op_4_EQ_2_6_30_OR_NOT_rg_amo_funct7_7_B_ETC___d495,
        NOT_rg_op_4_EQ_2_6_30_OR_NOT_rg_amo_funct7_7_B_ETC___d499,
+       _dand3rg_state$EN_write,
        dmem_not_imem_AND_NOT_soc_map_m_is_mem_addr_0__ETC___d117,
        lrsc_result__h13018,
        ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111,
@@ -1404,8 +1407,7 @@ module mkMMU_Cache(CLK,
 
   // rule RL_rl_rereq
   assign CAN_FIRE_RL_rl_rereq = rg_state == 4'd10 ;
-  assign WILL_FIRE_RL_rl_rereq =
-	     CAN_FIRE_RL_rl_rereq && !WILL_FIRE_RL_rl_start_reset && !EN_req ;
+  assign WILL_FIRE_RL_rl_rereq = MUX_rg_state$write_1__SEL_9 ;
 
   // rule RL_rl_ST_AMO_response
   assign CAN_FIRE_RL_rl_ST_AMO_response = rg_state == 4'd11 ;
@@ -1415,8 +1417,7 @@ module mkMMU_Cache(CLK,
   assign CAN_FIRE_RL_rl_io_read_req =
 	     master_xactor_f_rd_addr$FULL_N &&
 	     rg_state_5_EQ_12_78_AND_rg_op_4_EQ_0_5_OR_rg_o_ETC___d580 ;
-  assign WILL_FIRE_RL_rl_io_read_req =
-	     CAN_FIRE_RL_rl_io_read_req && !WILL_FIRE_RL_rl_start_reset ;
+  assign WILL_FIRE_RL_rl_io_read_req = MUX_rg_state$write_1__SEL_8 ;
 
   // rule RL_rl_io_read_rsp
   assign CAN_FIRE_RL_rl_io_read_rsp =
@@ -1534,6 +1535,10 @@ module mkMMU_Cache(CLK,
 	     CAN_FIRE_RL_rl_io_write_req && !WILL_FIRE_RL_rl_start_reset ;
   assign MUX_rg_state$write_1__SEL_7 =
 	     CAN_FIRE_RL_rl_io_read_rsp && !WILL_FIRE_RL_rl_start_reset ;
+  assign MUX_rg_state$write_1__SEL_8 =
+	     CAN_FIRE_RL_rl_io_read_req && !WILL_FIRE_RL_rl_start_reset ;
+  assign MUX_rg_state$write_1__SEL_9 =
+	     CAN_FIRE_RL_rl_rereq && !WILL_FIRE_RL_rl_start_reset && !EN_req ;
   assign MUX_rg_state$write_1__SEL_10 =
 	     WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	     rg_word64_set_in_cache[1:0] == 2'd3 ;
@@ -1793,7 +1798,7 @@ module mkMMU_Cache(CLK,
 	     WILL_FIRE_RL_rl_reset && rg_cset_in_cache == 7'd127 ||
 	     WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	     rg_word64_set_in_cache[1:0] == 2'd3 ||
-	     MUX_rg_state$write_1__SEL_12 ||
+	     _dand3rg_state$EN_write ||
 	     WILL_FIRE_RL_rl_io_AMO_read_rsp ||
 	     WILL_FIRE_RL_rl_io_read_rsp ||
 	     EN_req ||
@@ -1848,7 +1853,8 @@ module mkMMU_Cache(CLK,
   assign f_reset_reqs$D_IN = !EN_server_reset_request_put ;
   assign f_reset_reqs$ENQ =
 	     EN_server_reset_request_put || EN_server_flush_request_put ;
-  assign f_reset_reqs$DEQ = MUX_rg_state$write_1__SEL_13 ;
+  assign f_reset_reqs$DEQ =
+	     WILL_FIRE_RL_rl_reset && rg_cset_in_cache == 7'd127 ;
   assign f_reset_reqs$CLR = 1'b0 ;
 
   // submodule f_reset_rsps
@@ -2169,6 +2175,11 @@ module mkMMU_Cache(CLK,
 	     (rg_op != 2'd2 || rg_amo_funct7[6:2] != 5'b00011 ||
 	      rg_lrsc_valid && rg_lrsc_pa_8_EQ_rg_addr_9___d99) &&
 	     NOT_cfg_verbosity_read__0_ULE_1_1___d42 ;
+  assign _dand3rg_state$EN_write =
+	     WILL_FIRE_RL_rl_probe_and_immed_rsp &&
+	     (dmem_not_imem && !soc_map$m_is_mem_addr ||
+	      rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d128 ||
+	      NOT_rg_op_4_EQ_0_5_29_AND_NOT_rg_op_4_EQ_2_6_3_ETC___d138) ;
   assign _theResult___snd_fst__h2723 =
 	     f_fabric_write_reqs$D_OUT[63:0] << shift_bits__h2509 ;
   assign access_exc_code__h2287 =
@@ -2211,15 +2222,15 @@ module mkMMU_Cache(CLK,
 	     master_xactor_f_rd_data$D_OUT[18:11] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2 =
 	     master_xactor_f_rd_data$D_OUT[18:3] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5 =
 	     master_xactor_f_rd_data$D_OUT[26:19] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6 =
 	     master_xactor_f_rd_data$D_OUT[34:19] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7 =
 	     master_xactor_f_rd_data$D_OUT[34:27] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_3__q3 =
 	     master_xactor_f_rd_data$D_OUT[34:3] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8 =
 	     master_xactor_f_rd_data$D_OUT[42:35] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9 =
 	     master_xactor_f_rd_data$D_OUT[50:35] ;
@@ -2371,14 +2382,14 @@ module mkMMU_Cache(CLK,
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4 } ;
   assign result__h22906 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5 } ;
   assign result__h22933 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7 } ;
   assign result__h22960 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8 } ;
   assign result__h22987 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11 } ;
@@ -2400,8 +2411,8 @@ module mkMMU_Cache(CLK,
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2 } ;
   assign result__h23345 =
-	     { {48{master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7[15]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7 } ;
+	     { {48{master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6[15]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6 } ;
   assign result__h23372 =
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9 } ;
@@ -2575,15 +2586,6 @@ module mkMMU_Cache(CLK,
   assign y__h5377 =
 	     {64{ram_state_and_ctag_cset$DOB[22] &&
 		 ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111}} ;
-  always@(f_fabric_write_reqs$D_OUT)
-  begin
-    case (f_fabric_write_reqs$D_OUT[97:96])
-      2'b0: x__h2542 = 3'b0;
-      2'b01: x__h2542 = 3'b001;
-      2'b10: x__h2542 = 3'b010;
-      2'b11: x__h2542 = 3'b011;
-    endcase
-  end
   always@(rg_f3)
   begin
     case (rg_f3[1:0])
@@ -2591,6 +2593,15 @@ module mkMMU_Cache(CLK,
       2'b01: value__h24606 = 3'b001;
       2'b10: value__h24606 = 3'b010;
       2'd3: value__h24606 = 3'b011;
+    endcase
+  end
+  always@(f_fabric_write_reqs$D_OUT)
+  begin
+    case (f_fabric_write_reqs$D_OUT[97:96])
+      2'b0: x__h2542 = 3'b0;
+      2'b01: x__h2542 = 3'b001;
+      2'b10: x__h2542 = 3'b010;
+      2'b11: x__h2542 = 3'b011;
     endcase
   end
   always@(f_fabric_write_reqs$D_OUT or
@@ -2702,19 +2713,6 @@ module mkMMU_Cache(CLK,
 		   64'd0;
     endcase
   end
-  always@(rg_addr or result__h12532 or result__h12560)
-  begin
-    case (rg_addr[2:0])
-      3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
-	      result__h12532;
-      3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
-	      result__h12560;
-      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
-		   64'd0;
-    endcase
-  end
   always@(rg_addr or
 	  result__h12340 or
 	  result__h12368 or result__h12396 or result__h12424)
@@ -2733,6 +2731,19 @@ module mkMMU_Cache(CLK,
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
 	      result__h12424;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
+		   64'd0;
+    endcase
+  end
+  always@(rg_addr or result__h12532 or result__h12560)
+  begin
+    case (rg_addr[2:0])
+      3'h0:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
+	      result__h12532;
+      3'h4:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
+	      result__h12560;
+      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
 		   64'd0;
     endcase
   end

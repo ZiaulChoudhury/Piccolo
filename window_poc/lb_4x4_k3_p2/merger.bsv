@@ -20,6 +20,7 @@ method Bit#(32) idle_cycles;
 method Bit#(32) put_count;
 method Bit#(32) win_count;
 method Action   clear_perf;
+method Action   freeze_perf;
 endinterface
 
 (*synthesize*)
@@ -35,6 +36,7 @@ Reg#(Bit#(MEMOUT))  _L0  <- mkReg(0);
 Reg#(Bit#(MEMOUT))  out  <- mkReg(0);
 
 Reg#(Bool)       rg_configured <- mkReg(False);
+Reg#(Bool)       rg_perf_enable <- mkReg(True);
 Reg#(Bit#(32))   rg_busy       <- mkReg(0);
 Reg#(Bit#(32))   rg_idle       <- mkReg(0);
 Reg#(Bit#(32))   rg_puts       <- mkReg(0);
@@ -135,7 +137,7 @@ rule _Load;
     pw_active.send;
 endrule
 
-rule rl_perf_count (rg_configured);
+rule rl_perf_count (rg_configured && rg_perf_enable);
     if (pw_active)
         rg_busy <= rg_busy + 1;
     else
@@ -179,6 +181,10 @@ method Action clear_perf;
     rg_idle <= 0;
     rg_puts <= 0;
     rg_wins <= 0;
+    rg_perf_enable <= True;
+endmethod
+method Action freeze_perf;
+    rg_perf_enable <= False;
 endmethod
 
 endmodule

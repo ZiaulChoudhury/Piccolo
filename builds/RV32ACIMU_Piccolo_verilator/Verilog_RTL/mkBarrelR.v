@@ -1130,8 +1130,8 @@ module mkBarrelR(CLK,
   assign s_1_4$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
 
   // register s_1_5
-  assign s_1_5$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_5 : s_0_6 ;
-  assign s_1_5$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
+  assign s_1_5$D_IN = m[0] ? s_0_6 : s_0_5 ;
+  assign s_1_5$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
 
   // register s_1_6
   assign s_1_6$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_6 : s_0_7 ;

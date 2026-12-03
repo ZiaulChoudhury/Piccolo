@@ -2,17 +2,19 @@
 // Stage2 box: mkLine + mkMerge behind win.cfg / win.put / win.get / win.stat
 //             + win.putptr / win.start (D$ strip fetch via Stage2 sideband)
 //             E5c: overlap next D$ beat with current put (depth-2 strip buf)
+//             + win.preload (D$ → local SRAM) / win.lstart (SRAM → mkLine)
 //
 // Note: Piccolo MMU_Cache D$ is strictly 1-outstanding. "Outstanding" on the
 // FU side means prefetch into this strip buf while a prior beat is in flight
 // at the cache (issued) — depth-2 is the safe client queue on top of that.
 
-package Window_Box;
+package WindowBuffer;
 
-export Window_Box_IFC (..), mkWindow_Box;
+export WindowBuffer_IFC (..), mkWindowBuffer;
 
 import FIFOF        :: *;
 import ConfigReg    :: *;
+import RegFile      :: *;
 
 import Cur_Cycle  :: *;
 import ISA_Decls  :: *;
@@ -21,7 +23,7 @@ import linebuffer :: *;
 import merger     :: *;
 #include "params.bsvh"
 
-interface Window_Box_IFC;
+interface WindowBuffer_IFC;
    method Action  req (Bit #(3) f3, WordXL v1, WordXL v2);
    method Bool    valid;
    method WordXL  word;
@@ -37,6 +39,8 @@ typedef enum {
    WIN_CFG_RESET,
    WIN_CFG_WAIT,
    WIN_STREAM,       // putptr/start: fetch||put overlapped
+   WIN_PRELOAD,      // D$ → local strip SRAM only
+   WIN_LSTREAM,      // local SRAM → mkLine (no D$)
    WIN_PUT_WAIT,     // GPR win.put only
    WIN_GET_WAIT,
    WIN_STAT_SNAP,
@@ -44,7 +48,7 @@ typedef enum {
 } WinState deriving (Bits, Eq, FShow);
 
 (* synthesize *)
-module mkWindow_Box (Window_Box_IFC);
+module mkWindowBuffer (WindowBuffer_IFC);
 
    Line  px <- mkLine;
    Merge mx <- mkMerge;
@@ -57,13 +61,17 @@ module mkWindow_Box (Window_Box_IFC);
    Reg #(Bit #(32)) rg_put_count <- mkReg (0);
    Reg #(Bit #(32)) rg_win_count <- mkReg (0);
 
-   // Strip stream (putptr count=1, start count=N)
+   // Strip stream (putptr count=1, start count=N, preload, lstart)
    Reg #(WordXL)    rg_base      <- mkReg (0);
    Reg #(Bit #(32)) rg_count     <- mkReg (0);
    Reg #(Bit #(32)) rg_fetch_idx <- mkReg (0);   // next strip index to request from D$
    Reg #(Bit #(32)) rg_put_idx   <- mkReg (0);   // next strip index to put into mkLine
    Reg #(WordXL)    rg_v1        <- mkReg (0);    // GPR put: strip lo
    Reg #(WordXL)    rg_v2        <- mkReg (0);    // GPR put: strip hi
+
+   // Local strip SRAM (64 × 64b) for win.preload / win.lstart
+   RegFile #(Bit #(6), Bit #(64)) rf_sram <- mkRegFileFull;
+   Reg #(Bit #(32)) rg_sram_filled <- mkReg (0);
 
    // Depth-2 strip buf: slot0 = next put, slot1 = prefetch. RWire absorbs D$
    // rsp so one rule can enq+put same cycle without FIFOF port conflicts.
@@ -72,13 +80,21 @@ module mkWindow_Box (Window_Box_IFC);
    Reg #(Bit #(64))   rg_s0      <- mkRegU;
    Reg #(Bit #(64))   rg_s1      <- mkRegU;
 
-   FIFOF #(Bit #(72)) f_win <- mkSizedFIFOF (16);
+   // Deep enough that lstart can feed without win.get draining mid-stream.
+   FIFOF #(Bit #(72)) f_win <- mkSizedFIFOF (256);
    Reg #(Bool)        rg_hold_valid <- mkReg (False);
    Reg #(Bit #(72))   rg_hold_win   <- mkReg (0);
 
    Reg #(Bool)      rg_ser_valid <- mkReg (False);
    Reg #(Bit #(72)) rg_ser_win   <- mkReg (0);
    Reg #(Bit #(2))  rg_ser_phase <- mkReg (0);
+
+   // After last stream put: keep counting while line/merge drain outputs,
+   // then freeze idle/busy so post-feed software time is not included.
+   Reg #(Bool)      rg_feed_closing <- mkReg (False);
+   Reg #(Bit #(2))  rg_quiet_cy     <- mkReg (0);
+   PulseWire        pw_box_out      <- mkPulseWire;
+   PulseWire        pw_lstart_clear <- mkPulseWire;
 
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
    Reg #(Bool)   dw_valid  <- mkDWire (False);
@@ -125,13 +141,16 @@ module mkWindow_Box (Window_Box_IFC);
 	 px.clean_line;
 	 px.clear_perf;
 	 mx.clear_perf;
-	 rg_put_count   <= 0;
-	 rg_win_count   <= 0;
-	 rg_cfg_done    <= False;
-	 rg_hold_valid  <= False;
-	 rg_ser_valid   <= False;
-	 rg_ser_phase   <= 0;
-	 rg_n           <= 0;
+	 rg_put_count    <= 0;
+	 rg_win_count    <= 0;
+	 rg_cfg_done     <= False;
+	 rg_hold_valid   <= False;
+	 rg_ser_valid    <= False;
+	 rg_ser_phase    <= 0;
+	 rg_n            <= 0;
+	 rg_feed_closing <= False;
+	 rg_quiet_cy     <= 0;
+	 rg_sram_filled  <= 0;
 	 if (f_win.notEmpty) f_win.clear;
       endaction
    endfunction
@@ -169,6 +188,7 @@ module mkWindow_Box (Window_Box_IFC);
    rule rl_line_to_merge;
       let d <- px.get;
       mx.put (d);
+      pw_box_out.send;
    endrule
 
    rule rl_drain_merge (f_win.notFull && (! rg_hold_valid));
@@ -178,11 +198,39 @@ module mkWindow_Box (Window_Box_IFC);
       rg_hold_win   <= truncate (d1);
       rg_hold_valid <= True;
       rg_win_count  <= rg_win_count + 2;
+      pw_box_out.send;
    endrule
 
    rule rl_flush_hold (rg_hold_valid && f_win.notFull);
       f_win.enq (rg_hold_win);
       rg_hold_valid <= False;
+      pw_box_out.send;
+   endrule
+
+   // Freeze mkLine/mkMerge counters once feed outputs have been produced.
+   // Do NOT wait on px.get_ready: unread windows sitting in the line/merge
+   // output FIFOs would block freeze forever (E6) and keep idle ticking.
+   rule rl_feed_quiet_track (rg_feed_closing && (rg_quiet_cy != 2));
+      Bool active = (rg_hold_valid || px.has_input || pw_box_out);
+      if (active)
+	 rg_quiet_cy <= 0;
+      else
+	 rg_quiet_cy <= rg_quiet_cy + 1;
+   endrule
+
+   rule rl_freeze_after_feed (rg_feed_closing && (rg_quiet_cy == 2));
+      px.freeze_perf;
+      mx.freeze_perf;
+      rg_feed_closing <= False;
+      rg_quiet_cy     <= 0;
+   endrule
+
+   // Restart FU counters when lstart begins (exclude SW latency before the insn).
+   rule rl_lstart_clear_perf (pw_lstart_clear);
+      px.clear_perf;
+      mx.clear_perf;
+      rg_feed_closing <= False;
+      rg_quiet_cy     <= 0;
    endrule
 
    rule rl_cfg_reset (rg_state == WIN_CFG_RESET);
@@ -197,7 +245,7 @@ module mkWindow_Box (Window_Box_IFC);
    rule rl_cfg_done (rg_state == WIN_CFG_WAIT && rg_cfg_done);
       rg_result <= 0;
       rg_state  <= WIN_DONE;
-      $display ("%0d: Window_Box: cfg done IMG=%0d K=%0d P=%0d MEMIN=%0d",
+      $display ("%0d: WindowBuffer: cfg done IMG=%0d K=%0d P=%0d MEMIN=%0d",
 		cur_cycle, IMG, KERNL, REPL, MEMIN);
    endrule
 
@@ -246,14 +294,70 @@ module mkWindow_Box (Window_Box_IFC);
 	 if (rg_put_idx + 1 < rg_count)
 	    rg_put_idx <= rg_put_idx + 1;
 	 else begin
-	    rg_result <= 0;
-	    rg_state  <= WIN_DONE;
+	    rg_result        <= 0;
+	    rg_state         <= WIN_DONE;
+	    rg_feed_closing  <= True;
+	    rg_quiet_cy      <= 0;
 	 end
       end
 
       rg_n  <= n;
       rg_s0 <= a;
       rg_s1 <= b;
+   endrule
+
+   // win.preload: D$ beats → local SRAM (no mkLine put).
+   rule rl_preload_tick (rg_state == WIN_PRELOAD &&
+			 (isValid (rw_mem_rsp.wget) || (rg_n != 0)));
+      Bool have_rsp = isValid (rw_mem_rsp.wget);
+      Bit #(64) rsp_d = fromMaybe (?, rw_mem_rsp.wget);
+
+      Bit #(2)  n  = rg_n;
+      Bit #(64) a  = rg_s0;
+      Bit #(64) b  = rg_s1;
+      Bit #(32) wr = rg_put_idx;   // write index into SRAM
+
+      if (have_rsp) begin
+	 if (n == 0)
+	    a = rsp_d;
+	 else
+	    b = rsp_d;
+	 n = n + 1;
+	 rg_fetch_idx <= rg_fetch_idx + 1;
+      end
+
+      if (n != 0) begin
+	 rf_sram.upd (truncate (wr), a);
+	 a = b;
+	 n = n - 1;
+	 if (wr + 1 < rg_count) begin
+	    rg_put_idx <= wr + 1;
+	 end
+	 else begin
+	    rg_sram_filled <= rg_count;
+	    rg_result      <= 0;
+	    rg_state       <= WIN_DONE;
+	 end
+      end
+
+      rg_n  <= n;
+      rg_s0 <= a;
+      rg_s1 <= b;
+   endrule
+
+   // win.lstart: put from local SRAM at put_ready rate (no D$).
+   rule rl_lstream_put (rg_state == WIN_LSTREAM && px.put_ready);
+      Bit #(32) idx = rg_put_idx;
+      Bit #(64) data = rf_sram.sub (truncate (idx));
+      fa_strip_put (data);
+      if (idx + 1 < rg_count)
+	 rg_put_idx <= idx + 1;
+      else begin
+	 rg_result       <= 0;
+	 rg_state        <= WIN_DONE;
+	 rg_feed_closing <= True;
+	 rg_quiet_cy     <= 0;
+      end
    endrule
 
    rule rl_get (rg_state == WIN_GET_WAIT && fn_get_ready);
@@ -279,6 +383,8 @@ module mkWindow_Box (Window_Box_IFC);
       else if (sel == 8) begin
 	 px.clear_perf;
 	 mx.clear_perf;
+	 rg_feed_closing <= False;
+	 rg_quiet_cy     <= 0;
 	 st = 0;
       end
       rg_result <= zeroExtend (st);
@@ -313,11 +419,41 @@ module mkWindow_Box (Window_Box_IFC);
 	 rg_put_idx   <= 0;
 	 rg_n         <= 0;
 	 if (v2 == 0) begin
+	    rg_result       <= 0;
+	    rg_state        <= WIN_DONE;
+	    rg_feed_closing <= True;
+	    rg_quiet_cy     <= 0;
+	 end
+	 else
+	    rg_state <= WIN_STREAM;
+      end
+      else if (f3 == f3_WIN_PRELOAD) begin
+	 rg_base      <= v1;
+	 rg_count     <= truncate (v2);
+	 rg_fetch_idx <= 0;
+	 rg_put_idx   <= 0;
+	 rg_n         <= 0;
+	 rg_sram_filled <= 0;
+	 if (v2 == 0) begin
 	    rg_result <= 0;
 	    rg_state  <= WIN_DONE;
 	 end
 	 else
-	    rg_state <= WIN_STREAM;
+	    rg_state <= WIN_PRELOAD;
+      end
+      else if (f3 == f3_WIN_LSTART) begin
+	 rg_count   <= truncate (v2);
+	 rg_put_idx <= 0;
+	 if (v2 == 0) begin
+	    rg_result       <= 0;
+	    rg_state        <= WIN_DONE;
+	    rg_feed_closing <= True;
+	    rg_quiet_cy     <= 0;
+	 end
+	 else begin
+	    pw_lstart_clear.send;
+	    rg_state <= WIN_LSTREAM;
+	 end
       end
       else if (f3 == f3_WIN_GET)
 	 rg_state <= WIN_GET_WAIT;
@@ -326,7 +462,7 @@ module mkWindow_Box (Window_Box_IFC);
 	 rg_state    <= WIN_STAT_SNAP;
       end
       else begin
-	 $display ("%0d: ERROR: Window_Box.req: illegal f3=0x%0h", cur_cycle, f3);
+	 $display ("%0d: ERROR: WindowBuffer.req: illegal f3=0x%0h", cur_cycle, f3);
 	 rg_result <= 0;
 	 rg_state  <= WIN_DONE;
       end
@@ -335,9 +471,10 @@ module mkWindow_Box (Window_Box_IFC);
    method Bool   valid = dw_valid;
    method WordXL word  = dw_result;
 
-   // Room for one more beat (depth 2). Stage2 still allows only one D$ outstanding.
+   // D$ sideband for WIN_STREAM (start/putptr) and WIN_PRELOAD.
    method Bool mem_req_valid =
-      (rg_state == WIN_STREAM) && (rg_fetch_idx < rg_count) && (rg_n < 2);
+      ((rg_state == WIN_STREAM) || (rg_state == WIN_PRELOAD))
+      && (rg_fetch_idx < rg_count) && (rg_n < 2);
 
    method WordXL mem_addr = rg_base + (rg_fetch_idx << 3);
 

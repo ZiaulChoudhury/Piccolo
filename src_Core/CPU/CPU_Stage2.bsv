@@ -65,7 +65,7 @@ import FBox_Core   :: *;   // For fv_nanbox function
 `endif
 
 `ifdef ISA_WIN
-import Window_Box  :: *;
+import WindowBuffer  :: *;
 `endif
 
 // ================================================================
@@ -133,7 +133,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 `endif
 
 `ifdef ISA_WIN
-   Window_Box_IFC winbox <- mkWindow_Box;
+   WindowBuffer_IFC wbuf <- mkWindowBuffer;
    // D$ is 1-outstanding; issued gates the single in-flight beat.
    Reg #(Bool)      rg_win_mem_issued <- mkReg (False);
    Reg #(Bool)      rg_win_mem_armed  <- mkReg (False);
@@ -451,9 +451,9 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 `ifdef ISA_WIN
       // This stage is doing a window FU op (win.cfg/put/get/stat)
       else if (rg_stage2.op_stage2 == OP_Stage2_WIN) begin
-	 let ostatus = ((! winbox.valid) ? OSTATUS_BUSY : OSTATUS_PIPE);
+	 let ostatus = ((! wbuf.valid) ? OSTATUS_BUSY : OSTATUS_PIPE);
 
-	 let result = winbox.word;
+	 let result = wbuf.word;
 
 	 let data_to_stage3 = data_to_stage3_base;
 	 // put/cfg may use rd=x0; still fine to mark valid
@@ -659,7 +659,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 
 `ifdef ISA_WIN
 	 else if (x.op_stage2 == OP_Stage2_WIN) begin
-	    winbox.req (funct3, x.val1, x.val2);
+	    wbuf.req (funct3, x.val1, x.val2);
 	    rg_win_mem_issued <= False;
 	    rg_win_mem_armed  <= False;
 	 end
@@ -668,7 +668,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    endfunction
 
 `ifdef ISA_WIN
-   // Bridge Window_Box strip fetches onto the Near_Mem D$ port (idle during WIN).
+   // Bridge WindowBuffer strip fetches onto the Near_Mem D$ port (idle during WIN).
    // Must run inside CPU rl_pipe (via win_mem_tick) — a Stage2 rule loses to rl_pipe
    // on dcache.req and never fires.
    function Action fa_win_dmem_req (WordXL addr);
@@ -700,14 +700,14 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    function Action fa_win_mem_tick;
       action
 	 if (rg_full && (rg_stage2.op_stage2 == OP_Stage2_WIN)) begin
-	    Bool do_req = winbox.mem_req_valid && (! rg_win_mem_issued);
+	    Bool do_req = wbuf.mem_req_valid && (! rg_win_mem_issued);
 	    // Arm one cycle after issue — avoids sampling stale dcache.valid
 	    // (D$ stays RUNNING and can keep pulsing valid for the prior addr).
 	    Bool do_arm = rg_win_mem_issued && (! rg_win_mem_armed);
 	    Bool do_rsp = rg_win_mem_issued && rg_win_mem_armed && dcache.valid;
 
 	    if (do_req) begin
-	       let addr = winbox.mem_addr;
+	       let addr = wbuf.mem_addr;
 	       fa_win_dmem_req (addr);
 	       rg_win_mem_addr   <= addr;
 	       rg_win_mem_issued <= True;
@@ -721,7 +721,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 	       else
 		  // One aligned beat: full 64b holds lo|hi for the strip
 		  data = dcache.word64;
-	       winbox.mem_rsp (data);
+	       wbuf.mem_rsp (data);
 	       rg_win_mem_issued <= False;
 	       rg_win_mem_armed  <= False;
 	    end

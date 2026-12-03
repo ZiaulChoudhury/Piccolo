@@ -1231,7 +1231,9 @@ function ALU_Outputs fv_ALU (ALU_Inputs inputs);
 	  || (f3 == f3_WIN_GET)
 	  || (f3 == f3_WIN_STAT)
 	  || (f3 == f3_WIN_PUTPTR)
-	  || (f3 == f3_WIN_START)) begin
+	  || (f3 == f3_WIN_START)
+	  || (f3 == f3_WIN_PRELOAD)
+	  || (f3 == f3_WIN_LSTART)) begin
 	 alu_outputs.op_stage2 = OP_Stage2_WIN;
 	 alu_outputs.rd        = inputs.decoded_instr.rd;
 	 alu_outputs.val1      = inputs.rs1_val;

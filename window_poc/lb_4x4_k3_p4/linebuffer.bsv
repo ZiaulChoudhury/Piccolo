@@ -19,19 +19,22 @@ interface Line;
 	// Accel-side performance counters (Part II / Piccolo feed study)
 	method Bool     put_ready;
 	method Bool     get_ready;
+	method Bool     has_input;
 	method Bit#(32) busy_cycles;
 	method Bit#(32) idle_cycles;
 	method Bit#(32) put_count;
 	method Bit#(32) get_count;
 	method Bit#(32) full_stall_cycles; // cycles with inQ full (host would back-pressure)
 	method Action   clear_perf;
+	method Action   freeze_perf;
 endinterface
 
 (*synthesize*)
 module mkLine(Line);
 FIFOF#(Bit#(WORDSIZE)) mem 		<- mkSizedBRAMFIFOF(4096);
-FIFOF#(Bit#(MEMOUT))   shorOut0 	<- mkSizedFIFOF(32);
-FIFOF#(Bit#(MEMIN))    inQ		<- mkSizedFIFOF(32);
+FIFOF#(Bit#(MEMOUT))   shorOut0 	<- mkSizedBypassFIFOF(64);
+// Bypass FIFOF: enq+deq same cycle (mkSizedFIFOF conflicts → ~0.5 strip/cy).
+FIFOF#(Bit#(MEMIN))    inQ		<- mkSizedBypassFIFOF(32);
 BARRELL		       shift_left 	<- mkBarrelL;
 BARRELR		       shift_right 	<- mkBarrelR;
 BARRELR		       shift_right2 	<- mkBarrelR;
@@ -45,6 +48,7 @@ Reg#(Bit#(SHIFT))      s1		<- mkReg(0);
 Reg#(Bit#(4))	       tag		<- mkReg(0);
 
 Reg#(Bool)             rg_configured <- mkReg(False);
+Reg#(Bool)             rg_perf_enable <- mkReg(True);
 Reg#(Bit#(32))         rg_busy       <- mkReg(0);
 Reg#(Bit#(32))         rg_idle       <- mkReg(0);
 Reg#(Bit#(32))         rg_puts       <- mkReg(0);
@@ -192,7 +196,7 @@ PulseWire              pw_active     <- mkPulseWire;
 
 	// Count busy vs idle once configured. (No fire_when_enabled: can
 	// CF with inQ.deq in the same cycle when also sampling notFull.)
-	rule rl_perf_count (rg_configured);
+	rule rl_perf_count (rg_configured && rg_perf_enable);
 		if (pw_active)
 			rg_busy <= rg_busy + 1;
 		else
@@ -200,7 +204,7 @@ PulseWire              pw_active     <- mkPulseWire;
 	endrule
 
 	// Back-pressure cycles: input FIFO cannot accept a put.
-	rule rl_full_stall (rg_configured && (! inQ.notFull));
+	rule rl_full_stall (rg_configured && rg_perf_enable && (! inQ.notFull));
 		rg_full_stall <= rg_full_stall + 1;
 	endrule
  
@@ -235,11 +239,13 @@ PulseWire              pw_active     <- mkPulseWire;
                         shift_right.clean;
                         shift_right2.clean;
                         shorOut0.clear;
+			inQ.clear;
 			rg_configured <= False;
         endmethod
 
 	method Bool put_ready = inQ.notFull;
 	method Bool get_ready = shorOut0.notEmpty;
+	method Bool has_input = inQ.notEmpty;
 	method Bit#(32) busy_cycles = rg_busy;
 	method Bit#(32) idle_cycles = rg_idle;
 	method Bit#(32) put_count = rg_puts;
@@ -251,6 +257,10 @@ PulseWire              pw_active     <- mkPulseWire;
 		rg_puts <= 0;
 		rg_gets <= 0;
 		rg_full_stall <= 0;
+		rg_perf_enable <= True;
+	endmethod
+	method Action freeze_perf;
+		rg_perf_enable <= False;
 	endmethod
 endmodule
 endpackage

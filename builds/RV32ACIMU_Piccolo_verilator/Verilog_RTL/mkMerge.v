@@ -23,6 +23,7 @@
 // win_count                      O    32 reg
 // RDY_win_count                  O     1 const
 // RDY_clear_perf                 O     1 const
+// RDY_freeze_perf                O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
 // put_datas                      I    80 reg
@@ -35,6 +36,7 @@
 // EN_put                         I     1
 // EN_configure                   I     1
 // EN_clear_perf                  I     1
+// EN_freeze_perf                 I     1
 // EN_get_0                       I     1
 // EN_get_1                       I     1 unused
 // EN_get_2                       I     1 unused
@@ -103,7 +105,10 @@ module mkMerge(CLK,
 	       RDY_win_count,
 
 	       EN_clear_perf,
-	       RDY_clear_perf);
+	       RDY_clear_perf,
+
+	       EN_freeze_perf,
+	       RDY_freeze_perf);
   input  CLK;
   input  RST_N;
 
@@ -162,12 +167,17 @@ module mkMerge(CLK,
   input  EN_clear_perf;
   output RDY_clear_perf;
 
+  // action method freeze_perf
+  input  EN_freeze_perf;
+  output RDY_freeze_perf;
+
   // signals for module outputs
   wire [255 : 0] get_0, get_1, get_2, get_3;
   wire [31 : 0] busy_cycles, idle_cycles, put_count, win_count;
   wire RDY_busy_cycles,
        RDY_clear_perf,
        RDY_configure,
+       RDY_freeze_perf,
        RDY_get_0,
        RDY_get_1,
        RDY_get_2,
@@ -534,6 +544,10 @@ module mkMerge(CLK,
   wire [31 : 0] rg_idle$D_IN;
   wire rg_idle$EN;
 
+  // register rg_perf_enable
+  reg rg_perf_enable;
+  wire rg_perf_enable$D_IN, rg_perf_enable$EN;
+
   // register rg_puts
   reg [31 : 0] rg_puts;
   wire [31 : 0] rg_puts$D_IN;
@@ -574,6 +588,7 @@ module mkMerge(CLK,
        CAN_FIRE_RL_rl_perf_count,
        CAN_FIRE_clear_perf,
        CAN_FIRE_configure,
+       CAN_FIRE_freeze_perf,
        CAN_FIRE_get_0,
        CAN_FIRE_get_1,
        CAN_FIRE_get_2,
@@ -588,6 +603,7 @@ module mkMerge(CLK,
        WILL_FIRE_RL_rl_perf_count,
        WILL_FIRE_clear_perf,
        WILL_FIRE_configure,
+       WILL_FIRE_freeze_perf,
        WILL_FIRE_get_0,
        WILL_FIRE_get_1,
        WILL_FIRE_get_2,
@@ -658,6 +674,11 @@ module mkMerge(CLK,
   assign CAN_FIRE_clear_perf = 1'd1 ;
   assign WILL_FIRE_clear_perf = EN_clear_perf ;
 
+  // action method freeze_perf
+  assign RDY_freeze_perf = 1'd1 ;
+  assign CAN_FIRE_freeze_perf = 1'd1 ;
+  assign WILL_FIRE_freeze_perf = EN_freeze_perf ;
+
   // submodule barrel_shift
   mkBarrelR barrel_shift(.CLK(CLK),
 			 .RST_N(RST_N),
@@ -707,8 +728,8 @@ module mkMerge(CLK,
 	     !WILL_FIRE_RL__activate11 ;
 
   // rule RL_rl_perf_count
-  assign CAN_FIRE_RL_rl_perf_count = rg_configured ;
-  assign WILL_FIRE_RL_rl_perf_count = rg_configured ;
+  assign CAN_FIRE_RL_rl_perf_count = rg_configured && rg_perf_enable ;
+  assign WILL_FIRE_RL_rl_perf_count = CAN_FIRE_RL_rl_perf_count ;
 
   // inputs to muxes for submodule ports
   assign MUX_rg_busy$write_1__VAL_2 = rg_busy + 32'd1 ;
@@ -1008,7 +1029,8 @@ module mkMerge(CLK,
 
   // register rg_busy
   assign rg_busy$D_IN = EN_clear_perf ? 32'd0 : MUX_rg_busy$write_1__VAL_2 ;
-  assign rg_busy$EN = rg_configured && pw_active$whas || EN_clear_perf ;
+  assign rg_busy$EN =
+	     WILL_FIRE_RL_rl_perf_count && pw_active$whas || EN_clear_perf ;
 
   // register rg_configured
   assign rg_configured$D_IN = 1'd1 ;
@@ -1016,7 +1038,12 @@ module mkMerge(CLK,
 
   // register rg_idle
   assign rg_idle$D_IN = EN_clear_perf ? 32'd0 : MUX_rg_idle$write_1__VAL_2 ;
-  assign rg_idle$EN = rg_configured && !pw_active$whas || EN_clear_perf ;
+  assign rg_idle$EN =
+	     WILL_FIRE_RL_rl_perf_count && !pw_active$whas || EN_clear_perf ;
+
+  // register rg_perf_enable
+  assign rg_perf_enable$D_IN = !EN_freeze_perf ;
+  assign rg_perf_enable$EN = EN_freeze_perf || EN_clear_perf ;
 
   // register rg_puts
   assign rg_puts$D_IN = EN_clear_perf ? 32'd0 : MUX_rg_puts$write_1__VAL_2 ;
@@ -1121,6 +1148,7 @@ module mkMerge(CLK,
 	rg_busy <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_configured <= `BSV_ASSIGNMENT_DELAY 1'd0;
 	rg_idle <= `BSV_ASSIGNMENT_DELAY 32'd0;
+	rg_perf_enable <= `BSV_ASSIGNMENT_DELAY 1'd1;
 	rg_puts <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_wins <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	row_counter <= `BSV_ASSIGNMENT_DELAY 16'd2;
@@ -1230,6 +1258,8 @@ module mkMerge(CLK,
 	if (rg_configured$EN)
 	  rg_configured <= `BSV_ASSIGNMENT_DELAY rg_configured$D_IN;
 	if (rg_idle$EN) rg_idle <= `BSV_ASSIGNMENT_DELAY rg_idle$D_IN;
+	if (rg_perf_enable$EN)
+	  rg_perf_enable <= `BSV_ASSIGNMENT_DELAY rg_perf_enable$D_IN;
 	if (rg_puts$EN) rg_puts <= `BSV_ASSIGNMENT_DELAY rg_puts$D_IN;
 	if (rg_wins$EN) rg_wins <= `BSV_ASSIGNMENT_DELAY rg_wins$D_IN;
 	if (row_counter$EN)
@@ -1320,6 +1350,7 @@ module mkMerge(CLK,
     rg_busy = 32'hAAAAAAAA;
     rg_configured = 1'h0;
     rg_idle = 32'hAAAAAAAA;
+    rg_perf_enable = 1'h0;
     rg_puts = 32'hAAAAAAAA;
     rg_wins = 32'hAAAAAAAA;
     row_counter = 16'hAAAA;

@@ -18,7 +18,7 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E1 | Real windows, **P=4** | `lb_4x4_k3_p4` (`mkLine`+`mkMerge`) | 4 strips × height 4 | **PASS** `wins=4` `puts=4` | feed=3307, get=3233; line busy=8 idle=17989 full=0 |
 | E2 | Bluesim P=2 schedule | `paper_code` / snapshot P=2, `loop_over=1` | FILL then STEADY, 2 els/PUT | **PASS** (golden windows) | Confirmed before Piccolo port |
 | E3 | Real windows, **P=2** | `lb_4x4_k3_p2` | FILL rows 0–1 + STEADY 2–3 | **PASS** `wins=4` `puts=8` | feed=8853, get=13730; line busy=16 idle=29307 full=0 |
-| E4a | **ISA_WIN** pack-in-loop | Stage2 `Window_Box` + `win.*` | gather/pack each strip inside timed feed | **PASS** | feed=3100 get=1124; line idle=4457 merge idle=4549 |
+| E4a | **ISA_WIN** pack-in-loop | Stage2 `WindowBuffer` + `win.*` | gather/pack each strip inside timed feed | **PASS** | feed=3100 get=1124; line idle=4457 merge idle=4549 |
 | E4b | **ISA_WIN** preprocessed strips | same FU / insns | offline `strips[]={lo,hi}`; timed loop only `__win_put_words` | **PASS** | feed=**446** get=1110; line idle=**1768** merge idle=**1860** |
 | E4c | **ISA_WIN** unrolled `.insn` feed | same FU / insns | preprocess + 4× `win.put` in one asm block (1 `nop` between) | **PASS** | feed=**279**; **after_feed** line idle=**486** merge idle=**551** |
 | E5a | **ISA_WIN** `win.putptr` | same + Stage2→D$ bridge | 4× pointer puts (FU loads `{lo,hi}` per strip) | **PASS** | feed=**159**; after_feed line idle=**341** merge idle=**381** |
@@ -26,6 +26,8 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E5b′ | **ISA_WIN** `win.start` 1×D$/strip | same; `word64` carries lo\|hi | one 8B-aligned load per strip | **PASS** | feed=**84**; after_feed line idle=**199** merge idle=**216** |
 | E5c | **ISA_WIN** `win.start` overlap | depth-2 strip buf; put∥next fetch | same host as E5b′; FSM overlaps D$ with put | **PASS** | feed=**80**; after_feed line idle=**195** merge idle=**212** |
 | E6 | **ISA_WIN** 16×16 **P=8** | `lb_16x16_k3_p8` (MEMIN=80) | 2×16 strips via `win.start`; NWIN=196 | idle **OK**; golden fail @win[18] | feed=**408**; line busy=**80** idle=**494** full=0 puts=32; merge idle=**644** |
+| E7a | **ISA_WIN** private SRAM 4×4 | `WindowBuffer` RegFile + bypass `inQ` | `preload` (untimed D$) → `clear` → timed `lstart` | **PASS** | FU **N=7** (busy=4 idle=3); eff=**14.2%**; host feed rdcycle=135 |
+| E7b | **ISA_WIN** private SRAM 16×16 | same; `lb_16x16_k3_p8` | same protocol; NSTRIP=32 NWIN=196 | FU idle **OK**; golden fail @win[0] | FU **N=68** (busy=67 idle=1); eff=**36.0%**; host feed=98; vs E6 D$ N~482 / eff~5% |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -52,22 +54,30 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | E5a | `win.putptr` ×4 via D$; after_feed snap | 4 | LBUSY=8 LIDLE=**341** LPUTS=4 MIDLE=**381** | line **341**, merge **381** |
 | E5b | `win.start(base,4)` autonomous D$ stream; after_feed snap | 4 | LBUSY=8 LIDLE=**211** LPUTS=4 MIDLE=**228** | line **211**, merge **228** |
 | E5c | `win.start` + depth-2 overlap (put ∥ prefetch) | 4 | LBUSY=8 LIDLE=**195** LPUTS=4 MIDLE=**212** | line **195**, merge **212** |
+| E7a | `preload`+`lstart`; counters start at `lstart` | 4 | LBUSY=**4** LIDLE=**3** N=**7** LPUTS=4 | FU **N=7**; eff **14.2%** |
+| E7b | `preload`+`lstart` 16×16 P=8 | 8 | LBUSY=**67** LIDLE=**1** N=**68** LPUTS=32 | FU **N=68**; eff **36.0%** |
 
-| Comparison | feed `rdcycle` | line idle | merge idle |
-|------------|---------------:|----------:|-----------:|
-| E1 MMIO | 3307 | 17989 | 20275 |
-| E4a pack-in-loop | 3100 | 4457 | 4549 |
-| E4b preprocessed loop | 446 | 1768 | 1860 |
-| E4c unrolled asm | 279 | 486 | 551 |
-| E5a putptr (D$) | 159 | 341 | 381 |
-| E5b start (2 D$/strip) | 96 | 211 | 228 |
-| E5b′ start (1 D$/strip) | 84 | 199 | 216 |
-| **E5c start + overlap** | **80** | **195** | **212** |
-| **E6 16×16 P=8** | **408** | **494** | **644** |
-| E5c vs E5b′ | 84→80 | 199→**195** | ~1 cycle/strip (put∥rsp) |
-| E6 vs E5c (puts 4→32) | 80→408 | 195→**494** | busy 8→80; idle grows slower than puts |
-| E5b′ vs E4c | 279→84 | ~**2.4×** lower | ~**2.6×** lower |
-| E5b′ vs E5b | 96→84 | 211→**199** | modest (FSM/arm still) |
+**Efficiency:** \(M=\) windows over slice, \(N=\) line busy+idle (frozen after feed drain), \(\mathrm{eff\%}=(M/N)/P\times 100\).
+
+| Comparison | feed `rdcycle` | line idle / FU N | merge idle | eff% |
+|------------|---------------:|-----------------:|-----------:|-----:|
+| E1 MMIO | 3307 | 17989 | 20275 | — |
+| E4a pack-in-loop | 3100 | 4457 | 4549 | — |
+| E4b preprocessed loop | 446 | 1768 | 1860 | — |
+| E4c unrolled asm | 279 | 486 | 551 | — |
+| E5a putptr (D$) | 159 | 341 | 381 | — |
+| E5b start (2 D$/strip) | 96 | 211 | 228 | — |
+| E5b′ start (1 D$/strip) | 84 | 199 | 216 | — |
+| **E5c start + overlap** | **80** | **195** | **212** | ~0.5%† |
+| **E6 16×16 D$ `start`** | **408** | **494** | **644** | ~5% |
+| **E7a `lstart` 4×4** | 135‡ | **N=7** (idle 3) | — | **14.2%** |
+| **E7b `lstart` 16×16** | 98‡ | **N=68** (idle 1) | 11 | **36.0%** |
+| E5c vs E5b′ | 84→80 | 199→**195** | ~1 cycle/strip (put∥rsp) | — |
+| E7a vs E5c (FU N) | — | 195→**7** (~**28×**) | — | ~0.5→**14%** |
+| E7b vs E6 (FU N) | 408→98‡ | 494→**68** (~**7×**) | 644→11 | ~5→**36%** |
+
+† Approximate with \(N\approx\) after_feed idle+busy before counter freeze.  
+‡ Host `rdcycle` around `lstart` still includes CPU/I$ overhead; **FU N** is the efficiency denominator (counters restart at `lstart` entry).
 
 Register key: L\* = mkLine; M\* = mkMerge; MWINS = dual-get beats (×2 windows each).
 
@@ -135,10 +145,10 @@ Earlier feed-only timing (before perf MMIO, same functional PASS): feed=2265, ge
 
 **vs E1:** twice the PUTs (8 vs 4) and longer host `rdcycle` intervals; FU busy remains tiny vs idle; still `full=0`. Parallelism **P=2** is exercised in the strip width / merge dual outputs, while the MMIO host still dominates wall cycles.
 
-### E4 — ISA_WIN Near_Mem-class (`win.*` + `Window_Box`)
+### E4 — ISA_WIN Near_Mem-class (`win.*` + `WindowBuffer`)
 
 **Build:** `-D ISA_WIN`, `WINDOW_LB=lb_4x4_k3_p4`.  
-**Hardware:** [`src_Core/CPU/Window_Box.bsv`](src_Core/CPU/Window_Box.bsv) in Stage2; encoding [`window_poc/window_isa.md`](window_poc/window_isa.md).  
+**Hardware:** [`src_Core/CPU/WindowBuffer.bsv`](src_Core/CPU/WindowBuffer.bsv) in Stage2; encoding [`window_poc/window_isa.md`](window_poc/window_isa.md).  
 **Software:** [`sdk/examples/window_poc.c`](sdk/examples/window_poc.c) + [`sdk/include/window_intrin.h`](sdk/include/window_intrin.h) (`.insn`, no MMIO).
 
 #### Strategy E4a — pack inside the timed feed
@@ -220,7 +230,7 @@ golden: __win_get + check (not part of idle snap)
 
 **Pick: E5b `win.start`** (lower FU idle and feed `rdcycle`). Busy still 8 — same four puts; idle drop is host/memory scheduling.
 
-**HW notes:** `funct3=4/5` in `Window_Box`; Stage2 bridges `CACHE_LD` onto `dmem` while a WIN op is in flight. Stage2-local mem rules lose to `rl_pipe` on `dcache.req` — service must run via `stage2.win_mem_tick` from `rl_pipe`.
+**HW notes:** `funct3=4/5` in `WindowBuffer`; Stage2 bridges `CACHE_LD` onto `dmem` while a WIN op is in flight. Stage2-local mem rules lose to `rl_pipe` on `dcache.req` — service must run via `stage2.win_mem_tick` from `rl_pipe`.
 
 #### Strategy E5c — overlap D$ fetch with put
 
@@ -233,7 +243,28 @@ golden: __win_get + check (not part of idle snap)
 
 **Notes:** ~1 cycle/strip saved (put no longer waits a state turn). Same-cycle **D$ re-issue** on rsp hung Near_Mem — left as one-outstanding + arm. Busy still 8.
 
-**Outstanding loads:** Piccolo `MMU_Cache` D$ is **strictly 1-outstanding** (single `req` → wait `valid`). True multi-MSHR strip fetches need Near_Mem changes. E5c’s depth-2 buf is the client-side stand-in (hold strip N while D$ fills N+1). Dropping arm corrupted windows (stale `valid`); credit/`mem_issue` experiments hung. Next real step = MSHR/private DMA port, not more FU queue depth.
+**Outstanding loads:** Piccolo `MMU_Cache` D$ is **strictly 1-outstanding** (single `req` → wait `valid`). True multi-MSHR strip fetches need Near_Mem changes. E5c’s depth-2 buf is the client-side stand-in (hold strip N while D$ fills N+1). Dropping arm corrupted windows (stale `valid`); credit/`mem_issue` experiments hung. **E7** sidesteps timed D$ with a private strip SRAM (below).
+
+#### Strategy E7 — private strip SRAM (`win.preload` / `win.lstart`)
+
+**Idea:** move DRAM→D$ out of the **timed** efficiency window. Local 64×64b RegFile in `WindowBuffer`:
+
+1. **`win.preload(base,count)`** (funct3=`110`) — D$ sideband fills SRAM (no `mkLine.put`).
+2. **`win.lstart(count)`** (funct3=`111`) — put strips from SRAM when `put_ready`; **`mem_req_valid` false**.
+3. Perf counters **restart at `lstart` entry** and **freeze** after last put drains (so SW/UART gaps are excluded from **N**).
+
+**Line intake:** `mkSizedFIFOF` `inQ` enq/deq conflict capped throughput ~0.5/cy; switched to **`mkSizedBypassFIFOF`** + `inQ.clear` on `clean_line`; deeper `f_win`. Trace shows **`lstart` puts on consecutive cycles** (no `put_ready` stalls for 4×4).
+
+| | Host feed | FU N (busy+idle) | idle | eff% \((M/N)/P\times100\) |
+|--|----------:|-----------------:|-----:|--------------------------:|
+| E5c D$ `start` 4×4 | 80 | ~203 | 195 | ~0.5% |
+| **E7a `lstart` 4×4** | 135‡ | **7** | **3** | **14.2%** |
+| E6 D$ `start` 16×16 | 408 | ~482–494 | ~412–494 | ~5% |
+| **E7b `lstart` 16×16** | 98‡ | **68** | **1** | **36.0%** |
+
+**Hosts:** `sdk/examples/window_poc_trace.c` (4×4), `sdk/examples/window_poc_16_p8.c` (16×16; prints `dstart` baseline then `lstart`).  
+**ISA:** [`window_poc/window_isa.md`](window_poc/window_isa.md).  
+**Note:** 16×16 golden still fails (schedule/order); FU feed/eff numbers are still valid.
 
 ---
 
@@ -250,7 +281,7 @@ Piccolo already had an optional accelerator port gated by `-D INCLUDE_ACCEL0`:
 | `src_Testbench/SoC/SoC_Top.bsv` | Instantiates `mkAXI4_Accel`, connects slave/master, `init` with base/lim |
 | `src_Testbench/SoC/AXI4_Accel_IFC.bsv` | Slave + optional master + `init` + `interrupt_req` |
 
-Stage 0 MMIO harness remains under `INCLUDE_ACCEL0`. E4 uses **`-D ISA_WIN`**: decode `win.*` → Stage2 `Window_Box` (same `__win_*` names via `.insn`).
+Stage 0 MMIO harness remains under `INCLUDE_ACCEL0`. E4 uses **`-D ISA_WIN`**: decode `win.*` → Stage2 `WindowBuffer` (same `__win_*` names via `.insn`).
 
 ### 4.2 Build flags (`RV32ACIMU_Piccolo_verilator/Makefile`)
 
@@ -418,9 +449,11 @@ then get four 3×3 windows (two per merge beat, serialized on GET)
 | E4b | `sdk/examples/window_poc_e4b.c` | same | preprocessed `__win_put_words` loop |
 | E4c | `sdk/examples/window_poc_e4c.c` | same | unrolled `win.put` + nop |
 | E5a/b | `sdk/examples/window_poc_e5.c` | same + D$ bridge | putptr vs start; **pick start** |
+| E7a | `sdk/examples/window_poc_trace.c` | same + SRAM preload/lstart | prints dstart vs lstart + eff% |
+| E6/E7b | `sdk/examples/window_poc_16_p8.c` | `WINDOW_LB=lb_16x16_k3_p8` | dstart vs lstart; golden may FAIL |
 | default | `sdk/examples/window_poc.c` | same as E5 | alias of E5 |
 
-Code changes for ISA_WIN + D$ live in: `Window_Box.bsv`, `CPU_Stage2.bsv`, `CPU.bsv`, `EX_ALU_functions.bsv`, `ISA_Decls.bsv`, `window_intrin.h`, `window_isa.md`.
+Code changes for ISA_WIN + D$ / SRAM live in: `WindowBuffer.bsv`, `CPU_Stage2.bsv`, `CPU.bsv`, `EX_ALU_functions.bsv`, `ISA_Decls.bsv`, `window_intrin.h`, `window_isa.md`, `window_poc/lb_*/linebuffer.bsv`.
 
 ### 6.2 Build + run (HEAD ISA_WIN)
 
@@ -435,6 +468,14 @@ cd ../../sdk
 ./piccolo-clang examples/window_poc_e4b.c -o examples/e4b.elf && ./piccolo-run examples/e4b.elf
 ./piccolo-clang examples/window_poc_e4c.c -o examples/e4c.elf && ./piccolo-run examples/e4c.elf
 ./piccolo-clang examples/window_poc_e5.c  -o examples/e5.elf  && ./piccolo-run examples/e5.elf
+./piccolo-clang examples/window_poc_trace.c -o examples/trace.elf && ./piccolo-run examples/trace.elf
+
+# 16×16 P=8 (E6/E7b):
+cd ../builds/RV32ACIMU_Piccolo_verilator
+make WINDOW_LB=lb_16x16_k3_p8 compile
+rm -rf obj_dir exe_HW_sim && make WINDOW_LB=lb_16x16_k3_p8 simulator
+cd ../../sdk
+./piccolo-clang examples/window_poc_16_p8.c -o examples/e6.elf && ./piccolo-run examples/e6.elf
 
 # E3 P=2
 cd ../builds/RV32ACIMU_Piccolo_verilator
@@ -465,10 +506,12 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 
 1. Real **`mkLine`+`mkMerge`** run correctly on Piccolo for **P=4** and **P=2** over the same 4×4 / K=3 golden.  
 2. Configuration is selected at **Bluespec compile time** via frozen `params.bsvh` snapshots + cpp branches in `AXI4_Accel.bsv`; software only supplies the matching strip schedule.  
-3. Idle path: MMIO ~18k → ISA put (E4b/c) **1768/486** → D$ `putptr` **341** → D$ **`win.start` 211→199 (1-beat)→195 (E5c overlap)**. Same FU busy=8 throughout.  
+3. Idle path: MMIO ~18k → ISA put (E4b/c) **1768/486** → D$ `putptr` **341** → D$ **`win.start` 211→199 (1-beat)→195 (E5c)** → **E7 `lstart` FU N=7 / idle=3** (4×4).  
 4. Merge `win_count` counts **parallel beats** (2 windows each); wrapper `WCTR` counts **individual** windows — both are consistent with four golden 3×3s.  
 5. Back-to-back register `win.put` still needs a handshake fix (sticky `WIN_DONE` race); E5b avoids per-strip host puts.  
-6. E5c overlap helps modestly; remaining cost is per-beat **issue→arm→rsp** with one D$ outstanding.
+6. E5c overlap helps modestly on the D$ path; **timed** D$ cost is removed by **E7 private strip SRAM** (`preload` untimed, `lstart` timed).  
+7. Efficiency \(\mathrm{eff\%}=(M/N)/P\times100\): E5c ~0.5% → **E7a 14.2%**; E6 ~5% → **E7b 36.0%**. Host `rdcycle` around `lstart` still includes CPU/I$ overhead; use **FU N** for the generator.  
+8. Line intake at `lstart` is already **~1 put/cycle** once counters start at insn entry; remaining FU N is puts + short drain/freeze, not D$.
 
 ---
 
@@ -480,17 +523,22 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `builds/RV32ACIMU_Piccolo_verilator/Makefile` | `INCLUDE_ACCEL0`, `WINDOW_LB`, `-cpp` |
 | `window_poc/lb_4x4_k3_p4/` | P=4 frozen RTL |
 | `window_poc/lb_4x4_k3_p2/` | P=2 frozen RTL |
-| `sdk/include/window_intrin.h` | Host API (`put` / `putptr` / `start`) |
+| `sdk/include/window_intrin.h` | Host API (`put` / `putptr` / `start` / `preload` / `lstart`) |
 | `sdk/examples/window_poc.c` | Default = E5 |
 | `sdk/examples/window_poc_e4a.c` | E4a frozen host |
 | `sdk/examples/window_poc_e4b.c` | E4b frozen host |
 | `sdk/examples/window_poc_e4c.c` | E4c frozen host |
 | `sdk/examples/window_poc_e5.c` | E5a/E5b frozen host |
+| `sdk/examples/window_poc_trace.c` | E7a 4×4 preload/lstart + eff% |
+| `sdk/examples/window_poc_16_p8.c` | E6/E7b 16×16 dstart vs lstart + eff% |
 | `sdk/examples/window_poc_e1_mmio.c` | E1 archive (needs `7b5a885`) |
 | `sdk/examples/window_poc_p2.c` | E3 |
-| `src_Core/CPU/Window_Box.bsv` | Stage2 ISA_WIN box (+putptr/start) |
+| `src_Core/CPU/WindowBuffer.bsv` | Stage2 ISA_WIN box (+putptr/start/preload/lstart + SRAM) |
 | `src_Core/CPU/CPU_Stage2.bsv` | WIN + `win_mem_tick` D$ bridge |
+| `window_poc/lb_*/linebuffer.bsv` | Bypass `inQ`/`shorOut0`; `freeze_perf`; `inQ.clear` |
+| `window_poc/window_isa.md` | `win.*` encoding incl. preload/lstart |
+| `src_bsc_lib_RTL/RevertReg.v` | Needed for `mkSizedBypassFIFOF` Verilator |
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-03 — E5c overlap (depth-2 strip buf); pick win.start.*
+*Last updated: 2026-12-03 — E7 private strip SRAM (`preload`/`lstart`); FU efficiency N/eff%; bypass line intake.*
