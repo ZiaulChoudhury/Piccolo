@@ -21,6 +21,7 @@ method Bit#(32) win_count;
 method Action   clear_perf;
 method Action   freeze_perf;
 method Action   clear_state;
+method Bool     drained;     // no column or beat in flight
 endinterface
 
 (*synthesize*)
@@ -31,7 +32,6 @@ Reg#(UInt#(4))   iter     <- mkReg(0);
 Reg#(UInt#(16))  cx       <- mkReg(0);
 Reg#(UInt#(16))  width    <- mkReg(32);
 Reg#(UInt#(16))  count    <- mkReg(0);
-Reg#(Bit#(MEMOUT))  _L0  <- mkReg(0);
 
 Reg#(Bool)       rg_configured <- mkReg(False);
 Reg#(Bool)       rg_perf_enable <- mkReg(True);
@@ -43,10 +43,6 @@ PulseWire        pw_active     <- mkPulseWire;
 
 BARRELR barrel_shift <- mkBarrelR;
 
-Reg#(Bit#(BWIDTH0))  _L1[REPLPADD];
-Reg#(Bit#(BWIDTH1))  _L2[REPLPADD];
-Reg#(Bit#(BWIDTH2))  _L3[REPLPADD];
-
 Reg#(Bit#(OutBits)) coax[REPL];
 for(int i=0; i<REPL; i = i + 1)
     coax[i] <- mkReg(0);
@@ -54,41 +50,27 @@ for(int i=0; i<REPL; i = i + 1)
 // Deep enough that a full-band backlog cannot stall put during host drain gaps.
 FIFOF#(Vector#(REPL, Bit#(OutBits))) winQ <- mkSizedFIFOF(2048);
 
-for(int i=0;i<REPLPADD;i=i+1) begin
-    _L1[i] <- mkReg(0);
-    _L2[i] <- mkReg(0);
-    _L3[i] <- mkReg(0);
-end
-
-FIFOF#(Bit#(1)) p0 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p1 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p2 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p3 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p4 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p5 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p6 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p7 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p8 <- mkPipelineFIFOF;
-FIFOF#(Bit#(1)) p9 <- mkPipelineFIFOF;
-
-rule _Q1;
-    for(int i=0;i< REPL; i = i + 1) begin
-        Vector#(3, Bit#(B)) x = newVector;
-        x[0] = _L1[i+0];
-        x[1] = _L1[i+1];
-        x[2] = _L1[i+2];
-        _L3[i] <= unpack(pack(x));
-    end
-endrule
+// Pipeline stages carry their data with the valid bit (stall-safe).
+FIFOF#(Bit#(MEMOUT))                       q0 <- mkPipelineFIFOF;
+FIFOF#(Vector#(REPLPADD, DataType))        q1 <- mkPipelineFIFOF;
+FIFOF#(Vector#(REPL, Bit#(BWIDTH2))) qK <- mkPipelineFIFOF;
 
 rule _activate2;
-    p1.deq;
-    p3.enq(1);
+    let l1 = q1.first; q1.deq;
+    Vector#(REPL, Bit#(BWIDTH2)) lk = newVector;
+    for(int i=0;i< REPL; i = i + 1) begin
+        Vector#(3, Bit#(B)) x = newVector;
+        x[0] = l1[i+0];
+        x[1] = l1[i+1];
+        x[2] = l1[i+2];
+        lk[i] = pack(x);
+    end
+    qK.enq(lk);
     pw_active.send;
 endrule
 
 rule _activate11;
-    p3.deq;
+    let lk = qK.first; qK.deq;
     if (cx == width-1) begin
         cx <= 0;
         count <= 0;
@@ -100,7 +82,7 @@ rule _activate11;
     Vector#(REPL, Bit#(OutBits)) beat = newVector;
     for(int i=0; i<REPL; i = i + 1) begin
         Bit#(OutBits) z = (coax[i] << (3 * B));
-        Bit#(OutBits) y = z | zeroExtend(_L3[i]);
+        Bit#(OutBits) y = z | zeroExtend(lk[i]);
         coax[i] <= y;
         beat[i] = y;
     end
@@ -110,18 +92,14 @@ rule _activate11;
 endrule
 
 rule _Load2;
-    p0.deq;
-    p1.enq(1);
-    Vector#(REPLPADD, DataType) x = unpack(_L0);
-    for(int i=0; i<REPLPADD; i=i+1)
-        _L1[i] <= x[i];
+    let d = q0.first; q0.deq;
+    q1.enq(unpack(d));
     pw_active.send;
 endrule
 
 rule _Load;
     let d <- barrel_shift.get;
-    _L0 <= (d);
-    p0.enq(1);
+    q0.enq(d);
     pw_active.send;
 endrule
 
@@ -170,12 +148,14 @@ method Action clear_state;
     cx    <= 0;
     for (int i = 0; i < REPL; i = i + 1)
         coax[i] <= 0;
-    p0.clear; p1.clear; p2.clear; p3.clear; p4.clear;
-    p5.clear; p6.clear; p7.clear; p8.clear; p9.clear;
+    q0.clear; q1.clear; qK.clear;
     winQ.clear;
     barrel_shift.clean;
     rg_configured <= False;
 endmethod
+
+method Bool drained = barrel_shift.empty && !q0.notEmpty && !q1.notEmpty &&
+                      !qK.notEmpty && !winQ.notEmpty;
 
 endmodule
 endpackage

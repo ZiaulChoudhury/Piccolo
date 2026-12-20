@@ -5,13 +5,15 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1
-// get                            O    48 reg
+// get                            O    80
 // RDY_get                        O     1
 // RDY_configure                  O     1 const
 // RDY_clean                      O     1 const
+// empty                          O     1
+// RDY_empty                      O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    48 reg
+// put_datas                      I    80
 // configure_mx                   I    10 reg
 // EN_put                         I     1
 // EN_configure                   I     1
@@ -52,18 +54,21 @@ module mkBarrelR(CLK,
 		 RDY_configure,
 
 		 EN_clean,
-		 RDY_clean);
+		 RDY_clean,
+
+		 empty,
+		 RDY_empty);
   input  CLK;
   input  RST_N;
 
   // action method put
-  input  [47 : 0] put_datas;
+  input  [79 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get
   input  EN_get;
-  output [47 : 0] get;
+  output [79 : 0] get;
   output RDY_get;
 
   // action method configure
@@ -75,514 +80,162 @@ module mkBarrelR(CLK,
   input  EN_clean;
   output RDY_clean;
 
+  // value method empty
+  output empty;
+  output RDY_empty;
+
   // signals for module outputs
-  wire [47 : 0] get;
-  wire RDY_clean, RDY_configure, RDY_get, RDY_put;
+  wire [79 : 0] get;
+  wire RDY_clean, RDY_configure, RDY_empty, RDY_get, RDY_put, empty;
 
   // inlined wires
-  wire [1 : 0] p_0_rv$port1__read,
-	       p_0_rv$port2__read,
-	       p_0_rv$port3__read,
-	       p_10_rv$port1__read,
-	       p_10_rv$port2__read,
-	       p_10_rv$port3__read,
-	       p_1_rv$port1__read,
-	       p_1_rv$port2__read,
-	       p_1_rv$port3__read,
-	       p_2_rv$port1__read,
-	       p_2_rv$port2__read,
-	       p_2_rv$port3__read,
-	       p_3_rv$port1__read,
-	       p_3_rv$port2__read,
-	       p_3_rv$port3__read,
-	       p_4_rv$port1__read,
-	       p_4_rv$port2__read,
-	       p_4_rv$port3__read,
-	       p_5_rv$port1__read,
-	       p_5_rv$port2__read,
-	       p_5_rv$port3__read,
-	       p_6_rv$port1__read,
-	       p_6_rv$port2__read,
-	       p_6_rv$port3__read,
-	       p_7_rv$port1__read,
-	       p_7_rv$port2__read,
-	       p_7_rv$port3__read,
-	       p_8_rv$port1__read,
-	       p_8_rv$port2__read,
-	       p_8_rv$port3__read,
-	       p_9_rv$port1__read,
-	       p_9_rv$port2__read,
-	       p_9_rv$port3__read;
+  wire [80 : 0] q_0_rv$port1__read,
+		q_0_rv$port1__write_1,
+		q_0_rv$port2__read,
+		q_0_rv$port3__read,
+		q_10_rv$port1__read,
+		q_10_rv$port1__write_1,
+		q_10_rv$port2__read,
+		q_10_rv$port3__read,
+		q_1_rv$port1__read,
+		q_1_rv$port1__write_1,
+		q_1_rv$port2__read,
+		q_1_rv$port3__read,
+		q_2_rv$port1__read,
+		q_2_rv$port1__write_1,
+		q_2_rv$port2__read,
+		q_2_rv$port3__read,
+		q_3_rv$port1__read,
+		q_3_rv$port1__write_1,
+		q_3_rv$port2__read,
+		q_3_rv$port3__read,
+		q_4_rv$port1__read,
+		q_4_rv$port1__write_1,
+		q_4_rv$port2__read,
+		q_4_rv$port3__read,
+		q_5_rv$port1__read,
+		q_5_rv$port1__write_1,
+		q_5_rv$port2__read,
+		q_5_rv$port3__read,
+		q_6_rv$port1__read,
+		q_6_rv$port1__write_1,
+		q_6_rv$port2__read,
+		q_6_rv$port3__read,
+		q_7_rv$port1__read,
+		q_7_rv$port1__write_1,
+		q_7_rv$port2__read,
+		q_7_rv$port3__read,
+		q_8_rv$port1__read,
+		q_8_rv$port1__write_1,
+		q_8_rv$port2__read,
+		q_8_rv$port3__read,
+		q_9_rv$port1__read,
+		q_9_rv$port1__write_1,
+		q_9_rv$port2__read,
+		q_9_rv$port3__read;
 
   // register m
   reg [9 : 0] m;
   wire [9 : 0] m$D_IN;
   wire m$EN;
 
-  // register p_0_rv
-  reg [1 : 0] p_0_rv;
-  wire [1 : 0] p_0_rv$D_IN;
-  wire p_0_rv$EN;
-
-  // register p_10_rv
-  reg [1 : 0] p_10_rv;
-  wire [1 : 0] p_10_rv$D_IN;
-  wire p_10_rv$EN;
-
-  // register p_1_rv
-  reg [1 : 0] p_1_rv;
-  wire [1 : 0] p_1_rv$D_IN;
-  wire p_1_rv$EN;
-
-  // register p_2_rv
-  reg [1 : 0] p_2_rv;
-  wire [1 : 0] p_2_rv$D_IN;
-  wire p_2_rv$EN;
-
-  // register p_3_rv
-  reg [1 : 0] p_3_rv;
-  wire [1 : 0] p_3_rv$D_IN;
-  wire p_3_rv$EN;
-
-  // register p_4_rv
-  reg [1 : 0] p_4_rv;
-  wire [1 : 0] p_4_rv$D_IN;
-  wire p_4_rv$EN;
-
-  // register p_5_rv
-  reg [1 : 0] p_5_rv;
-  wire [1 : 0] p_5_rv$D_IN;
-  wire p_5_rv$EN;
-
-  // register p_6_rv
-  reg [1 : 0] p_6_rv;
-  wire [1 : 0] p_6_rv$D_IN;
-  wire p_6_rv$EN;
-
-  // register p_7_rv
-  reg [1 : 0] p_7_rv;
-  wire [1 : 0] p_7_rv$D_IN;
-  wire p_7_rv$EN;
-
-  // register p_8_rv
-  reg [1 : 0] p_8_rv;
-  wire [1 : 0] p_8_rv$D_IN;
-  wire p_8_rv$EN;
-
-  // register p_9_rv
-  reg [1 : 0] p_9_rv;
-  wire [1 : 0] p_9_rv$D_IN;
-  wire p_9_rv$EN;
-
-  // register s_0_0
-  reg [7 : 0] s_0_0;
-  wire [7 : 0] s_0_0$D_IN;
-  wire s_0_0$EN;
-
-  // register s_0_1
-  reg [7 : 0] s_0_1;
-  wire [7 : 0] s_0_1$D_IN;
-  wire s_0_1$EN;
-
-  // register s_0_2
-  reg [7 : 0] s_0_2;
-  wire [7 : 0] s_0_2$D_IN;
-  wire s_0_2$EN;
-
-  // register s_0_3
-  reg [7 : 0] s_0_3;
-  wire [7 : 0] s_0_3$D_IN;
-  wire s_0_3$EN;
-
-  // register s_0_4
-  reg [7 : 0] s_0_4;
-  wire [7 : 0] s_0_4$D_IN;
-  wire s_0_4$EN;
-
-  // register s_0_5
-  reg [7 : 0] s_0_5;
-  wire [7 : 0] s_0_5$D_IN;
-  wire s_0_5$EN;
-
-  // register s_10_0
-  reg [7 : 0] s_10_0;
-  wire [7 : 0] s_10_0$D_IN;
-  wire s_10_0$EN;
-
-  // register s_10_1
-  reg [7 : 0] s_10_1;
-  wire [7 : 0] s_10_1$D_IN;
-  wire s_10_1$EN;
-
-  // register s_10_2
-  reg [7 : 0] s_10_2;
-  wire [7 : 0] s_10_2$D_IN;
-  wire s_10_2$EN;
-
-  // register s_10_3
-  reg [7 : 0] s_10_3;
-  wire [7 : 0] s_10_3$D_IN;
-  wire s_10_3$EN;
-
-  // register s_10_4
-  reg [7 : 0] s_10_4;
-  wire [7 : 0] s_10_4$D_IN;
-  wire s_10_4$EN;
-
-  // register s_10_5
-  reg [7 : 0] s_10_5;
-  wire [7 : 0] s_10_5$D_IN;
-  wire s_10_5$EN;
-
-  // register s_1_0
-  reg [7 : 0] s_1_0;
-  wire [7 : 0] s_1_0$D_IN;
-  wire s_1_0$EN;
-
-  // register s_1_1
-  reg [7 : 0] s_1_1;
-  wire [7 : 0] s_1_1$D_IN;
-  wire s_1_1$EN;
-
-  // register s_1_2
-  reg [7 : 0] s_1_2;
-  wire [7 : 0] s_1_2$D_IN;
-  wire s_1_2$EN;
-
-  // register s_1_3
-  reg [7 : 0] s_1_3;
-  wire [7 : 0] s_1_3$D_IN;
-  wire s_1_3$EN;
-
-  // register s_1_4
-  reg [7 : 0] s_1_4;
-  wire [7 : 0] s_1_4$D_IN;
-  wire s_1_4$EN;
-
-  // register s_1_5
-  reg [7 : 0] s_1_5;
-  wire [7 : 0] s_1_5$D_IN;
-  wire s_1_5$EN;
-
-  // register s_2_0
-  reg [7 : 0] s_2_0;
-  wire [7 : 0] s_2_0$D_IN;
-  wire s_2_0$EN;
-
-  // register s_2_1
-  reg [7 : 0] s_2_1;
-  wire [7 : 0] s_2_1$D_IN;
-  wire s_2_1$EN;
-
-  // register s_2_2
-  reg [7 : 0] s_2_2;
-  wire [7 : 0] s_2_2$D_IN;
-  wire s_2_2$EN;
-
-  // register s_2_3
-  reg [7 : 0] s_2_3;
-  wire [7 : 0] s_2_3$D_IN;
-  wire s_2_3$EN;
-
-  // register s_2_4
-  reg [7 : 0] s_2_4;
-  wire [7 : 0] s_2_4$D_IN;
-  wire s_2_4$EN;
-
-  // register s_2_5
-  reg [7 : 0] s_2_5;
-  wire [7 : 0] s_2_5$D_IN;
-  wire s_2_5$EN;
-
-  // register s_3_0
-  reg [7 : 0] s_3_0;
-  wire [7 : 0] s_3_0$D_IN;
-  wire s_3_0$EN;
-
-  // register s_3_1
-  reg [7 : 0] s_3_1;
-  wire [7 : 0] s_3_1$D_IN;
-  wire s_3_1$EN;
-
-  // register s_3_2
-  reg [7 : 0] s_3_2;
-  wire [7 : 0] s_3_2$D_IN;
-  wire s_3_2$EN;
-
-  // register s_3_3
-  reg [7 : 0] s_3_3;
-  wire [7 : 0] s_3_3$D_IN;
-  wire s_3_3$EN;
-
-  // register s_3_4
-  reg [7 : 0] s_3_4;
-  wire [7 : 0] s_3_4$D_IN;
-  wire s_3_4$EN;
-
-  // register s_3_5
-  reg [7 : 0] s_3_5;
-  wire [7 : 0] s_3_5$D_IN;
-  wire s_3_5$EN;
-
-  // register s_4_0
-  reg [7 : 0] s_4_0;
-  wire [7 : 0] s_4_0$D_IN;
-  wire s_4_0$EN;
-
-  // register s_4_1
-  reg [7 : 0] s_4_1;
-  wire [7 : 0] s_4_1$D_IN;
-  wire s_4_1$EN;
-
-  // register s_4_2
-  reg [7 : 0] s_4_2;
-  wire [7 : 0] s_4_2$D_IN;
-  wire s_4_2$EN;
-
-  // register s_4_3
-  reg [7 : 0] s_4_3;
-  wire [7 : 0] s_4_3$D_IN;
-  wire s_4_3$EN;
-
-  // register s_4_4
-  reg [7 : 0] s_4_4;
-  wire [7 : 0] s_4_4$D_IN;
-  wire s_4_4$EN;
-
-  // register s_4_5
-  reg [7 : 0] s_4_5;
-  wire [7 : 0] s_4_5$D_IN;
-  wire s_4_5$EN;
-
-  // register s_5_0
-  reg [7 : 0] s_5_0;
-  wire [7 : 0] s_5_0$D_IN;
-  wire s_5_0$EN;
-
-  // register s_5_1
-  reg [7 : 0] s_5_1;
-  wire [7 : 0] s_5_1$D_IN;
-  wire s_5_1$EN;
-
-  // register s_5_2
-  reg [7 : 0] s_5_2;
-  wire [7 : 0] s_5_2$D_IN;
-  wire s_5_2$EN;
-
-  // register s_5_3
-  reg [7 : 0] s_5_3;
-  wire [7 : 0] s_5_3$D_IN;
-  wire s_5_3$EN;
-
-  // register s_5_4
-  reg [7 : 0] s_5_4;
-  wire [7 : 0] s_5_4$D_IN;
-  wire s_5_4$EN;
-
-  // register s_5_5
-  reg [7 : 0] s_5_5;
-  wire [7 : 0] s_5_5$D_IN;
-  wire s_5_5$EN;
-
-  // register s_6_0
-  reg [7 : 0] s_6_0;
-  wire [7 : 0] s_6_0$D_IN;
-  wire s_6_0$EN;
-
-  // register s_6_1
-  reg [7 : 0] s_6_1;
-  wire [7 : 0] s_6_1$D_IN;
-  wire s_6_1$EN;
-
-  // register s_6_2
-  reg [7 : 0] s_6_2;
-  wire [7 : 0] s_6_2$D_IN;
-  wire s_6_2$EN;
-
-  // register s_6_3
-  reg [7 : 0] s_6_3;
-  wire [7 : 0] s_6_3$D_IN;
-  wire s_6_3$EN;
-
-  // register s_6_4
-  reg [7 : 0] s_6_4;
-  wire [7 : 0] s_6_4$D_IN;
-  wire s_6_4$EN;
-
-  // register s_6_5
-  reg [7 : 0] s_6_5;
-  wire [7 : 0] s_6_5$D_IN;
-  wire s_6_5$EN;
-
-  // register s_7_0
-  reg [7 : 0] s_7_0;
-  wire [7 : 0] s_7_0$D_IN;
-  wire s_7_0$EN;
-
-  // register s_7_1
-  reg [7 : 0] s_7_1;
-  wire [7 : 0] s_7_1$D_IN;
-  wire s_7_1$EN;
-
-  // register s_7_2
-  reg [7 : 0] s_7_2;
-  wire [7 : 0] s_7_2$D_IN;
-  wire s_7_2$EN;
-
-  // register s_7_3
-  reg [7 : 0] s_7_3;
-  wire [7 : 0] s_7_3$D_IN;
-  wire s_7_3$EN;
-
-  // register s_7_4
-  reg [7 : 0] s_7_4;
-  wire [7 : 0] s_7_4$D_IN;
-  wire s_7_4$EN;
-
-  // register s_7_5
-  reg [7 : 0] s_7_5;
-  wire [7 : 0] s_7_5$D_IN;
-  wire s_7_5$EN;
-
-  // register s_8_0
-  reg [7 : 0] s_8_0;
-  wire [7 : 0] s_8_0$D_IN;
-  wire s_8_0$EN;
-
-  // register s_8_1
-  reg [7 : 0] s_8_1;
-  wire [7 : 0] s_8_1$D_IN;
-  wire s_8_1$EN;
-
-  // register s_8_2
-  reg [7 : 0] s_8_2;
-  wire [7 : 0] s_8_2$D_IN;
-  wire s_8_2$EN;
-
-  // register s_8_3
-  reg [7 : 0] s_8_3;
-  wire [7 : 0] s_8_3$D_IN;
-  wire s_8_3$EN;
-
-  // register s_8_4
-  reg [7 : 0] s_8_4;
-  wire [7 : 0] s_8_4$D_IN;
-  wire s_8_4$EN;
-
-  // register s_8_5
-  reg [7 : 0] s_8_5;
-  wire [7 : 0] s_8_5$D_IN;
-  wire s_8_5$EN;
-
-  // register s_9_0
-  reg [7 : 0] s_9_0;
-  wire [7 : 0] s_9_0$D_IN;
-  wire s_9_0$EN;
-
-  // register s_9_1
-  reg [7 : 0] s_9_1;
-  wire [7 : 0] s_9_1$D_IN;
-  wire s_9_1$EN;
-
-  // register s_9_2
-  reg [7 : 0] s_9_2;
-  wire [7 : 0] s_9_2$D_IN;
-  wire s_9_2$EN;
-
-  // register s_9_3
-  reg [7 : 0] s_9_3;
-  wire [7 : 0] s_9_3$D_IN;
-  wire s_9_3$EN;
-
-  // register s_9_4
-  reg [7 : 0] s_9_4;
-  wire [7 : 0] s_9_4$D_IN;
-  wire s_9_4$EN;
-
-  // register s_9_5
-  reg [7 : 0] s_9_5;
-  wire [7 : 0] s_9_5$D_IN;
-  wire s_9_5$EN;
+  // register q_0_rv
+  reg [80 : 0] q_0_rv;
+  wire [80 : 0] q_0_rv$D_IN;
+  wire q_0_rv$EN;
+
+  // register q_10_rv
+  reg [80 : 0] q_10_rv;
+  wire [80 : 0] q_10_rv$D_IN;
+  wire q_10_rv$EN;
+
+  // register q_1_rv
+  reg [80 : 0] q_1_rv;
+  wire [80 : 0] q_1_rv$D_IN;
+  wire q_1_rv$EN;
+
+  // register q_2_rv
+  reg [80 : 0] q_2_rv;
+  wire [80 : 0] q_2_rv$D_IN;
+  wire q_2_rv$EN;
+
+  // register q_3_rv
+  reg [80 : 0] q_3_rv;
+  wire [80 : 0] q_3_rv$D_IN;
+  wire q_3_rv$EN;
+
+  // register q_4_rv
+  reg [80 : 0] q_4_rv;
+  wire [80 : 0] q_4_rv$D_IN;
+  wire q_4_rv$EN;
+
+  // register q_5_rv
+  reg [80 : 0] q_5_rv;
+  wire [80 : 0] q_5_rv$D_IN;
+  wire q_5_rv$EN;
+
+  // register q_6_rv
+  reg [80 : 0] q_6_rv;
+  wire [80 : 0] q_6_rv$D_IN;
+  wire q_6_rv$EN;
+
+  // register q_7_rv
+  reg [80 : 0] q_7_rv;
+  wire [80 : 0] q_7_rv$D_IN;
+  wire q_7_rv$EN;
+
+  // register q_8_rv
+  reg [80 : 0] q_8_rv;
+  wire [80 : 0] q_8_rv$D_IN;
+  wire q_8_rv$EN;
+
+  // register q_9_rv
+  reg [80 : 0] q_9_rv;
+  wire [80 : 0] q_9_rv$D_IN;
+  wire q_9_rv$EN;
 
   // rule scheduling signals
-  wire CAN_FIRE_RL__Q_no_shift,
-       CAN_FIRE_RL__Q_no_shift_1,
-       CAN_FIRE_RL__Q_no_shift_2,
-       CAN_FIRE_RL__Q_no_shift_3,
-       CAN_FIRE_RL__Q_no_shift_4,
-       CAN_FIRE_RL__Q_no_shift_5,
-       CAN_FIRE_RL__Q_no_shift_6,
-       CAN_FIRE_RL__Q_no_shift_7,
-       CAN_FIRE_RL__Q_no_shift_8,
-       CAN_FIRE_RL__Q_no_shift_9,
-       CAN_FIRE_RL__Q_shift,
-       CAN_FIRE_RL__Q_shift_1,
-       CAN_FIRE_RL__Q_shift_2,
-       CAN_FIRE_RL__Q_shift_3,
-       CAN_FIRE_RL__Q_shift_4,
-       CAN_FIRE_RL__Q_shift_5,
-       CAN_FIRE_RL__Q_shift_6,
-       CAN_FIRE_RL__Q_shift_7,
-       CAN_FIRE_RL__Q_shift_8,
-       CAN_FIRE_RL__Q_shift_9,
-       CAN_FIRE_RL_act,
-       CAN_FIRE_RL_act_1,
-       CAN_FIRE_RL_act_2,
-       CAN_FIRE_RL_act_3,
-       CAN_FIRE_RL_act_4,
-       CAN_FIRE_RL_act_5,
-       CAN_FIRE_RL_act_6,
-       CAN_FIRE_RL_act_7,
-       CAN_FIRE_RL_act_8,
-       CAN_FIRE_RL_act_9,
+  wire CAN_FIRE_RL_stage,
+       CAN_FIRE_RL_stage_1,
+       CAN_FIRE_RL_stage_2,
+       CAN_FIRE_RL_stage_3,
+       CAN_FIRE_RL_stage_4,
+       CAN_FIRE_RL_stage_5,
+       CAN_FIRE_RL_stage_6,
+       CAN_FIRE_RL_stage_7,
+       CAN_FIRE_RL_stage_8,
+       CAN_FIRE_RL_stage_9,
        CAN_FIRE_clean,
        CAN_FIRE_configure,
        CAN_FIRE_get,
        CAN_FIRE_put,
-       WILL_FIRE_RL__Q_no_shift,
-       WILL_FIRE_RL__Q_no_shift_1,
-       WILL_FIRE_RL__Q_no_shift_2,
-       WILL_FIRE_RL__Q_no_shift_3,
-       WILL_FIRE_RL__Q_no_shift_4,
-       WILL_FIRE_RL__Q_no_shift_5,
-       WILL_FIRE_RL__Q_no_shift_6,
-       WILL_FIRE_RL__Q_no_shift_7,
-       WILL_FIRE_RL__Q_no_shift_8,
-       WILL_FIRE_RL__Q_no_shift_9,
-       WILL_FIRE_RL__Q_shift,
-       WILL_FIRE_RL__Q_shift_1,
-       WILL_FIRE_RL__Q_shift_2,
-       WILL_FIRE_RL__Q_shift_3,
-       WILL_FIRE_RL__Q_shift_4,
-       WILL_FIRE_RL__Q_shift_5,
-       WILL_FIRE_RL__Q_shift_6,
-       WILL_FIRE_RL__Q_shift_7,
-       WILL_FIRE_RL__Q_shift_8,
-       WILL_FIRE_RL__Q_shift_9,
-       WILL_FIRE_RL_act,
-       WILL_FIRE_RL_act_1,
-       WILL_FIRE_RL_act_2,
-       WILL_FIRE_RL_act_3,
-       WILL_FIRE_RL_act_4,
-       WILL_FIRE_RL_act_5,
-       WILL_FIRE_RL_act_6,
-       WILL_FIRE_RL_act_7,
-       WILL_FIRE_RL_act_8,
-       WILL_FIRE_RL_act_9,
+       WILL_FIRE_RL_stage,
+       WILL_FIRE_RL_stage_1,
+       WILL_FIRE_RL_stage_2,
+       WILL_FIRE_RL_stage_3,
+       WILL_FIRE_RL_stage_4,
+       WILL_FIRE_RL_stage_5,
+       WILL_FIRE_RL_stage_6,
+       WILL_FIRE_RL_stage_7,
+       WILL_FIRE_RL_stage_8,
+       WILL_FIRE_RL_stage_9,
        WILL_FIRE_clean,
        WILL_FIRE_configure,
        WILL_FIRE_get,
        WILL_FIRE_put;
 
+  // remaining internal signals
+  wire NOT_q_0_rv_port0__read_BIT_80_16_AND_NOT_q_1_r_ETC___d128;
+
   // action method put
-  assign RDY_put = !p_0_rv$port1__read[1] ;
-  assign CAN_FIRE_put = !p_0_rv$port1__read[1] ;
+  assign RDY_put = !q_0_rv$port1__read[80] ;
+  assign CAN_FIRE_put = !q_0_rv$port1__read[80] ;
   assign WILL_FIRE_put = EN_put ;
 
   // actionvalue method get
-  assign get = { s_10_5, s_10_4, s_10_3, s_10_2, s_10_1, s_10_0 } ;
-  assign RDY_get = p_10_rv[1] ;
-  assign CAN_FIRE_get = p_10_rv[1] ;
+  assign get = q_10_rv[79:0] ;
+  assign RDY_get = q_10_rv[80] ;
+  assign CAN_FIRE_get = q_10_rv[80] ;
   assign WILL_FIRE_get = EN_get ;
 
   // action method configure
@@ -595,473 +248,209 @@ module mkBarrelR(CLK,
   assign CAN_FIRE_clean = 1'd1 ;
   assign WILL_FIRE_clean = EN_clean ;
 
-  // rule RL__Q_shift_9
-  assign CAN_FIRE_RL__Q_shift_9 = m[9] ;
-  assign WILL_FIRE_RL__Q_shift_9 = CAN_FIRE_RL__Q_shift_9 ;
+  // value method empty
+  assign empty =
+	     NOT_q_0_rv_port0__read_BIT_80_16_AND_NOT_q_1_r_ETC___d128 &&
+	     !q_7_rv[80] &&
+	     !q_8_rv[80] &&
+	     !q_9_rv[80] &&
+	     !q_10_rv[80] ;
+  assign RDY_empty = 1'd1 ;
 
-  // rule RL__Q_no_shift_9
-  assign CAN_FIRE_RL__Q_no_shift_9 = !m[9] ;
-  assign WILL_FIRE_RL__Q_no_shift_9 = CAN_FIRE_RL__Q_no_shift_9 ;
+  // rule RL_stage_9
+  assign CAN_FIRE_RL_stage_9 = q_9_rv[80] && !q_10_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_9 = CAN_FIRE_RL_stage_9 ;
 
-  // rule RL__Q_shift_8
-  assign CAN_FIRE_RL__Q_shift_8 = m[8] ;
-  assign WILL_FIRE_RL__Q_shift_8 = CAN_FIRE_RL__Q_shift_8 ;
+  // rule RL_stage_8
+  assign CAN_FIRE_RL_stage_8 = q_8_rv[80] && !q_9_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_8 = CAN_FIRE_RL_stage_8 ;
 
-  // rule RL__Q_no_shift_8
-  assign CAN_FIRE_RL__Q_no_shift_8 = !m[8] ;
-  assign WILL_FIRE_RL__Q_no_shift_8 = CAN_FIRE_RL__Q_no_shift_8 ;
+  // rule RL_stage_7
+  assign CAN_FIRE_RL_stage_7 = q_7_rv[80] && !q_8_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_7 = CAN_FIRE_RL_stage_7 ;
 
-  // rule RL__Q_shift_7
-  assign CAN_FIRE_RL__Q_shift_7 = m[7] ;
-  assign WILL_FIRE_RL__Q_shift_7 = CAN_FIRE_RL__Q_shift_7 ;
+  // rule RL_stage_6
+  assign CAN_FIRE_RL_stage_6 = q_6_rv[80] && !q_7_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_6 = CAN_FIRE_RL_stage_6 ;
 
-  // rule RL__Q_no_shift_7
-  assign CAN_FIRE_RL__Q_no_shift_7 = !m[7] ;
-  assign WILL_FIRE_RL__Q_no_shift_7 = CAN_FIRE_RL__Q_no_shift_7 ;
+  // rule RL_stage_5
+  assign CAN_FIRE_RL_stage_5 = q_5_rv[80] && !q_6_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_5 = CAN_FIRE_RL_stage_5 ;
 
-  // rule RL__Q_shift_6
-  assign CAN_FIRE_RL__Q_shift_6 = m[6] ;
-  assign WILL_FIRE_RL__Q_shift_6 = CAN_FIRE_RL__Q_shift_6 ;
+  // rule RL_stage_4
+  assign CAN_FIRE_RL_stage_4 = q_4_rv[80] && !q_5_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_4 = CAN_FIRE_RL_stage_4 ;
 
-  // rule RL__Q_no_shift_6
-  assign CAN_FIRE_RL__Q_no_shift_6 = !m[6] ;
-  assign WILL_FIRE_RL__Q_no_shift_6 = CAN_FIRE_RL__Q_no_shift_6 ;
+  // rule RL_stage_3
+  assign CAN_FIRE_RL_stage_3 = q_3_rv[80] && !q_4_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_3 = CAN_FIRE_RL_stage_3 ;
 
-  // rule RL__Q_shift_5
-  assign CAN_FIRE_RL__Q_shift_5 = m[5] ;
-  assign WILL_FIRE_RL__Q_shift_5 = CAN_FIRE_RL__Q_shift_5 ;
+  // rule RL_stage_2
+  assign CAN_FIRE_RL_stage_2 = q_2_rv[80] && !q_3_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_2 = CAN_FIRE_RL_stage_2 ;
 
-  // rule RL__Q_no_shift_5
-  assign CAN_FIRE_RL__Q_no_shift_5 = !m[5] ;
-  assign WILL_FIRE_RL__Q_no_shift_5 = CAN_FIRE_RL__Q_no_shift_5 ;
+  // rule RL_stage_1
+  assign CAN_FIRE_RL_stage_1 = q_1_rv[80] && !q_2_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage_1 = CAN_FIRE_RL_stage_1 ;
 
-  // rule RL__Q_shift_4
-  assign CAN_FIRE_RL__Q_shift_4 = m[4] ;
-  assign WILL_FIRE_RL__Q_shift_4 = CAN_FIRE_RL__Q_shift_4 ;
-
-  // rule RL__Q_no_shift_4
-  assign CAN_FIRE_RL__Q_no_shift_4 = !m[4] ;
-  assign WILL_FIRE_RL__Q_no_shift_4 = CAN_FIRE_RL__Q_no_shift_4 ;
-
-  // rule RL__Q_shift_3
-  assign CAN_FIRE_RL__Q_shift_3 = m[3] ;
-  assign WILL_FIRE_RL__Q_shift_3 = CAN_FIRE_RL__Q_shift_3 ;
-
-  // rule RL__Q_no_shift_3
-  assign CAN_FIRE_RL__Q_no_shift_3 = !m[3] ;
-  assign WILL_FIRE_RL__Q_no_shift_3 = CAN_FIRE_RL__Q_no_shift_3 ;
-
-  // rule RL__Q_shift_2
-  assign CAN_FIRE_RL__Q_shift_2 = m[2] ;
-  assign WILL_FIRE_RL__Q_shift_2 = CAN_FIRE_RL__Q_shift_2 ;
-
-  // rule RL__Q_no_shift_2
-  assign CAN_FIRE_RL__Q_no_shift_2 = !m[2] ;
-  assign WILL_FIRE_RL__Q_no_shift_2 = CAN_FIRE_RL__Q_no_shift_2 ;
-
-  // rule RL__Q_shift_1
-  assign CAN_FIRE_RL__Q_shift_1 = m[1] ;
-  assign WILL_FIRE_RL__Q_shift_1 = CAN_FIRE_RL__Q_shift_1 ;
-
-  // rule RL__Q_no_shift_1
-  assign CAN_FIRE_RL__Q_no_shift_1 = !m[1] ;
-  assign WILL_FIRE_RL__Q_no_shift_1 = CAN_FIRE_RL__Q_no_shift_1 ;
-
-  // rule RL__Q_shift
-  assign CAN_FIRE_RL__Q_shift = m[0] ;
-  assign WILL_FIRE_RL__Q_shift = CAN_FIRE_RL__Q_shift ;
-
-  // rule RL__Q_no_shift
-  assign CAN_FIRE_RL__Q_no_shift = !m[0] ;
-  assign WILL_FIRE_RL__Q_no_shift = CAN_FIRE_RL__Q_no_shift ;
-
-  // rule RL_act_9
-  assign CAN_FIRE_RL_act_9 = p_9_rv[1] && !p_10_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_9 = CAN_FIRE_RL_act_9 ;
-
-  // rule RL_act_8
-  assign CAN_FIRE_RL_act_8 = p_8_rv[1] && !p_9_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_8 = CAN_FIRE_RL_act_8 ;
-
-  // rule RL_act_7
-  assign CAN_FIRE_RL_act_7 = p_7_rv[1] && !p_8_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_7 = CAN_FIRE_RL_act_7 ;
-
-  // rule RL_act_6
-  assign CAN_FIRE_RL_act_6 = p_6_rv[1] && !p_7_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_6 = CAN_FIRE_RL_act_6 ;
-
-  // rule RL_act_5
-  assign CAN_FIRE_RL_act_5 = p_5_rv[1] && !p_6_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_5 = CAN_FIRE_RL_act_5 ;
-
-  // rule RL_act_4
-  assign CAN_FIRE_RL_act_4 = p_4_rv[1] && !p_5_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_4 = CAN_FIRE_RL_act_4 ;
-
-  // rule RL_act_3
-  assign CAN_FIRE_RL_act_3 = p_3_rv[1] && !p_4_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_3 = CAN_FIRE_RL_act_3 ;
-
-  // rule RL_act_2
-  assign CAN_FIRE_RL_act_2 = p_2_rv[1] && !p_3_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_2 = CAN_FIRE_RL_act_2 ;
-
-  // rule RL_act_1
-  assign CAN_FIRE_RL_act_1 = p_1_rv[1] && !p_2_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act_1 = CAN_FIRE_RL_act_1 ;
-
-  // rule RL_act
-  assign CAN_FIRE_RL_act = p_0_rv[1] && !p_1_rv$port1__read[1] ;
-  assign WILL_FIRE_RL_act = CAN_FIRE_RL_act ;
+  // rule RL_stage
+  assign CAN_FIRE_RL_stage = q_0_rv[80] && !q_1_rv$port1__read[80] ;
+  assign WILL_FIRE_RL_stage = CAN_FIRE_RL_stage ;
 
   // inlined wires
-  assign p_0_rv$port1__read = CAN_FIRE_RL_act ? 2'd0 : p_0_rv ;
-  assign p_0_rv$port2__read = EN_put ? 2'd3 : p_0_rv$port1__read ;
-  assign p_0_rv$port3__read = EN_clean ? 2'd0 : p_0_rv$port2__read ;
-  assign p_1_rv$port1__read = CAN_FIRE_RL_act_1 ? 2'd0 : p_1_rv ;
-  assign p_1_rv$port2__read = CAN_FIRE_RL_act ? 2'd3 : p_1_rv$port1__read ;
-  assign p_1_rv$port3__read = EN_clean ? 2'd0 : p_1_rv$port2__read ;
-  assign p_2_rv$port1__read = CAN_FIRE_RL_act_2 ? 2'd0 : p_2_rv ;
-  assign p_2_rv$port2__read = CAN_FIRE_RL_act_1 ? 2'd3 : p_2_rv$port1__read ;
-  assign p_2_rv$port3__read = EN_clean ? 2'd0 : p_2_rv$port2__read ;
-  assign p_3_rv$port1__read = CAN_FIRE_RL_act_3 ? 2'd0 : p_3_rv ;
-  assign p_3_rv$port2__read = CAN_FIRE_RL_act_2 ? 2'd3 : p_3_rv$port1__read ;
-  assign p_3_rv$port3__read = EN_clean ? 2'd0 : p_3_rv$port2__read ;
-  assign p_4_rv$port1__read = CAN_FIRE_RL_act_4 ? 2'd0 : p_4_rv ;
-  assign p_4_rv$port2__read = CAN_FIRE_RL_act_3 ? 2'd3 : p_4_rv$port1__read ;
-  assign p_4_rv$port3__read = EN_clean ? 2'd0 : p_4_rv$port2__read ;
-  assign p_5_rv$port1__read = CAN_FIRE_RL_act_5 ? 2'd0 : p_5_rv ;
-  assign p_5_rv$port2__read = CAN_FIRE_RL_act_4 ? 2'd3 : p_5_rv$port1__read ;
-  assign p_5_rv$port3__read = EN_clean ? 2'd0 : p_5_rv$port2__read ;
-  assign p_6_rv$port1__read = CAN_FIRE_RL_act_6 ? 2'd0 : p_6_rv ;
-  assign p_6_rv$port2__read = CAN_FIRE_RL_act_5 ? 2'd3 : p_6_rv$port1__read ;
-  assign p_6_rv$port3__read = EN_clean ? 2'd0 : p_6_rv$port2__read ;
-  assign p_7_rv$port1__read = CAN_FIRE_RL_act_7 ? 2'd0 : p_7_rv ;
-  assign p_7_rv$port2__read = CAN_FIRE_RL_act_6 ? 2'd3 : p_7_rv$port1__read ;
-  assign p_7_rv$port3__read = EN_clean ? 2'd0 : p_7_rv$port2__read ;
-  assign p_8_rv$port1__read = CAN_FIRE_RL_act_8 ? 2'd0 : p_8_rv ;
-  assign p_8_rv$port2__read = CAN_FIRE_RL_act_7 ? 2'd3 : p_8_rv$port1__read ;
-  assign p_8_rv$port3__read = EN_clean ? 2'd0 : p_8_rv$port2__read ;
-  assign p_9_rv$port1__read = CAN_FIRE_RL_act_9 ? 2'd0 : p_9_rv ;
-  assign p_9_rv$port2__read = CAN_FIRE_RL_act_8 ? 2'd3 : p_9_rv$port1__read ;
-  assign p_9_rv$port3__read = EN_clean ? 2'd0 : p_9_rv$port2__read ;
-  assign p_10_rv$port1__read = EN_get ? 2'd0 : p_10_rv ;
-  assign p_10_rv$port2__read =
-	     CAN_FIRE_RL_act_9 ? 2'd3 : p_10_rv$port1__read ;
-  assign p_10_rv$port3__read = EN_clean ? 2'd0 : p_10_rv$port2__read ;
+  assign q_0_rv$port1__read =
+	     CAN_FIRE_RL_stage ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_0_rv ;
+  assign q_0_rv$port1__write_1 = { 1'd1, put_datas } ;
+  assign q_0_rv$port2__read =
+	     EN_put ? q_0_rv$port1__write_1 : q_0_rv$port1__read ;
+  assign q_0_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_0_rv$port2__read ;
+  assign q_1_rv$port1__read =
+	     CAN_FIRE_RL_stage_1 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_1_rv ;
+  assign q_1_rv$port1__write_1 =
+	     { 1'd1, m[0] ? { 8'd0, q_0_rv[79:8] } : q_0_rv[79:0] } ;
+  assign q_1_rv$port2__read =
+	     CAN_FIRE_RL_stage ? q_1_rv$port1__write_1 : q_1_rv$port1__read ;
+  assign q_1_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_1_rv$port2__read ;
+  assign q_2_rv$port1__read =
+	     CAN_FIRE_RL_stage_2 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_2_rv ;
+  assign q_2_rv$port1__write_1 =
+	     { 1'd1, m[1] ? { 16'd0, q_1_rv[79:16] } : q_1_rv[79:0] } ;
+  assign q_2_rv$port2__read =
+	     CAN_FIRE_RL_stage_1 ?
+	       q_2_rv$port1__write_1 :
+	       q_2_rv$port1__read ;
+  assign q_2_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_2_rv$port2__read ;
+  assign q_3_rv$port1__read =
+	     CAN_FIRE_RL_stage_3 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_3_rv ;
+  assign q_3_rv$port1__write_1 =
+	     { 1'd1, m[2] ? { 32'd0, q_2_rv[79:32] } : q_2_rv[79:0] } ;
+  assign q_3_rv$port2__read =
+	     CAN_FIRE_RL_stage_2 ?
+	       q_3_rv$port1__write_1 :
+	       q_3_rv$port1__read ;
+  assign q_3_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_3_rv$port2__read ;
+  assign q_4_rv$port1__read =
+	     CAN_FIRE_RL_stage_4 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_4_rv ;
+  assign q_4_rv$port1__write_1 =
+	     { 1'd1, m[3] ? { 64'd0, q_3_rv[79:64] } : q_3_rv[79:0] } ;
+  assign q_4_rv$port2__read =
+	     CAN_FIRE_RL_stage_3 ?
+	       q_4_rv$port1__write_1 :
+	       q_4_rv$port1__read ;
+  assign q_4_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_4_rv$port2__read ;
+  assign q_5_rv$port1__read =
+	     CAN_FIRE_RL_stage_5 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_5_rv ;
+  assign q_5_rv$port1__write_1 = { 1'd1, m[4] ? 80'd0 : q_4_rv[79:0] } ;
+  assign q_5_rv$port2__read =
+	     CAN_FIRE_RL_stage_4 ?
+	       q_5_rv$port1__write_1 :
+	       q_5_rv$port1__read ;
+  assign q_5_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_5_rv$port2__read ;
+  assign q_6_rv$port1__read =
+	     CAN_FIRE_RL_stage_6 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_6_rv ;
+  assign q_6_rv$port1__write_1 = { 1'd1, m[5] ? 80'd0 : q_5_rv[79:0] } ;
+  assign q_6_rv$port2__read =
+	     CAN_FIRE_RL_stage_5 ?
+	       q_6_rv$port1__write_1 :
+	       q_6_rv$port1__read ;
+  assign q_6_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_6_rv$port2__read ;
+  assign q_7_rv$port1__read =
+	     CAN_FIRE_RL_stage_7 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_7_rv ;
+  assign q_7_rv$port1__write_1 = { 1'd1, m[6] ? 80'd0 : q_6_rv[79:0] } ;
+  assign q_7_rv$port2__read =
+	     CAN_FIRE_RL_stage_6 ?
+	       q_7_rv$port1__write_1 :
+	       q_7_rv$port1__read ;
+  assign q_7_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_7_rv$port2__read ;
+  assign q_8_rv$port1__read =
+	     CAN_FIRE_RL_stage_8 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_8_rv ;
+  assign q_8_rv$port1__write_1 = { 1'd1, m[7] ? 80'd0 : q_7_rv[79:0] } ;
+  assign q_8_rv$port2__read =
+	     CAN_FIRE_RL_stage_7 ?
+	       q_8_rv$port1__write_1 :
+	       q_8_rv$port1__read ;
+  assign q_8_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_8_rv$port2__read ;
+  assign q_9_rv$port1__read =
+	     CAN_FIRE_RL_stage_9 ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_9_rv ;
+  assign q_9_rv$port1__write_1 = { 1'd1, m[8] ? 80'd0 : q_8_rv[79:0] } ;
+  assign q_9_rv$port2__read =
+	     CAN_FIRE_RL_stage_8 ?
+	       q_9_rv$port1__write_1 :
+	       q_9_rv$port1__read ;
+  assign q_9_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_9_rv$port2__read ;
+  assign q_10_rv$port1__read = EN_get ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_10_rv ;
+  assign q_10_rv$port1__write_1 = { 1'd1, m[9] ? 80'd0 : q_9_rv[79:0] } ;
+  assign q_10_rv$port2__read =
+	     CAN_FIRE_RL_stage_9 ?
+	       q_10_rv$port1__write_1 :
+	       q_10_rv$port1__read ;
+  assign q_10_rv$port3__read =
+	     EN_clean ? 81'h0AAAAAAAAAAAAAAAAAAAA : q_10_rv$port2__read ;
 
   // register m
   assign m$D_IN = configure_mx ;
   assign m$EN = EN_configure ;
 
-  // register p_0_rv
-  assign p_0_rv$D_IN = p_0_rv$port3__read ;
-  assign p_0_rv$EN = 1'b1 ;
-
-  // register p_10_rv
-  assign p_10_rv$D_IN = p_10_rv$port3__read ;
-  assign p_10_rv$EN = 1'b1 ;
-
-  // register p_1_rv
-  assign p_1_rv$D_IN = p_1_rv$port3__read ;
-  assign p_1_rv$EN = 1'b1 ;
-
-  // register p_2_rv
-  assign p_2_rv$D_IN = p_2_rv$port3__read ;
-  assign p_2_rv$EN = 1'b1 ;
-
-  // register p_3_rv
-  assign p_3_rv$D_IN = p_3_rv$port3__read ;
-  assign p_3_rv$EN = 1'b1 ;
-
-  // register p_4_rv
-  assign p_4_rv$D_IN = p_4_rv$port3__read ;
-  assign p_4_rv$EN = 1'b1 ;
-
-  // register p_5_rv
-  assign p_5_rv$D_IN = p_5_rv$port3__read ;
-  assign p_5_rv$EN = 1'b1 ;
-
-  // register p_6_rv
-  assign p_6_rv$D_IN = p_6_rv$port3__read ;
-  assign p_6_rv$EN = 1'b1 ;
-
-  // register p_7_rv
-  assign p_7_rv$D_IN = p_7_rv$port3__read ;
-  assign p_7_rv$EN = 1'b1 ;
-
-  // register p_8_rv
-  assign p_8_rv$D_IN = p_8_rv$port3__read ;
-  assign p_8_rv$EN = 1'b1 ;
-
-  // register p_9_rv
-  assign p_9_rv$D_IN = p_9_rv$port3__read ;
-  assign p_9_rv$EN = 1'b1 ;
-
-  // register s_0_0
-  assign s_0_0$D_IN = put_datas[7:0] ;
-  assign s_0_0$EN = EN_put ;
-
-  // register s_0_1
-  assign s_0_1$D_IN = put_datas[15:8] ;
-  assign s_0_1$EN = EN_put ;
-
-  // register s_0_2
-  assign s_0_2$D_IN = put_datas[23:16] ;
-  assign s_0_2$EN = EN_put ;
-
-  // register s_0_3
-  assign s_0_3$D_IN = put_datas[31:24] ;
-  assign s_0_3$EN = EN_put ;
-
-  // register s_0_4
-  assign s_0_4$D_IN = put_datas[39:32] ;
-  assign s_0_4$EN = EN_put ;
-
-  // register s_0_5
-  assign s_0_5$D_IN = put_datas[47:40] ;
-  assign s_0_5$EN = EN_put ;
-
-  // register s_10_0
-  assign s_10_0$D_IN = s_9_0 ;
-  assign s_10_0$EN = CAN_FIRE_RL__Q_no_shift_9 ;
-
-  // register s_10_1
-  assign s_10_1$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_1 : 8'd0 ;
-  assign s_10_1$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
-
-  // register s_10_2
-  assign s_10_2$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_2 : 8'd0 ;
-  assign s_10_2$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
-
-  // register s_10_3
-  assign s_10_3$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_3 : 8'd0 ;
-  assign s_10_3$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
-
-  // register s_10_4
-  assign s_10_4$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_4 : 8'd0 ;
-  assign s_10_4$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
-
-  // register s_10_5
-  assign s_10_5$D_IN = WILL_FIRE_RL__Q_no_shift_9 ? s_9_5 : 8'd0 ;
-  assign s_10_5$EN = WILL_FIRE_RL__Q_no_shift_9 || m[9] ;
-
-  // register s_1_0
-  assign s_1_0$D_IN = m[0] ? s_0_1 : s_0_0 ;
-  assign s_1_0$EN = m[0] || WILL_FIRE_RL__Q_no_shift ;
-
-  // register s_1_1
-  assign s_1_1$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_1 : s_0_2 ;
-  assign s_1_1$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
-
-  // register s_1_2
-  assign s_1_2$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_2 : s_0_3 ;
-  assign s_1_2$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
-
-  // register s_1_3
-  assign s_1_3$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_3 : s_0_4 ;
-  assign s_1_3$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
-
-  // register s_1_4
-  assign s_1_4$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_4 : s_0_5 ;
-  assign s_1_4$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
-
-  // register s_1_5
-  assign s_1_5$D_IN = WILL_FIRE_RL__Q_no_shift ? s_0_5 : 8'd0 ;
-  assign s_1_5$EN = WILL_FIRE_RL__Q_no_shift || m[0] ;
-
-  // register s_2_0
-  assign s_2_0$D_IN = m[1] ? s_1_2 : s_1_0 ;
-  assign s_2_0$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
-
-  // register s_2_1
-  assign s_2_1$D_IN = m[1] ? s_1_3 : s_1_1 ;
-  assign s_2_1$EN = m[1] || WILL_FIRE_RL__Q_no_shift_1 ;
-
-  // register s_2_2
-  assign s_2_2$D_IN = WILL_FIRE_RL__Q_no_shift_1 ? s_1_2 : s_1_4 ;
-  assign s_2_2$EN = WILL_FIRE_RL__Q_no_shift_1 || m[1] ;
-
-  // register s_2_3
-  assign s_2_3$D_IN = WILL_FIRE_RL__Q_no_shift_1 ? s_1_3 : s_1_5 ;
-  assign s_2_3$EN = WILL_FIRE_RL__Q_no_shift_1 || m[1] ;
-
-  // register s_2_4
-  assign s_2_4$D_IN = WILL_FIRE_RL__Q_no_shift_1 ? s_1_4 : 8'd0 ;
-  assign s_2_4$EN = WILL_FIRE_RL__Q_no_shift_1 || m[1] ;
-
-  // register s_2_5
-  assign s_2_5$D_IN = WILL_FIRE_RL__Q_no_shift_1 ? s_1_5 : 8'd0 ;
-  assign s_2_5$EN = WILL_FIRE_RL__Q_no_shift_1 || m[1] ;
-
-  // register s_3_0
-  assign s_3_0$D_IN = m[2] ? s_2_4 : s_2_0 ;
-  assign s_3_0$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
-
-  // register s_3_1
-  assign s_3_1$D_IN = m[2] ? s_2_5 : s_2_1 ;
-  assign s_3_1$EN = m[2] || WILL_FIRE_RL__Q_no_shift_2 ;
-
-  // register s_3_2
-  assign s_3_2$D_IN = WILL_FIRE_RL__Q_no_shift_2 ? s_2_2 : 8'd0 ;
-  assign s_3_2$EN = WILL_FIRE_RL__Q_no_shift_2 || m[2] ;
-
-  // register s_3_3
-  assign s_3_3$D_IN = WILL_FIRE_RL__Q_no_shift_2 ? s_2_3 : 8'd0 ;
-  assign s_3_3$EN = WILL_FIRE_RL__Q_no_shift_2 || m[2] ;
-
-  // register s_3_4
-  assign s_3_4$D_IN = WILL_FIRE_RL__Q_no_shift_2 ? s_2_4 : 8'd0 ;
-  assign s_3_4$EN = WILL_FIRE_RL__Q_no_shift_2 || m[2] ;
-
-  // register s_3_5
-  assign s_3_5$D_IN = WILL_FIRE_RL__Q_no_shift_2 ? s_2_5 : 8'd0 ;
-  assign s_3_5$EN = WILL_FIRE_RL__Q_no_shift_2 || m[2] ;
-
-  // register s_4_0
-  assign s_4_0$D_IN = s_3_0 ;
-  assign s_4_0$EN = CAN_FIRE_RL__Q_no_shift_3 ;
-
-  // register s_4_1
-  assign s_4_1$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_1 : 8'd0 ;
-  assign s_4_1$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
-
-  // register s_4_2
-  assign s_4_2$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_2 : 8'd0 ;
-  assign s_4_2$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
-
-  // register s_4_3
-  assign s_4_3$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_3 : 8'd0 ;
-  assign s_4_3$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
-
-  // register s_4_4
-  assign s_4_4$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_4 : 8'd0 ;
-  assign s_4_4$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
-
-  // register s_4_5
-  assign s_4_5$D_IN = WILL_FIRE_RL__Q_no_shift_3 ? s_3_5 : 8'd0 ;
-  assign s_4_5$EN = WILL_FIRE_RL__Q_no_shift_3 || m[3] ;
-
-  // register s_5_0
-  assign s_5_0$D_IN = s_4_0 ;
-  assign s_5_0$EN = CAN_FIRE_RL__Q_no_shift_4 ;
-
-  // register s_5_1
-  assign s_5_1$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_1 : 8'd0 ;
-  assign s_5_1$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
-
-  // register s_5_2
-  assign s_5_2$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_2 : 8'd0 ;
-  assign s_5_2$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
-
-  // register s_5_3
-  assign s_5_3$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_3 : 8'd0 ;
-  assign s_5_3$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
-
-  // register s_5_4
-  assign s_5_4$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_4 : 8'd0 ;
-  assign s_5_4$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
-
-  // register s_5_5
-  assign s_5_5$D_IN = WILL_FIRE_RL__Q_no_shift_4 ? s_4_5 : 8'd0 ;
-  assign s_5_5$EN = WILL_FIRE_RL__Q_no_shift_4 || m[4] ;
-
-  // register s_6_0
-  assign s_6_0$D_IN = s_5_0 ;
-  assign s_6_0$EN = CAN_FIRE_RL__Q_no_shift_5 ;
-
-  // register s_6_1
-  assign s_6_1$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_1 : 8'd0 ;
-  assign s_6_1$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
-
-  // register s_6_2
-  assign s_6_2$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_2 : 8'd0 ;
-  assign s_6_2$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
-
-  // register s_6_3
-  assign s_6_3$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_3 : 8'd0 ;
-  assign s_6_3$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
-
-  // register s_6_4
-  assign s_6_4$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_4 : 8'd0 ;
-  assign s_6_4$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
-
-  // register s_6_5
-  assign s_6_5$D_IN = WILL_FIRE_RL__Q_no_shift_5 ? s_5_5 : 8'd0 ;
-  assign s_6_5$EN = WILL_FIRE_RL__Q_no_shift_5 || m[5] ;
-
-  // register s_7_0
-  assign s_7_0$D_IN = s_6_0 ;
-  assign s_7_0$EN = CAN_FIRE_RL__Q_no_shift_6 ;
-
-  // register s_7_1
-  assign s_7_1$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_1 : 8'd0 ;
-  assign s_7_1$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
-
-  // register s_7_2
-  assign s_7_2$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_2 : 8'd0 ;
-  assign s_7_2$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
-
-  // register s_7_3
-  assign s_7_3$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_3 : 8'd0 ;
-  assign s_7_3$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
-
-  // register s_7_4
-  assign s_7_4$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_4 : 8'd0 ;
-  assign s_7_4$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
-
-  // register s_7_5
-  assign s_7_5$D_IN = WILL_FIRE_RL__Q_no_shift_6 ? s_6_5 : 8'd0 ;
-  assign s_7_5$EN = WILL_FIRE_RL__Q_no_shift_6 || m[6] ;
-
-  // register s_8_0
-  assign s_8_0$D_IN = s_7_0 ;
-  assign s_8_0$EN = CAN_FIRE_RL__Q_no_shift_7 ;
-
-  // register s_8_1
-  assign s_8_1$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_1 : 8'd0 ;
-  assign s_8_1$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
-
-  // register s_8_2
-  assign s_8_2$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_2 : 8'd0 ;
-  assign s_8_2$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
-
-  // register s_8_3
-  assign s_8_3$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_3 : 8'd0 ;
-  assign s_8_3$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
-
-  // register s_8_4
-  assign s_8_4$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_4 : 8'd0 ;
-  assign s_8_4$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
-
-  // register s_8_5
-  assign s_8_5$D_IN = WILL_FIRE_RL__Q_no_shift_7 ? s_7_5 : 8'd0 ;
-  assign s_8_5$EN = WILL_FIRE_RL__Q_no_shift_7 || m[7] ;
-
-  // register s_9_0
-  assign s_9_0$D_IN = s_8_0 ;
-  assign s_9_0$EN = CAN_FIRE_RL__Q_no_shift_8 ;
-
-  // register s_9_1
-  assign s_9_1$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_1 : 8'd0 ;
-  assign s_9_1$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
-
-  // register s_9_2
-  assign s_9_2$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_2 : 8'd0 ;
-  assign s_9_2$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
-
-  // register s_9_3
-  assign s_9_3$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_3 : 8'd0 ;
-  assign s_9_3$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
-
-  // register s_9_4
-  assign s_9_4$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_4 : 8'd0 ;
-  assign s_9_4$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
-
-  // register s_9_5
-  assign s_9_5$D_IN = WILL_FIRE_RL__Q_no_shift_8 ? s_8_5 : 8'd0 ;
-  assign s_9_5$EN = WILL_FIRE_RL__Q_no_shift_8 || m[8] ;
+  // register q_0_rv
+  assign q_0_rv$D_IN = q_0_rv$port3__read ;
+  assign q_0_rv$EN = 1'b1 ;
+
+  // register q_10_rv
+  assign q_10_rv$D_IN = q_10_rv$port3__read ;
+  assign q_10_rv$EN = 1'b1 ;
+
+  // register q_1_rv
+  assign q_1_rv$D_IN = q_1_rv$port3__read ;
+  assign q_1_rv$EN = 1'b1 ;
+
+  // register q_2_rv
+  assign q_2_rv$D_IN = q_2_rv$port3__read ;
+  assign q_2_rv$EN = 1'b1 ;
+
+  // register q_3_rv
+  assign q_3_rv$D_IN = q_3_rv$port3__read ;
+  assign q_3_rv$EN = 1'b1 ;
+
+  // register q_4_rv
+  assign q_4_rv$D_IN = q_4_rv$port3__read ;
+  assign q_4_rv$EN = 1'b1 ;
+
+  // register q_5_rv
+  assign q_5_rv$D_IN = q_5_rv$port3__read ;
+  assign q_5_rv$EN = 1'b1 ;
+
+  // register q_6_rv
+  assign q_6_rv$D_IN = q_6_rv$port3__read ;
+  assign q_6_rv$EN = 1'b1 ;
+
+  // register q_7_rv
+  assign q_7_rv$D_IN = q_7_rv$port3__read ;
+  assign q_7_rv$EN = 1'b1 ;
+
+  // register q_8_rv
+  assign q_8_rv$D_IN = q_8_rv$port3__read ;
+  assign q_8_rv$EN = 1'b1 ;
+
+  // register q_9_rv
+  assign q_9_rv$D_IN = q_9_rv$port3__read ;
+  assign q_9_rv$EN = 1'b1 ;
+
+  // remaining internal signals
+  assign NOT_q_0_rv_port0__read_BIT_80_16_AND_NOT_q_1_r_ETC___d128 =
+	     !q_0_rv[80] && !q_1_rv[80] && !q_2_rv[80] && !q_3_rv[80] &&
+	     !q_4_rv[80] &&
+	     !q_5_rv[80] &&
+	     !q_6_rv[80] ;
 
   // handling of inlined registers
 
@@ -1070,164 +459,32 @@ module mkBarrelR(CLK,
     if (RST_N == `BSV_RESET_VALUE)
       begin
         m <= `BSV_ASSIGNMENT_DELAY 10'd0;
-	p_0_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_10_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_1_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_2_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_3_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_4_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_5_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_6_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_7_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_8_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	p_9_rv <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	s_0_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_0_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_0_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_0_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_0_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_0_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_10_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_10_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_10_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_10_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_10_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_10_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_1_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_1_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_1_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_1_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_1_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_1_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_2_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_2_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_2_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_2_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_2_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_2_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_3_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_3_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_3_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_3_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_3_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_3_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_4_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_4_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_4_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_4_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_4_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_4_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_5_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_5_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_5_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_5_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_5_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_5_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_6_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_6_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_6_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_6_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_6_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_6_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_7_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_7_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_7_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_7_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_7_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_7_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_8_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_8_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_8_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_8_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_8_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_8_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_9_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_9_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_9_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_9_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_9_4 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	s_9_5 <= `BSV_ASSIGNMENT_DELAY 8'd0;
+	q_0_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_10_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_1_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_2_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_3_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_4_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_5_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_6_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_7_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_8_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
+	q_9_rv <= `BSV_ASSIGNMENT_DELAY 81'h0AAAAAAAAAAAAAAAAAAAA;
       end
     else
       begin
         if (m$EN) m <= `BSV_ASSIGNMENT_DELAY m$D_IN;
-	if (p_0_rv$EN) p_0_rv <= `BSV_ASSIGNMENT_DELAY p_0_rv$D_IN;
-	if (p_10_rv$EN) p_10_rv <= `BSV_ASSIGNMENT_DELAY p_10_rv$D_IN;
-	if (p_1_rv$EN) p_1_rv <= `BSV_ASSIGNMENT_DELAY p_1_rv$D_IN;
-	if (p_2_rv$EN) p_2_rv <= `BSV_ASSIGNMENT_DELAY p_2_rv$D_IN;
-	if (p_3_rv$EN) p_3_rv <= `BSV_ASSIGNMENT_DELAY p_3_rv$D_IN;
-	if (p_4_rv$EN) p_4_rv <= `BSV_ASSIGNMENT_DELAY p_4_rv$D_IN;
-	if (p_5_rv$EN) p_5_rv <= `BSV_ASSIGNMENT_DELAY p_5_rv$D_IN;
-	if (p_6_rv$EN) p_6_rv <= `BSV_ASSIGNMENT_DELAY p_6_rv$D_IN;
-	if (p_7_rv$EN) p_7_rv <= `BSV_ASSIGNMENT_DELAY p_7_rv$D_IN;
-	if (p_8_rv$EN) p_8_rv <= `BSV_ASSIGNMENT_DELAY p_8_rv$D_IN;
-	if (p_9_rv$EN) p_9_rv <= `BSV_ASSIGNMENT_DELAY p_9_rv$D_IN;
-	if (s_0_0$EN) s_0_0 <= `BSV_ASSIGNMENT_DELAY s_0_0$D_IN;
-	if (s_0_1$EN) s_0_1 <= `BSV_ASSIGNMENT_DELAY s_0_1$D_IN;
-	if (s_0_2$EN) s_0_2 <= `BSV_ASSIGNMENT_DELAY s_0_2$D_IN;
-	if (s_0_3$EN) s_0_3 <= `BSV_ASSIGNMENT_DELAY s_0_3$D_IN;
-	if (s_0_4$EN) s_0_4 <= `BSV_ASSIGNMENT_DELAY s_0_4$D_IN;
-	if (s_0_5$EN) s_0_5 <= `BSV_ASSIGNMENT_DELAY s_0_5$D_IN;
-	if (s_10_0$EN) s_10_0 <= `BSV_ASSIGNMENT_DELAY s_10_0$D_IN;
-	if (s_10_1$EN) s_10_1 <= `BSV_ASSIGNMENT_DELAY s_10_1$D_IN;
-	if (s_10_2$EN) s_10_2 <= `BSV_ASSIGNMENT_DELAY s_10_2$D_IN;
-	if (s_10_3$EN) s_10_3 <= `BSV_ASSIGNMENT_DELAY s_10_3$D_IN;
-	if (s_10_4$EN) s_10_4 <= `BSV_ASSIGNMENT_DELAY s_10_4$D_IN;
-	if (s_10_5$EN) s_10_5 <= `BSV_ASSIGNMENT_DELAY s_10_5$D_IN;
-	if (s_1_0$EN) s_1_0 <= `BSV_ASSIGNMENT_DELAY s_1_0$D_IN;
-	if (s_1_1$EN) s_1_1 <= `BSV_ASSIGNMENT_DELAY s_1_1$D_IN;
-	if (s_1_2$EN) s_1_2 <= `BSV_ASSIGNMENT_DELAY s_1_2$D_IN;
-	if (s_1_3$EN) s_1_3 <= `BSV_ASSIGNMENT_DELAY s_1_3$D_IN;
-	if (s_1_4$EN) s_1_4 <= `BSV_ASSIGNMENT_DELAY s_1_4$D_IN;
-	if (s_1_5$EN) s_1_5 <= `BSV_ASSIGNMENT_DELAY s_1_5$D_IN;
-	if (s_2_0$EN) s_2_0 <= `BSV_ASSIGNMENT_DELAY s_2_0$D_IN;
-	if (s_2_1$EN) s_2_1 <= `BSV_ASSIGNMENT_DELAY s_2_1$D_IN;
-	if (s_2_2$EN) s_2_2 <= `BSV_ASSIGNMENT_DELAY s_2_2$D_IN;
-	if (s_2_3$EN) s_2_3 <= `BSV_ASSIGNMENT_DELAY s_2_3$D_IN;
-	if (s_2_4$EN) s_2_4 <= `BSV_ASSIGNMENT_DELAY s_2_4$D_IN;
-	if (s_2_5$EN) s_2_5 <= `BSV_ASSIGNMENT_DELAY s_2_5$D_IN;
-	if (s_3_0$EN) s_3_0 <= `BSV_ASSIGNMENT_DELAY s_3_0$D_IN;
-	if (s_3_1$EN) s_3_1 <= `BSV_ASSIGNMENT_DELAY s_3_1$D_IN;
-	if (s_3_2$EN) s_3_2 <= `BSV_ASSIGNMENT_DELAY s_3_2$D_IN;
-	if (s_3_3$EN) s_3_3 <= `BSV_ASSIGNMENT_DELAY s_3_3$D_IN;
-	if (s_3_4$EN) s_3_4 <= `BSV_ASSIGNMENT_DELAY s_3_4$D_IN;
-	if (s_3_5$EN) s_3_5 <= `BSV_ASSIGNMENT_DELAY s_3_5$D_IN;
-	if (s_4_0$EN) s_4_0 <= `BSV_ASSIGNMENT_DELAY s_4_0$D_IN;
-	if (s_4_1$EN) s_4_1 <= `BSV_ASSIGNMENT_DELAY s_4_1$D_IN;
-	if (s_4_2$EN) s_4_2 <= `BSV_ASSIGNMENT_DELAY s_4_2$D_IN;
-	if (s_4_3$EN) s_4_3 <= `BSV_ASSIGNMENT_DELAY s_4_3$D_IN;
-	if (s_4_4$EN) s_4_4 <= `BSV_ASSIGNMENT_DELAY s_4_4$D_IN;
-	if (s_4_5$EN) s_4_5 <= `BSV_ASSIGNMENT_DELAY s_4_5$D_IN;
-	if (s_5_0$EN) s_5_0 <= `BSV_ASSIGNMENT_DELAY s_5_0$D_IN;
-	if (s_5_1$EN) s_5_1 <= `BSV_ASSIGNMENT_DELAY s_5_1$D_IN;
-	if (s_5_2$EN) s_5_2 <= `BSV_ASSIGNMENT_DELAY s_5_2$D_IN;
-	if (s_5_3$EN) s_5_3 <= `BSV_ASSIGNMENT_DELAY s_5_3$D_IN;
-	if (s_5_4$EN) s_5_4 <= `BSV_ASSIGNMENT_DELAY s_5_4$D_IN;
-	if (s_5_5$EN) s_5_5 <= `BSV_ASSIGNMENT_DELAY s_5_5$D_IN;
-	if (s_6_0$EN) s_6_0 <= `BSV_ASSIGNMENT_DELAY s_6_0$D_IN;
-	if (s_6_1$EN) s_6_1 <= `BSV_ASSIGNMENT_DELAY s_6_1$D_IN;
-	if (s_6_2$EN) s_6_2 <= `BSV_ASSIGNMENT_DELAY s_6_2$D_IN;
-	if (s_6_3$EN) s_6_3 <= `BSV_ASSIGNMENT_DELAY s_6_3$D_IN;
-	if (s_6_4$EN) s_6_4 <= `BSV_ASSIGNMENT_DELAY s_6_4$D_IN;
-	if (s_6_5$EN) s_6_5 <= `BSV_ASSIGNMENT_DELAY s_6_5$D_IN;
-	if (s_7_0$EN) s_7_0 <= `BSV_ASSIGNMENT_DELAY s_7_0$D_IN;
-	if (s_7_1$EN) s_7_1 <= `BSV_ASSIGNMENT_DELAY s_7_1$D_IN;
-	if (s_7_2$EN) s_7_2 <= `BSV_ASSIGNMENT_DELAY s_7_2$D_IN;
-	if (s_7_3$EN) s_7_3 <= `BSV_ASSIGNMENT_DELAY s_7_3$D_IN;
-	if (s_7_4$EN) s_7_4 <= `BSV_ASSIGNMENT_DELAY s_7_4$D_IN;
-	if (s_7_5$EN) s_7_5 <= `BSV_ASSIGNMENT_DELAY s_7_5$D_IN;
-	if (s_8_0$EN) s_8_0 <= `BSV_ASSIGNMENT_DELAY s_8_0$D_IN;
-	if (s_8_1$EN) s_8_1 <= `BSV_ASSIGNMENT_DELAY s_8_1$D_IN;
-	if (s_8_2$EN) s_8_2 <= `BSV_ASSIGNMENT_DELAY s_8_2$D_IN;
-	if (s_8_3$EN) s_8_3 <= `BSV_ASSIGNMENT_DELAY s_8_3$D_IN;
-	if (s_8_4$EN) s_8_4 <= `BSV_ASSIGNMENT_DELAY s_8_4$D_IN;
-	if (s_8_5$EN) s_8_5 <= `BSV_ASSIGNMENT_DELAY s_8_5$D_IN;
-	if (s_9_0$EN) s_9_0 <= `BSV_ASSIGNMENT_DELAY s_9_0$D_IN;
-	if (s_9_1$EN) s_9_1 <= `BSV_ASSIGNMENT_DELAY s_9_1$D_IN;
-	if (s_9_2$EN) s_9_2 <= `BSV_ASSIGNMENT_DELAY s_9_2$D_IN;
-	if (s_9_3$EN) s_9_3 <= `BSV_ASSIGNMENT_DELAY s_9_3$D_IN;
-	if (s_9_4$EN) s_9_4 <= `BSV_ASSIGNMENT_DELAY s_9_4$D_IN;
-	if (s_9_5$EN) s_9_5 <= `BSV_ASSIGNMENT_DELAY s_9_5$D_IN;
+	if (q_0_rv$EN) q_0_rv <= `BSV_ASSIGNMENT_DELAY q_0_rv$D_IN;
+	if (q_10_rv$EN) q_10_rv <= `BSV_ASSIGNMENT_DELAY q_10_rv$D_IN;
+	if (q_1_rv$EN) q_1_rv <= `BSV_ASSIGNMENT_DELAY q_1_rv$D_IN;
+	if (q_2_rv$EN) q_2_rv <= `BSV_ASSIGNMENT_DELAY q_2_rv$D_IN;
+	if (q_3_rv$EN) q_3_rv <= `BSV_ASSIGNMENT_DELAY q_3_rv$D_IN;
+	if (q_4_rv$EN) q_4_rv <= `BSV_ASSIGNMENT_DELAY q_4_rv$D_IN;
+	if (q_5_rv$EN) q_5_rv <= `BSV_ASSIGNMENT_DELAY q_5_rv$D_IN;
+	if (q_6_rv$EN) q_6_rv <= `BSV_ASSIGNMENT_DELAY q_6_rv$D_IN;
+	if (q_7_rv$EN) q_7_rv <= `BSV_ASSIGNMENT_DELAY q_7_rv$D_IN;
+	if (q_8_rv$EN) q_8_rv <= `BSV_ASSIGNMENT_DELAY q_8_rv$D_IN;
+	if (q_9_rv$EN) q_9_rv <= `BSV_ASSIGNMENT_DELAY q_9_rv$D_IN;
       end
   end
 
@@ -1237,83 +494,17 @@ module mkBarrelR(CLK,
   initial
   begin
     m = 10'h2AA;
-    p_0_rv = 2'h2;
-    p_10_rv = 2'h2;
-    p_1_rv = 2'h2;
-    p_2_rv = 2'h2;
-    p_3_rv = 2'h2;
-    p_4_rv = 2'h2;
-    p_5_rv = 2'h2;
-    p_6_rv = 2'h2;
-    p_7_rv = 2'h2;
-    p_8_rv = 2'h2;
-    p_9_rv = 2'h2;
-    s_0_0 = 8'hAA;
-    s_0_1 = 8'hAA;
-    s_0_2 = 8'hAA;
-    s_0_3 = 8'hAA;
-    s_0_4 = 8'hAA;
-    s_0_5 = 8'hAA;
-    s_10_0 = 8'hAA;
-    s_10_1 = 8'hAA;
-    s_10_2 = 8'hAA;
-    s_10_3 = 8'hAA;
-    s_10_4 = 8'hAA;
-    s_10_5 = 8'hAA;
-    s_1_0 = 8'hAA;
-    s_1_1 = 8'hAA;
-    s_1_2 = 8'hAA;
-    s_1_3 = 8'hAA;
-    s_1_4 = 8'hAA;
-    s_1_5 = 8'hAA;
-    s_2_0 = 8'hAA;
-    s_2_1 = 8'hAA;
-    s_2_2 = 8'hAA;
-    s_2_3 = 8'hAA;
-    s_2_4 = 8'hAA;
-    s_2_5 = 8'hAA;
-    s_3_0 = 8'hAA;
-    s_3_1 = 8'hAA;
-    s_3_2 = 8'hAA;
-    s_3_3 = 8'hAA;
-    s_3_4 = 8'hAA;
-    s_3_5 = 8'hAA;
-    s_4_0 = 8'hAA;
-    s_4_1 = 8'hAA;
-    s_4_2 = 8'hAA;
-    s_4_3 = 8'hAA;
-    s_4_4 = 8'hAA;
-    s_4_5 = 8'hAA;
-    s_5_0 = 8'hAA;
-    s_5_1 = 8'hAA;
-    s_5_2 = 8'hAA;
-    s_5_3 = 8'hAA;
-    s_5_4 = 8'hAA;
-    s_5_5 = 8'hAA;
-    s_6_0 = 8'hAA;
-    s_6_1 = 8'hAA;
-    s_6_2 = 8'hAA;
-    s_6_3 = 8'hAA;
-    s_6_4 = 8'hAA;
-    s_6_5 = 8'hAA;
-    s_7_0 = 8'hAA;
-    s_7_1 = 8'hAA;
-    s_7_2 = 8'hAA;
-    s_7_3 = 8'hAA;
-    s_7_4 = 8'hAA;
-    s_7_5 = 8'hAA;
-    s_8_0 = 8'hAA;
-    s_8_1 = 8'hAA;
-    s_8_2 = 8'hAA;
-    s_8_3 = 8'hAA;
-    s_8_4 = 8'hAA;
-    s_8_5 = 8'hAA;
-    s_9_0 = 8'hAA;
-    s_9_1 = 8'hAA;
-    s_9_2 = 8'hAA;
-    s_9_3 = 8'hAA;
-    s_9_4 = 8'hAA;
-    s_9_5 = 8'hAA;
+    q_0_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_10_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_1_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_2_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_3_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_4_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_5_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_6_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_7_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_8_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
+    q_9_rv = 81'h0AAAAAAAAAAAAAAAAAAAA;
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on

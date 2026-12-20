@@ -24,3 +24,9 @@
 #define L0 REPL
 #define OutBits 256
 #define MAX_WINDOW 32
+// Stall-safe barrel/merge pipes: strips can be put back-to-back.
+#ifndef LPACE
+#define LPACE 0
+#endif
+// Private strip SRAM holds the whole image (2048 beats) for win.lstart.
+#define SRAM_AW 11

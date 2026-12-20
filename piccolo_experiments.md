@@ -2,6 +2,8 @@
 
 Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfaced at different **P**, and measured cycle / stall data.
 
+**Versioning:** experiment IDs name **hardware / feed strategies** (E1…E8). Image size and **P** are separate columns (e.g. E7 on 16×16 P=8 was previously labeled “E7b”; E8 on the same input is “E8a”). Do not treat `a`/`b` suffixes as distinct RTL versions.
+
 **Related:** [`window_poc/README.md`](window_poc/README.md) (build/run), [`../Window_Buffer_TACO_2027/part2_design.md`](../Window_Buffer_TACO_2027/part2_design.md) (plan).
 
 **Platform:** `builds/RV32ACIMU_Piccolo_verilator` (RV32ACIMU, Verilator).  
@@ -27,7 +29,8 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E5c | **ISA_WIN** `win.start` overlap | depth-2 strip buf; put∥next fetch | same host as E5b′; FSM overlaps D$ with put | **PASS** | feed=**80**; after_feed line idle=**195** merge idle=**212** |
 | E6 | **ISA_WIN** 16×16 **P=8** | `lb_16x16_k3_p8` (MEMIN=80) | 2×16 strips via `win.start`; NWIN=196 | **PASS** (golden) | paced start; REPL1/REPL2 drain; `f3_LD` 64b strips |
 | E7a | **ISA_WIN** private SRAM 4×4 | `WindowBuffer` RegFile + bypass `inQ` | `preload` (untimed D$) → `clear` → timed `lstart` | **PASS** | FU **N=7** (busy=4 idle=3); eff=**14.2%**; host feed rdcycle=135 |
-| E7b | **ISA_WIN** private SRAM 16×16 | same; `lb_16x16_k3_p8` | preload+lstart; NSTRIP=32 NWIN=196 | **PASS** (golden) | paced lstart (SHIFT+2); winQ beat FIFO; eff lower than unpaced E7b due to correctness pace |
+| E7 | **ISA_WIN** private SRAM (paced) | E7 + `rg_lpace = SHIFT+2` between strip puts | same as E7 row hosts; 16×16 needs pace for golden | **PASS** | `make LPACE=12` on same E8 RTL; 16×16 **`window_poc_e8.c` N≈439** (see E8 contrast) |
+| E8 | **ISA_WIN** stall-safe pipes + unpaced `lstart` | E7 feed + redesigned shifters/merge; `LPACE=0`; scaled strip SRAM | `preload` (whole image) → `lstart`; host `window_poc_e8.c` | **PASS** (16×16 + 128×128) | 16×16 FU **N=248**; 128×128 **N=17 916** vs paced **26 647** (see §3 E8) |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -55,7 +58,10 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | E5b | `win.start(base,4)` autonomous D$ stream; after_feed snap | 4 | LBUSY=8 LIDLE=**211** LPUTS=4 MIDLE=**228** | line **211**, merge **228** |
 | E5c | `win.start` + depth-2 overlap (put ∥ prefetch) | 4 | LBUSY=8 LIDLE=**195** LPUTS=4 MIDLE=**212** | line **195**, merge **212** |
 | E7a | `preload`+`lstart`; counters start at `lstart` | 4 | LBUSY=**4** LIDLE=**3** N=**7** LPUTS=4 | FU **N=7**; eff **14.2%** |
-| E7b | `preload`+`lstart` 16×16 P=8 | 8 | LBUSY=**67** LIDLE=**1** N=**68** LPUTS=32 | FU **N=68**; eff **36.0%** |
+| E7 | `preload`+`lstart` 16×16 P=8 **paced** | 8 | LBUSY=**80** LIDLE=**359** N=**439** LPUTS=32 | `window_poc_e8.c`; golden PASS |
+| E8 | `preload`+`lstart` 16×16 P=8 **unpaced** | 8 | LBUSY=**80** LIDLE=**168** N=**248** LPUTS=32 | same host; golden 196 sums+pixels |
+
+† **E7 “N=68 / idle=1”** was an early unpaced 16×16 run **before** the SHIFT+2 pacing fix; windows were wrong. Use **E7 paced** or **E8** for reported 16×16 numbers.
 
 **Efficiency:** \(M=\) windows over slice, \(N=\) line busy+idle (frozen after feed drain), \(\mathrm{eff\%}=(M/N)/P\times 100\).
 
@@ -71,10 +77,12 @@ Functional runs on Verilator with real `mkLine`+`mkMerge`. MMIO exps read `0x28`
 | **E5c start + overlap** | **80** | **195** | **212** | ~0.5%† |
 | **E6 16×16 D$ `start`** | **408** | **494** | **644** | ~5% |
 | **E7a `lstart` 4×4** | 135‡ | **N=7** (idle 3) | — | **14.2%** |
-| **E7b `lstart` 16×16** | 98‡ | **N=68** (idle 1) | 11 | **36.0%** |
+| **E7 `lstart` 16×16 paced** | 517‡ | **N=439** (idle 359) | merge N=439 | ~5.6%† |
+| **E8 `lstart` 16×16** | 145‡ | **N=248** (idle 168) | merge N=248 | **~9.9%**† |
 | E5c vs E5b′ | 84→80 | 199→**195** | ~1 cycle/strip (put∥rsp) | — |
 | E7a vs E5c (FU N) | — | 195→**7** (~**28×**) | — | ~0.5→**14%** |
-| E7b vs E6 (FU N) | 408→98‡ | 494→**68** (~**7×**) | 644→11 | ~5→**36%** |
+| E7 paced vs E8 (16×16 N) | — | 439→**248** (~**1.8×**) | — | ~5.6→**~9.9%** |
+| E6 vs E8 (16×16; E6=D$) | 408→145‡ | ~494→**248** (lstart) | — | D$ `start` still slower |
 
 † Approximate with \(N\approx\) after_feed idle+busy before counter freeze.  
 ‡ Host `rdcycle` around `lstart` still includes CPU/I$ overhead; **FU N** is the efficiency denominator (counters restart at `lstart` entry).
@@ -247,7 +255,7 @@ golden: __win_get + check (not part of idle snap)
 
 #### Strategy E7 — private strip SRAM (`win.preload` / `win.lstart`)
 
-**Idea:** move DRAM→D$ out of the **timed** efficiency window. Local 64×64b RegFile in `WindowBuffer`:
+**Idea:** move DRAM→D$ out of the **timed** efficiency window. Local strip SRAM in `WindowBuffer` (64 entries on early PoCs; **2^SRAM_AW** entries per snapshot in **E8**, sized to hold the full preload for that image):
 
 1. **`win.preload(base,count)`** (funct3=`110`) — D$ sideband fills SRAM (no `mkLine.put`).
 2. **`win.lstart(count)`** (funct3=`111`) — put strips from SRAM when `put_ready`; **`mem_req_valid` false**.
@@ -260,11 +268,54 @@ golden: __win_get + check (not part of idle snap)
 | E5c D$ `start` 4×4 | 80 | ~203 | 195 | ~0.5% |
 | **E7a `lstart` 4×4** | 135‡ | **7** | **3** | **14.2%** |
 | E6 D$ `start` 16×16 | 408 | ~482–494 | ~412–494 | ~5% |
-| **E7b `lstart` 16×16** | 98‡ | **68** | **1** | **36.0%** |
+| **E7 `lstart` 16×16 paced** | 517‡ | **439** | **359** | ~**5.6%** |
+| **E8 `lstart` 16×16** | 145‡ | **248** | **168** | ~**9.9%** |
 
-**Hosts:** `sdk/examples/window_poc_trace.c` (4×4), `sdk/examples/window_poc_16_p8.c` (16×16; prints `dstart` baseline then `lstart`).  
+**Hosts:** `sdk/examples/window_poc_trace.c` (4×4), `sdk/examples/window_poc_16_p8.c` (16×16; prints `dstart` baseline then paced `lstart`), `sdk/examples/window_poc_e8.c` (**E8** full-image `preload`+`lstart`).  
 **ISA:** [`window_poc/window_isa.md`](window_poc/window_isa.md).  
-**Note:** 16×16 golden **PASS** after REPL1/REPL2 drain, `f3_LD` 64b strip loads, merge `winQ` beat FIFO, and put pacing ≥ `SHIFT+2`.
+**Note:** 16×16 golden **PASS** after REPL1/REPL2 drain, `f3_LD` 64b strip loads, merge `winQ` beat FIFO, and put pacing ≥ `SHIFT+2` (**E7**). **E8** removes that pacing by fixing the root cause (below).
+
+#### Strategy E8 — stall-safe pipelines, unpaced `lstart` (same feed as E7)
+
+**Problem (E7):** `mkBarrelR` / `mkBarrelL` and the merge front-end used **separate token FIFOs** (`p0…`) while **data lived in registers**. The pipeline advanced every cycle, but valid tokens only moved on handshake. If `mkLine` or `mkMerge` stalled for one cycle, tokens and data **desynchronized** and windows corrupted. The workaround in **E7** was **`rg_lpace = SHIFT+2`**: wait 12 cycles between strip puts so nothing stalls mid-pipe. That restores golden correctness but leaves **`mkLine` mostly idle** on 16×16 (~359 of 439 FU cycles on a paced `window_poc_e8.c` run).
+
+**E8 approach (hardware, not a new feed):**
+
+1. **Barrel shifters** (`window_poc/lb_*/barrelr.bsv`, `barrell.bsv`): each stage is a **`mkPipelineFIFOF` of the full strip vector**; shift happens when the FIFO advances. Data and “valid” stay bundled, so back-to-back puts are safe.
+2. **Merge intake** (`merger.bsv` in 16×16 / 128×128 snapshots and `gen_lb_snapshot.py`): replace `_L0/_L1/_L3` + token FIFOs with **`q0 → q1 → qK` data FIFOs** (same stall-safe idea).
+3. **`LPACE`**: default **`0`** in `params.bsvh` for snapshots that use the new merge (unpaced `lstart` / `dstart`). Override at build time: `make LPACE=12` reproduces **E7** pacing on the same RTL shell.
+4. **Full-image SRAM (large maps):** `SRAM_AW` in `params.bsvh` is generated so private strip SRAM holds **all** preload beats (e.g. 128×128 P=8 → **2048** × 64b entries). Same host flow as 16×16: untimed `win.preload` then timed `win.lstart` — not band-wise `win.start`.
+5. **Measurement:** counters **freeze only when both `mkLine.drained` and `mkMerge.drained`** (and `rg_pend_n==0`). `mkLine.drained` uses **in/out counters per internal path** (not `FIFO.notEmpty` reads that blocked load rules). Host polls **`win.stat` sel 11** (`__win_wait_frozen`) before reading busy/idle. Report **execution cycles = busy + idle** separately for line and merge.
+
+**Hosts / build**
+
+| Label | Input | `WINDOW_LB` | Host |
+|-------|-------|-------------|------|
+| **E8a** | 16×16, K=3, P=8 | `lb_16x16_k3_p8` | `sdk/examples/window_poc_e8.c` `-DWIN_IMG=16` |
+| **E8b** | 128×128, K=3, P=8 | `lb_128x128_k3_p8` | same with `-DWIN_IMG=128` |
+
+**Benefits observed (16×16 P=8, same `preload`+`lstart` feed, golden PASS on all 196 windows — sums + pixels):**
+
+| | **E7 (paced)** | **E8 (unpaced)** | Change |
+|--|----------------|------------------|--------|
+| `mkLine` busy | 80 | 80 | same strip work |
+| `mkLine` idle | 359 | **168** | **~2.1× less idle** |
+| `mkLine` exec (busy+idle) | 439 | **248** | **~1.8× fewer FU cycles** |
+| `mkMerge` busy / idle | 128 / 311 | 128 / **120** | same merge work; less tail idle |
+| eff \((M/N)/P\) | ~5.6% | **~9.9%** | unpaced feed; still post-drain idle until freeze |
+
+**128×128 (E8b, `window_poc_e8.c`, golden 15 876 sums, `LPACE=0`, `SRAM_AW=11` → 16 KB strip SRAM):**
+
+| | **E7 paced (`LPACE=12`)** | **E8 unpaced** |
+|--|---------------------------|----------------|
+| host `lstart` `rdcycle` | 26 727 | **7 846** |
+| `mkLine` busy / idle / **N** | 6016 / 20 631 / **26 647** | 6016 / **11 900** / **17 916** |
+| `mkMerge` busy / idle / **N** | 8192 / 18 455 / **26 647** | 8192 / **9 724** / **17 916** |
+| eff \((M/N)/P\) | ~7.4% | **~11.1%** |
+
+**Remaining bottleneck (E8b):** even unpaced, **~11k line + ~10k merge idle cycles** remain (mostly pipeline drain / merge `pw_active` gaps while `winQ` and `rl_flush_pend` finish). Removing **E7** pacing recovered **~8.7k FU cycles** and **~3.3× faster** host `lstart`, but eff is still ≪100% because **N** counts until `mkLine.drained ∧ mkMerge.drained ∧ rg_pend_n==0`, not window issue rate alone. **D$ `win.start`** on 128×128 remains ~90%+ idle regardless of E8.
+
+**Key files (E8, uncommitted on `main` past `65084f8`):** `WindowBuffer.bsv` (`LPACE`, `SRAM_AW`, freeze/drained), `window_poc_e8.c`, `gen_lb_snapshot.py`, shared `barrel*.bsv` + `linebuffer.bsv` + `merger.bsv` in each `lb_*` snapshot.
 
 ---
 
@@ -510,8 +561,9 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 4. Merge `win_count` counts **parallel beats** (2 windows each); wrapper `WCTR` counts **individual** windows — both are consistent with four golden 3×3s.  
 5. Back-to-back register `win.put` still needs a handshake fix (sticky `WIN_DONE` race); E5b avoids per-strip host puts.  
 6. E5c overlap helps modestly on the D$ path; **timed** D$ cost is removed by **E7 private strip SRAM** (`preload` untimed, `lstart` timed).  
-7. Efficiency \(\mathrm{eff\%}=(M/N)/P\times100\): E5c ~0.5% → **E7a 14.2%**; E6 ~5% → **E7b 36.0%**. Host `rdcycle` around `lstart` still includes CPU/I$ overhead; use **FU N** for the generator.  
-8. Line intake at `lstart` is already **~1 put/cycle** once counters start at insn entry; remaining FU N is puts + short drain/freeze, not D$.
+7. Efficiency \(\mathrm{eff\%}=(M/N)/P\times100\): E5c ~0.5% → **E7a 14.2%**; on 16×16 P=8, paced **E7 ~5.6%** → **E8 ~9.9%** (FU **N=248** vs **439**); 128×128 **E8b ~11.1%** (**N=17 916** vs paced **26 647**). Host `rdcycle` around `lstart` still includes CPU/I$ overhead; use **FU N** for the generator.  
+8. **E7** private SRAM removes D$ from the timed window; **E8** removes the **artificial 12-cycle put gap** by making barrel/merge pipes stall-safe.  
+9. Large images need **full-image strip SRAM** + **`lstart`** for E8-style idle wins; matrix **`win.start`** stays DRAM/D$-bound.
 
 ---
 
@@ -530,7 +582,8 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `sdk/examples/window_poc_e4c.c` | E4c frozen host |
 | `sdk/examples/window_poc_e5.c` | E5a/E5b frozen host |
 | `sdk/examples/window_poc_trace.c` | E7a 4×4 preload/lstart + eff% |
-| `sdk/examples/window_poc_16_p8.c` | E6/E7b 16×16 dstart vs lstart + eff% |
+| `sdk/examples/window_poc_16_p8.c` | E6 / E7 16×16 `dstart` vs paced `lstart` + merge busy |
+| `sdk/examples/window_poc_e8.c` | **E8** — full-image `preload`+`lstart`; line/merge exec split |
 | `sdk/examples/window_poc_e1_mmio.c` | E1 archive (needs `7b5a885`) |
 | `sdk/examples/window_poc_p2.c` | E3 |
 | `src_Core/CPU/WindowBuffer.bsv` | Stage2 ISA_WIN box (+putptr/start/preload/lstart + SRAM) |
@@ -541,4 +594,4 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-03 — E7 private strip SRAM (`preload`/`lstart`); FU efficiency N/eff%; bypass line intake.*
+*Last updated: 2026-12-09 — **E8** stall-safe barrel/merge pipes, unpaced `lstart`, scaled strip SRAM; E7 paced baseline documented; versioning note (hardware vs input size).*

@@ -40,3 +40,6 @@ CUSTOM_DIRS = $(REPO)/window_poc/$(WINDOW_LB)
 # INCLUDE_ACCEL0: optional MMIO harness (unused by win.* POC)
 # ISA_WIN: Near_Mem-class WindowBuffer + custom-0 win.* instructions
 BSC_COMPILATION_FLAGS += -D INCLUDE_ACCEL0 -D ISA_WIN -cpp -Xcpp -I$(REPO)/window_poc/$(WINDOW_LB)
+ifdef LPACE
+BSC_COMPILATION_FLAGS += -Xcpp -DLPACE=$(LPACE)
+endif

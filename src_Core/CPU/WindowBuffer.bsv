@@ -28,6 +28,17 @@ import merger     :: *;
 // 64b DRAM beats needed to carry REPL pixels (zero-padded to MEMIN in HW).
 #define STRIP_BEATS ((REPL + 7) / 8)
 
+// Cycles between strip puts. Barrel shifters move data every cycle but
+// valid tokens only on handshake, so any downstream stall corrupts data.
+#ifndef LPACE
+#define LPACE (SHIFT + 2)
+#endif
+
+// log2 of private strip SRAM depth (64b entries) for win.preload / win.lstart.
+#ifndef SRAM_AW
+#define SRAM_AW 6
+#endif
+
 interface WindowBuffer_IFC;
    method Action  req (Bit #(3) f3, WordXL v1, WordXL v2);
    method Bool    valid;
@@ -74,8 +85,8 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(WordXL)    rg_v1        <- mkReg (0);    // GPR put: strip lo
    Reg #(WordXL)    rg_v2        <- mkReg (0);    // GPR put: strip hi
 
-   // Local strip SRAM (64 × 64b) for win.preload / win.lstart
-   RegFile #(Bit #(6), Bit #(64)) rf_sram <- mkRegFileFull;
+   // Local strip SRAM (2^SRAM_AW × 64b) for win.preload / win.lstart
+   RegFile #(Bit #(SRAM_AW), Bit #(64)) rf_sram <- mkRegFileFull;
    Reg #(Bit #(32)) rg_sram_filled <- mkReg (0);
 
    // Depth-2 strip buf: slot0 = next put, slot1 = prefetch. RWire absorbs D$
@@ -110,8 +121,8 @@ module mkWindowBuffer (WindowBuffer_IFC);
    // After last stream put: keep counting while line/merge drain outputs,
    // then freeze idle/busy so post-feed software time is not included.
    Reg #(Bool)      rg_feed_closing <- mkReg (False);
-   Reg #(Bit #(2))  rg_quiet_cy     <- mkReg (0);
-   PulseWire        pw_box_out      <- mkPulseWire;
+   Reg #(Bool)      rg_perf_frozen  <- mkReg (False);
+   Wire #(Bool)     dw_fu_drained   <- mkDWire (False);
    PulseWire        pw_lstart_clear <- mkPulseWire;
 
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
@@ -204,7 +215,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_ser_phase    <= 0;
 	 rg_n            <= 0;
 	 rg_feed_closing <= False;
-	 rg_quiet_cy     <= 0;
+	 rg_perf_frozen     <= False;
 	 rg_sram_filled  <= 0;
 	 f_win.clear;
 	 sumQ.clear;
@@ -241,7 +252,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
    rule rl_line_to_merge;
       let d <- px.get;
       mx.put (d);
-      pw_box_out.send;
    endrule
 
    // Paper contract: first (IMG-K+1) beats emit REPL1=P-K+1 windows (FILL);
@@ -263,7 +273,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_pend[i] <= beat[i];
       rg_pend_n <= n;
       rg_pend_i <= 0;
-      pw_box_out.send;
    endrule
 
    rule rl_flush_pend (rg_pend_n != 0 && sumQ.notFull
@@ -279,25 +288,20 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_pend_i <= rg_pend_i + 1;
       rg_pend_n <= rg_pend_n - 1;
       rg_win_count <= rg_win_count + 1;
-      pw_box_out.send;
    endrule
 
-   // Freeze mkLine/mkMerge counters once feed outputs have been produced.
-   // Do NOT wait on px.get_ready: unread windows sitting in the line/merge
-   // output FIFOs would block freeze forever (E6) and keep idle ticking.
-   rule rl_feed_quiet_track (rg_feed_closing && (rg_quiet_cy != 2));
-      Bool active = ((rg_pend_n != 0) || px.has_input || pw_box_out);
-      if (active)
-	 rg_quiet_cy <= 0;
-      else
-	 rg_quiet_cy <= rg_quiet_cy + 1;
+   // Freeze mkLine/mkMerge counters once every strip of the feed has left
+   // both pipelines and all window sums are queued. Must not read a wire
+   // written by rl_line_to_merge, or this rule starves it (deadlock).
+   rule rl_drain_probe;
+      dw_fu_drained <= (rg_pend_n == 0) && px.drained && mx.drained;
    endrule
 
-   rule rl_freeze_after_feed (rg_feed_closing && (rg_quiet_cy == 2));
+   rule rl_freeze_after_feed (rg_feed_closing && dw_fu_drained);
       px.freeze_perf;
       mx.freeze_perf;
       rg_feed_closing <= False;
-      rg_quiet_cy     <= 0;
+      rg_perf_frozen  <= True;
    endrule
 
    // Restart FU counters when lstart begins (exclude SW latency before the insn).
@@ -305,7 +309,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
       px.clear_perf;
       mx.clear_perf;
       rg_feed_closing <= False;
-      rg_quiet_cy     <= 0;
+      rg_perf_frozen     <= False;
    endrule
 
    rule rl_cfg_reset (rg_state == WIN_CFG_RESET);
@@ -376,7 +380,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	  ((! fn_beat_needs_put) || px.put_ready)) begin
 	 fa_strip_put (a);
 	 if (fn_beat_needs_put)
-	    rg_lpace <= fromInteger (SHIFT + 2);
+	    rg_lpace <= fromInteger (LPACE);
 	 a = b;
 	 n = n - 1;
 	 if (rg_put_idx + 1 < rg_count)
@@ -385,7 +389,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    rg_result        <= 0;
 	    rg_state         <= WIN_DONE;
 	    rg_feed_closing  <= True;
-	    rg_quiet_cy      <= 0;
+	    rg_perf_frozen      <= False;
 	 end
       end
 
@@ -445,14 +449,14 @@ module mkWindowBuffer (WindowBuffer_IFC);
       Bit #(64) data = rf_sram.sub (truncate (idx));
       fa_strip_put (data);
       if (fn_beat_needs_put)
-	 rg_lpace <= fromInteger (SHIFT + 2);
+	 rg_lpace <= fromInteger (LPACE);
       if (idx + 1 < rg_count)
 	 rg_put_idx <= idx + 1;
       else begin
 	 rg_result       <= 0;
 	 rg_state        <= WIN_DONE;
 	 rg_feed_closing <= True;
-	 rg_quiet_cy     <= 0;
+	 rg_perf_frozen     <= False;
       end
    endrule
 
@@ -480,7 +484,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 px.clear_perf;
 	 mx.clear_perf;
 	 rg_feed_closing <= False;
-	 rg_quiet_cy     <= 0;
+	 rg_perf_frozen     <= False;
 	 st = 0;
       end
       else if (sel == 9) begin
@@ -494,6 +498,10 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 if (sumQ.notEmpty) st = st | 1;
 	 if (fn_get_ready)  st = st | 2;
 	 st = st | (rg_win_count << 8);
+      end
+      else if (sel == 11) begin
+	 // counters frozen: busy/idle are final for the last feed
+	 if (rg_perf_frozen) st = 1;
       end
       rg_result <= zeroExtend (st);
       rg_state  <= WIN_DONE;
@@ -531,7 +539,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    rg_result       <= 0;
 	    rg_state        <= WIN_DONE;
 	    rg_feed_closing <= True;
-	    rg_quiet_cy     <= 0;
+	    rg_perf_frozen     <= False;
 	 end
 	 else
 	    rg_state <= WIN_STREAM;
@@ -558,7 +566,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    rg_result       <= 0;
 	    rg_state        <= WIN_DONE;
 	    rg_feed_closing <= True;
-	    rg_quiet_cy     <= 0;
+	    rg_perf_frozen     <= False;
 	 end
 	 else begin
 	    pw_lstart_clear.send;
