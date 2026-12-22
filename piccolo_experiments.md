@@ -319,7 +319,7 @@ golden: __win_get + check (not part of idle snap)
 
 #### Roofline C1 / C2 / C_sw — 16×16 only (E8 @ 934c130)
 
-**Scope:** `sdk/examples/window_poc_roofline.c`, `WINDOW_LB=lb_16x16_k3_p8`, `LPACE=0`, K=3, P=8, NBEATS=32, NWIN=196. One ELF per mode (`-DMODE_*`), fresh `piccolo-run` each time. Timing is CPU `rdcycle` (`t1−t0`) with **no UART in the timed region**. Cold-D$ (primary): 64 KiB volatile scrub immediately before `t0`. Warm-L1: `-DWARM_CACHE=1` (skip scrub; `fill_image` / `preprocess_beats` still run first). Golden **PASS** on all 16×16 ELFs (sums for C2\*; checksum/out for C_sw). **128×128 is still running** and is not in this subsection.
+**Scope:** `sdk/examples/window_poc_roofline.c`, `WINDOW_LB=lb_16x16_k3_p8`, `LPACE=0`, K=3, P=8, NBEATS=32, NWIN=196. One ELF per mode (`-DMODE_*`), fresh `piccolo-run` each time. Timing is CPU `rdcycle` (`t1−t0`) with **no UART in the timed region**. Cold-D$ (primary): 64 KiB volatile scrub immediately before `t0`. Warm-L1: `-DWARM_CACHE=1` (skip scrub; `fill_image` / `preprocess_beats` still run first). Golden **PASS** on all 16×16 ELFs (sums for C2\*; checksum/out for C_sw). **128×128** is in the following subsection (verified 2026-12-22, UART `IMG=128`).
 
 | Mode | Timed region |
 |------|----------------|
@@ -358,31 +358,35 @@ golden: __win_get + check (not part of idle snap)
 
 C1 **>** C2_dstart on this 32-beat map because the host load loop is instruction-bound while `win.start` streams in hardware. Drain variants add ~4.7–5k cycles of host `win.stat` pops (apples-to-apples with C_sw producing 196 sums). Cold C2_dstart `mkLine` idle (~58k) includes software time until freeze is polled; use **host `rdcycle`** for C1/C2/C_sw comparisons. Harness: [`sdk/examples/window_poc_roofline.c`](sdk/examples/window_poc_roofline.c), [`window_poc/roofline_run.sh`](window_poc/roofline_run.sh).
 
-#### Roofline C1 / C2 / C_sw — 128×128 (partial; session split)
+#### Roofline C1 / C2 / C_sw — 128×128 (E8, `full_clean` `lb_128x128_k3_p8`)
 
-**Host:** same `window_poc_roofline.c`, `-DWIN_IMG=128`, NBEATS=2048, NWIN=15 876. **No RTL change.** Session stopped 2026-12-21 ~01:06 IST while **C2_dstart cold** was still in `exe_HW_sim` (~72 min after `ROOF_BEGIN`).
+**Host:** `window_poc_roofline.c` `-DWIN_IMG=128`, NBEATS=2048, NWIN=15 876, `LPACE=0`. UART **`IMG=128 K=3 P=8`**. All 16 ELFs **golden PASS** (2026-12-22 17:42–17:47 IST). Earlier hang was 16×16 RTL without `full_clean` — discarded.
 
-**Valid (host-only; FU unused — golden PASS):**
+**Host `rdcycle`:**
 
-| cache | C1 | C1_img | notes |
-|-------|---:|-------:|-------|
-| **cold D$** | **52 789** | **161 897** | two 32-bit loads × 2048 beats; vs byte-walk of `image[128][128]` |
+| cache | C1 | C1_img | C2_dstart | C2_dstart_drain | C2_oracle | C2_oracle_drain | C2_sram | C_sw |
+|-------|---:|-------:|----------:|----------------:|----------:|----------------:|--------:|-----:|
+| **cold D$** | 52 789 | 161 897 | **19 547** | 400 651 | **17 934** | 383 185 | 37 408 | **644 241** |
+| **warm L1** | 52 789 | 162 828 | **19 520** | 384 756 | **17 951** | 383 181 | 37 391 | **644 307** |
 
-C1 is ~3.1× cheaper than C1_img (beats are already packed 8 pixels/64b). Compare later to C2_dstart on a **real** `lb_128x128_k3_p8` sim.
+**Derived (128×128):**
 
-**Not measured this session (do not treat as numbers):** C2_dstart, C2_dstart_drain, C2_oracle, C2_oracle_drain, C2_sram, C_sw; all **warm** 128 modes.
+| | cold | warm |
+|--|-----:|-----:|
+| C1 / C2_dstart | 270% | 270% |
+| (C2_dstart − C1) / C1 | −0.63 | −0.63 |
+| C_sw / C2_dstart | **33.0×** | **33.0×** |
+| C_sw / C2_oracle | **35.9×** | **35.9×** |
 
-**Why C2_dstart hung:** UART from that sim still printed `IMG=16 K=3 P=8 MEMIN=80` while the ELF used `nbeats=2048 nwin=15876`. Switching `WINDOW_LB` without `make full_clean` left the **16×16** `exe_HW_sim` in place. Host streamed a 128×128 schedule into 16×16 RTL → freeze/golden never finished. Kill leftover `exe_HW_sim` if CPU is still pegged.
+**FU counters (after freeze):**
 
-**Next session (continue here):**
+| run | mkLine busy/idle | mkMerge busy/idle |
+|-----|-----------------:|------------------:|
+| C2_dstart cold | 6016 / 71 279 | 8192 / 69 103 |
+| C2_dstart warm | 6016 / 13 496 | 8192 / 11 320 |
+| C2_oracle cold/warm | 6016 / 11 900 | 8192 / 9 724 |
 
-1. `cd builds/RV32ACIMU_Piccolo_verilator && make full_clean && make WINDOW_LB=lb_128x128_k3_p8 LPACE=0 compile simulator` — confirm boot UART says **`IMG=128`**.
-2. Run remaining ELFs (cold then warm): `C2_DSTART`, `C2_DSTART_DRAIN`, `C2_ORACLE`, `C2_ORACLE_DRAIN`, `C2_SRAM`, `C_SW` via `window_poc/roofline_run.sh` or one-off `piccolo-clang -O2 … -DWIN_IMG=128 -DMODE_*`.
-3. Fill this subsection’s empty C2/C_sw columns; compute C1/C2_dstart and C_sw speedups.
-4. `window_poc/e8_validate.sh` unchanged — confirm E7/E8 16 and 128 still PASS.
-5. Optional: `make LPACE=12` is **not** needed for roofline (E8 `LPACE=0` only).
-
-16×16 roofline table above is **final**. Branch `E8` @ **934c130**; uncommitted: `window_poc_roofline.c`, `roofline_run.sh`, this doc.
+Drain is ~95% of `*_drain` time (host `win.stat` × 15 876). C2_oracle matches E8b FU **N=17 916**. C1 still **>** C2_dstart (packed-beat SW loop vs HW `win.start`). Log: [`window_poc/roofline_128_live.log`](window_poc/roofline_128_live.log).
 
 ---
 
