@@ -331,6 +331,7 @@ golden: __win_get + check (not part of idle snap)
 | **C2_oracle_drain** | same + drain 196 sums inside timing |
 | **C2_sram** | after flush: `preload`+`lstart`+freeze inside timing |
 | **C_sw** | `-O2` 3×3 sliding-window sums over `image` (paper window order) |
+| **C_PREP** | cold scrub; `t0` → `preprocess_beats()` from **raw** `image[][]` (no untimed pack) → `t1`; XOR `beats[]` **after** `t1` so `-O2` cannot DCE the stores. No `win.*` |
 
 **Host `rdcycle` (all golden PASS):**
 
@@ -387,6 +388,28 @@ C1 **>** C2_dstart on this 32-beat map because the host load loop is instruction
 | C2_oracle cold/warm | 6016 / 11 900 | 8192 / 9 724 |
 
 Drain is ~95% of `*_drain` time (host `win.stat` × 15 876). C2_oracle matches E8b FU **N=17 916**. C1 still **>** C2_dstart (packed-beat SW loop vs HW `win.start`). Log: [`window_poc/roofline_128_live.log`](window_poc/roofline_128_live.log).
+
+#### C_PREP — pack `image` → `beats[]` (cold only, E8 @ 637a5b4 + local harness)
+
+**Mode:** `-DMODE_C_PREP`. Untimed `preprocess_beats()` in `main` is skipped; timed body is cold 64 KiB scrub, then `rdcycle` / pack / `rdcycle`. No window-buffer CSRs. `-O2` stores survive: `run_timed` issues `lbu`/`slli`/`or`/`sw` into `.bss` `beats` **between** the two `rdcycle`s (16×16: `beats` 0x100 B / 32 entries; 128×128: 0x4000 B / 2048 entries). Post-`t1` volatile XOR of every beat.
+
+**Cold host `rdcycle`:**
+
+| IMG | NBEATS | **C_PREP** | `-O2` packing estimate (dynamic insns) |
+|-----|-------:|-----------:|----------------------------------------:|
+| 16×16 | 32 | **1204** | ~812 |
+| 128×128 | 2048 | **76 170** | ~53 385 |
+
+Measured / estimate ≈ **1.48×** (16×16) and **1.43×** (128×128): extra CPI + cold D$ on `image[]` after the 64 KiB scrub.
+
+**Vs coupling stack** (cold; stack \(=\) C1 + C2_dstart + (C2_dstart_drain − C2_dstart)/8):
+
+| IMG | stack | C_PREP / stack | C_PREP as % of stack | stack + C_PREP | C_sw | (stack+C_PREP) / C_sw |
+|-----|------:|---------------:|---------------------:|---------------:|-----:|----------------------:|
+| 16×16 | 2 328.625 | **0.517** | **51.7%** | 3 532.625 | 8 336 | 42.4% |
+| 128×128 | 119 974 | **0.635** | **63.5%** | 196 144 | 644 241 | 30.4% |
+
+C1 16×16 re-run on the same `-O2` binary still **1324** (unchanged). No warm C_PREP.
 
 ---
 
