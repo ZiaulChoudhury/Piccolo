@@ -16,13 +16,14 @@ build_run() {
   local tag=$1 lb=$2 lp=$3 img=$4 nwin=$5 p=$6
   local log="$REPO/window_poc/e8_build_${tag}.log"
   local rlog="$REPO/window_poc/e8_run_${tag}.log"
-  local lparg=()
-  [[ "$lp" != "-" ]] && lparg=(LPACE="$lp")
+  # lp="-" → default LPACE from params (E8 unpaced 0). Avoid empty arrays: macOS bash 3.2 + set -u.
+  local extra=""
+  [[ "$lp" != "-" ]] && extra="LPACE=$lp"
   echo "=== BUILD $tag ($lb LPACE=$lp) ===" | tee -a "$OUT"
   ( cd "$B" && make full_clean >"$log" 2>&1
-        make WINDOW_LB="$lb" "${lparg[@]}" compile >>"$log" 2>&1
+        make WINDOW_LB="$lb" $extra compile >>"$log" 2>&1
         rm -rf obj_dir exe_HW_sim
-        make WINDOW_LB="$lb" "${lparg[@]}" simulator >>"$log" 2>&1 ) \
+        make WINDOW_LB="$lb" $extra simulator >>"$log" 2>&1 ) \
     || { echo "BUILD FAIL $tag"; grep -m8 -E "^Error|error:" "$log" | tee -a "$OUT"; return 1; }
   if grep -q "can never fire" "$log"; then
     echo "SCHEDULE FAIL $tag" | tee -a "$OUT"

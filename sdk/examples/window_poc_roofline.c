@@ -43,8 +43,10 @@
 #define ROOF_MODE_NAME "C2_sram"
 #elif defined(MODE_C_SW)
 #define ROOF_MODE_NAME "C_sw"
+#elif defined(MODE_C_PREP)
+#define ROOF_MODE_NAME "C_PREP"
 #else
-#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW"
+#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP"
 #endif
 
 #define STALL_CYCLES 5000000ul
@@ -348,6 +350,24 @@ static unsigned long run_timed(void)
     t1 = rdcycle();
     return t1 - t0;
 }
+#elif defined(MODE_C_PREP)
+static unsigned long run_timed(void)
+{
+    unsigned long t0, t1;
+    volatile uint32_t sink = 0;
+    unsigned i;
+    cache_before_timing();
+    t0 = rdcycle();
+    preprocess_beats();
+    t1 = rdcycle();
+    for (i = 0; i < NBEATS; i++) {
+        const volatile uint32_t *p = (const volatile uint32_t *)&beats[i];
+        sink ^= p[0];
+        sink ^= p[1];
+    }
+    (void)sink;
+    return t1 - t0;
+}
 #endif
 
 int main(void)
@@ -357,7 +377,9 @@ int main(void)
     int golden_fail = 0;
 
     fill_image();
+#if !defined(MODE_C_PREP)
     preprocess_beats();
+#endif
     piccolo_printf("ROOF_BEGIN: mode=%s img=%d nbeats=%d nwin=%d\n",
                    ROOF_MODE_NAME, IMG, NBEATS, NWIN);
 
