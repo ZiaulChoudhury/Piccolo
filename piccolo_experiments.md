@@ -31,6 +31,7 @@ Record of Part II Piccolo work: SoC changes, how `mkLine`/`mkMerge` were interfa
 | E7a | **ISA_WIN** private SRAM 4×4 | `WindowBuffer` RegFile + bypass `inQ` | `preload` (untimed D$) → `clear` → timed `lstart` | **PASS** | FU **N=7** (busy=4 idle=3); eff=**14.2%**; host feed rdcycle=135 |
 | E7 | **ISA_WIN** private SRAM (paced) | E7 + `rg_lpace = SHIFT+2` between strip puts | same as E7 row hosts; 16×16 needs pace for golden | **PASS** | `make LPACE=12` on same E8 RTL; 16×16 **`window_poc_e8.c` N≈439** (see E8 contrast) |
 | E8 | **ISA_WIN** stall-safe pipes + unpaced `lstart` | E7 feed + redesigned shifters/merge; `LPACE=0`; scaled strip SRAM | `preload` (whole image) → `lstart`; host `window_poc_e8.c` | **PASS** (16×16 + 128×128) | 16×16 FU **N=248**; 128×128 **N=17 916** vs paced **26 647** (see §3 E8) |
+| C4-nb | **ISA_WIN** non-blocking `win.start` | E8 + `rg_nb_stream`; sel 12/13; CPU-first D$ arb | C4 ping-pong: pack next frame while FU fetches | **PASS** (gates 1–5; 32-seq stress) | start_occ **13–14**; 16×16 T_4_proj **6734** S_4 **4.95×**; 128 T_4_proj **504 513** S_4 **5.11×** |
 
 Golden window pack order (columns right→left, each top→bottom) — same for E1/E2/E3:
 
@@ -411,7 +412,7 @@ Measured / estimate ≈ **1.48×** (16×16) and **1.43×** (128×128): extra CPI
 
 C1 16×16 re-run on the same `-O2` binary still **1324** (unchanged). No warm C_PREP.
 
-#### C4 ping-pong — four frames, two buffers (cold only, E8, no RTL change)
+#### C4 ping-pong — four frames, two buffers (cold only, E8, **blocking** `win.start`)
 
 **Mode:** `-DMODE_C4_PINGPONG`. `beats1[]` / `beats2[]` (same packing as `beats[]`); frames 1 and 3 use `beats1`, 2 and 4 use `beats2`; same `image[][]` for all four frames. Cold 64 KiB D$ scrub, `-O2`, `LPACE=0`, K=3, P=8. Setup before `t0`: `win.cfg` + `__win_clear_perf`. Timed: pack frame 1; for frames 1–3 issue `win.start`, pack the next frame instead of spinning on freeze, then wait frozen and drain; frame 4 start / freeze / drain only. `t1` after the last sum of frame 4. Between frames a `win.cfg` is required (`win.start` does not reset `rg_init_cols` / mkLine). Isolated cold C_PREP / C2_dstart / C2_dstart_drain / C_sw re-runs on the same harness still match the logged values. All four frames **golden=PASS** (196 / 15 876 sums); packing frame *n*+1 did not change frame *n* sums (`mism=0`).
 
@@ -473,6 +474,62 @@ Frame 4 FU (19 554) matches isolated C2_dstart (19 547). Frames 1–3 FU ≈
 | 128×128 | 535 936.5 | 222 710 | **4.81×** | +164 072 (**+44.1%**) | +21 155 (**+10.5%**) | −2.12× |
 
 The T_4_proj gap is the delayed freeze poll: measured FU folds pack into issue→freeze observed (16×16: 1 031–1 321 vs C2_dstart **407**; 128×128: ~93.8k vs **19 547**). Using isolated C2_dstart as FU_n instead: T_4 ≈ **5 092** (16×16, −12.5% vs theory) and **358 241** (128×128, **−3.7%** vs 371 865), S_4 ≈ 6.55× / 7.19×. Remaining 128×128 difference vs theory is C4 pack ~74.2k vs C_PREP 76 170 and C4 drain ~318k vs isolated 381 104 (I$ warmer after packing).
+
+**This software-only C4 could not overlap pack with fetch:** Stage2 held WIN until `wbuf.valid`, and `valid` stayed in `WIN_DONE` until the last strip put. Re-run with non-blocking `win.start` is the next subsection.
+
+#### C4 ping-pong — non-blocking `win.start` (cold, E8 RTL, 2026-12-23)
+
+**RTL** (`WindowBuffer.bsv`, `CPU_Stage2.bsv`, `CPU.bsv`). `win.start` launches the D$ stream (`rg_nb_stream`) and retires; other `win.*` stay blocking except `win.cfg` (always one stall cycle in `WIN_CFG_STALL`). `fa_win_mem_tick` stays inside CPU `rl_pipe` (not a Stage2 rule — those lose `dcache.req` to `rl_pipe`). One-cycle D$ arm kept. **Arbitration:** CPU LD/ST/AMO stall while `rg_win_mem_issued`; FU resumes after; ALU `enq_no_dmem` runs in parallel with the tick so packing overlaps the stream. No lost/duplicated beats (Gate 4 XOR). `wbuf.req` is delayed one cycle (`rg_issue_win`) and Stage2 stays BUSY until `rg_win_req_sent && wbuf.valid`, so leftover `WIN_DONE` valid cannot retire the next `win.stat`. Start while a stream is in flight enters `WIN_START_STALL`. Completion poll: **sel 12** (`rg_perf_frozen && !rg_nb_stream`). Beat XOR: **sel 13**.
+
+**Software** (`-DMODE_C4_PINGPONG` / `-DMODE_C4_STRESS`): `beats1`/`beats2` ping-pong; cold 64 KiB scrub; pack while FU fetches; sample sel 12 during pack; FU time is issue→first sel 12 (does not include pack after complete); drain after freeze; `win.cfg` only after drain. Stress: **32** sequences × 4 frames. Five hard gates — any fail means the experiment fails and T_4 is not reported:
+
+1. Do not pack a buffer with an outstanding fetch (`g_fetch_out`).
+2. Start-while-busy stalls (`WIN_START_STALL`).
+3. Golden sums + isolation (later pack does not change earlier frames) + stress XOR/torn-beat checks.
+4. FU beat XOR (sel 13) = CPU checksum of that buffer.
+5. After clear, event counters 0; after freeze, puts=`NBEATS` and `rg_win_count` (sel 10≫8) = `NWIN`.
+
+**Isolated cold confirm** (same `-O2` / D$ scrub / `full_clean` RTL as this C4). Logged blocking-start numbers in parentheses:
+
+| Mode | 16×16 | 128×128 |
+|------|------:|--------:|
+| C_PREP | **1204** (1204) | **76 170** (76 170) |
+| C2_dstart | **470** (407) | **23 652** (19 547) |
+| C2_dstart_drain | **5643** (5188) | **436 508** (400 651) |
+| C_sw | **8336** (8336) | **644 241** (644 241) |
+
+C_PREP and C_sw match the logged values. C2 is higher because start returns immediately and the timed wait includes `WIN_START_STALL` + delayed `req` + STAT_SNAP.
+
+**Wall (full scalar drain)** and **projection** (F_n = FU_n + drain_n/8; T_4 / O_4 / S_4 as above). Theory row is still the blocking-start logged cold table (T_4 = 5 820.625 / 371 865, S_4 = 5.73× / 6.93×).
+
+| IMG | T_4_meas | S_4_meas | T_4_proj | O_4_proj | S_4_proj | vs theory T_4 | vs theory O_4 | vs theory S_4 |
+|-----|---------:|---------:|---------:|---------:|---------:|--------------:|--------------:|--------------:|
+| 16×16 | **25 290** | 1.32× | **6734.125** | 2944.375 | **4.95×** | +913 (**+15.7%**) | −70 (**−2.3%**) | −0.78× |
+| 128×128 | **1 850 128** | 1.39× | **504 513** | 231 654.5 | **5.11×** | +132 648 (**+35.7%**) | +30 100 (**+14.9%**) | −1.82× |
+
+**Per-frame (cold).** `start_occ` is issue→retire of `win.start`. `pack_while_fu` is pack time while the stream is still in flight (sel 12 not yet 1). `wait_after_pack=0` on every overlapping frame: freeze was observed **during** pack, not after.
+
+16×16 (`IMG=16 K=3 P=8`, NBEATS=32, NWIN=196, Gate1 checks=4):
+
+| frame | P | start_occ | FU (issue→sel 12) | drain | drain/8 | n | frozen_at_ret | pack_next | wait_after | pack_while_fu | pack_after_frz |
+|------:|--:|----------:|------------------:|------:|--------:|--:|--------------:|----------:|-----------:|--------------:|---------------:|
+| 1 | 1 413 | **13** | 497 | 4 233 | 529.125 | 196 | 0 | 1 690 | 0 | 484 | 1 206 |
+| 2 | 1 690 | **13** | 558 | 4 137 | 517.125 | 196 | 0 | 1 549 | 0 | 545 | 1 004 |
+| 3 | 1 549 | **13** | 326 | 4 137 | 517.125 | 196 | 0 | 1 282 | 0 | 313 | 969 |
+| 4 | 1 282 | **13** | 283 | 4 137 | 517.125 | 196 | 0 | — | — | — | — |
+
+128×128 (UART `IMG=128 K=3 P=8`, NBEATS=2048, NWIN=15 876, Gate1 checks=4):
+
+| frame | P | start_occ | FU | drain | drain/8 | n | frozen_at_ret | pack_next | wait_after | pack_while_fu | pack_after_frz |
+|------:|--:|----------:|---:|------:|--------:|--:|--------------:|----------:|-----------:|--------------:|---------------:|
+| 1 | 72 249 | **38** | 37 479 | 317 612 | 39 701.5 | 15 876 | 0 | 123 456 | 0 | 37 441 | 86 015 |
+| 2 | 123 456 | **14** | 37 544 | 317 544 | 39 693 | 15 876 | 0 | 123 473 | 0 | 37 530 | 85 943 |
+| 3 | 123 473 | **14** | 37 544 | 317 544 | 39 693 | 15 876 | 0 | 123 473 | 0 | 37 530 | 85 943 |
+| 4 | 123 473 | **14** | 22 169 | 317 544 | 39 693 | 15 876 | 0 | — | — | — | — |
+
+All four frames **golden=PASS**; isolate `mism=0`; fu_xor = cpu_xor. Stress **32** sequences (128 frames) both sizes: `GATE3: mismatches=0`, golden **PASS**.
+
+**Vs blocking C4:** start occupancy was the whole stream; now **13–14 cycles** (38 on the first cold 128 frame). `pack_while_fu` ≈ FU time — the D$ stream really runs during pack. T_4_proj is still above theory because pack and FU share the 1-outstanding D$: overlapped 128×128 pack is ~123k vs isolated C_PREP **76 170**. Frame-4 FU (22 169) is close to isolated C2_dstart (23 652) once pack no longer contends.
 
 ---
 
@@ -720,7 +777,8 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 6. E5c overlap helps modestly on the D$ path; **timed** D$ cost is removed by **E7 private strip SRAM** (`preload` untimed, `lstart` timed).  
 7. Efficiency \(\mathrm{eff\%}=(M/N)/P\times100\): E5c ~0.5% → **E7a 14.2%**; on 16×16 P=8, paced **E7 ~5.6%** → **E8 ~9.9%** (FU **N=248** vs **439**); 128×128 **E8b ~11.1%** (**N=17 916** vs paced **26 647**). Host `rdcycle` around `lstart` still includes CPU/I$ overhead; use **FU N** for the generator.  
 8. **E7** private SRAM removes D$ from the timed window; **E8** removes the **artificial 12-cycle put gap** by making barrel/merge pipes stall-safe.  
-9. Large images need **full-image strip SRAM** + **`lstart`** for E8-style idle wins; matrix **`win.start`** stays DRAM/D$-bound.
+9. Large images need **full-image strip SRAM** + **`lstart`** for E8-style idle wins; matrix **`win.start`** stays DRAM/D$-bound.  
+10. **Non-blocking `win.start`** (C4-nb): insn retires in **13–14** cycles; fetch continues on `rg_nb_stream` + `win_mem_tick` in `rl_pipe`. C4 pack∥fetch is real (`pack_while_fu` ≈ FU). T_4_proj **6734** / **504 513** (S_4 **4.95×** / **5.11×**) vs theory **5.73×** / **6.93×**; remaining gap is D$ contention, not a blocked start.
 
 ---
 
@@ -732,7 +790,7 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `builds/RV32ACIMU_Piccolo_verilator/Makefile` | `INCLUDE_ACCEL0`, `WINDOW_LB`, `-cpp` |
 | `window_poc/lb_4x4_k3_p4/` | P=4 frozen RTL |
 | `window_poc/lb_4x4_k3_p2/` | P=2 frozen RTL |
-| `sdk/include/window_intrin.h` | Host API (`put` / `putptr` / `start` / `preload` / `lstart`) |
+| `sdk/include/window_intrin.h` | Host API (`put` / `putptr` / `start` / `preload` / `lstart`; sel 12/13) |
 | `sdk/examples/window_poc.c` | Default = E5 |
 | `sdk/examples/window_poc_e4a.c` | E4a frozen host |
 | `sdk/examples/window_poc_e4b.c` | E4b frozen host |
@@ -741,14 +799,15 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `sdk/examples/window_poc_trace.c` | E7a 4×4 preload/lstart + eff% |
 | `sdk/examples/window_poc_16_p8.c` | E6 / E7 16×16 `dstart` vs paced `lstart` + merge busy |
 | `sdk/examples/window_poc_e8.c` | **E8** — full-image `preload`+`lstart`; line/merge exec split |
+| `sdk/examples/window_poc_roofline.c` | C1/C2/C_sw/C_PREP/C4 ping-pong + stress; sel 12/13 |
 | `sdk/examples/window_poc_e1_mmio.c` | E1 archive (needs `7b5a885`) |
 | `sdk/examples/window_poc_p2.c` | E3 |
-| `src_Core/CPU/WindowBuffer.bsv` | Stage2 ISA_WIN box (+putptr/start/preload/lstart + SRAM) |
-| `src_Core/CPU/CPU_Stage2.bsv` | WIN + `win_mem_tick` D$ bridge |
+| `src_Core/CPU/WindowBuffer.bsv` | Stage2 ISA_WIN box (+putptr/start/preload/lstart + SRAM; `rg_nb_stream`; sel 12/13) |
+| `src_Core/CPU/CPU_Stage2.bsv` | WIN + `win_mem_tick` D$ bridge; delayed `wbuf.req`; CPU-first D$ arb |
 | `window_poc/lb_*/linebuffer.bsv` | Bypass `inQ`/`shorOut0`; `freeze_perf`; `inQ.clear` |
 | `window_poc/window_isa.md` | `win.*` encoding incl. preload/lstart |
 | `src_bsc_lib_RTL/RevertReg.v` | Needed for `mkSizedBypassFIFOF` Verilator |
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-09 — **E8** stall-safe barrel/merge pipes, unpaced `lstart`, scaled strip SRAM; E7 paced baseline documented; versioning note (hardware vs input size).*
+*Last updated: 2026-12-23 — non-blocking `win.start` C4-nb (pack∥fetch, sel 12/13); blocking C4 kept as baseline.*

@@ -90,9 +90,14 @@ interface CPU_Stage2_IFC;
    method Action set_full (Bool full);
 
 `ifdef ISA_WIN
-   // Called from CPU rl_pipe so D$ strip fetches are not starved by rl_pipe.
+   (* always_ready *)
+   method Action enq_no_dmem (Data_Stage1_to_Stage2 x);
+   (* always_ready *)
+   method Action enq_win (Data_Stage1_to_Stage2 x);
    (* always_ready *)
    method Action win_mem_tick;
+   (* always_ready *)
+   method Bool win_dmem_inflight;
 `endif
 endinterface
 
@@ -138,6 +143,10 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    Reg #(Bool)      rg_win_mem_issued <- mkReg (False);
    Reg #(Bool)      rg_win_mem_armed  <- mkReg (False);
    Reg #(WordXL)    rg_win_mem_addr   <- mkRegU;
+   Reg #(Bool)      rg_issue_win      <- mkReg (False);
+   Reg #(Bool)      rg_win_req_sent   <- mkReg (False);
+   // rl_pipe only pulses these; separate rules issue wbuf.req / dcache.req
+   // so those methods are not inlined into rl_pipe (G0004).
 `endif
 
    // ----------------
@@ -451,7 +460,9 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 `ifdef ISA_WIN
       // This stage is doing a window FU op (win.cfg/put/get/stat)
       else if (rg_stage2.op_stage2 == OP_Stage2_WIN) begin
-	 let ostatus = ((! wbuf.valid) ? OSTATUS_BUSY : OSTATUS_PIPE);
+	 // Do not retire on leftover WIN_DONE valid from the previous insn.
+	 let ostatus = ((! rg_win_req_sent || (! wbuf.valid))
+			? OSTATUS_BUSY : OSTATUS_PIPE);
 
 	 let result = wbuf.word;
 
@@ -554,93 +565,26 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    endfunction
 
    // ----------------
-   // Initiate DM, Shifter box, MBox or FBox op
-
-   function Action fa_enq (Data_Stage1_to_Stage2 x);
+   // Initiate Shifter box, MBox, FBox, WIN. No dcache.req here so ALU/WIN
+   // enqueue can share a cycle with win_mem_tick.
+   function Action fa_enq_core (Data_Stage1_to_Stage2 x);
       action
-	 rg_stage2  <= x;
-
 	 let funct3 = instr_funct3 (x.instr);
 
-	 // If DMem access, initiate it
-`ifdef ISA_A
-	 Bool op_stage2_amo = (x.op_stage2 == OP_Stage2_AMO);
-	 Bit #(7) amo_funct7 = x.val1 [6:0];
-`else
-	 Bool op_stage2_amo = False;
-	 Bit #(7) amo_funct7 = 0;
-`endif
-	 if ((x.op_stage2 == OP_Stage2_LD) || (x.op_stage2 == OP_Stage2_ST) || op_stage2_amo) begin
-	    WordXL   mstatus     = csr_regfile.read_mstatus;
-`ifdef ISA_PRIV_S
-	    Bit #(1) sstatus_SUM = (csr_regfile.read_sstatus) [18];
-`else
-	    Bit #(1) sstatus_SUM = 0;
-`endif
-	    Bit #(1) mstatus_MXR = mstatus [19];
-	    Priv_Mode  mem_priv = x.priv;
-	    if (mstatus [17] == 1'b1) begin
-	       mem_priv = mstatus [12:11];
-	       // $display ("    S2.fa_enq: mem_priv %0d => %0d (mstatus.MPP) due to mstatus.MPRV", x.priv, mem_priv);
-	    end
-
-	    CacheOp cache_op = ?;
-	    if      (x.op_stage2 == OP_Stage2_LD)  cache_op = CACHE_LD;
-	    else if (x.op_stage2 == OP_Stage2_ST)  cache_op = CACHE_ST;
-`ifdef ISA_A
-	    else if (x.op_stage2 == OP_Stage2_AMO) cache_op = CACHE_AMO;
-`endif
-
-            // Prepare the store value
-`ifdef RV64
-            Bit# (64) wdata_from_gpr = x.val2;
-`else
-            Bit# (64) wdata_from_gpr = zeroExtend (x.val2);
-`endif
-
-`ifdef ISA_F
-`ifdef ISA_D
-            Bit# (64) wdata_from_fpr = x.fval2;
-`else
-            Bit# (64) wdata_from_fpr = zeroExtend (x.fval2);
-`endif
-`endif
-	    dcache.req (cache_op,
-			instr_funct3 (x.instr),
-`ifdef ISA_A
-			amo_funct7,
-`endif
-			x.addr,
-`ifdef ISA_F
-			(x.rs_frm_fpr ? wdata_from_fpr : wdata_from_gpr),
-`else
-			wdata_from_gpr,
-`endif
-			mem_priv,
-			sstatus_SUM,
-			mstatus_MXR,
-			csr_regfile.read_satp);
-	 end
-
 `ifdef SHIFT_SERIAL
-	 // If Shifter box op, initiate it
-	 else if (x.op_stage2 == OP_Stage2_SH)
+	 if (x.op_stage2 == OP_Stage2_SH)
 	    shifter_box.req (unpack (funct3 [2]), x.val1, x.val2);
+	 else
 `endif
-
 `ifdef ISA_M
-	 // If MBox op, initiate it
-	 else if (x.op_stage2 == OP_Stage2_M) begin
-            // Instr fields required for decode for F/D opcodes
+	 if (x.op_stage2 == OP_Stage2_M) begin
 	    Bool is_OP_not_OP_32 = (x.instr [3] == 1'b0);
             mbox.req (is_OP_not_OP_32, funct3, x.val1, x.val2);
 	 end
+	 else
 `endif
-
 `ifdef ISA_F
-	 // If FBox op, initiate it
-	 else if (x.op_stage2 == OP_Stage2_FD) begin
-	    // Instr fields required for decode for F/D opcodes
+	 if (x.op_stage2 == OP_Stage2_FD) begin
             let opcode = instr_opcode (x.instr);
 	    let funct7 = instr_funct7 (x.instr);
             let rs2    = instr_rs2    (x.instr);
@@ -655,15 +599,75 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 		      extend (x.fval2),
 		      extend (x.fval3));
          end
+	 else
 `endif
+	 noAction;
+      endaction
+   endfunction
 
 `ifdef ISA_WIN
-	 else if (x.op_stage2 == OP_Stage2_WIN) begin
-	    wbuf.req (funct3, x.val1, x.val2);
-	    rg_win_mem_issued <= False;
-	    rg_win_mem_armed  <= False;
-	 end
+   function Action fa_enq_win (Data_Stage1_to_Stage2 x);
+      action
+	 wbuf.req (instr_funct3 (x.instr), x.val1, x.val2);
+      endaction
+   endfunction
 `endif
+
+   function Action fa_dmem_from (Data_Stage1_to_Stage2 x);
+      action
+`ifdef ISA_A
+	 Bool op_stage2_amo = (x.op_stage2 == OP_Stage2_AMO);
+	 Bit #(7) amo_funct7 = x.val1 [6:0];
+`else
+	 Bool op_stage2_amo = False;
+	 Bit #(7) amo_funct7 = 0;
+`endif
+	 WordXL   mstatus     = csr_regfile.read_mstatus;
+`ifdef ISA_PRIV_S
+	 Bit #(1) sstatus_SUM = (csr_regfile.read_sstatus) [18];
+`else
+	 Bit #(1) sstatus_SUM = 0;
+`endif
+	 Bit #(1) mstatus_MXR = mstatus [19];
+	 Priv_Mode  mem_priv = x.priv;
+	 if (mstatus [17] == 1'b1)
+	    mem_priv = mstatus [12:11];
+
+	 CacheOp cache_op = ?;
+	 if      (x.op_stage2 == OP_Stage2_LD)  cache_op = CACHE_LD;
+	 else if (x.op_stage2 == OP_Stage2_ST)  cache_op = CACHE_ST;
+`ifdef ISA_A
+	 else if (x.op_stage2 == OP_Stage2_AMO) cache_op = CACHE_AMO;
+`endif
+
+`ifdef RV64
+	 Bit# (64) wdata_from_gpr = x.val2;
+`else
+	 Bit# (64) wdata_from_gpr = zeroExtend (x.val2);
+`endif
+
+`ifdef ISA_F
+`ifdef ISA_D
+	 Bit# (64) wdata_from_fpr = x.fval2;
+`else
+	 Bit# (64) wdata_from_fpr = zeroExtend (x.fval2);
+`endif
+`endif
+	 dcache.req (cache_op,
+		     instr_funct3 (x.instr),
+`ifdef ISA_A
+		     amo_funct7,
+`endif
+		     x.addr,
+`ifdef ISA_F
+		     (x.rs_frm_fpr ? wdata_from_fpr : wdata_from_gpr),
+`else
+		     wdata_from_gpr,
+`endif
+		     mem_priv,
+		     sstatus_SUM,
+		     mstatus_MXR,
+		     csr_regfile.read_satp);
       endaction
    endfunction
 
@@ -700,7 +704,17 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 
    function Action fa_win_mem_tick;
       action
-	 if (rg_full && (rg_stage2.op_stage2 == OP_Stage2_WIN)) begin
+	 // CPU LD/ST/AMO owns the D$ while it occupies Stage2. FU fetch
+	 // resumes afterwards. CPU mem ops are not enqueued while issued,
+	 // so we never sample a CPU response as a FU beat.
+	 Bool cpu_holds_dmem = rg_full &&
+	    (  (rg_stage2.op_stage2 == OP_Stage2_LD)
+	    || (rg_stage2.op_stage2 == OP_Stage2_ST)
+`ifdef ISA_A
+	    || (rg_stage2.op_stage2 == OP_Stage2_AMO)
+`endif
+	    );
+	 if (! cpu_holds_dmem) begin
 	    Bool do_req = wbuf.mem_req_valid && (! rg_win_mem_issued);
 	    // Arm one cycle after issue — avoids sampling stale dcache.valid
 	    // (D$ stays RUNNING and can keep pulsing valid for the prior addr).
@@ -751,7 +765,9 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 
    // ---- Input
    method Action enq (Data_Stage1_to_Stage2 x);
-      fa_enq (x);
+      rg_stage2 <= x;
+      fa_enq_core (x);
+      fa_dmem_from (x);
 
       if (verbosity > 1)
 	 $display ("    CPU_Stage2.enq (Data_Stage1_to_Stage2) ", fshow (x));
@@ -762,9 +778,28 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    endmethod
 
 `ifdef ISA_WIN
-   method Action win_mem_tick;
-      fa_win_mem_tick;
+   method Action enq_no_dmem (Data_Stage1_to_Stage2 x);
+      rg_stage2 <= x;
+      fa_enq_core (x);
    endmethod
+
+   method Action enq_win (Data_Stage1_to_Stage2 x);
+      rg_stage2 <= x;
+      rg_issue_win    <= True;
+      rg_win_req_sent <= False;
+   endmethod
+
+   method Action win_mem_tick;
+      if (rg_issue_win) begin
+	 fa_enq_win (rg_stage2);
+	 rg_issue_win    <= False;
+	 rg_win_req_sent <= True;
+      end
+      else
+	 fa_win_mem_tick;
+   endmethod
+
+   method Bool win_dmem_inflight = rg_win_mem_issued;
 `endif
 endmodule
 

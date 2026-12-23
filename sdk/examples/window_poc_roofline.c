@@ -1,4 +1,4 @@
-/* Roofline benchmark — one MODE per ELF. E8 RTL, LPACE=0, no RTL changes.
+/* Roofline benchmark — one MODE per ELF. E8 RTL, LPACE=0.
  *   piccolo-clang -O2 -DWIN_IMG=16|128 -DWIN_K=3 -DWIN_P=8 -DMODE_C2_DSTART …
  * Optional: -DWARM_CACHE=1 (skip 64 KiB D$ scrub before t0).
  */
@@ -55,8 +55,10 @@
 #define ROOF_MODE_NAME "C2_dstart_B2"
 #elif defined(MODE_C4_PINGPONG)
 #define ROOF_MODE_NAME "C4_PINGPONG"
+#elif defined(MODE_C4_STRESS)
+#define ROOF_MODE_NAME "C4_STRESS"
 #else
-#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP, MODE_C_PREP_B1, MODE_C_PREP_B2, MODE_C2_DSTART_B1, MODE_C2_DSTART_B2, MODE_C4_PINGPONG"
+#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP, MODE_C_PREP_B1, MODE_C_PREP_B2, MODE_C2_DSTART_B1, MODE_C2_DSTART_B2, MODE_C4_PINGPONG, MODE_C4_STRESS"
 #endif
 
 #define STALL_CYCLES 5000000ul
@@ -73,6 +75,7 @@ static uint8_t image[IMG][IMG];
 static uint64_t beats[NBEATS] __attribute__((aligned(8)));
 static uint64_t beats1[NBEATS] __attribute__((aligned(8)));
 static uint64_t beats2[NBEATS] __attribute__((aligned(8)));
+static uint64_t beats_ref[NBEATS] __attribute__((aligned(8)));
 static uint32_t out_sums[NWIN];
 static uint32_t out_frame[4][NWIN];
 static uint32_t n_frame[4];
@@ -175,6 +178,26 @@ static int wait_frozen_timed(void)
         if (rdcycle() - t0 > FROZEN_MAX_CYC)
             return 0;
     }
+}
+
+static int wait_complete_timed(void)
+{
+    unsigned long t0 = rdcycle();
+    for (;;) {
+        if (__win_stream_complete())
+            return 1;
+        if (rdcycle() - t0 > FROZEN_MAX_CYC)
+            return 0;
+    }
+}
+
+static uint32_t beats_checksum(const uint64_t *buf)
+{
+    unsigned i;
+    uint32_t x = 0;
+    for (i = 0; i < NBEATS; i++)
+        x ^= (uint32_t)buf[i] ^ (uint32_t)(buf[i] >> 32);
+    return x;
 }
 
 static uint32_t pop_sum_blocking(void)
@@ -423,7 +446,12 @@ static unsigned long run_timed(void)
     (void)sink;
     return t1 - t0;
 }
-#elif defined(MODE_C4_PINGPONG)
+#elif defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+#ifndef C4_STRESS_N
+#define C4_STRESS_N 32
+#endif
+#define C4_CTR_SLACK 128ul
+
 static unsigned long umax_ul(unsigned long a, unsigned long b)
 {
     return a > b ? a : b;
@@ -434,8 +462,200 @@ static unsigned long umin_ul(unsigned long a, unsigned long b)
     return a < b ? a : b;
 }
 
+static int g_fetch_out[2];
+static unsigned long g_gate1_cost, g_gate1_n;
+static unsigned long g_t_complete;
+static int g_got_complete;
+static unsigned g_complete_polls;
+static uint32_t c4_fu_xor[4], c4_cpu_xor[4];
+static unsigned c4_puts[4], c4_wins[4];
+static unsigned c4_lbusy[4], c4_lidle[4], c4_mbusy[4], c4_midle[4];
+static unsigned long c4_t_clear[4];
+static unsigned long c4_t_d0[4];
+static int c4_gate_fail;
+
+static int buf_id_of(const uint64_t *buf)
+{
+    return (buf == beats2) ? 1 : 0;
+}
+
+static int gate1_before_pack(uint64_t *buf, int frame)
+{
+    unsigned long t0, t1;
+    int id = buf_id_of(buf);
+    t0 = rdcycle();
+    if (g_fetch_out[id]) {
+        t1 = rdcycle();
+        g_gate1_cost += t1 - t0;
+        g_gate1_n++;
+        piccolo_printf("GATE1_FAIL frame=%d buf=%s outstanding fetch\n",
+                       frame, id ? "beats2" : "beats1");
+        c4_gate_fail = 1;
+        return 0;
+    }
+    t1 = rdcycle();
+    g_gate1_cost += t1 - t0;
+    g_gate1_n++;
+    return 1;
+}
+
+static void sample_complete(void)
+{
+    g_complete_polls++;
+    if (!g_got_complete && __win_stream_complete()) {
+        g_t_complete = rdcycle();
+        g_got_complete = 1;
+    }
+}
+
+static void preprocess_beats_into_overlap(uint64_t *buf)
+{
+    int band, c, i, b, idx = 0;
+    for (band = 0; band < NBAND; band++) {
+        int r0 = band * P;
+        for (c = 0; c < IMG; c++) {
+            for (b = 0; b < STRIP_BEATS; b++) {
+                uint64_t w = 0;
+                sample_complete();
+                for (i = 0; i < 8; i++) {
+                    int row = r0 + b * 8 + i;
+                    if (row < r0 + P)
+                        w |= ((uint64_t)image[row][c]) << (8 * i);
+                }
+                buf[idx++] = w;
+            }
+        }
+    }
+}
+
+static int c4_counters_zero(void)
+{
+    unsigned p = __win_stat_sel(6);
+    unsigned w = __win_stat_sel(7);
+    unsigned lb = __win_stat_sel(1);
+    unsigned li = __win_stat_sel(2);
+    unsigned mb = __win_stat_sel(4);
+    unsigned mi = __win_stat_sel(5);
+    /* Puts/windows are event counters and must be 0. busy/idle tick every
+     * configured+enable cycle from clear, so they accrue this poll; bound it.
+     * Each win.stat is several cycles (delayed req + STAT_SNAP), and this
+     * helper issues six of them, so idle can exceed a few dozen. */
+    if (p || w) {
+        piccolo_printf("GATE5_FAIL zero puts=%u wins=%u\n", p, w);
+        return 0;
+    }
+    if (lb + li > 256 || mb + mi > 256) {
+        piccolo_printf("GATE5_FAIL zero mkLine=%u/%u mkMerge=%u/%u\n",
+                       lb, li, mb, mi);
+        return 0;
+    }
+    return 1;
+}
+
+static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pack_next)
+{
+    int id = buf_id_of(this_buf);
+
+    __win_clear_perf();
+    c4_t_clear[n] = rdcycle();
+    if (!c4_counters_zero()) {
+        piccolo_printf("GATE5_FAIL frame=%d counters not zero after clear\n", n + 1);
+        c4_gate_fail = 1;
+        return 0;
+    }
+    g_got_complete = 0;
+    g_t_complete = 0;
+    g_complete_polls = 0;
+
+    c4_t_issue[n] = rdcycle();
+    __win_start(this_buf, NBEATS);
+    c4_t_ret[n] = rdcycle();
+    g_fetch_out[id] = 1;
+    c4_frozen_at_ret[n] = __win_stream_complete();
+    if (c4_frozen_at_ret[n]) {
+        g_got_complete = 1;
+        g_t_complete = c4_t_ret[n];
+    }
+
+    if (do_pack_next) {
+        if (!gate1_before_pack(next_buf, n + 2))
+            return 0;
+        preprocess_beats_into_overlap(next_buf);
+        c4_t_pack[n + 1] = rdcycle();
+    }
+
+    if (!g_got_complete) {
+        if (!wait_complete_timed()) {
+            piccolo_printf("C4_COMPLETE_FAIL frame=%d puts=%u wins=%u sel12=%u\n",
+                           n + 1, __win_stat_sel(6), __win_stat_sel(7),
+                           __win_stat_sel(12));
+            return 0;
+        }
+        g_t_complete = rdcycle();
+        g_got_complete = 1;
+    } else if (!do_pack_next) {
+        if (!wait_complete_timed())
+            return 0;
+    }
+    c4_t_frz[n] = g_t_complete;
+    g_fetch_out[id] = 0;
+
+    c4_puts[n] = __win_stat_sel(6);
+    /* sel 7 is mkMerge get_beat count, not sliding windows. sel 10[31:8]
+     * is rg_win_count (one increment per queued window sum). */
+    c4_wins[n] = __win_stat_sel(10) >> 8;
+    c4_lbusy[n] = __win_stat_sel(1);
+    c4_lidle[n] = __win_stat_sel(2);
+    c4_mbusy[n] = __win_stat_sel(4);
+    c4_midle[n] = __win_stat_sel(5);
+    c4_fu_xor[n] = __win_beat_xor();
+    c4_cpu_xor[n] = beats_checksum(this_buf);
+
+    if (c4_puts[n] != (unsigned)NBEATS || c4_wins[n] != (unsigned)NWIN) {
+        piccolo_printf("GATE5_FAIL frame=%d puts=%u nbeats=%d wins=%u nwin=%d\n",
+                       n + 1, c4_puts[n], NBEATS, c4_wins[n], NWIN);
+        c4_gate_fail = 1;
+        return 0;
+    }
+    {
+        unsigned long fu_host = c4_t_frz[n] - c4_t_clear[n];
+        unsigned long line_sum = (unsigned long)c4_lbusy[n] + c4_lidle[n];
+        unsigned long merge_sum = (unsigned long)c4_mbusy[n] + c4_midle[n];
+        unsigned long dline = fu_host > line_sum ? fu_host - line_sum : line_sum - fu_host;
+        unsigned long dmerge = fu_host > merge_sum ? fu_host - merge_sum : merge_sum - fu_host;
+        /* mkLine/mkMerge busy+idle tick every configured+enable cycle until
+         * freeze. Host interval is clear→sel12. Slack covers sel12 sample
+         * granularity (one pack column) plus a few win.stat cycles. */
+        if (dline > C4_CTR_SLACK || dmerge > C4_CTR_SLACK) {
+            piccolo_printf("GATE5_FAIL frame=%d fu_host=%u line=%u+%u merge=%u+%u slack=%u\n",
+                           n + 1, (unsigned)fu_host, c4_lbusy[n], c4_lidle[n],
+                           c4_mbusy[n], c4_midle[n], (unsigned)C4_CTR_SLACK);
+            c4_gate_fail = 1;
+            return 0;
+        }
+    }
+    if (c4_fu_xor[n] != c4_cpu_xor[n]) {
+        piccolo_printf("GATE4_FAIL frame=%d fu_xor=%u cpu_xor=%u\n",
+                       n + 1, (unsigned)c4_fu_xor[n], (unsigned)c4_cpu_xor[n]);
+        c4_gate_fail = 1;
+        return 0;
+    }
+
+    c4_t_d0[n] = rdcycle();
+    n_frame[n] = drain_frame(out_frame[n]);
+    c4_t_drain[n] = rdcycle();
+    __win_cfg(K, P, IMG);
+    __win_clear_perf();
+    return 1;
+}
+
+static unsigned long run_stress(void);
+
 static unsigned long run_timed(void)
 {
+#if defined(MODE_C4_STRESS)
+    return run_stress();
+#else
     uint64_t *buf[4];
     int n;
 
@@ -443,53 +663,83 @@ static unsigned long run_timed(void)
     buf[1] = beats2;
     buf[2] = beats1;
     buf[3] = beats2;
+    g_fetch_out[0] = g_fetch_out[1] = 0;
+    g_gate1_cost = 0;
+    g_gate1_n = 0;
+    c4_gate_fail = 0;
 
     cache_before_timing();
     c4_t0 = rdcycle();
 
+    if (!gate1_before_pack(beats1, 1))
+        return 0;
     preprocess_beats_into(beats1);
     c4_t_pack[0] = rdcycle();
 
     for (n = 0; n < 3; n++) {
-        c4_t_issue[n] = rdcycle();
-        __win_start(buf[n], NBEATS);
-        c4_t_ret[n] = rdcycle();
-        /* One freeze sample, not a spin: win.start occupies Stage2 until the
-         * last strip put, so the D$ stream cannot run while packing. */
-        c4_frozen_at_ret[n] = __win_stat_sel(11) & 1u;
-        preprocess_beats_into(buf[n + 1]);
-        c4_t_pack[n + 1] = rdcycle();
-        if (!wait_frozen_timed()) {
-            piccolo_printf("C4_FREEZE_FAIL frame=%d puts=%u wins=%u frozen=%u st10=%u\n",
-                           n + 1, __win_stat_sel(6), __win_stat_sel(7),
-                           __win_stat_sel(11), __win_stat_sel(10));
+        if (!c4_one_frame(n, buf[n], buf[n + 1], 1))
             return 0;
-        }
-        c4_t_frz[n] = rdcycle();
-        n_frame[n] = drain_frame(out_frame[n]);
-        c4_t_drain[n] = rdcycle();
-        /* win.start does not soft-reset mkLine/mkMerge or rg_init_cols.
-         * Re-cfg so frame n+1 is a clean FILL/STEADY walk (same as C2_dstart). */
-        __win_cfg(K, P, IMG);
-        __win_clear_perf();
     }
-
-    c4_t_issue[3] = rdcycle();
-    __win_start(buf[3], NBEATS);
-    c4_t_ret[3] = rdcycle();
-    c4_frozen_at_ret[3] = __win_stat_sel(11) & 1u;
-    if (!wait_frozen_timed()) {
-        piccolo_printf("C4_FREEZE_FAIL frame=4 puts=%u wins=%u frozen=%u st10=%u\n",
-                       __win_stat_sel(6), __win_stat_sel(7),
-                       __win_stat_sel(11), __win_stat_sel(10));
+    if (!c4_one_frame(3, buf[3], 0, 0))
         return 0;
-    }
-    c4_t_frz[3] = rdcycle();
-    n_frame[3] = drain_frame(out_frame[3]);
-    c4_t_drain[3] = rdcycle();
 
     c4_t1 = c4_t_drain[3];
     return c4_t1 - c4_t0;
+#endif
+}
+
+static unsigned long run_stress(void)
+{
+    uint64_t *buf[4];
+    int seq, n, frames = 0, mism = 0;
+    unsigned i;
+
+    buf[0] = beats1;
+    buf[1] = beats2;
+    buf[2] = beats1;
+    buf[3] = beats2;
+    g_fetch_out[0] = g_fetch_out[1] = 0;
+    g_gate1_cost = 0;
+    g_gate1_n = 0;
+    c4_gate_fail = 0;
+
+    for (seq = 0; seq < C4_STRESS_N; seq++) {
+        if (!gate1_before_pack(beats1, 1))
+            return 0;
+        preprocess_beats_into(beats1);
+        for (n = 0; n < 4; n++) {
+            if (!c4_one_frame(n, buf[n], n < 3 ? buf[n + 1] : 0, n < 3))
+                return 0;
+            frames++;
+            if (verify_sums_golden(out_frame[n], n_frame[n])) {
+                piccolo_printf("GATE3_FAIL seq=%d frame=%d golden\n", seq, n + 1);
+                mism++;
+            }
+            if (c4_fu_xor[n] != c4_cpu_xor[n]) {
+                piccolo_printf("GATE3_FAIL seq=%d frame=%d xor fu=%u cpu=%u\n",
+                               seq, n + 1, (unsigned)c4_fu_xor[n],
+                               (unsigned)c4_cpu_xor[n]);
+                mism++;
+            }
+            preprocess_beats_into(beats_ref);
+            for (i = 0; i < NBEATS; i++) {
+                if (buf[n][i] != beats_ref[i]) {
+                    mism++;
+                    if (mism < 4)
+                        piccolo_printf("GATE3_FAIL seq=%d frame=%d beat[%u] torn\n",
+                                       seq, n + 1, i);
+                }
+            }
+            if (mism) {
+                piccolo_printf("GATE3: seqs_done=%d frames=%d mismatches=%d\n",
+                               seq + 1, frames, mism);
+                return 0;
+            }
+        }
+    }
+    piccolo_printf("GATE3: seqs=%d frames=%d mismatches=%d\n",
+                   C4_STRESS_N, frames, mism);
+    return mism ? 0 : 1;
 }
 
 static void c4_print_frac8(unsigned long num_x8)
@@ -508,30 +758,31 @@ static int c4_report(void)
     unsigned long F_x8[4], T4p_x8, O4p_x8;
     int n, f, mism, fails = 0;
 
+    fails += c4_gate_fail;
+#if defined(MODE_C4_STRESS)
+    return fails;
+#endif
+
     Pn[0] = c4_t_pack[0] - c4_t0;
     Pn[1] = c4_t_pack[1] - c4_t_ret[0];
     Pn[2] = c4_t_pack[2] - c4_t_ret[1];
     Pn[3] = c4_t_pack[3] - c4_t_ret[2];
     for (n = 0; n < 4; n++) {
-        unsigned long stream_cy = c4_t_ret[n] - c4_t_issue[n];
-        unsigned long obs = c4_t_frz[n] - c4_t_issue[n];
-        /* If freeze was already true when start returned, pack ran after F. */
-        fu_cy[n] = c4_frozen_at_ret[n] ? stream_cy : obs;
-        drain_cy[n] = c4_t_drain[n] - c4_t_frz[n];
+        /* FU is launch → first sel12 sample, not drain and not pack-after-complete. */
+        fu_cy[n] = c4_t_frz[n] - c4_t_issue[n];
+        drain_cy[n] = c4_t_drain[n] - c4_t_d0[n];
         F_x8[n] = fu_cy[n] * 8 + drain_cy[n];
     }
     for (n = 0; n < 3; n++) {
         pack_dur[n] = c4_t_pack[n + 1] - c4_t_ret[n];
-        wait_after[n] = c4_t_frz[n] - c4_t_pack[n + 1];
-        if (c4_frozen_at_ret[n]) {
-            pack_while[n] = 0;
-            pack_after[n] = pack_dur[n];
-        } else if (wait_after[n] > 0) {
+        if (c4_t_frz[n] <= c4_t_pack[n + 1]) {
+            pack_while[n] = c4_t_frz[n] - c4_t_ret[n];
+            pack_after[n] = c4_t_pack[n + 1] - c4_t_frz[n];
+            wait_after[n] = 0;
+        } else {
             pack_while[n] = pack_dur[n];
             pack_after[n] = 0;
-        } else {
-            pack_while[n] = 0;
-            pack_after[n] = pack_dur[n];
+            wait_after[n] = c4_t_frz[n] - c4_t_pack[n + 1];
         }
     }
 
@@ -563,11 +814,17 @@ static int c4_report(void)
                    (unsigned)c4_t1);
 
     for (n = 0; n < 4; n++) {
-        unsigned long stream_cy = c4_t_ret[n] - c4_t_issue[n];
-        piccolo_printf("C4_F%d: P=%u FU=%u stream=%u drain=%u n=%u frozen_at_ret=%u",
-                       n + 1, (unsigned)Pn[n], (unsigned)fu_cy[n],
-                       (unsigned)stream_cy, (unsigned)drain_cy[n],
-                       (unsigned)n_frame[n], c4_frozen_at_ret[n]);
+        unsigned long occ = c4_t_ret[n] - c4_t_issue[n];
+        piccolo_printf("C4_F%d: P=%u start_occ=%u FU=%u drain=%u drain/8=%u+%u/8 n=%u "
+                       "frozen_at_ret=%u puts=%u wins=%u "
+                       "mkLine=%u/%u mkMerge=%u/%u fu_xor=%u cpu_xor=%u",
+                       n + 1, (unsigned)Pn[n], (unsigned)occ, (unsigned)fu_cy[n],
+                       (unsigned)drain_cy[n],
+                       (unsigned)(drain_cy[n] / 8), (unsigned)(drain_cy[n] % 8),
+                       (unsigned)n_frame[n], c4_frozen_at_ret[n],
+                       c4_puts[n], c4_wins[n],
+                       c4_lbusy[n], c4_lidle[n], c4_mbusy[n], c4_midle[n],
+                       (unsigned)c4_fu_xor[n], (unsigned)c4_cpu_xor[n]);
         if (n < 3)
             piccolo_printf(" pack_next=%u wait_after_pack=%u "
                            "pack_while_fu=%u pack_after_frz=%u",
@@ -578,7 +835,9 @@ static int c4_report(void)
         piccolo_printf("\n");
     }
 
-    piccolo_printf("C4_MEAS: T_4_meas=%u (full scalar drain)\n",
+    piccolo_printf("C4_GATE1: checks=%u cost_cyc=%u (rdcycle around outstanding-fetch test)\n",
+                   (unsigned)g_gate1_n, (unsigned)g_gate1_cost);
+    piccolo_printf("C4_MEAS: T_4_meas=%u (full scalar drain; drain occupies CPU)\n",
                    (unsigned)(c4_t1 - c4_t0));
     piccolo_printf("C4_PROJ: T_4_proj=");
     c4_print_frac8(T4p_x8);
@@ -620,7 +879,7 @@ int main(void)
 
     fill_image();
 #if defined(MODE_C_PREP) || defined(MODE_C_PREP_B1) || defined(MODE_C_PREP_B2) || \
-    defined(MODE_C4_PINGPONG)
+    defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
     /* timed pack */
 #elif defined(MODE_C2_DSTART_B1)
     preprocess_beats_into(beats1);
@@ -634,7 +893,8 @@ int main(void)
 
 #if defined(MODE_C2_DSTART) || defined(MODE_C2_DSTART_DRAIN) || \
     defined(MODE_C2_SRAM) || defined(MODE_C2_DSTART_B1) || \
-    defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG)
+    defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG) || \
+    defined(MODE_C4_STRESS)
     __win_cfg(K, P, IMG);
     __win_clear_perf();
 #elif defined(MODE_C2_ORACLE) || defined(MODE_C2_ORACLE_DRAIN)
@@ -648,8 +908,21 @@ int main(void)
 #if defined(MODE_C2_DSTART) || defined(MODE_C2_DSTART_DRAIN) || \
     defined(MODE_C2_ORACLE) || defined(MODE_C2_ORACLE_DRAIN) || \
     defined(MODE_C2_SRAM) || defined(MODE_C2_DSTART_B1) || \
-    defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG)
+    defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG) || \
+    defined(MODE_C4_STRESS)
     if (cycles == 0) {
+#if defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+        if (c4_gate_fail)
+            piccolo_printf("ROOF: mode=%s img=%d warm=%d cycles=0 golden=FAIL gate\n",
+                           ROOF_MODE_NAME, IMG,
+#ifdef WARM_CACHE
+                           1
+#else
+                           0
+#endif
+            );
+        else
+#endif
         piccolo_printf("ROOF: mode=%s img=%d warm=%d cycles=0 golden=FAIL freeze\n",
                        ROOF_MODE_NAME, IMG,
 #ifdef WARM_CACHE
@@ -658,6 +931,9 @@ int main(void)
                        0
 #endif
         );
+#if defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+        (void)c4_report();
+#endif
         piccolo_fail(1);
     }
     lbusy = __win_stat_sel(1);
@@ -673,7 +949,7 @@ int main(void)
 #elif defined(MODE_C2_DSTART) || defined(MODE_C2_ORACLE) || defined(MODE_C2_SRAM) || \
     defined(MODE_C2_DSTART_B1) || defined(MODE_C2_DSTART_B2)
     golden_fail = verify_fu_golden_after_run();
-#elif defined(MODE_C4_PINGPONG)
+#elif defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
     golden_fail = c4_report();
 #endif
 

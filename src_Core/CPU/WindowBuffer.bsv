@@ -54,13 +54,15 @@ typedef enum {
    WIN_IDLE,
    WIN_CFG_RESET,
    WIN_CFG_WAIT,
-   WIN_STREAM,       // putptr/start: fetch||put overlapped
+   WIN_STREAM,       // putptr: fetch||put overlapped (blocking)
    WIN_PRELOAD,      // D$ → local strip SRAM only
    WIN_LSTREAM,      // local SRAM → mkLine (no D$)
    WIN_PUT_WAIT,     // GPR win.put only
    WIN_GET_WAIT,
    WIN_STAT_SNAP,
-   WIN_DONE
+   WIN_DONE,
+   WIN_START_STALL,  // win.start while a stream is still in flight
+   WIN_CFG_STALL     // win.cfg while a stream is still in flight
 } WinState deriving (Bits, Eq, FShow);
 
 (* synthesize *)
@@ -125,6 +127,14 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Wire #(Bool)     dw_fu_drained   <- mkDWire (False);
    PulseWire        pw_lstart_clear <- mkPulseWire;
 
+   // Non-blocking win.start: D$ stream continues after the insn retires.
+   Reg #(Bool)      rg_nb_stream    <- mkReg (False);
+   Reg #(Bit #(32)) rg_beat_xor     <- mkReg (0);
+   Reg #(WordXL)    rg_stall_v1     <- mkReg (0);
+   Reg #(WordXL)    rg_stall_v2     <- mkReg (0);
+   // Registered copy of D$ request enable (avoids req vs mem_req_valid G0004).
+   Reg #(Bool)      rg_dma_req      <- mkReg (False);
+
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
    Reg #(Bool)   dw_valid  <- mkDWire (False);
    Reg #(WordXL) dw_result <- mkDWire (?);
@@ -182,6 +192,39 @@ module mkWindowBuffer (WindowBuffer_IFC);
       endaction
    endfunction
 
+   function Bool fn_stream_inflight;
+      return rg_nb_stream || rg_feed_closing
+	 || (rg_state == WIN_STREAM) || (rg_state == WIN_PRELOAD)
+	 || (rg_state == WIN_LSTREAM);
+   endfunction
+
+   function Action fa_launch_start (WordXL v1, WordXL v2);
+      action
+	 rg_base      <= v1;
+	 rg_count     <= truncate (v2);
+	 rg_fetch_idx <= 0;
+	 rg_put_idx   <= 0;
+	 rg_n         <= 0;
+	 rg_lpace     <= 0;
+	 rg_beat_xor  <= 0;
+	 rg_perf_frozen <= False;
+	 $display ("%0d: WindowBuffer: launch start count=%0d feed_closing=%0d",
+		   cur_cycle, v2, rg_feed_closing);
+	 if (v2 == 0) begin
+	    rg_result       <= 0;
+	    rg_state        <= WIN_DONE;
+	    rg_feed_closing <= True;
+	    rg_nb_stream    <= False;
+	 end
+	 else begin
+	    // Instruction completes at once; D$ stream runs on rg_nb_stream.
+	    rg_result    <= 0;
+	    rg_state     <= WIN_DONE;
+	    rg_nb_stream <= True;
+	 end
+      endaction
+   endfunction
+
    function Action fa_configure;
       action
 #if (REPL < KERNL)
@@ -216,6 +259,8 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_n            <= 0;
 	 rg_feed_closing <= False;
 	 rg_perf_frozen     <= False;
+	 rg_nb_stream    <= False;
+	 rg_beat_xor     <= 0;
 	 rg_sram_filled  <= 0;
 	 f_win.clear;
 	 sumQ.clear;
@@ -302,6 +347,8 @@ module mkWindowBuffer (WindowBuffer_IFC);
       mx.freeze_perf;
       rg_feed_closing <= False;
       rg_perf_frozen  <= True;
+      $display ("%0d: WindowBuffer: freeze puts=%0d nb=%0d",
+		cur_cycle, rg_put_count, rg_nb_stream);
    endrule
 
    // Restart FU counters when lstart begins (exclude SW latency before the insn).
@@ -356,7 +403,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
    endfunction
 
    // One rule: absorb D$ rsp into depth-2 buf and/or put head into mkLine.
-   rule rl_stream_tick (rg_state == WIN_STREAM &&
+   // Blocking putptr uses WIN_STREAM; non-blocking start uses rg_nb_stream
+   // so the insn can retire while this rule keeps running.
+   rule rl_stream_tick ((rg_state == WIN_STREAM || rg_nb_stream) &&
 			(isValid (rw_mem_rsp.wget) ||
 			 (rg_n != 0 && (rg_lpace == 0) &&
 			  ((! fn_beat_needs_put) || px.put_ready))));
@@ -374,6 +423,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    b = rsp_d;    // n == 1 (n == 2 must not request)
 	 n = n + 1;
 	 rg_fetch_idx <= rg_fetch_idx + 1;
+	 rg_beat_xor <= rg_beat_xor ^ truncate (rsp_d) ^ truncate (rsp_d >> 32);
       end
 
       if ((n != 0) && (rg_lpace == 0) &&
@@ -386,10 +436,14 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 if (rg_put_idx + 1 < rg_count)
 	    rg_put_idx <= rg_put_idx + 1;
 	 else begin
-	    rg_result        <= 0;
-	    rg_state         <= WIN_DONE;
 	    rg_feed_closing  <= True;
-	    rg_perf_frozen      <= False;
+	    rg_perf_frozen   <= False;
+	    if (rg_nb_stream)
+	       rg_nb_stream <= False;
+	    else begin
+	       rg_result <= 0;
+	       rg_state  <= WIN_DONE;
+	    end
 	 end
       end
 
@@ -398,7 +452,8 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_s1 <= b;
    endrule
 
-   rule rl_stream_pace ((rg_state == WIN_STREAM || rg_state == WIN_LSTREAM)
+   rule rl_stream_pace ((rg_state == WIN_STREAM || rg_state == WIN_LSTREAM
+			 || rg_nb_stream)
 			&& (rg_lpace != 0));
       rg_lpace <= rg_lpace - 1;
    endrule
@@ -503,6 +558,16 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 // counters frozen: busy/idle are final for the last feed
 	 if (rg_perf_frozen) st = 1;
       end
+      else if (sel == 12) begin
+	 // Stream launched by win.start has finished putting, and freeze
+	 // has fired (line+merge drained). Poll this after a non-blocking start.
+	 if (rg_perf_frozen && (! rg_nb_stream)) st = 1;
+      end
+      else if (sel == 13) begin
+	 // Running XOR of every 64b beat delivered through mem_rsp
+	 // (lo ^ hi folded to 32b). Cleared at each win.start launch.
+	 st = rg_beat_xor;
+      end
       rg_result <= zeroExtend (st);
       rg_state  <= WIN_DONE;
    endrule
@@ -512,9 +577,25 @@ module mkWindowBuffer (WindowBuffer_IFC);
       dw_result <= rg_result;
    endrule
 
+   rule rl_start_stall (rg_state == WIN_START_STALL && (! fn_stream_inflight));
+      fa_launch_start (rg_stall_v1, rg_stall_v2);
+   endrule
+
+   rule rl_dma_req_valid;
+      rg_dma_req <= ((rg_state == WIN_STREAM) || (rg_state == WIN_PRELOAD)
+		     || rg_nb_stream)
+	 && (rg_fetch_idx < rg_count) && (rg_n < 2);
+   endrule
+
+   rule rl_cfg_stall (rg_state == WIN_CFG_STALL && (! fn_stream_inflight));
+      rg_state <= WIN_CFG_RESET;
+   endrule
+
    method Action req (Bit #(3) f3, WordXL v1, WordXL v2);
       if (f3 == f3_WIN_CFG)
-	 rg_state <= WIN_CFG_RESET;
+	 // Do not sample stream-inflight here (G0095). Stall one cycle, then
+	 // cfg when the previous stream is idle.
+	 rg_state <= WIN_CFG_STALL;
       else if (f3 == f3_WIN_PUT) begin
 	 rg_v1    <= v1;
 	 rg_v2    <= v2;
@@ -529,20 +610,11 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_state     <= WIN_STREAM;
       end
       else if (f3 == f3_WIN_START) begin
-	 rg_base      <= v1;
-	 rg_count     <= truncate (v2);
-	 rg_fetch_idx <= 0;
-	 rg_put_idx   <= 0;
-	 rg_n         <= 0;
-	 rg_lpace     <= 0;
-	 if (v2 == 0) begin
-	    rg_result       <= 0;
-	    rg_state        <= WIN_DONE;
-	    rg_feed_closing <= True;
-	    rg_perf_frozen     <= False;
-	 end
-	 else
-	    rg_state <= WIN_STREAM;
+	 // Stall in WIN_START_STALL until the previous stream is idle, then
+	 // launch. Always take this path so req() does not read inflight state.
+	 rg_stall_v1 <= v1;
+	 rg_stall_v2 <= v2;
+	 rg_state    <= WIN_START_STALL;
       end
       else if (f3 == f3_WIN_PRELOAD) begin
 	 rg_base      <= v1;
@@ -589,10 +661,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    method Bool   valid = dw_valid;
    method WordXL word  = dw_result;
 
-   // D$ sideband for WIN_STREAM (start/putptr) and WIN_PRELOAD.
-   method Bool mem_req_valid =
-      ((rg_state == WIN_STREAM) || (rg_state == WIN_PRELOAD))
-      && (rg_fetch_idx < rg_count) && (rg_n < 2);
+   method Bool mem_req_valid = rg_dma_req;
 
    method WordXL mem_addr = rg_base + (rg_fetch_idx << 3);
 

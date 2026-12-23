@@ -634,14 +634,42 @@ module mkCPU (CPU_IFC);
       // Move instruction from Stage1 to Stage2
 
       Bool stage2_enq_fire = False;
-      if (   (! halting)
-	  && (! stage2_full)
-	  && (stage1.out.ostatus == OSTATUS_PIPE))
-	 begin
-	    stage2.enq (stage1.out.data_to_stage2);  stage2_full = True;
-	    stage1.deq;                              stage1_full = False;
+      Bool s1_can_enq = (! halting) && (! stage2_full) && (stage1.out.ostatus == OSTATUS_PIPE);
+`ifdef ISA_WIN
+      let s1op = s1_can_enq ? stage1.out.data_to_stage2.op_stage2 : OP_Stage2_ALU;
+      Bool s1_cpu_dmem = (s1op == OP_Stage2_LD) || (s1op == OP_Stage2_ST)
+`ifdef ISA_A
+			 || (s1op == OP_Stage2_AMO)
+`endif
+			 ;
+      Bool s1_win = (s1op == OP_Stage2_WIN);
+      // WIN enq is exclusive with the D$ tick. ALU enq has no dcache.req,
+      // so packing can overlap the stream.
+      if (s1_can_enq && s1_win) begin
+	 stage2.enq_win (stage1.out.data_to_stage2);
+	 stage2_full = True; stage1.deq; stage1_full = False;
+	 stage2_enq_fire = True;
+      end
+      else if (s1_can_enq && s1_cpu_dmem && (! stage2.win_dmem_inflight)) begin
+	 stage2.enq (stage1.out.data_to_stage2);
+	 stage2_full = True; stage1.deq; stage1_full = False;
+	 stage2_enq_fire = True;
+      end
+      else begin
+	 if (s1_can_enq && (! s1_cpu_dmem)) begin
+	    stage2.enq_no_dmem (stage1.out.data_to_stage2);
+	    stage2_full = True; stage1.deq; stage1_full = False;
 	    stage2_enq_fire = True;
 	 end
+	 stage2.win_mem_tick;
+      end
+`else
+      if (s1_can_enq) begin
+	 stage2.enq (stage1.out.data_to_stage2);  stage2_full = True;
+	 stage1.deq;                              stage1_full = False;
+	 stage2_enq_fire = True;
+      end
+`endif
 
       // ----------------
       // Feed Stage 1
@@ -656,12 +684,6 @@ module mkCPU (CPU_IFC);
       stage3.set_full (stage3_full);
       stage2.set_full (stage2_full);
       stage1.set_full (stage1_full);    fa_step_check;
-`ifdef ISA_WIN
-      // Service WindowBuffer D$ strip fetches in-pipe (not same cycle as stage2.enq —
-      // both touch win-mem state / dcache.req).
-      if (! stage2_enq_fire)
-	 stage2.win_mem_tick;
-`endif
    endrule: rl_pipe
 
    // ================================================================
