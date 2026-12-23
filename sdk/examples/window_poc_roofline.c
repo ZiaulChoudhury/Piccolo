@@ -55,10 +55,12 @@
 #define ROOF_MODE_NAME "C2_dstart_B2"
 #elif defined(MODE_C4_PINGPONG)
 #define ROOF_MODE_NAME "C4_PINGPONG"
+#elif defined(MODE_C4_INSTR)
+#define ROOF_MODE_NAME "C4_INSTR"
 #elif defined(MODE_C4_STRESS)
 #define ROOF_MODE_NAME "C4_STRESS"
 #else
-#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP, MODE_C_PREP_B1, MODE_C_PREP_B2, MODE_C2_DSTART_B1, MODE_C2_DSTART_B2, MODE_C4_PINGPONG, MODE_C4_STRESS"
+#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP, MODE_C_PREP_B1, MODE_C_PREP_B2, MODE_C2_DSTART_B1, MODE_C2_DSTART_B2, MODE_C4_PINGPONG, MODE_C4_INSTR, MODE_C4_STRESS"
 #endif
 
 #define STALL_CYCLES 5000000ul
@@ -446,7 +448,7 @@ static unsigned long run_timed(void)
     (void)sink;
     return t1 - t0;
 }
-#elif defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+#elif defined(MODE_C4_PINGPONG) || defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
 #ifndef C4_STRESS_N
 #define C4_STRESS_N 32
 #endif
@@ -479,26 +481,37 @@ static int buf_id_of(const uint64_t *buf)
     return (buf == beats2) ? 1 : 0;
 }
 
-static int gate1_before_pack(uint64_t *buf, int frame)
+/* Single flag test, no rdcycle (Gate 1 handoff). */
+static int gate1_flag(uint64_t *buf, int frame)
 {
-    unsigned long t0, t1;
     int id = buf_id_of(buf);
-    t0 = rdcycle();
+    g_gate1_n++;
     if (g_fetch_out[id]) {
-        t1 = rdcycle();
-        g_gate1_cost += t1 - t0;
-        g_gate1_n++;
         piccolo_printf("GATE1_FAIL frame=%d buf=%s outstanding fetch\n",
                        frame, id ? "beats2" : "beats1");
         c4_gate_fail = 1;
         return 0;
     }
-    t1 = rdcycle();
-    g_gate1_cost += t1 - t0;
-    g_gate1_n++;
     return 1;
 }
 
+#if defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
+static int gate1_before_pack(uint64_t *buf, int frame)
+{
+    unsigned long t0, t1;
+    t0 = rdcycle();
+    if (!gate1_flag(buf, frame)) {
+        t1 = rdcycle();
+        g_gate1_cost += t1 - t0;
+        return 0;
+    }
+    t1 = rdcycle();
+    g_gate1_cost += t1 - t0;
+    return 1;
+}
+#endif
+
+#if defined(MODE_C4_INSTR)
 static void sample_complete(void)
 {
     g_complete_polls++;
@@ -527,7 +540,9 @@ static void preprocess_beats_into_overlap(uint64_t *buf)
         }
     }
 }
+#endif
 
+#if defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
 static int c4_counters_zero(void)
 {
     unsigned p = __win_stat_sel(6);
@@ -551,7 +566,41 @@ static int c4_counters_zero(void)
     }
     return 1;
 }
+#endif
 
+#if defined(MODE_C4_PINGPONG)
+/* Timed wall: pack / start / wait-complete-after-pack / drain / cfg only. */
+static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pack_next)
+{
+    int id = buf_id_of(this_buf);
+
+    c4_t_issue[n] = rdcycle();
+    __win_start(this_buf, NBEATS);
+    c4_t_ret[n] = rdcycle();
+    g_fetch_out[id] = 1;
+    c4_frozen_at_ret[n] = 0;
+
+    if (do_pack_next) {
+        if (!gate1_flag(next_buf, n + 2))
+            return 0;
+        preprocess_beats_into(next_buf);
+        c4_t_pack[n + 1] = rdcycle();
+    }
+
+    if (!wait_complete_timed()) {
+        piccolo_printf("C4_COMPLETE_FAIL frame=%d\n", n + 1);
+        return 0;
+    }
+    c4_t_frz[n] = rdcycle();
+    g_fetch_out[id] = 0;
+
+    c4_t_d0[n] = rdcycle();
+    n_frame[n] = drain_frame(out_frame[n]);
+    c4_t_drain[n] = rdcycle();
+    __win_cfg(K, P, IMG);
+    return 1;
+}
+#else
 static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pack_next)
 {
     int id = buf_id_of(this_buf);
@@ -580,7 +629,11 @@ static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pa
     if (do_pack_next) {
         if (!gate1_before_pack(next_buf, n + 2))
             return 0;
+#if defined(MODE_C4_INSTR)
         preprocess_beats_into_overlap(next_buf);
+#else
+        preprocess_beats_into(next_buf);
+#endif
         c4_t_pack[n + 1] = rdcycle();
     }
 
@@ -623,9 +676,6 @@ static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pa
         unsigned long merge_sum = (unsigned long)c4_mbusy[n] + c4_midle[n];
         unsigned long dline = fu_host > line_sum ? fu_host - line_sum : line_sum - fu_host;
         unsigned long dmerge = fu_host > merge_sum ? fu_host - merge_sum : merge_sum - fu_host;
-        /* mkLine/mkMerge busy+idle tick every configured+enable cycle until
-         * freeze. Host interval is clear→sel12. Slack covers sel12 sample
-         * granularity (one pack column) plus a few win.stat cycles. */
         if (dline > C4_CTR_SLACK || dmerge > C4_CTR_SLACK) {
             piccolo_printf("GATE5_FAIL frame=%d fu_host=%u line=%u+%u merge=%u+%u slack=%u\n",
                            n + 1, (unsigned)fu_host, c4_lbusy[n], c4_lidle[n],
@@ -648,8 +698,11 @@ static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pa
     __win_clear_perf();
     return 1;
 }
+#endif
 
+#if defined(MODE_C4_STRESS)
 static unsigned long run_stress(void);
+#endif
 
 static unsigned long run_timed(void)
 {
@@ -671,8 +724,13 @@ static unsigned long run_timed(void)
     cache_before_timing();
     c4_t0 = rdcycle();
 
+#if defined(MODE_C4_PINGPONG)
+    if (!gate1_flag(beats1, 1))
+        return 0;
+#else
     if (!gate1_before_pack(beats1, 1))
         return 0;
+#endif
     preprocess_beats_into(beats1);
     c4_t_pack[0] = rdcycle();
 
@@ -688,6 +746,7 @@ static unsigned long run_timed(void)
 #endif
 }
 
+#if defined(MODE_C4_STRESS)
 static unsigned long run_stress(void)
 {
     uint64_t *buf[4];
@@ -741,6 +800,7 @@ static unsigned long run_stress(void)
                    C4_STRESS_N, frames, mism);
     return mism ? 0 : 1;
 }
+#endif
 
 static void c4_print_frac8(unsigned long num_x8)
 {
@@ -768,7 +828,8 @@ static int c4_report(void)
     Pn[2] = c4_t_pack[2] - c4_t_ret[1];
     Pn[3] = c4_t_pack[3] - c4_t_ret[2];
     for (n = 0; n < 4; n++) {
-        /* FU is launch → first sel12 sample, not drain and not pack-after-complete. */
+        /* INSTR: launch → first sel12 during pack. PINGPONG: launch → poll
+         * after the next pack (not an FU time; do not use for T_4_proj). */
         fu_cy[n] = c4_t_frz[n] - c4_t_issue[n];
         drain_cy[n] = c4_t_drain[n] - c4_t_d0[n];
         F_x8[n] = fu_cy[n] * 8 + drain_cy[n];
@@ -839,11 +900,19 @@ static int c4_report(void)
                    (unsigned)g_gate1_n, (unsigned)g_gate1_cost);
     piccolo_printf("C4_MEAS: T_4_meas=%u (full scalar drain; drain occupies CPU)\n",
                    (unsigned)(c4_t1 - c4_t0));
+#if defined(MODE_C4_PINGPONG)
+    piccolo_printf("C4_INSIDE: cold-scrub + 4 packs + 4 win.start + 1 sel12-wait "
+                   "per frame after next pack + 4 scalar drains + win.cfg between "
+                   "frames (no sel12-in-pack, no counter clear/read, no checksum)\n");
+    piccolo_printf("C4_PROJ: omitted on timed ELF (FU would include pack-after-complete); "
+                   "use MODE_C4_INSTR FU times with this ELF's drain/8\n");
+#else
     piccolo_printf("C4_PROJ: T_4_proj=");
     c4_print_frac8(T4p_x8);
     piccolo_printf(" O_4_proj=");
     c4_print_frac8(O4p_x8);
     piccolo_printf(" (F_n = FU_n + drain_n/8; drain/8 is an 8-wide consumer)\n");
+#endif
 
     for (f = 0; f < 4; f++) {
         int gf = verify_sums_golden(out_frame[f], n_frame[f]);
@@ -867,6 +936,18 @@ static int c4_report(void)
                        f + 1, mism);
         fails += mism;
     }
+#if defined(MODE_C4_PINGPONG)
+    piccolo_printf("C4_GATES: G1=%s G2=PASS(WIN_START_STALL) G3=%s "
+                   "G4=see_C4_INSTR G5=see_C4_INSTR\n",
+                   c4_gate_fail ? "FAIL" : "PASS",
+                   fails ? "FAIL" : "PASS");
+#elif defined(MODE_C4_INSTR)
+    piccolo_printf("C4_GATES: G1=%s G2=PASS(WIN_START_STALL) G3=%s G4=%s G5=%s\n",
+                   c4_gate_fail ? "FAIL" : "PASS",
+                   fails ? "FAIL" : "PASS",
+                   c4_gate_fail ? "FAIL" : "PASS",
+                   c4_gate_fail ? "FAIL" : "PASS");
+#endif
     return fails;
 }
 #endif
@@ -879,7 +960,7 @@ int main(void)
 
     fill_image();
 #if defined(MODE_C_PREP) || defined(MODE_C_PREP_B1) || defined(MODE_C_PREP_B2) || \
-    defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+    defined(MODE_C4_PINGPONG) || defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
     /* timed pack */
 #elif defined(MODE_C2_DSTART_B1)
     preprocess_beats_into(beats1);
@@ -894,7 +975,7 @@ int main(void)
 #if defined(MODE_C2_DSTART) || defined(MODE_C2_DSTART_DRAIN) || \
     defined(MODE_C2_SRAM) || defined(MODE_C2_DSTART_B1) || \
     defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG) || \
-    defined(MODE_C4_STRESS)
+    defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
     __win_cfg(K, P, IMG);
     __win_clear_perf();
 #elif defined(MODE_C2_ORACLE) || defined(MODE_C2_ORACLE_DRAIN)
@@ -909,9 +990,9 @@ int main(void)
     defined(MODE_C2_ORACLE) || defined(MODE_C2_ORACLE_DRAIN) || \
     defined(MODE_C2_SRAM) || defined(MODE_C2_DSTART_B1) || \
     defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG) || \
-    defined(MODE_C4_STRESS)
+    defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
     if (cycles == 0) {
-#if defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+#if defined(MODE_C4_PINGPONG) || defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
         if (c4_gate_fail)
             piccolo_printf("ROOF: mode=%s img=%d warm=%d cycles=0 golden=FAIL gate\n",
                            ROOF_MODE_NAME, IMG,
@@ -931,7 +1012,7 @@ int main(void)
                        0
 #endif
         );
-#if defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+#if defined(MODE_C4_PINGPONG) || defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
         (void)c4_report();
 #endif
         piccolo_fail(1);
@@ -949,7 +1030,7 @@ int main(void)
 #elif defined(MODE_C2_DSTART) || defined(MODE_C2_ORACLE) || defined(MODE_C2_SRAM) || \
     defined(MODE_C2_DSTART_B1) || defined(MODE_C2_DSTART_B2)
     golden_fail = verify_fu_golden_after_run();
-#elif defined(MODE_C4_PINGPONG) || defined(MODE_C4_STRESS)
+#elif defined(MODE_C4_PINGPONG) || defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
     golden_fail = c4_report();
 #endif
 

@@ -531,6 +531,66 @@ All four frames **golden=PASS**; isolate `mism=0`; fu_xor = cpu_xor. Stress **32
 
 **Vs blocking C4:** start occupancy was the whole stream; now **13–14 cycles** (38 on the first cold 128 frame). `pack_while_fu` ≈ FU time — the D$ stream really runs during pack. T_4_proj is still above theory because pack and FU share the 1-outstanding D$: overlapped 128×128 pack is ~123k vs isolated C_PREP **76 170**. Frame-4 FU (22 169) is close to isolated C2_dstart (23 652) once pack no longer contends.
 
+The first non-blocking wall (25 290 / 1 850 128) was **worse** than blocking (22 044 / 1 661 641) because verification `win.stat` and per-beat sel-12 polls sat inside `t0..t1`. Lean timed re-run is the next subsection (software only, same RTL).
+
+#### C4 ping-pong — lean timed wall (no RTL change, 2026-12-23)
+
+**Why:** non-blocking wall with full scalar drain was 25 290 (16×16) and 1 850 128 (128×128) vs blocking 22 044 / 1 661 641. Two software costs were inside that wall: (1) Gate 5 clears + six `win.stat` reads + `beats_checksum` / XOR before drain; (2) `sample_complete()` sel 12 **once per beat** in the overlapped pack (32 / 2 048 polls).
+
+**Software only** (`sdk/examples/window_poc_roofline.c`). No RTL change (still `ec5b906` FU). Two ELFs:
+
+- **`MODE_C4_PINGPONG` (wall):** `t0..t1` is cold scrub + 4 packs + 4 `win.start` + one sel-12 wait **after** the next pack + 4 scalar drains + `win.cfg` between frames. No sel-12 in the pack loop, no counter clear/read, no checksum, no XOR, no Gate-1 `rdcycle`. Gate 1 is a single `g_fetch_out[]` flag.
+- **`MODE_C4_INSTR` (not the wall):** still samples sel 12 during pack so FU = launch → first complete, not launch → post-pack poll. Gates 4–5 run here. T_4_proj uses **INSTR FU** + **timed drain/8**.
+
+Cold D$ only, `-O2`, K=3 P=8 `LPACE=0`, fresh `piccolo-run`. Isolated C2_dstart on this RTL still **470** / **23 652** (blocking 407 / 19 547). C_sw 8 336 / 644 241. **drain/8 assumes an unmeasured 8-wide consumer; wall includes the full scalar drain.**
+
+**Gates:** 1 PASS (flag), 2 PASS (`WIN_START_STALL`), 3 PASS on the timed ELF (196 / 15 876 sums, isolate `mism=0`). 4 and 5 PASS on `C4_INSTR` (XOR + puts=`NBEATS` / `rg_win_count`=`NWIN`). Stress stays the 32-seq result above (not mixed into the wall).
+
+**Wall (full scalar drain).** S_meas = 4×C_sw / T_4_meas.
+
+| IMG | this timed | prev non-blocking | blocking | S_meas |
+|-----|----------:|------------------:|---------:|-------:|
+| 16×16 | **24 848** | 25 290 | 22 044 | **1.34×** |
+| 128×128 | **1 885 081** | 1 850 128 | 1 661 641 | **1.37×** |
+
+16×16 wall dropped **442** cycles. 128×128 wall is **higher**: pack got cheaper, drain got longer (~381k vs ~318k).
+
+**Overlapped pack** (per-beat sel-12 removed):
+
+| IMG | prev pack_next | this pack_next | gone |
+|-----|---------------:|---------------:|-----:|
+| 16×16 | ~1 300–1 700 (1 690 / 1 549 / 1 282) | **1 237 / 1 145 / 931** | ~350–450 |
+| 128×128 | ~123 500 | **92 044 / 92 004 / 92 000** | **~31.4k** |
+
+**Per-frame.** P, `start_occ`, drain from the timed ELF; FU from `C4_INSTR`; drain/8 is an estimate.
+
+16×16:
+
+| frame | P | start_occ | FU_instr | drain | drain/8 |
+|------:|--:|----------:|---------:|------:|--------:|
+| 1 | 1 399 | 35 | 585 | 4 764 | 595.5 |
+| 2 | 1 237 | 12 | 553 | 4 768 | 596 |
+| 3 | 1 145 | 12 | 323 | 4 720 | 590 |
+| 4 | 931 | 12 | 283 | 5 212 | 651.5 |
+
+128×128:
+
+| frame | P | start_occ | FU_instr | drain | drain/8 |
+|------:|--:|----------:|---------:|------:|--------:|
+| 1 | 76 329 | 13 | 37 512 | 381 139 | 47 642.375 |
+| 2 | 92 044 | 13 | 37 273 | 381 090 | 47 636.25 |
+| 3 | 92 004 | 13 | 37 273 | 381 090 | 47 636.25 |
+| 4 | 92 000 | 38 | 22 165 | 365 264 | 45 658 |
+
+**T_4 / O_4 / S_4** with F_n = FU_instr + drain_timed/8. Theory is still the blocking-start logged table.
+
+| IMG | T_4 | O_4 | S_4 | theory T_4 / O_4 / S_4 | prev nb T_4 / S_4 |
+|-----|----:|----:|----:|------------------------:|------------------:|
+| 16×16 | **5 650.5** | 3 238.5 | **5.90×** | 5 820.625 / 3 013.875 / 5.73× | 6 734.125 / 4.95× |
+| 128×128 | **420 200** | 254 972.875 | **6.13×** | 371 865 / 201 555 / 6.93× | 504 513 / 5.11× |
+
+16×16 T_4 is **−2.9%** vs theory (timed pack now near C_PREP 1 204). 128×128 T_4 is still **+13.0%**: overlapped pack (~92k) remains above C_PREP 76 170 from D$ sharing.
+
 ---
 
 ## 4. Changes to Piccolo (full detail)
@@ -778,7 +838,8 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 7. Efficiency \(\mathrm{eff\%}=(M/N)/P\times100\): E5c ~0.5% → **E7a 14.2%**; on 16×16 P=8, paced **E7 ~5.6%** → **E8 ~9.9%** (FU **N=248** vs **439**); 128×128 **E8b ~11.1%** (**N=17 916** vs paced **26 647**). Host `rdcycle` around `lstart` still includes CPU/I$ overhead; use **FU N** for the generator.  
 8. **E7** private SRAM removes D$ from the timed window; **E8** removes the **artificial 12-cycle put gap** by making barrel/merge pipes stall-safe.  
 9. Large images need **full-image strip SRAM** + **`lstart`** for E8-style idle wins; matrix **`win.start`** stays DRAM/D$-bound.  
-10. **Non-blocking `win.start`** (C4-nb): insn retires in **13–14** cycles; fetch continues on `rg_nb_stream` + `win_mem_tick` in `rl_pipe`. C4 pack∥fetch is real (`pack_while_fu` ≈ FU). T_4_proj **6734** / **504 513** (S_4 **4.95×** / **5.11×**) vs theory **5.73×** / **6.93×**; remaining gap is D$ contention, not a blocked start.
+10. **Non-blocking `win.start`** (C4-nb): insn retires in **13–14** cycles; fetch continues on `rg_nb_stream` + `win_mem_tick` in `rl_pipe`. C4 pack∥fetch is real (`pack_while_fu` ≈ FU). First-cut T_4_proj **6734** / **504 513** (S_4 **4.95×** / **5.11×**) vs theory **5.73×** / **6.93×**.  
+11. **Lean C4 wall** (no RTL change): pull sel-12 and gate `win.stat` out of `t0..t1`. Timed pack **1 237/1 145/931** and **~92k** (was ~1.3–1.7k and ~123.5k). Wall **24 848** / **1 885 081**. Projection with INSTR FU + timed drain/8: T_4 **5 650.5** / **420 200**, S_4 **5.90×** / **6.13×**. 16×16 T_4 is below theory; 128×128 remaining gap is D$ sharing on pack, not polls.
 
 ---
 
@@ -799,7 +860,7 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `sdk/examples/window_poc_trace.c` | E7a 4×4 preload/lstart + eff% |
 | `sdk/examples/window_poc_16_p8.c` | E6 / E7 16×16 `dstart` vs paced `lstart` + merge busy |
 | `sdk/examples/window_poc_e8.c` | **E8** — full-image `preload`+`lstart`; line/merge exec split |
-| `sdk/examples/window_poc_roofline.c` | C1/C2/C_sw/C_PREP/C4 ping-pong + stress; sel 12/13 |
+| `sdk/examples/window_poc_roofline.c` | C1/C2/C_sw/C_PREP/C4 timed + `C4_INSTR` + stress; sel 12/13 |
 | `sdk/examples/window_poc_e1_mmio.c` | E1 archive (needs `7b5a885`) |
 | `sdk/examples/window_poc_p2.c` | E3 |
 | `src_Core/CPU/WindowBuffer.bsv` | Stage2 ISA_WIN box (+putptr/start/preload/lstart + SRAM; `rg_nb_stream`; sel 12/13) |
@@ -810,4 +871,4 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-23 — non-blocking `win.start` C4-nb (pack∥fetch, sel 12/13); blocking C4 kept as baseline.*
+*Last updated: 2026-12-23 — lean C4 timed wall (no sel-12-in-pack); C4-nb and blocking C4 kept as baselines.*
