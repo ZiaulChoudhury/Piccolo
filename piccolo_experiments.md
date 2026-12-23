@@ -411,6 +411,69 @@ Measured / estimate ≈ **1.48×** (16×16) and **1.43×** (128×128): extra CPI
 
 C1 16×16 re-run on the same `-O2` binary still **1324** (unchanged). No warm C_PREP.
 
+#### C4 ping-pong — four frames, two buffers (cold only, E8, no RTL change)
+
+**Mode:** `-DMODE_C4_PINGPONG`. `beats1[]` / `beats2[]` (same packing as `beats[]`); frames 1 and 3 use `beats1`, 2 and 4 use `beats2`; same `image[][]` for all four frames. Cold 64 KiB D$ scrub, `-O2`, `LPACE=0`, K=3, P=8. Setup before `t0`: `win.cfg` + `__win_clear_perf`. Timed: pack frame 1; for frames 1–3 issue `win.start`, pack the next frame instead of spinning on freeze, then wait frozen and drain; frame 4 start / freeze / drain only. `t1` after the last sum of frame 4. Between frames a `win.cfg` is required (`win.start` does not reset `rg_init_cols` / mkLine). Isolated cold C_PREP / C2_dstart / C2_dstart_drain / C_sw re-runs on the same harness still match the logged values. All four frames **golden=PASS** (196 / 15 876 sums); packing frame *n*+1 did not change frame *n* sums (`mism=0`).
+
+**T_4_meas includes the full scalar drain. T_4_proj and the theoretical T_4 use drain/8, which assumes an unmeasured 8-wide consumer.**
+
+Theory (logged cold; F_n = C2_dstart + drain/8):
+T_4 = P_1 + max(F_1,P_2) + max(F_2,P_3) + max(F_3,P_4) + F_4;
+O_4 = min(F_1,P_2) + min(F_2,P_3) + min(F_3,P_4);
+S_4 = 4 × C_sw / T_4.
+
+| IMG | P | C2_dstart | drain | drain/8 | F | T_4 | O_4 | C_sw | 4×C_sw | S_4 |
+|-----|--:|----------:|------:|--------:|--:|----:|----:|-----:|-------:|----:|
+| 16×16 | 1 204 | 407 | 4 781 | 597.625 | 1 004.625 | 5 820.625 | 3 013.875 | 8 336 | 33 344 | **5.73×** |
+| 128×128 | 76 170 | 19 547 | 381 104 | 47 638 | 67 185 | 371 865 | 201 555 | 644 241 | 2 576 964 | **6.93×** |
+
+**Isolated cold confirm (same `-O2` / D$ scrub / `full_clean` RTL as C4):**
+
+| Mode | 16×16 | 128×128 |
+|------|------:|--------:|
+| C_PREP / C_PREP_B1 / C_PREP_B2 | 1 204 / 1 204 / 1 204 | 76 170 / 76 170 / 76 170 |
+| C2_dstart / B1 / B2 | 407 / 395 / 395 | 19 547 / 19 547 / 19 547 |
+| C2_dstart_drain | 5 188 | 400 651 |
+| C_sw | 8 336 | 644 241 |
+
+**Wall (full scalar drain):**
+
+| IMG | T_4_meas | 4×C_sw | S_4_meas = 4×C_sw / T_4_meas |
+|-----|---------:|-------:|-----------------------------:|
+| 16×16 | **22 044** | 33 344 | **1.51×** |
+| 128×128 | **1 661 641** | 2 576 964 | **1.55×** |
+
+**Per-frame (cold).** `win.start` occupies Stage2 until the last strip put, so the D$ stream cannot run while packing. `frozen_at_ret=0` on every frame; freeze was observed only after the next-frame pack (`wait_after_pack` 40 / 16 / 16). Isolated C2_dstart implies a freeze tail of ~50–60 cycles, so most of the pack ran **after** the FU was already done. `pack_while_fu` below is “pack finished before freeze was *observed*,” not overlap with a busy FU.
+
+16×16:
+
+| frame | P | stream | FU (issue→freeze obs.) | drain | n | pack_next | wait_after | pack_while_obs |
+|------:|--:|-------:|-----------------------:|------:|--:|----------:|-----------:|---------------:|
+| 1 | 1 295 | 350 | 1 321 | 3 984 | 196 | 931 | 40 | 931 |
+| 2 | 931 | 327 | 1 293 | 3 939 | 196 | 950 | 16 | 950 |
+| 3 | 950 | 111 | 1 031 | 3 939 | 196 | 904 | 16 | 904 |
+| 4 | 904 | 135 | 264 | 4 839 | 196 | — | — | — |
+
+128×128 (UART `IMG=128 K=3 P=8`):
+
+| frame | P | stream | FU | drain | n | pack_next | wait_after | pack_while_obs |
+|------:|--:|-------:|---:|------:|--:|----------:|-----------:|---------------:|
+| 1 | 74 293 | 19 541 | 93 833 | 317 629 | 15 876 | 74 252 | 40 | 74 252 |
+| 2 | 74 252 | 19 488 | 93 733 | 317 585 | 15 876 | 74 229 | 16 | 74 229 |
+| 3 | 74 229 | 19 488 | 93 733 | 317 585 | 15 876 | 74 229 | 16 | 74 229 |
+| 4 | 74 229 | 19 498 | 19 554 | 333 525 | 15 876 | — | — | — |
+
+Frame 4 FU (19 554) matches isolated C2_dstart (19 547). Frames 1–3 FU ≈ stream + pack + 16–40.
+
+**Specified projection** from C4 components: drain_n = scalar drain of frame *n*, F_n_proj = FU_n + drain_n/8, then T_4_proj / O_4_proj as above, S_4_proj = 4 × C_sw / T_4_proj (measured C_sw).
+
+| IMG | T_4_proj | O_4_proj | S_4_proj | vs theory T_4 | vs theory O_4 | vs theory S_4 |
+|-----|---------:|---------:|---------:|--------------:|--------------:|--------------:|
+| 16×16 | 7 291.625 | 2 785 | **4.57×** | +1 471 (**+25.3%**) | −229 (**−7.6%**) | −1.16× |
+| 128×128 | 535 936.5 | 222 710 | **4.81×** | +164 072 (**+44.1%**) | +21 155 (**+10.5%**) | −2.12× |
+
+The T_4_proj gap is the delayed freeze poll: measured FU folds pack into issue→freeze observed (16×16: 1 031–1 321 vs C2_dstart **407**; 128×128: ~93.8k vs **19 547**). Using isolated C2_dstart as FU_n instead: T_4 ≈ **5 092** (16×16, −12.5% vs theory) and **358 241** (128×128, **−3.7%** vs 371 865), S_4 ≈ 6.55× / 7.19×. Remaining 128×128 difference vs theory is C4 pack ~74.2k vs C_PREP 76 170 and C4 drain ~318k vs isolated 381 104 (I$ warmer after packing).
+
 ---
 
 ## 4. Changes to Piccolo (full detail)

@@ -45,8 +45,18 @@
 #define ROOF_MODE_NAME "C_sw"
 #elif defined(MODE_C_PREP)
 #define ROOF_MODE_NAME "C_PREP"
+#elif defined(MODE_C_PREP_B1)
+#define ROOF_MODE_NAME "C_PREP_B1"
+#elif defined(MODE_C_PREP_B2)
+#define ROOF_MODE_NAME "C_PREP_B2"
+#elif defined(MODE_C2_DSTART_B1)
+#define ROOF_MODE_NAME "C2_dstart_B1"
+#elif defined(MODE_C2_DSTART_B2)
+#define ROOF_MODE_NAME "C2_dstart_B2"
+#elif defined(MODE_C4_PINGPONG)
+#define ROOF_MODE_NAME "C4_PINGPONG"
 #else
-#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP"
+#error "Define exactly one of MODE_C1, MODE_C1_IMG, MODE_C2_DSTART, MODE_C2_DSTART_DRAIN, MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM, MODE_C_SW, MODE_C_PREP, MODE_C_PREP_B1, MODE_C_PREP_B2, MODE_C2_DSTART_B1, MODE_C2_DSTART_B2, MODE_C4_PINGPONG"
 #endif
 
 #define STALL_CYCLES 5000000ul
@@ -61,7 +71,14 @@
 
 static uint8_t image[IMG][IMG];
 static uint64_t beats[NBEATS] __attribute__((aligned(8)));
+static uint64_t beats1[NBEATS] __attribute__((aligned(8)));
+static uint64_t beats2[NBEATS] __attribute__((aligned(8)));
 static uint32_t out_sums[NWIN];
+static uint32_t out_frame[4][NWIN];
+static uint32_t n_frame[4];
+static unsigned long c4_t0, c4_t1;
+static unsigned long c4_t_pack[4], c4_t_issue[4], c4_t_ret[4], c4_t_frz[4], c4_t_drain[4];
+static unsigned c4_frozen_at_ret[4];
 static uint8_t dcache_scrub[65536] __attribute__((aligned(64)));
 
 static int g_steady, g_i, g_j, g_r;
@@ -81,7 +98,7 @@ static void fill_image(void)
             image[r][c] = (uint8_t)(((r + 1) * (c + 1)) % 100);
 }
 
-static void preprocess_beats(void)
+static void preprocess_beats_into(uint64_t *buf)
 {
     int band, c, i, b, idx = 0;
     for (band = 0; band < NBAND; band++) {
@@ -94,10 +111,15 @@ static void preprocess_beats(void)
                     if (row < r0 + P)
                         w |= ((uint64_t)image[row][c]) << (8 * i);
                 }
-                beats[idx++] = w;
+                buf[idx++] = w;
             }
         }
     }
+}
+
+static void preprocess_beats(void)
+{
+    preprocess_beats_into(beats);
 }
 
 static void reset_window_walk(void)
@@ -185,6 +207,20 @@ static void drain_all_sums_timed(void)
     }
 }
 
+static uint32_t drain_frame(uint32_t *dst)
+{
+    int n;
+    uint32_t got = 0;
+    for (n = 0; n < NWIN; n++) {
+        uint32_t s = pop_sum_with_timeout(SUM_WAIT_CYC);
+        if (s == UINT32_MAX)
+            break;
+        dst[n] = s;
+        got++;
+    }
+    return got;
+}
+
 static uint32_t ref_sum_for_window(int row0, int col0)
 {
     int r, c;
@@ -195,22 +231,29 @@ static uint32_t ref_sum_for_window(int row0, int col0)
     return s;
 }
 
-static int verify_out_sums_golden(void)
+static int verify_sums_golden(const uint32_t *got, uint32_t n_got)
 {
     int n, row0, col0, fails = 0;
+    if (n_got != (uint32_t)NWIN)
+        return NWIN + 1;
     reset_window_walk();
     for (n = 0; n < NWIN; n++) {
         uint32_t exp;
         next_window(&row0, &col0);
         exp = ref_sum_for_window(row0, col0);
-        if (out_sums[n] != exp) {
+        if (got[n] != exp) {
             if (fails < 4)
                 piccolo_printf("golden sum[%d] got=%u exp=%u\n", n,
-                               (unsigned)out_sums[n], (unsigned)exp);
+                               (unsigned)got[n], (unsigned)exp);
             fails++;
         }
     }
     return fails;
+}
+
+static int verify_out_sums_golden(void)
+{
+    return verify_sums_golden(out_sums, (uint32_t)NWIN);
 }
 
 static int verify_fu_golden_after_run(void)
@@ -277,13 +320,19 @@ static unsigned long run_timed(void)
     (void)sink;
     return t1 - t0;
 }
-#elif defined(MODE_C2_DSTART)
+#elif defined(MODE_C2_DSTART) || defined(MODE_C2_DSTART_B1) || defined(MODE_C2_DSTART_B2)
 static unsigned long run_timed(void)
 {
     unsigned long t0, t1;
+    uint64_t *buf = beats;
+#if defined(MODE_C2_DSTART_B1)
+    buf = beats1;
+#elif defined(MODE_C2_DSTART_B2)
+    buf = beats2;
+#endif
     cache_before_timing();
     t0 = rdcycle();
-    __win_start(beats, NBEATS);
+    __win_start(buf, NBEATS);
     if (!wait_frozen_timed())
         return 0;
     t1 = rdcycle();
@@ -350,23 +399,216 @@ static unsigned long run_timed(void)
     t1 = rdcycle();
     return t1 - t0;
 }
-#elif defined(MODE_C_PREP)
+#elif defined(MODE_C_PREP) || defined(MODE_C_PREP_B1) || defined(MODE_C_PREP_B2)
 static unsigned long run_timed(void)
 {
     unsigned long t0, t1;
     volatile uint32_t sink = 0;
     unsigned i;
+    uint64_t *buf = beats;
+#if defined(MODE_C_PREP_B1)
+    buf = beats1;
+#elif defined(MODE_C_PREP_B2)
+    buf = beats2;
+#endif
     cache_before_timing();
     t0 = rdcycle();
-    preprocess_beats();
+    preprocess_beats_into(buf);
     t1 = rdcycle();
     for (i = 0; i < NBEATS; i++) {
-        const volatile uint32_t *p = (const volatile uint32_t *)&beats[i];
+        const volatile uint32_t *p = (const volatile uint32_t *)&buf[i];
         sink ^= p[0];
         sink ^= p[1];
     }
     (void)sink;
     return t1 - t0;
+}
+#elif defined(MODE_C4_PINGPONG)
+static unsigned long umax_ul(unsigned long a, unsigned long b)
+{
+    return a > b ? a : b;
+}
+
+static unsigned long umin_ul(unsigned long a, unsigned long b)
+{
+    return a < b ? a : b;
+}
+
+static unsigned long run_timed(void)
+{
+    uint64_t *buf[4];
+    int n;
+
+    buf[0] = beats1;
+    buf[1] = beats2;
+    buf[2] = beats1;
+    buf[3] = beats2;
+
+    cache_before_timing();
+    c4_t0 = rdcycle();
+
+    preprocess_beats_into(beats1);
+    c4_t_pack[0] = rdcycle();
+
+    for (n = 0; n < 3; n++) {
+        c4_t_issue[n] = rdcycle();
+        __win_start(buf[n], NBEATS);
+        c4_t_ret[n] = rdcycle();
+        /* One freeze sample, not a spin: win.start occupies Stage2 until the
+         * last strip put, so the D$ stream cannot run while packing. */
+        c4_frozen_at_ret[n] = __win_stat_sel(11) & 1u;
+        preprocess_beats_into(buf[n + 1]);
+        c4_t_pack[n + 1] = rdcycle();
+        if (!wait_frozen_timed()) {
+            piccolo_printf("C4_FREEZE_FAIL frame=%d puts=%u wins=%u frozen=%u st10=%u\n",
+                           n + 1, __win_stat_sel(6), __win_stat_sel(7),
+                           __win_stat_sel(11), __win_stat_sel(10));
+            return 0;
+        }
+        c4_t_frz[n] = rdcycle();
+        n_frame[n] = drain_frame(out_frame[n]);
+        c4_t_drain[n] = rdcycle();
+        /* win.start does not soft-reset mkLine/mkMerge or rg_init_cols.
+         * Re-cfg so frame n+1 is a clean FILL/STEADY walk (same as C2_dstart). */
+        __win_cfg(K, P, IMG);
+        __win_clear_perf();
+    }
+
+    c4_t_issue[3] = rdcycle();
+    __win_start(buf[3], NBEATS);
+    c4_t_ret[3] = rdcycle();
+    c4_frozen_at_ret[3] = __win_stat_sel(11) & 1u;
+    if (!wait_frozen_timed()) {
+        piccolo_printf("C4_FREEZE_FAIL frame=4 puts=%u wins=%u frozen=%u st10=%u\n",
+                       __win_stat_sel(6), __win_stat_sel(7),
+                       __win_stat_sel(11), __win_stat_sel(10));
+        return 0;
+    }
+    c4_t_frz[3] = rdcycle();
+    n_frame[3] = drain_frame(out_frame[3]);
+    c4_t_drain[3] = rdcycle();
+
+    c4_t1 = c4_t_drain[3];
+    return c4_t1 - c4_t0;
+}
+
+static void c4_print_frac8(unsigned long num_x8)
+{
+    unsigned q = (unsigned)(num_x8 / 8);
+    unsigned rem = (unsigned)(num_x8 % 8);
+    unsigned frac = rem * 125;
+    piccolo_printf("%u+%u/8", q, rem);
+    (void)frac;
+}
+
+static int c4_report(void)
+{
+    unsigned long Pn[4], fu_cy[4], drain_cy[4];
+    unsigned long pack_dur[3], wait_after[3], pack_while[3], pack_after[3];
+    unsigned long F_x8[4], T4p_x8, O4p_x8;
+    int n, f, mism, fails = 0;
+
+    Pn[0] = c4_t_pack[0] - c4_t0;
+    Pn[1] = c4_t_pack[1] - c4_t_ret[0];
+    Pn[2] = c4_t_pack[2] - c4_t_ret[1];
+    Pn[3] = c4_t_pack[3] - c4_t_ret[2];
+    for (n = 0; n < 4; n++) {
+        unsigned long stream_cy = c4_t_ret[n] - c4_t_issue[n];
+        unsigned long obs = c4_t_frz[n] - c4_t_issue[n];
+        /* If freeze was already true when start returned, pack ran after F. */
+        fu_cy[n] = c4_frozen_at_ret[n] ? stream_cy : obs;
+        drain_cy[n] = c4_t_drain[n] - c4_t_frz[n];
+        F_x8[n] = fu_cy[n] * 8 + drain_cy[n];
+    }
+    for (n = 0; n < 3; n++) {
+        pack_dur[n] = c4_t_pack[n + 1] - c4_t_ret[n];
+        wait_after[n] = c4_t_frz[n] - c4_t_pack[n + 1];
+        if (c4_frozen_at_ret[n]) {
+            pack_while[n] = 0;
+            pack_after[n] = pack_dur[n];
+        } else if (wait_after[n] > 0) {
+            pack_while[n] = pack_dur[n];
+            pack_after[n] = 0;
+        } else {
+            pack_while[n] = 0;
+            pack_after[n] = pack_dur[n];
+        }
+    }
+
+    T4p_x8 = Pn[0] * 8
+           + umax_ul(F_x8[0], Pn[1] * 8)
+           + umax_ul(F_x8[1], Pn[2] * 8)
+           + umax_ul(F_x8[2], Pn[3] * 8)
+           + F_x8[3];
+    O4p_x8 = umin_ul(F_x8[0], Pn[1] * 8)
+           + umin_ul(F_x8[1], Pn[2] * 8)
+           + umin_ul(F_x8[2], Pn[3] * 8);
+
+    piccolo_printf("C4_TS: t0=%u pack1=%u iss1=%u ret1=%u pack2=%u frz1=%u dr1=%u "
+                   "iss2=%u ret2=%u pack3=%u frz2=%u dr2=%u "
+                   "iss3=%u ret3=%u pack4=%u frz3=%u dr3=%u "
+                   "iss4=%u ret4=%u frz4=%u dr4=%u t1=%u\n",
+                   (unsigned)c4_t0, (unsigned)c4_t_pack[0],
+                   (unsigned)c4_t_issue[0], (unsigned)c4_t_ret[0],
+                   (unsigned)c4_t_pack[1], (unsigned)c4_t_frz[0],
+                   (unsigned)c4_t_drain[0],
+                   (unsigned)c4_t_issue[1], (unsigned)c4_t_ret[1],
+                   (unsigned)c4_t_pack[2], (unsigned)c4_t_frz[1],
+                   (unsigned)c4_t_drain[1],
+                   (unsigned)c4_t_issue[2], (unsigned)c4_t_ret[2],
+                   (unsigned)c4_t_pack[3], (unsigned)c4_t_frz[2],
+                   (unsigned)c4_t_drain[2],
+                   (unsigned)c4_t_issue[3], (unsigned)c4_t_ret[3],
+                   (unsigned)c4_t_frz[3], (unsigned)c4_t_drain[3],
+                   (unsigned)c4_t1);
+
+    for (n = 0; n < 4; n++) {
+        unsigned long stream_cy = c4_t_ret[n] - c4_t_issue[n];
+        piccolo_printf("C4_F%d: P=%u FU=%u stream=%u drain=%u n=%u frozen_at_ret=%u",
+                       n + 1, (unsigned)Pn[n], (unsigned)fu_cy[n],
+                       (unsigned)stream_cy, (unsigned)drain_cy[n],
+                       (unsigned)n_frame[n], c4_frozen_at_ret[n]);
+        if (n < 3)
+            piccolo_printf(" pack_next=%u wait_after_pack=%u "
+                           "pack_while_fu=%u pack_after_frz=%u",
+                           (unsigned)pack_dur[n], (unsigned)wait_after[n],
+                           (unsigned)pack_while[n], (unsigned)pack_after[n]);
+        piccolo_printf(" F_proj=");
+        c4_print_frac8(F_x8[n]);
+        piccolo_printf("\n");
+    }
+
+    piccolo_printf("C4_MEAS: T_4_meas=%u (full scalar drain)\n",
+                   (unsigned)(c4_t1 - c4_t0));
+    piccolo_printf("C4_PROJ: T_4_proj=");
+    c4_print_frac8(T4p_x8);
+    piccolo_printf(" O_4_proj=");
+    c4_print_frac8(O4p_x8);
+    piccolo_printf(" (F_n = FU_n + drain_n/8; drain/8 is an 8-wide consumer)\n");
+
+    for (f = 0; f < 4; f++) {
+        int gf = verify_sums_golden(out_frame[f], n_frame[f]);
+        piccolo_printf("C4_GOLDEN: frame=%d n=%u nwin=%d golden=%s\n",
+                       f + 1, (unsigned)n_frame[f], NWIN,
+                       gf ? "FAIL" : "PASS");
+        fails += gf;
+    }
+    for (f = 1; f < 4; f++) {
+        mism = 0;
+        if (n_frame[f] == n_frame[0] && n_frame[0] == (uint32_t)NWIN) {
+            int i;
+            for (i = 0; i < NWIN; i++)
+                if (out_frame[f][i] != out_frame[0][i])
+                    mism++;
+        } else {
+            mism = NWIN;
+        }
+        piccolo_printf("C4_ISOLATE: frame%d_vs_frame1 mism=%d "
+                       "(pack of later frames must not change earlier sums)\n",
+                       f + 1, mism);
+        fails += mism;
+    }
+    return fails;
 }
 #endif
 
@@ -377,14 +619,22 @@ int main(void)
     int golden_fail = 0;
 
     fill_image();
-#if !defined(MODE_C_PREP)
+#if defined(MODE_C_PREP) || defined(MODE_C_PREP_B1) || defined(MODE_C_PREP_B2) || \
+    defined(MODE_C4_PINGPONG)
+    /* timed pack */
+#elif defined(MODE_C2_DSTART_B1)
+    preprocess_beats_into(beats1);
+#elif defined(MODE_C2_DSTART_B2)
+    preprocess_beats_into(beats2);
+#else
     preprocess_beats();
 #endif
     piccolo_printf("ROOF_BEGIN: mode=%s img=%d nbeats=%d nwin=%d\n",
                    ROOF_MODE_NAME, IMG, NBEATS, NWIN);
 
 #if defined(MODE_C2_DSTART) || defined(MODE_C2_DSTART_DRAIN) || \
-    defined(MODE_C2_SRAM)
+    defined(MODE_C2_SRAM) || defined(MODE_C2_DSTART_B1) || \
+    defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG)
     __win_cfg(K, P, IMG);
     __win_clear_perf();
 #elif defined(MODE_C2_ORACLE) || defined(MODE_C2_ORACLE_DRAIN)
@@ -397,7 +647,8 @@ int main(void)
 
 #if defined(MODE_C2_DSTART) || defined(MODE_C2_DSTART_DRAIN) || \
     defined(MODE_C2_ORACLE) || defined(MODE_C2_ORACLE_DRAIN) || \
-    defined(MODE_C2_SRAM)
+    defined(MODE_C2_SRAM) || defined(MODE_C2_DSTART_B1) || \
+    defined(MODE_C2_DSTART_B2) || defined(MODE_C4_PINGPONG)
     if (cycles == 0) {
         piccolo_printf("ROOF: mode=%s img=%d warm=%d cycles=0 golden=FAIL freeze\n",
                        ROOF_MODE_NAME, IMG,
@@ -419,8 +670,11 @@ int main(void)
     golden_fail = verify_out_sums_golden();
 #elif defined(MODE_C_SW)
     golden_fail = verify_out_sums_golden();
-#elif defined(MODE_C2_DSTART) || defined(MODE_C2_ORACLE) || defined(MODE_C2_SRAM)
+#elif defined(MODE_C2_DSTART) || defined(MODE_C2_ORACLE) || defined(MODE_C2_SRAM) || \
+    defined(MODE_C2_DSTART_B1) || defined(MODE_C2_DSTART_B2)
     golden_fail = verify_fu_golden_after_run();
+#elif defined(MODE_C4_PINGPONG)
+    golden_fail = c4_report();
 #endif
 
     piccolo_printf(
