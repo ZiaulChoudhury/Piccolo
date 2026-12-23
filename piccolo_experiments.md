@@ -591,6 +591,142 @@ Cold D$ only, `-O2`, K=3 P=8 `LPACE=0`, fresh `piccolo-run`. Isolated C2_dstart 
 
 16×16 T_4 is **−2.9%** vs theory (timed pack now near C_PREP 1 204). 128×128 T_4 is still **+13.0%**: overlapped pack (~92k) remains above C_PREP 76 170 from D$ sharing.
 
+#### C4 lean P-sweep — P=4 and P=16 (2026-12-23)
+
+Started from **`5eb40b6`** (`5eb40b6224e9735057ef3a180ac8995fb2b40db1`), the lean four-frame P=8 commit. Same K=3, N=4, non-blocking `win.start`, lean `MODE_C4_PINGPONG` / `MODE_C4_INSTR`, `LPACE=0`, cold D$ only, fresh sim per ELF. P=8 snapshots were not edited. T_4 / O_4 / S_4 use **drain/P**. drain/P is an estimate that assumes an unmeasured P-wide consumer. The measured wall still includes the full scalar drain.
+
+Follow-up the same day: `C4_STRESS` now samples sel 12 during pack (same as INSTR); P=16 shift amount is `{rg_strip_n, 6'b0}` so the two-beat join type-checks. Datapath of the join is unchanged.
+
+**Snapshots** (`window_poc/gen_lb_snapshot.py`; generator warns `(IMG-(K-1))%P ≠ 0` on all four):
+
+| snapshot | intended IMG / K / P / MEMIN | UART cfg (simulator) |
+|----------|------------------------------|----------------------|
+| `lb_16x16_k3_p4` | 16 / 3 / 4 / 48 | **IMG=16 K=3 P=4 MEMIN=48** |
+| `lb_128x128_k3_p4` | 128 / 3 / 4 / 48 | **IMG=128 K=3 P=4 MEMIN=48** |
+| `lb_16x16_k3_p16` | 16 / 3 / 16 / 144 | **IMG=16 K=3 P=16 MEMIN=144** |
+| `lb_128x128_k3_p16` | 128 / 3 / 16 / 144 | **IMG=128 K=3 P=16 MEMIN=144** |
+
+NBEATS = (IMG/P)·IMG·STRIP_BEATS: P=4 → **64** / **4096**; P=16 (`STRIP_BEATS=2`) → **32** / **2048**. NWIN = **196** / **15 876**. ELFs: `piccolo-clang -O2 window_poc_roofline.c -DWIN_IMG=… -DWIN_P=…`.
+
+##### P=16 — Gate 5 ignored; T_4 reported
+
+First compile died on `T0051: Literal 64 is not a valid Bit#(4)`. Shift amount is `{ rg_strip_n, 6'b0 }` (still ×64). Gate 5 was **ignored** so INSTR/stress could finish: `rg_put_count` is joined strips (16 / 1024), software `NBEATS` is D$ beats (32 / 2048). Wins = NWIN on every frame.
+
+| gate | 16×16 | 128×128 |
+|------|-------|---------|
+| 1–4 | **PASS** | **PASS** |
+| 5 | **IGN** (puts 16 vs 32; 1024 vs 2048) | **IGN** |
+| 32-seq stress | **PASS** `seqs=32 frames=128 mismatches=0` | **PASS** same |
+
+XOR every INSTR frame: 16×16 `1611165732`; 128×128 `271605808`. Isolated cold: C_PREP **1 161** / **69 666**, C2_dstart **456** / **23 504**, C2_dstart_drain **5 631** / **436 395**, C_sw **8 360** / **640 089**.
+
+P / `start_occ` / drain from **PINGPONG**; FU from **INSTR**. drain/P = raw/16.
+
+16×16:
+
+| frame | pack | start_occ | FU_instr | drain (raw) | drain/P | F_n | vs next pack |
+|------:|-----:|----------:|---------:|------------:|--------:|----:|--------------|
+| 1 | 1 320 | 35 | 587 | 4 764 | 297.75 | **884.75** | pack (1 199) |
+| 2 | 1 199 | 12 | 516 | 4 768 | 298 | **814** | pack (1 089) |
+| 3 | 1 089 | 12 | 303 | 4 720 | 295 | **598** | pack (864) |
+| 4 | 864 | 12 | 318 | 5 212 | 325.75 | **643.75** | — |
+
+128×128:
+
+| frame | pack | start_occ | FU_instr | drain (raw) | drain/P | F_n | vs next pack |
+|------:|-----:|----------:|---------:|------------:|--------:|----:|--------------|
+| 1 | 69 452 | 13 | 38 678 | 381 139 | 23 821.1875 | **62 499.1875** | pack (88 110) |
+| 2 | 88 110 | 13 | 38 170 | 381 090 | 23 818.125 | **61 988.125** | pack (87 979) |
+| 3 | 87 979 | 13 | 38 170 | 381 090 | 23 818.125 | **61 988.125** | pack (87 975) |
+| 4 | 87 975 | 38 | 22 414 | 365 264 | 22 829 | **45 243** | — |
+
+Every overlapped pair is **pack-limited**.
+
+| IMG | T_4 | O_4 | S_4 | wall (full scalar drain) |
+|-----|----:|----:|----:|-------------------------:|
+| 16×16 | **5 115.75** | 2 296.75 | **6.54×** | **24 597** |
+| 128×128 | **378 759** | 186 475.4375 | **6.76×** | **1 866 091** |
+
+##### P=4 — gates (same five as the P=8 non-blocking run)
+
+Timed wall = `MODE_C4_PINGPONG`. FU and gates 4–5 = `MODE_C4_INSTR` (its wall is **not** mixed into T_4).
+
+| gate | 16×16 | 128×128 | evidence |
+|------|-------|---------|----------|
+| 1 Buffer handoff | **PASS** | **PASS** | 4 checks; never pack a buffer with an outstanding fetch (`WIN_START_STALL` path + `g_fetch_out`) |
+| 2 start-while-busy | **PASS** | **PASS** | `G2=PASS(WIN_START_STALL)` on both ELFs |
+| 3 Golden + isolate | **PASS** (4 frames) | **PASS** (4 frames) | n=nwin=196 / 15 876 every frame; isolate `mism=0` (packing n+1 does not change frame n) |
+| 4 FU XOR vs CPU | **PASS** | **PASS** | INSTR `fu_xor = cpu_xor` every frame (16×16 `1611165732`; 128×128 `271605808`) |
+| 5 counters | **PASS** (INSTR) | **PASS** (INSTR) | after clear, zeros; after complete, puts=`NBEATS` (64 / 4096) and `rg_win_count`=`NWIN` (196 / 15 876) |
+
+**32-seq stress (`MODE_C4_STRESS`) — PASS both sizes** after sampling sel 12 during pack (same helper as INSTR). `GATE3: seqs=32 frames=128 mismatches=0`, golden **PASS**. First-cut slack abort (`fu_host` included pack-after-complete) is gone. Timed PINGPONG still does not poll sel 12 inside the pack loop.
+
+##### P=4 — isolated cold
+
+| IMG | C_PREP | C2_dstart | C2_dstart_drain | C_sw | golden |
+|-----|-------:|----------:|----------------:|-----:|--------|
+| 16×16 | **1 483** | **814** | **5 989** | **8 456** | PASS |
+| 128×128 | **89 412** | **44 126** | **443 144** | **654 292** | PASS |
+
+C2_dstart_drain golden PASS at both sizes (P=4 `STRIP_BEATS=1`, same as P=8).
+
+##### P=4 — per frame
+
+P / `start_occ` / raw drain from **PINGPONG**; FU from **INSTR**. drain/P = raw/4.
+
+16×16 (NBEATS=64, NWIN=196):
+
+| frame | pack | start_occ | FU_instr | drain (raw) | drain/P | F_n = FU+drain/P | vs next pack |
+|------:|-----:|----------:|---------:|------------:|--------:|-----------------:|--------------|
+| 1 | 1 720 | 12 | 971 | 4 571 | 1 142.75 | **2 113.75** | F_1 > C_prep,2 (1 970) |
+| 2 | 1 970 | 12 | 1 043 | 4 525 | 1 131.25 | **2 174.25** | F_2 > C_prep,3 (1 837) |
+| 3 | 1 837 | 12 | 445 | 4 525 | 1 131.25 | **1 576.25** | F_3 > C_prep,4 (1 274) |
+| 4 | 1 274 | 35 | 383 | 4 396 | 1 099 | **1 482** | — |
+
+128×128 (NBEATS=4096, NWIN=15 876):
+
+| frame | pack | start_occ | FU_instr | drain (raw) | drain/P | F_n | vs next pack |
+|------:|-----:|----------:|---------:|------------:|--------:|----:|--------------|
+| 1 | 93 452 | 12 | 72 510 | 349 335 | 87 333.75 | **159 843.75** | F_1 > C_prep,2 (131 231) |
+| 2 | 131 231 | 12 | 72 256 | 349 289 | 87 322.25 | **159 578.25** | F_2 > C_prep,3 (131 140) |
+| 3 | 131 140 | 12 | 72 256 | 349 289 | 87 322.25 | **159 578.25** | F_3 > C_prep,4 (131 135) |
+| 4 | 131 135 | 37 | 44 174 | 365 239 | 91 309.75 | **135 483.75** | — |
+
+Every overlapped pair is limited by **F_n**, not the next pack — packing has **not** become the limit at P=4.
+
+T_4 = C_prep,1 + max(F_1,C_prep,2) + max(F_2,C_prep,3) + max(F_3,C_prep,4) + F_4  
+O_4 = min(F_1,C_prep,2) + min(F_2,C_prep,3) + min(F_3,C_prep,4)  
+S_4 = 4 × C_sw / T_4
+
+| IMG | T_4 | O_4 | S_4 | wall (full scalar drain) |
+|-----|----:|----:|----:|-------------------------:|
+| 16×16 | **9 066.25** | 5 081 | **3.73×** | **25 666** |
+| 128×128 | **707 936** | 393 506 | **3.70×** | **1 944 773** |
+
+##### Comparison across P=4 / P=8 / P=16
+
+P=8 numbers are the logged lean run (drain/8). P=16 T_4 ignores Gate 5. drain/P is timed frame 2.
+
+**16×16**
+
+| P | C_PREP | C2_dstart | drain/P | T_4 | C_sw | S_4 |
+|--:|-------:|----------:|--------:|----:|-----:|----:|
+| 4 | 1 483 | 814 | 1 131.25 | **9 066.25** | 8 456 | **3.73×** |
+| 8 | 1 204 | 470 | 596 | **5 650.5** | 8 336 | **5.90×** |
+| 16 | 1 161 | 456 | 298 | **5 115.75** | 8 360 | **6.54×** |
+
+**128×128**
+
+| P | C_PREP | C2_dstart | drain/P | T_4 | C_sw | S_4 |
+|--:|-------:|----------:|--------:|----:|-----:|----:|
+| 4 | 89 412 | 44 126 | 87 322.25 | **707 936** | 654 292 | **3.70×** |
+| 8 | 76 170 | 23 652 | 47 636.25 | **420 200** | 644 241 | **6.13×** |
+| 16 | 69 666 | 23 504 | 23 818.125 | **378 759** | 640 089 | **6.76×** |
+
+**How S_4 changes with P.** P=4 → P=8: **3.73× → 5.90×** and **3.70× → 6.13×**. P=8 → P=16: only **5.90× → 6.54×** and **6.13× → 6.76×**. C2_dstart at P=16 (**456** / **23 504**) matches P=8 (**470** / **23 652**) because both use 32 / 2048 D$ beats (`STRIP_BEATS=2` at P=16). drain/P still halves. T_4 barely falls because packing already dominates.
+
+**Limit shift.** P=4: every overlap is F_n-limited (window buffer / drain/P). P=8: packing is the limit on most pairs. P=16: **all** overlapped pairs are pack-limited.
+
 ---
 
 ## 4. Changes to Piccolo (full detail)
@@ -871,4 +1007,4 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `../LineBuffer/paper_code/linebuffer.bsv` | Counters + hybrid line buffer |
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
-*Last updated: 2026-12-23 — lean C4 timed wall (no sel-12-in-pack); C4-nb and blocking C4 kept as baselines.*
+*Last updated: 2026-12-24 — P-sweep complete with Gate 5 ignored at P=16; S_4 3.73/5.90/6.54× (16×16) and 3.70/6.13/6.76× (128×128).*
