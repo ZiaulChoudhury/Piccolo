@@ -22,6 +22,7 @@ method Bit#(32) win_count;   // get_0 consumptions (window groups)
 method Action   clear_perf;
 method Action   freeze_perf;
 method Action   clear_state;
+method Bool     drained;     // no column or beat in flight
 endinterface
 
 (*synthesize*)
@@ -196,6 +197,9 @@ method Action clear_state;
     barrel_shift.clean;
     rg_configured <= False;
 endmethod
+
+method Bool drained = barrel_shift.empty && !p0.notEmpty && !p1.notEmpty &&
+                      !p3.notEmpty && !pxx[0].notEmpty;
 
 endmodule
 endpackage

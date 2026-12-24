@@ -47,3 +47,8 @@
 
 //only needed for test harness
 #define MAX_WINDOW 32
+
+// Stall-safe barrel/merge pipes: strips can be put back-to-back.
+#ifndef LPACE
+#define LPACE 0
+#endif

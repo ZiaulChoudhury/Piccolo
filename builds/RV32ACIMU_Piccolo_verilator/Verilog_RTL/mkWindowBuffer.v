@@ -107,7 +107,7 @@ module mkWindowBuffer(CLK,
        valid;
 
   // inlined wires
-  wire pw_box_out$whas;
+  wire dw_fu_drained$wget, sumQ_pwDequeue$whas;
 
   // register rg_base
   reg [31 : 0] rg_base;
@@ -148,50 +148,180 @@ module mkWindowBuffer(CLK,
   reg [1 : 0] rg_n$D_IN;
   wire rg_n$EN;
 
-  // register rg_pend0
-  reg [71 : 0] rg_pend0;
-  wire [71 : 0] rg_pend0$D_IN;
-  wire rg_pend0$EN;
+  // register rg_pend_0
+  reg [255 : 0] rg_pend_0;
+  wire [255 : 0] rg_pend_0$D_IN;
+  wire rg_pend_0$EN;
 
-  // register rg_pend1
-  reg [71 : 0] rg_pend1;
-  wire [71 : 0] rg_pend1$D_IN;
-  wire rg_pend1$EN;
+  // register rg_pend_1
+  reg [255 : 0] rg_pend_1;
+  wire [255 : 0] rg_pend_1$D_IN;
+  wire rg_pend_1$EN;
 
-  // register rg_pend2
-  reg [71 : 0] rg_pend2;
-  wire [71 : 0] rg_pend2$D_IN;
-  wire rg_pend2$EN;
+  // register rg_pend_10
+  reg [255 : 0] rg_pend_10;
+  wire [255 : 0] rg_pend_10$D_IN;
+  wire rg_pend_10$EN;
 
-  // register rg_pend3
-  reg [71 : 0] rg_pend3;
-  wire [71 : 0] rg_pend3$D_IN;
-  wire rg_pend3$EN;
+  // register rg_pend_11
+  reg [255 : 0] rg_pend_11;
+  wire [255 : 0] rg_pend_11$D_IN;
+  wire rg_pend_11$EN;
 
-  // register rg_pend4
-  reg [71 : 0] rg_pend4;
-  wire [71 : 0] rg_pend4$D_IN;
-  wire rg_pend4$EN;
+  // register rg_pend_12
+  reg [255 : 0] rg_pend_12;
+  wire [255 : 0] rg_pend_12$D_IN;
+  wire rg_pend_12$EN;
 
-  // register rg_pend5
-  reg [71 : 0] rg_pend5;
-  wire [71 : 0] rg_pend5$D_IN;
-  wire rg_pend5$EN;
+  // register rg_pend_13
+  reg [255 : 0] rg_pend_13;
+  wire [255 : 0] rg_pend_13$D_IN;
+  wire rg_pend_13$EN;
 
-  // register rg_pend6
-  reg [71 : 0] rg_pend6;
-  wire [71 : 0] rg_pend6$D_IN;
-  wire rg_pend6$EN;
+  // register rg_pend_14
+  reg [255 : 0] rg_pend_14;
+  wire [255 : 0] rg_pend_14$D_IN;
+  wire rg_pend_14$EN;
 
-  // register rg_pend7
-  reg [71 : 0] rg_pend7;
-  wire [71 : 0] rg_pend7$D_IN;
-  wire rg_pend7$EN;
+  // register rg_pend_15
+  reg [255 : 0] rg_pend_15;
+  wire [255 : 0] rg_pend_15$D_IN;
+  wire rg_pend_15$EN;
+
+  // register rg_pend_16
+  reg [255 : 0] rg_pend_16;
+  wire [255 : 0] rg_pend_16$D_IN;
+  wire rg_pend_16$EN;
+
+  // register rg_pend_17
+  reg [255 : 0] rg_pend_17;
+  wire [255 : 0] rg_pend_17$D_IN;
+  wire rg_pend_17$EN;
+
+  // register rg_pend_18
+  reg [255 : 0] rg_pend_18;
+  wire [255 : 0] rg_pend_18$D_IN;
+  wire rg_pend_18$EN;
+
+  // register rg_pend_19
+  reg [255 : 0] rg_pend_19;
+  wire [255 : 0] rg_pend_19$D_IN;
+  wire rg_pend_19$EN;
+
+  // register rg_pend_2
+  reg [255 : 0] rg_pend_2;
+  wire [255 : 0] rg_pend_2$D_IN;
+  wire rg_pend_2$EN;
+
+  // register rg_pend_20
+  reg [255 : 0] rg_pend_20;
+  wire [255 : 0] rg_pend_20$D_IN;
+  wire rg_pend_20$EN;
+
+  // register rg_pend_21
+  reg [255 : 0] rg_pend_21;
+  wire [255 : 0] rg_pend_21$D_IN;
+  wire rg_pend_21$EN;
+
+  // register rg_pend_22
+  reg [255 : 0] rg_pend_22;
+  wire [255 : 0] rg_pend_22$D_IN;
+  wire rg_pend_22$EN;
+
+  // register rg_pend_23
+  reg [255 : 0] rg_pend_23;
+  wire [255 : 0] rg_pend_23$D_IN;
+  wire rg_pend_23$EN;
+
+  // register rg_pend_24
+  reg [255 : 0] rg_pend_24;
+  wire [255 : 0] rg_pend_24$D_IN;
+  wire rg_pend_24$EN;
+
+  // register rg_pend_25
+  reg [255 : 0] rg_pend_25;
+  wire [255 : 0] rg_pend_25$D_IN;
+  wire rg_pend_25$EN;
+
+  // register rg_pend_26
+  reg [255 : 0] rg_pend_26;
+  wire [255 : 0] rg_pend_26$D_IN;
+  wire rg_pend_26$EN;
+
+  // register rg_pend_27
+  reg [255 : 0] rg_pend_27;
+  wire [255 : 0] rg_pend_27$D_IN;
+  wire rg_pend_27$EN;
+
+  // register rg_pend_28
+  reg [255 : 0] rg_pend_28;
+  wire [255 : 0] rg_pend_28$D_IN;
+  wire rg_pend_28$EN;
+
+  // register rg_pend_29
+  reg [255 : 0] rg_pend_29;
+  wire [255 : 0] rg_pend_29$D_IN;
+  wire rg_pend_29$EN;
+
+  // register rg_pend_3
+  reg [255 : 0] rg_pend_3;
+  wire [255 : 0] rg_pend_3$D_IN;
+  wire rg_pend_3$EN;
+
+  // register rg_pend_30
+  reg [255 : 0] rg_pend_30;
+  wire [255 : 0] rg_pend_30$D_IN;
+  wire rg_pend_30$EN;
+
+  // register rg_pend_31
+  reg [255 : 0] rg_pend_31;
+  wire [255 : 0] rg_pend_31$D_IN;
+  wire rg_pend_31$EN;
+
+  // register rg_pend_4
+  reg [255 : 0] rg_pend_4;
+  wire [255 : 0] rg_pend_4$D_IN;
+  wire rg_pend_4$EN;
+
+  // register rg_pend_5
+  reg [255 : 0] rg_pend_5;
+  wire [255 : 0] rg_pend_5$D_IN;
+  wire rg_pend_5$EN;
+
+  // register rg_pend_6
+  reg [255 : 0] rg_pend_6;
+  wire [255 : 0] rg_pend_6$D_IN;
+  wire rg_pend_6$EN;
+
+  // register rg_pend_7
+  reg [255 : 0] rg_pend_7;
+  wire [255 : 0] rg_pend_7$D_IN;
+  wire rg_pend_7$EN;
+
+  // register rg_pend_8
+  reg [255 : 0] rg_pend_8;
+  wire [255 : 0] rg_pend_8$D_IN;
+  wire rg_pend_8$EN;
+
+  // register rg_pend_9
+  reg [255 : 0] rg_pend_9;
+  wire [255 : 0] rg_pend_9$D_IN;
+  wire rg_pend_9$EN;
+
+  // register rg_pend_i
+  reg [5 : 0] rg_pend_i;
+  reg [5 : 0] rg_pend_i$D_IN;
+  wire rg_pend_i$EN;
 
   // register rg_pend_n
-  reg [3 : 0] rg_pend_n;
-  reg [3 : 0] rg_pend_n$D_IN;
+  reg [5 : 0] rg_pend_n;
+  reg [5 : 0] rg_pend_n$D_IN;
   wire rg_pend_n$EN;
+
+  // register rg_perf_frozen
+  reg rg_perf_frozen;
+  reg rg_perf_frozen$D_IN;
+  wire rg_perf_frozen$EN;
 
   // register rg_put_count
   reg [31 : 0] rg_put_count;
@@ -202,11 +332,6 @@ module mkWindowBuffer(CLK,
   reg [31 : 0] rg_put_idx;
   reg [31 : 0] rg_put_idx$D_IN;
   wire rg_put_idx$EN;
-
-  // register rg_quiet_cy
-  reg [1 : 0] rg_quiet_cy;
-  wire [1 : 0] rg_quiet_cy$D_IN;
-  wire rg_quiet_cy$EN;
 
   // register rg_result
   reg [31 : 0] rg_result;
@@ -224,8 +349,8 @@ module mkWindowBuffer(CLK,
   wire rg_s1$EN;
 
   // register rg_ser_phase
-  reg [1 : 0] rg_ser_phase;
-  wire [1 : 0] rg_ser_phase$D_IN;
+  reg [3 : 0] rg_ser_phase;
+  wire [3 : 0] rg_ser_phase$D_IN;
   wire rg_ser_phase$EN;
 
   // register rg_ser_valid
@@ -233,8 +358,8 @@ module mkWindowBuffer(CLK,
   wire rg_ser_valid$D_IN, rg_ser_valid$EN;
 
   // register rg_ser_win
-  reg [71 : 0] rg_ser_win;
-  wire [71 : 0] rg_ser_win$D_IN;
+  reg [255 : 0] rg_ser_win;
+  wire [255 : 0] rg_ser_win$D_IN;
   wire rg_ser_win$EN;
 
   // register rg_sram_filled
@@ -252,6 +377,16 @@ module mkWindowBuffer(CLK,
   reg [3 : 0] rg_state$D_IN;
   wire rg_state$EN;
 
+  // register rg_strip_acc
+  reg [79 : 0] rg_strip_acc;
+  wire [79 : 0] rg_strip_acc$D_IN;
+  wire rg_strip_acc$EN;
+
+  // register rg_strip_n
+  reg [3 : 0] rg_strip_n;
+  wire [3 : 0] rg_strip_n$D_IN;
+  wire rg_strip_n$EN;
+
   // register rg_v1
   reg [31 : 0] rg_v1;
   wire [31 : 0] rg_v1$D_IN;
@@ -267,13 +402,29 @@ module mkWindowBuffer(CLK,
   wire [31 : 0] rg_win_count$D_IN;
   wire rg_win_count$EN;
 
+  // register sumQ_rCache
+  reg [50 : 0] sumQ_rCache;
+  wire [50 : 0] sumQ_rCache$D_IN;
+  wire sumQ_rCache$EN;
+
+  // register sumQ_rRdPtr
+  reg [17 : 0] sumQ_rRdPtr;
+  wire [17 : 0] sumQ_rRdPtr$D_IN;
+  wire sumQ_rRdPtr$EN;
+
+  // register sumQ_rWrPtr
+  reg [17 : 0] sumQ_rWrPtr;
+  wire [17 : 0] sumQ_rWrPtr$D_IN;
+  wire sumQ_rWrPtr$EN;
+
   // ports of submodule f_win
-  wire [71 : 0] f_win$D_IN, f_win$D_OUT;
+  reg [255 : 0] f_win$D_IN;
+  wire [255 : 0] f_win$D_OUT;
   wire f_win$CLR, f_win$DEQ, f_win$EMPTY_N, f_win$ENQ, f_win$FULL_N;
 
   // ports of submodule mx
-  wire [1023 : 0] mx$get_beat;
-  wire [47 : 0] mx$put_datas;
+  wire [2047 : 0] mx$get_beat;
+  wire [79 : 0] mx$put_datas;
   wire [31 : 0] mx$busy_cycles, mx$idle_cycles, mx$win_count;
   wire [15 : 0] mx$configure_wx;
   wire [9 : 0] mx$configure_br;
@@ -287,11 +438,12 @@ module mkWindowBuffer(CLK,
        mx$EN_get_beat,
        mx$EN_put,
        mx$RDY_get_beat,
-       mx$RDY_put;
+       mx$RDY_put,
+       mx$drained;
 
   // ports of submodule px
-  reg [47 : 0] px$put_datas;
-  wire [47 : 0] px$get;
+  reg [79 : 0] px$put_datas;
+  wire [79 : 0] px$get;
   wire [31 : 0] px$busy_cycles,
 		px$full_stall_cycles,
 		px$idle_cycles,
@@ -310,7 +462,7 @@ module mkWindowBuffer(CLK,
        px$EN_put,
        px$RDY_get,
        px$RDY_put,
-       px$has_input,
+       px$drained,
        px$put_ready;
 
   // ports of submodule rf_sram
@@ -323,13 +475,18 @@ module mkWindowBuffer(CLK,
 	       rf_sram$ADDR_IN;
   wire rf_sram$WE;
 
+  // ports of submodule sumQ_memory
+  wire [31 : 0] sumQ_memory$DIA, sumQ_memory$DIB, sumQ_memory$DOB;
+  wire [16 : 0] sumQ_memory$ADDRA, sumQ_memory$ADDRB;
+  wire sumQ_memory$ENA, sumQ_memory$ENB, sumQ_memory$WEA, sumQ_memory$WEB;
+
   // rule scheduling signals
   wire CAN_FIRE_RL_rl_cfg_do,
        CAN_FIRE_RL_rl_cfg_done,
        CAN_FIRE_RL_rl_cfg_reset,
        CAN_FIRE_RL_rl_done,
        CAN_FIRE_RL_rl_drain_merge,
-       CAN_FIRE_RL_rl_feed_quiet_track,
+       CAN_FIRE_RL_rl_drain_probe,
        CAN_FIRE_RL_rl_flush_pend,
        CAN_FIRE_RL_rl_freeze_after_feed,
        CAN_FIRE_RL_rl_get,
@@ -341,6 +498,9 @@ module mkWindowBuffer(CLK,
        CAN_FIRE_RL_rl_stat_snap,
        CAN_FIRE_RL_rl_stream_pace,
        CAN_FIRE_RL_rl_stream_tick,
+       CAN_FIRE_RL_sumQ_portA,
+       CAN_FIRE_RL_sumQ_portB,
+       CAN_FIRE_RL_sumQ_portB_read_data,
        CAN_FIRE_mem_rsp,
        CAN_FIRE_req,
        WILL_FIRE_RL_rl_cfg_do,
@@ -348,7 +508,7 @@ module mkWindowBuffer(CLK,
        WILL_FIRE_RL_rl_cfg_reset,
        WILL_FIRE_RL_rl_done,
        WILL_FIRE_RL_rl_drain_merge,
-       WILL_FIRE_RL_rl_feed_quiet_track,
+       WILL_FIRE_RL_rl_drain_probe,
        WILL_FIRE_RL_rl_flush_pend,
        WILL_FIRE_RL_rl_freeze_after_feed,
        WILL_FIRE_RL_rl_get,
@@ -360,29 +520,31 @@ module mkWindowBuffer(CLK,
        WILL_FIRE_RL_rl_stat_snap,
        WILL_FIRE_RL_rl_stream_pace,
        WILL_FIRE_RL_rl_stream_tick,
+       WILL_FIRE_RL_sumQ_portA,
+       WILL_FIRE_RL_sumQ_portB,
+       WILL_FIRE_RL_sumQ_portB_read_data,
        WILL_FIRE_mem_rsp,
        WILL_FIRE_req;
 
   // inputs to muxes for submodule ports
   reg [31 : 0] MUX_rg_result$write_1__VAL_2;
   reg [3 : 0] MUX_rg_state$write_1__VAL_1;
+  wire [79 : 0] MUX_px$put_1__VAL_1, MUX_px$put_1__VAL_2, MUX_px$put_1__VAL_3;
   wire [63 : 0] MUX_rg_s0$write_1__VAL_1, MUX_rg_s0$write_1__VAL_2;
-  wire [47 : 0] MUX_px$put_1__VAL_2;
   wire [31 : 0] MUX_rg_fetch_idx$write_1__VAL_2,
 		MUX_rg_put_count$write_1__VAL_1,
 		MUX_rg_result$write_1__VAL_3,
-		MUX_rg_win_count$write_1__VAL_1;
+		MUX_rg_win_count$write_1__VAL_2;
   wire [15 : 0] MUX_rg_init_cols$write_1__VAL_2;
+  wire [5 : 0] MUX_rg_pend_i$write_1__VAL_2,
+	       MUX_rg_pend_n$write_1__VAL_2,
+	       MUX_rg_pend_n$write_1__VAL_3;
   wire [4 : 0] MUX_rg_lpace$write_1__VAL_4;
-  wire [3 : 0] MUX_rg_pend_n$write_1__VAL_1, MUX_rg_pend_n$write_1__VAL_3;
-  wire [1 : 0] MUX_rg_n$write_1__VAL_3,
-	       MUX_rg_n$write_1__VAL_4,
-	       MUX_rg_quiet_cy$write_1__VAL_8,
-	       MUX_rg_ser_phase$write_1__VAL_1;
-  wire MUX_rg_cfg_done$write_1__SEL_1,
-       MUX_rg_cfg_done$write_1__SEL_2,
+  wire [3 : 0] MUX_rg_ser_phase$write_1__VAL_1;
+  wire [1 : 0] MUX_rg_n$write_1__VAL_3, MUX_rg_n$write_1__VAL_4;
+  wire MUX_rg_cfg_done$write_1__SEL_2,
        MUX_rg_feed_closing$write_1__SEL_2,
-       MUX_rg_feed_closing$write_1__SEL_3,
+       MUX_rg_feed_closing$write_1__SEL_4,
        MUX_rg_feed_closing$write_1__SEL_6,
        MUX_rg_feed_closing$write_1__SEL_7,
        MUX_rg_fetch_idx$write_1__SEL_1,
@@ -398,38 +560,54 @@ module mkWindowBuffer(CLK,
        MUX_rg_put_idx$write_1__SEL_4,
        MUX_rg_result$write_1__SEL_1,
        MUX_rg_result$write_1__SEL_5,
+       MUX_rg_ser_valid$write_1__PSEL_1,
        MUX_rg_ser_valid$write_1__SEL_1,
        MUX_rg_sram_filled$write_1__SEL_1,
        MUX_rg_state$write_1__SEL_2,
        MUX_rg_state$write_1__SEL_3,
-       MUX_rg_win_count$write_1__SEL_1;
+       MUX_rg_win_count$write_1__SEL_2;
 
   // declarations used by system tasks
   // synopsys translate_off
-  reg [31 : 0] v__h3800;
-  reg [31 : 0] v__h3794;
+  reg [31 : 0] v__h7130;
+  reg [31 : 0] v__h7591;
+  reg [31 : 0] v__h8591;
+  reg [31 : 0] v__h7124;
+  reg [31 : 0] v__h7585;
+  reg [31 : 0] v__h8585;
   // synopsys translate_on
 
   // remaining internal signals
-  reg [31 : 0] v__h5375;
-  reg [1 : 0] CASE_rg_ser_phase_0_1_1_2_0__q1;
-  wire [63 : 0] a__h4107,
-		b__h4110,
-		y_avValue_fst__h4100,
-		y_avValue_snd_snd__h4119;
-  wire [31 : 0] IF_rg_ser_valid_32_OR_f_win_notEmpty__9_36_THE_ETC___d168,
-		_theResult____h6132,
-		st___2__h6133,
-		v__h5502,
-		x__h5223;
-  wire [1 : 0] n__h4109,
-	       x__h2872,
-	       y_avValue_snd__h4505,
-	       y_avValue_snd_fst__h4747;
-  wire NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d106,
-       NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108,
-       rg_init_cols_ULT_2___d10,
-       rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105;
+  wire [255 : 0] x__h5784, x__h8993;
+  wire [63 : 0] a__h7432,
+		b__h7435,
+		x__h7193,
+		y_avValue_fst__h7425,
+		y_avValue_snd_snd__h7444;
+  wire [31 : 0] IF_rg_ser_valid_28_OR_f_win_notEmpty__32_33_TH_ETC___d268,
+		_theResult_____2__h9530,
+		_theResult_____2__h9648,
+		st___2__h9531,
+		st___2__h9545,
+		st___2__h9649,
+		v__h9463,
+		v__h9481,
+		x3__h1789,
+		x__h8684,
+		x__h9543,
+		x_wget__h1571,
+		y__h9544;
+  wire [17 : 0] x__h1870, x__h1959;
+  wire [8 : 0] sh__h8843;
+  wire [3 : 0] rg_ser_phase_36_PLUS_1___d237;
+  wire [1 : 0] n__h7434, y_avValue_snd__h7907, y_avValue_snd_fst__h8149;
+  wire NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d193,
+       NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d200,
+       NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202,
+       rg_init_cols_9_ULT_14___d40,
+       rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199,
+       rg_ser_phase_36_PLUS_1_37_ULT_3___d238,
+       sumQ_rRdPtr_read__7_EQ_sumQ_rWrPtr_read___d254;
 
   // action method req
   assign RDY_req = 1'd1 ;
@@ -461,7 +639,7 @@ module mkWindowBuffer(CLK,
   assign WILL_FIRE_mem_rsp = EN_mem_rsp ;
 
   // submodule f_win
-  SizedFIFO #(.p1width(32'd72),
+  SizedFIFO #(.p1width(32'd256),
 	      .p2depth(32'd256),
 	      .p3cntr_width(32'd8),
 	      .guarded(1'd1)) f_win(.RST(RST_N),
@@ -504,7 +682,9 @@ module mkWindowBuffer(CLK,
 	     .RDY_win_count(),
 	     .RDY_clear_perf(),
 	     .RDY_freeze_perf(),
-	     .RDY_clear_state());
+	     .RDY_clear_state(),
+	     .drained(mx$drained),
+	     .RDY_drained());
 
   // submodule px
   mkLine px(.CLK(CLK),
@@ -531,8 +711,10 @@ module mkWindowBuffer(CLK,
 	    .RDY_put_ready(),
 	    .get_ready(),
 	    .RDY_get_ready(),
-	    .has_input(px$has_input),
+	    .has_input(),
 	    .RDY_has_input(),
+	    .drained(px$drained),
+	    .RDY_drained(),
 	    .busy_cycles(px$busy_cycles),
 	    .RDY_busy_cycles(),
 	    .idle_cycles(px$idle_cycles),
@@ -565,8 +747,29 @@ module mkWindowBuffer(CLK,
 				.D_OUT_4(),
 				.D_OUT_5());
 
+  // submodule sumQ_memory
+  BRAM2 #(.PIPELINED(1'd0),
+	  .ADDR_WIDTH(32'd17),
+	  .DATA_WIDTH(32'd32),
+	  .MEMSIZE(18'd131072)) sumQ_memory(.CLKA(CLK),
+					    .CLKB(CLK),
+					    .ADDRA(sumQ_memory$ADDRA),
+					    .ADDRB(sumQ_memory$ADDRB),
+					    .DIA(sumQ_memory$DIA),
+					    .DIB(sumQ_memory$DIB),
+					    .WEA(sumQ_memory$WEA),
+					    .WEB(sumQ_memory$WEB),
+					    .ENA(sumQ_memory$ENA),
+					    .ENB(sumQ_memory$ENB),
+					    .DOA(),
+					    .DOB(sumQ_memory$DOB));
+
+  // rule RL_rl_drain_probe
+  assign CAN_FIRE_RL_rl_drain_probe = 1'd1 ;
+  assign WILL_FIRE_RL_rl_drain_probe = 1'd1 ;
+
   // rule RL_rl_drain_merge
-  assign CAN_FIRE_RL_rl_drain_merge = mx$RDY_get_beat && rg_pend_n == 4'd0 ;
+  assign CAN_FIRE_RL_rl_drain_merge = mx$RDY_get_beat && rg_pend_n == 6'd0 ;
   assign WILL_FIRE_RL_rl_drain_merge = CAN_FIRE_RL_rl_drain_merge ;
 
   // rule RL_rl_cfg_done
@@ -577,20 +780,13 @@ module mkWindowBuffer(CLK,
   assign CAN_FIRE_RL_rl_put = px$RDY_put && rg_state == 4'd6 && px$put_ready ;
   assign WILL_FIRE_RL_rl_put = CAN_FIRE_RL_rl_put ;
 
-  // rule RL_rl_feed_quiet_track
-  assign CAN_FIRE_RL_rl_feed_quiet_track =
-	     rg_feed_closing && rg_quiet_cy != 2'd2 ;
-  assign WILL_FIRE_RL_rl_feed_quiet_track =
-	     CAN_FIRE_RL_rl_feed_quiet_track && !WILL_FIRE_RL_rl_flush_pend &&
-	     !WILL_FIRE_RL_rl_drain_merge ;
-
   // rule RL_rl_stream_tick
   assign CAN_FIRE_RL_rl_stream_tick =
-	     (n__h4109 == 2'd0 || !px$put_ready || rg_lpace != 5'd0 ||
+	     (n__h7434 == 2'd0 || rg_lpace != 5'd0 || !px$put_ready ||
 	      px$RDY_put) &&
 	     rg_state == 4'd3 &&
 	     (EN_mem_rsp ||
-	      rg_n != 2'd0 && px$put_ready && rg_lpace == 5'd0) ;
+	      rg_n != 2'd0 && rg_lpace == 5'd0 && px$put_ready) ;
   assign WILL_FIRE_RL_rl_stream_tick = MUX_rg_put_count$write_1__PSEL_1 ;
 
   // rule RL_rl_stream_pace
@@ -606,24 +802,15 @@ module mkWindowBuffer(CLK,
 
   // rule RL_rl_lstream_put
   assign CAN_FIRE_RL_rl_lstream_put =
-	     px$RDY_put && rg_state == 4'd5 && px$put_ready &&
-	     rg_lpace == 5'd0 ;
+	     px$RDY_put && rg_state == 4'd5 && rg_lpace == 5'd0 &&
+	     px$put_ready ;
   assign WILL_FIRE_RL_rl_lstream_put =
 	     CAN_FIRE_RL_rl_lstream_put &&
-	     !WILL_FIRE_RL_rl_freeze_after_feed &&
-	     !WILL_FIRE_RL_rl_feed_quiet_track ;
+	     !WILL_FIRE_RL_rl_freeze_after_feed ;
 
   // rule RL_rl_line_to_merge
   assign CAN_FIRE_RL_rl_line_to_merge = px$RDY_get && mx$RDY_put ;
-  assign WILL_FIRE_RL_rl_line_to_merge =
-	     CAN_FIRE_RL_rl_line_to_merge &&
-	     !WILL_FIRE_RL_rl_feed_quiet_track &&
-	     !WILL_FIRE_RL_rl_flush_pend &&
-	     !WILL_FIRE_RL_rl_drain_merge ;
-
-  // rule RL_rl_cfg_reset
-  assign CAN_FIRE_RL_rl_cfg_reset = rg_state == 4'd1 ;
-  assign WILL_FIRE_RL_rl_cfg_reset = MUX_rg_cfg_done$write_1__SEL_1 ;
+  assign WILL_FIRE_RL_rl_line_to_merge = CAN_FIRE_RL_rl_line_to_merge ;
 
   // rule RL_rl_cfg_do
   assign CAN_FIRE_RL_rl_cfg_do = MUX_rg_cfg_done$write_1__SEL_2 ;
@@ -631,26 +818,34 @@ module mkWindowBuffer(CLK,
 
   // rule RL_rl_freeze_after_feed
   assign CAN_FIRE_RL_rl_freeze_after_feed =
-	     rg_feed_closing && rg_quiet_cy == 2'd2 ;
+	     rg_feed_closing && dw_fu_drained$wget ;
   assign WILL_FIRE_RL_rl_freeze_after_feed =
 	     CAN_FIRE_RL_rl_freeze_after_feed ;
 
   // rule RL_rl_get
   assign CAN_FIRE_RL_rl_get =
 	     (rg_ser_valid || f_win$EMPTY_N) && rg_state == 4'd7 ;
-  assign WILL_FIRE_RL_rl_get = MUX_rg_state$write_1__SEL_3 ;
-
-  // rule RL_rl_stat_snap
-  assign CAN_FIRE_RL_rl_stat_snap = rg_state == 4'd8 ;
-  assign WILL_FIRE_RL_rl_stat_snap = MUX_rg_state$write_1__SEL_2 ;
-
-  // rule RL_rl_flush_pend
-  assign CAN_FIRE_RL_rl_flush_pend = MUX_rg_win_count$write_1__SEL_1 ;
-  assign WILL_FIRE_RL_rl_flush_pend = MUX_rg_win_count$write_1__SEL_1 ;
+  assign WILL_FIRE_RL_rl_get = MUX_rg_ser_valid$write_1__PSEL_1 ;
 
   // rule RL_rl_done
   assign CAN_FIRE_RL_rl_done = rg_state == 4'd9 ;
   assign WILL_FIRE_RL_rl_done = rg_state == 4'd9 ;
+
+  // rule RL_sumQ_portB_read_data
+  assign CAN_FIRE_RL_sumQ_portB_read_data = 1'd1 ;
+  assign WILL_FIRE_RL_sumQ_portB_read_data = 1'd1 ;
+
+  // rule RL_rl_stat_snap
+  assign CAN_FIRE_RL_rl_stat_snap = rg_state == 4'd8 ;
+  assign WILL_FIRE_RL_rl_stat_snap = MUX_rg_state$write_1__SEL_3 ;
+
+  // rule RL_rl_flush_pend
+  assign CAN_FIRE_RL_rl_flush_pend = MUX_rg_win_count$write_1__SEL_2 ;
+  assign WILL_FIRE_RL_rl_flush_pend = MUX_rg_win_count$write_1__SEL_2 ;
+
+  // rule RL_rl_cfg_reset
+  assign CAN_FIRE_RL_rl_cfg_reset = rg_state == 4'd1 ;
+  assign WILL_FIRE_RL_rl_cfg_reset = MUX_rg_state$write_1__SEL_2 ;
 
   // rule RL_rl_lstart_clear_perf
   assign CAN_FIRE_RL_rl_lstart_clear_perf =
@@ -659,22 +854,27 @@ module mkWindowBuffer(CLK,
 	     CAN_FIRE_RL_rl_lstart_clear_perf &&
 	     !WILL_FIRE_RL_rl_freeze_after_feed ;
 
+  // rule RL_sumQ_portA
+  assign CAN_FIRE_RL_sumQ_portA = 1'd1 ;
+  assign WILL_FIRE_RL_sumQ_portA = 1'd1 ;
+
+  // rule RL_sumQ_portB
+  assign CAN_FIRE_RL_sumQ_portB = 1'd1 ;
+  assign WILL_FIRE_RL_sumQ_portB = 1'd1 ;
+
   // inputs to muxes for submodule ports
-  assign MUX_rg_cfg_done$write_1__SEL_1 =
-	     CAN_FIRE_RL_rl_cfg_reset && !WILL_FIRE_RL_rl_freeze_after_feed &&
-	     !WILL_FIRE_RL_rl_flush_pend ;
   assign MUX_rg_cfg_done$write_1__SEL_2 = rg_state == 4'd2 && !rg_cfg_done ;
   assign MUX_rg_feed_closing$write_1__SEL_2 =
 	     EN_req && (req_f3 == 3'b101 || req_f3 == 3'b111) &&
 	     req_v2 == 32'd0 ;
-  assign MUX_rg_feed_closing$write_1__SEL_3 =
+  assign MUX_rg_feed_closing$write_1__SEL_4 =
 	     WILL_FIRE_RL_rl_stat_snap && rg_stat_sel == 32'd8 ;
   assign MUX_rg_feed_closing$write_1__SEL_6 =
 	     WILL_FIRE_RL_rl_lstream_put &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ;
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ;
   assign MUX_rg_feed_closing$write_1__SEL_7 =
 	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108 ;
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202 ;
   assign MUX_rg_fetch_idx$write_1__SEL_1 =
 	     EN_req &&
 	     (req_f3 == 3'b100 || req_f3 == 3'b101 || req_f3 == 3'b110) ;
@@ -686,12 +886,11 @@ module mkWindowBuffer(CLK,
 	     EN_req && (req_f3 == 3'b101 || req_f3 == 3'b111) ;
   assign MUX_rg_put_count$write_1__PSEL_1 =
 	     CAN_FIRE_RL_rl_stream_tick &&
-	     !WILL_FIRE_RL_rl_freeze_after_feed &&
-	     !WILL_FIRE_RL_rl_feed_quiet_track ;
+	     !WILL_FIRE_RL_rl_freeze_after_feed ;
   assign MUX_rg_put_count$write_1__SEL_1 =
-	     WILL_FIRE_RL_rl_stream_tick && n__h4109 != 2'd0 &&
-	     px$put_ready &&
-	     rg_lpace == 5'd0 ;
+	     WILL_FIRE_RL_rl_stream_tick && n__h7434 != 2'd0 &&
+	     rg_lpace == 5'd0 &&
+	     px$put_ready ;
   assign MUX_rg_put_count$write_1__SEL_2 =
 	     WILL_FIRE_RL_rl_lstream_put || WILL_FIRE_RL_rl_put ;
   assign MUX_rg_put_idx$write_1__SEL_1 =
@@ -700,13 +899,13 @@ module mkWindowBuffer(CLK,
 	      req_f3 == 3'b111) ;
   assign MUX_rg_put_idx$write_1__SEL_2 =
 	     WILL_FIRE_RL_rl_lstream_put &&
-	     rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ;
+	     rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ;
   assign MUX_rg_put_idx$write_1__SEL_3 =
-	     WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 &&
-	     rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ;
+	     WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 &&
+	     rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ;
   assign MUX_rg_put_idx$write_1__SEL_4 =
 	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d106 ;
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d200 ;
   assign MUX_rg_result$write_1__SEL_1 =
 	     EN_req && req_f3 != 3'b0 && req_f3 != 3'b001 &&
 	     req_f3 != 3'b100 &&
@@ -717,48 +916,54 @@ module mkWindowBuffer(CLK,
 	       (req_f3 == 3'b111 && req_v2 == 32'd0 ||
 		req_f3 != 3'b111 && req_f3 != 3'b010 && req_f3 != 3'b011))) ;
   assign MUX_rg_result$write_1__SEL_5 =
-	     WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ;
+	     WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 &&
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ;
+  assign MUX_rg_ser_valid$write_1__PSEL_1 =
+	     CAN_FIRE_RL_rl_get && !WILL_FIRE_RL_rl_flush_pend ;
   assign MUX_rg_ser_valid$write_1__SEL_1 =
 	     WILL_FIRE_RL_rl_get &&
-	     (rg_ser_phase != 2'd0 && rg_ser_phase != 2'd1 || !rg_ser_valid) ;
+	     (!rg_ser_phase_36_PLUS_1_37_ULT_3___d238 || !rg_ser_valid) ;
   assign MUX_rg_sram_filled$write_1__SEL_1 = EN_req && req_f3 == 3'b110 ;
   assign MUX_rg_state$write_1__SEL_2 =
+	     CAN_FIRE_RL_rl_cfg_reset && !WILL_FIRE_RL_rl_freeze_after_feed ;
+  assign MUX_rg_state$write_1__SEL_3 =
 	     CAN_FIRE_RL_rl_stat_snap && !WILL_FIRE_RL_rl_line_to_merge &&
 	     !WILL_FIRE_RL_rl_freeze_after_feed &&
 	     !WILL_FIRE_RL_rl_drain_merge ;
-  assign MUX_rg_state$write_1__SEL_3 =
-	     CAN_FIRE_RL_rl_get && !WILL_FIRE_RL_rl_flush_pend ;
-  assign MUX_rg_win_count$write_1__SEL_1 = f_win$FULL_N && rg_pend_n != 4'd0 ;
-  assign MUX_px$put_1__VAL_2 = { rg_v2[15:0], rg_v1 } ;
+  assign MUX_rg_win_count$write_1__SEL_2 =
+	     sumQ_rRdPtr + 18'd65536 != sumQ_rWrPtr && f_win$FULL_N &&
+	     rg_pend_n != 6'd0 ;
+  assign MUX_px$put_1__VAL_1 = { 16'd0, a__h7432 } ;
+  assign MUX_px$put_1__VAL_2 = { 16'd0, x__h7193 } ;
+  assign MUX_px$put_1__VAL_3 = { 16'd0, rf_sram$D_OUT_1 } ;
   assign MUX_rg_fetch_idx$write_1__VAL_2 = rg_fetch_idx + 32'd1 ;
   assign MUX_rg_init_cols$write_1__VAL_2 = rg_init_cols + 16'd1 ;
   assign MUX_rg_lpace$write_1__VAL_4 = rg_lpace - 5'd1 ;
   assign MUX_rg_n$write_1__VAL_3 =
-	     (n__h4109 == 2'd0) ? n__h4109 : y_avValue_snd__h4505 ;
+	     (n__h7434 == 2'd0) ? n__h7434 : y_avValue_snd__h7907 ;
   assign MUX_rg_n$write_1__VAL_4 =
-	     (n__h4109 != 2'd0 && px$put_ready && rg_lpace == 5'd0) ?
-	       y_avValue_snd__h4505 :
-	       n__h4109 ;
-  assign MUX_rg_pend_n$write_1__VAL_1 = rg_pend_n - 4'd1 ;
+	     (n__h7434 != 2'd0 && rg_lpace == 5'd0 && px$put_ready) ?
+	       y_avValue_snd__h7907 :
+	       n__h7434 ;
+  assign MUX_rg_pend_i$write_1__VAL_2 = rg_pend_i + 6'd1 ;
+  assign MUX_rg_pend_n$write_1__VAL_2 = rg_pend_n - 6'd1 ;
   assign MUX_rg_pend_n$write_1__VAL_3 =
-	     rg_init_cols_ULT_2___d10 ? 4'd2 : 4'd4 ;
+	     rg_init_cols_9_ULT_14___d40 ? 6'd6 : 6'd8 ;
   assign MUX_rg_put_count$write_1__VAL_1 = rg_put_count + 32'd1 ;
-  assign MUX_rg_quiet_cy$write_1__VAL_8 =
-	     (rg_pend_n != 4'd0 || px$has_input || pw_box_out$whas) ?
-	       2'd0 :
-	       x__h2872 ;
   always@(rg_stat_sel or
-	  IF_rg_ser_valid_32_OR_f_win_notEmpty__9_36_THE_ETC___d168 or
+	  IF_rg_ser_valid_28_OR_f_win_notEmpty__32_33_TH_ETC___d268 or
 	  px$busy_cycles or
 	  px$idle_cycles or
 	  px$full_stall_cycles or
-	  mx$busy_cycles or mx$idle_cycles or px$put_count or mx$win_count)
+	  mx$busy_cycles or
+	  mx$idle_cycles or
+	  px$put_count or
+	  mx$win_count or v__h9463 or st___2__h9531 or rg_perf_frozen)
   begin
     case (rg_stat_sel)
       32'd0:
 	  MUX_rg_result$write_1__VAL_2 =
-	      IF_rg_ser_valid_32_OR_f_win_notEmpty__9_36_THE_ETC___d168;
+	      IF_rg_ser_valid_28_OR_f_win_notEmpty__32_33_TH_ETC___d268;
       32'd1: MUX_rg_result$write_1__VAL_2 = px$busy_cycles;
       32'd2: MUX_rg_result$write_1__VAL_2 = px$idle_cycles;
       32'd3: MUX_rg_result$write_1__VAL_2 = px$full_stall_cycles;
@@ -766,18 +971,26 @@ module mkWindowBuffer(CLK,
       32'd5: MUX_rg_result$write_1__VAL_2 = mx$idle_cycles;
       32'd6: MUX_rg_result$write_1__VAL_2 = px$put_count;
       32'd7: MUX_rg_result$write_1__VAL_2 = mx$win_count;
+      32'd8: MUX_rg_result$write_1__VAL_2 = 32'd0;
+      32'd9: MUX_rg_result$write_1__VAL_2 = v__h9463;
+      32'd10: MUX_rg_result$write_1__VAL_2 = st___2__h9531;
+      32'd11: MUX_rg_result$write_1__VAL_2 = rg_perf_frozen ? 32'd1 : 32'd0;
       default: MUX_rg_result$write_1__VAL_2 = 32'd0;
     endcase
   end
   assign MUX_rg_result$write_1__VAL_3 =
-	     rg_ser_valid ? v__h5375 : f_win$D_OUT[31:0] ;
+	     rg_ser_valid ? x__h8993[31:0] : f_win$D_OUT[31:0] ;
   assign MUX_rg_s0$write_1__VAL_1 =
-	     (n__h4109 != 2'd0 && px$put_ready && rg_lpace == 5'd0) ?
-	       b__h4110 :
-	       a__h4107 ;
-  assign MUX_rg_s0$write_1__VAL_2 = (n__h4109 == 2'd0) ? a__h4107 : b__h4110 ;
+	     (n__h7434 != 2'd0 && rg_lpace == 5'd0 && px$put_ready) ?
+	       b__h7435 :
+	       a__h7432 ;
+  assign MUX_rg_s0$write_1__VAL_2 = (n__h7434 == 2'd0) ? a__h7432 : b__h7435 ;
   assign MUX_rg_ser_phase$write_1__VAL_1 =
-	     rg_ser_valid ? CASE_rg_ser_phase_0_1_1_2_0__q1 : 2'd1 ;
+	     rg_ser_valid ?
+	       (rg_ser_phase_36_PLUS_1_37_ULT_3___d238 ?
+		  rg_ser_phase_36_PLUS_1___d237 :
+		  4'd0) :
+	       4'd1 ;
   always@(req_f3 or req_v2)
   begin
     case (req_f3)
@@ -791,12 +1004,13 @@ module mkWindowBuffer(CLK,
       3'b111: MUX_rg_state$write_1__VAL_1 = (req_v2 == 32'd0) ? 4'd9 : 4'd5;
     endcase
   end
-  assign MUX_rg_win_count$write_1__VAL_1 = rg_win_count + 32'd1 ;
+  assign MUX_rg_win_count$write_1__VAL_2 = rg_win_count + 32'd1 ;
 
   // inlined wires
-  assign pw_box_out$whas =
-	     WILL_FIRE_RL_rl_flush_pend || WILL_FIRE_RL_rl_drain_merge ||
-	     WILL_FIRE_RL_rl_line_to_merge ;
+  assign dw_fu_drained$wget = rg_pend_n == 6'd0 && px$drained && mx$drained ;
+  assign sumQ_pwDequeue$whas =
+	     WILL_FIRE_RL_rl_stat_snap && rg_stat_sel == 32'd9 &&
+	     !sumQ_rRdPtr_read__7_EQ_sumQ_rWrPtr_read___d254 ;
 
   // register rg_base
   assign rg_base$D_IN = req_v1 ;
@@ -814,16 +1028,16 @@ module mkWindowBuffer(CLK,
   // register rg_feed_closing
   always@(WILL_FIRE_RL_rl_lstart_clear_perf or
 	  MUX_rg_feed_closing$write_1__SEL_2 or
-	  MUX_rg_feed_closing$write_1__SEL_3 or
-	  WILL_FIRE_RL_rl_freeze_after_feed or
 	  WILL_FIRE_RL_rl_cfg_reset or
+	  MUX_rg_feed_closing$write_1__SEL_4 or
+	  WILL_FIRE_RL_rl_freeze_after_feed or
 	  MUX_rg_feed_closing$write_1__SEL_6 or
 	  MUX_rg_feed_closing$write_1__SEL_7)
   case (1'b1)
     WILL_FIRE_RL_rl_lstart_clear_perf: rg_feed_closing$D_IN = 1'd0;
     MUX_rg_feed_closing$write_1__SEL_2: rg_feed_closing$D_IN = 1'd1;
-    MUX_rg_feed_closing$write_1__SEL_3 || WILL_FIRE_RL_rl_freeze_after_feed ||
-    WILL_FIRE_RL_rl_cfg_reset:
+    WILL_FIRE_RL_rl_cfg_reset || MUX_rg_feed_closing$write_1__SEL_4 ||
+    WILL_FIRE_RL_rl_freeze_after_feed:
 	rg_feed_closing$D_IN = 1'd0;
     MUX_rg_feed_closing$write_1__SEL_6 || MUX_rg_feed_closing$write_1__SEL_7:
 	rg_feed_closing$D_IN = 1'd1;
@@ -831,10 +1045,10 @@ module mkWindowBuffer(CLK,
   endcase
   assign rg_feed_closing$EN =
 	     WILL_FIRE_RL_rl_lstream_put &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
-	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108 ||
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     WILL_FIRE_RL_rl_stat_snap && rg_stat_sel == 32'd8 ||
+	     WILL_FIRE_RL_rl_stream_tick &&
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202 ||
 	     EN_req && (req_f3 == 3'b101 || req_f3 == 3'b111) &&
 	     req_v2 == 32'd0 ||
 	     WILL_FIRE_RL_rl_cfg_reset ||
@@ -865,7 +1079,7 @@ module mkWindowBuffer(CLK,
 	       16'd0 :
 	       MUX_rg_init_cols$write_1__VAL_2 ;
   assign rg_init_cols$EN =
-	     WILL_FIRE_RL_rl_drain_merge && rg_init_cols_ULT_2___d10 ||
+	     WILL_FIRE_RL_rl_drain_merge && rg_init_cols_9_ULT_14___d40 ||
 	     WILL_FIRE_RL_rl_cfg_reset ;
 
   // register rg_lpace
@@ -875,21 +1089,21 @@ module mkWindowBuffer(CLK,
 	  WILL_FIRE_RL_rl_stream_pace or
 	  MUX_rg_lpace$write_1__VAL_4 or MUX_rg_put_count$write_1__SEL_1)
   case (1'b1)
-    MUX_rg_lpace$write_1__SEL_1 || WILL_FIRE_RL_rl_cfg_reset:
+    MUX_rg_lpace$write_1__SEL_1 || WILL_FIRE_RL_rl_cfg_reset ||
+    WILL_FIRE_RL_rl_lstream_put:
 	rg_lpace$D_IN = 5'd0;
-    WILL_FIRE_RL_rl_lstream_put: rg_lpace$D_IN = 5'd12;
     WILL_FIRE_RL_rl_stream_pace: rg_lpace$D_IN = MUX_rg_lpace$write_1__VAL_4;
-    MUX_rg_put_count$write_1__SEL_1: rg_lpace$D_IN = 5'd12;
+    MUX_rg_put_count$write_1__SEL_1: rg_lpace$D_IN = 5'd0;
     default: rg_lpace$D_IN = 5'b01010 /* unspecified value */ ;
   endcase
   assign rg_lpace$EN =
-	     WILL_FIRE_RL_rl_stream_tick && n__h4109 != 2'd0 &&
-	     px$put_ready &&
-	     rg_lpace == 5'd0 ||
+	     WILL_FIRE_RL_rl_stream_tick && n__h7434 != 2'd0 &&
+	     rg_lpace == 5'd0 &&
+	     px$put_ready ||
 	     EN_req && (req_f3 == 3'b101 || req_f3 == 3'b111) ||
 	     WILL_FIRE_RL_rl_stream_pace ||
-	     WILL_FIRE_RL_rl_cfg_reset ||
-	     WILL_FIRE_RL_rl_lstream_put ;
+	     WILL_FIRE_RL_rl_lstream_put ||
+	     WILL_FIRE_RL_rl_cfg_reset ;
 
   // register rg_n
   always@(MUX_rg_fetch_idx$write_1__SEL_1 or
@@ -911,61 +1125,193 @@ module mkWindowBuffer(CLK,
 	     WILL_FIRE_RL_rl_preload_tick ||
 	     WILL_FIRE_RL_rl_cfg_reset ;
 
-  // register rg_pend0
-  assign rg_pend0$D_IN =
-	     WILL_FIRE_RL_rl_drain_merge ? mx$get_beat[71:0] : rg_pend1 ;
-  assign rg_pend0$EN =
-	     WILL_FIRE_RL_rl_drain_merge || WILL_FIRE_RL_rl_flush_pend ;
+  // register rg_pend_0
+  assign rg_pend_0$D_IN = mx$get_beat[255:0] ;
+  assign rg_pend_0$EN = CAN_FIRE_RL_rl_drain_merge ;
 
-  // register rg_pend1
-  assign rg_pend1$D_IN =
-	     WILL_FIRE_RL_rl_drain_merge ? mx$get_beat[327:256] : rg_pend2 ;
-  assign rg_pend1$EN =
-	     WILL_FIRE_RL_rl_drain_merge || WILL_FIRE_RL_rl_flush_pend ;
+  // register rg_pend_1
+  assign rg_pend_1$D_IN = mx$get_beat[511:256] ;
+  assign rg_pend_1$EN = CAN_FIRE_RL_rl_drain_merge ;
 
-  // register rg_pend2
-  assign rg_pend2$D_IN =
-	     WILL_FIRE_RL_rl_drain_merge ? mx$get_beat[583:512] : rg_pend3 ;
-  assign rg_pend2$EN =
-	     WILL_FIRE_RL_rl_drain_merge || WILL_FIRE_RL_rl_flush_pend ;
+  // register rg_pend_10
+  assign rg_pend_10$D_IN = 256'h0 ;
+  assign rg_pend_10$EN = 1'b0 ;
 
-  // register rg_pend3
-  assign rg_pend3$D_IN =
-	     WILL_FIRE_RL_rl_drain_merge ? mx$get_beat[839:768] : rg_pend4 ;
-  assign rg_pend3$EN =
-	     WILL_FIRE_RL_rl_drain_merge || WILL_FIRE_RL_rl_flush_pend ;
+  // register rg_pend_11
+  assign rg_pend_11$D_IN = 256'h0 ;
+  assign rg_pend_11$EN = 1'b0 ;
 
-  // register rg_pend4
-  assign rg_pend4$D_IN = rg_pend5 ;
-  assign rg_pend4$EN = MUX_rg_win_count$write_1__SEL_1 ;
+  // register rg_pend_12
+  assign rg_pend_12$D_IN = 256'h0 ;
+  assign rg_pend_12$EN = 1'b0 ;
 
-  // register rg_pend5
-  assign rg_pend5$D_IN = rg_pend6 ;
-  assign rg_pend5$EN = MUX_rg_win_count$write_1__SEL_1 ;
+  // register rg_pend_13
+  assign rg_pend_13$D_IN = 256'h0 ;
+  assign rg_pend_13$EN = 1'b0 ;
 
-  // register rg_pend6
-  assign rg_pend6$D_IN = rg_pend7 ;
-  assign rg_pend6$EN = MUX_rg_win_count$write_1__SEL_1 ;
+  // register rg_pend_14
+  assign rg_pend_14$D_IN = 256'h0 ;
+  assign rg_pend_14$EN = 1'b0 ;
 
-  // register rg_pend7
-  assign rg_pend7$D_IN = 72'd0 ;
-  assign rg_pend7$EN = MUX_rg_win_count$write_1__SEL_1 ;
+  // register rg_pend_15
+  assign rg_pend_15$D_IN = 256'h0 ;
+  assign rg_pend_15$EN = 1'b0 ;
+
+  // register rg_pend_16
+  assign rg_pend_16$D_IN = 256'h0 ;
+  assign rg_pend_16$EN = 1'b0 ;
+
+  // register rg_pend_17
+  assign rg_pend_17$D_IN = 256'h0 ;
+  assign rg_pend_17$EN = 1'b0 ;
+
+  // register rg_pend_18
+  assign rg_pend_18$D_IN = 256'h0 ;
+  assign rg_pend_18$EN = 1'b0 ;
+
+  // register rg_pend_19
+  assign rg_pend_19$D_IN = 256'h0 ;
+  assign rg_pend_19$EN = 1'b0 ;
+
+  // register rg_pend_2
+  assign rg_pend_2$D_IN = mx$get_beat[767:512] ;
+  assign rg_pend_2$EN = CAN_FIRE_RL_rl_drain_merge ;
+
+  // register rg_pend_20
+  assign rg_pend_20$D_IN = 256'h0 ;
+  assign rg_pend_20$EN = 1'b0 ;
+
+  // register rg_pend_21
+  assign rg_pend_21$D_IN = 256'h0 ;
+  assign rg_pend_21$EN = 1'b0 ;
+
+  // register rg_pend_22
+  assign rg_pend_22$D_IN = 256'h0 ;
+  assign rg_pend_22$EN = 1'b0 ;
+
+  // register rg_pend_23
+  assign rg_pend_23$D_IN = 256'h0 ;
+  assign rg_pend_23$EN = 1'b0 ;
+
+  // register rg_pend_24
+  assign rg_pend_24$D_IN = 256'h0 ;
+  assign rg_pend_24$EN = 1'b0 ;
+
+  // register rg_pend_25
+  assign rg_pend_25$D_IN = 256'h0 ;
+  assign rg_pend_25$EN = 1'b0 ;
+
+  // register rg_pend_26
+  assign rg_pend_26$D_IN = 256'h0 ;
+  assign rg_pend_26$EN = 1'b0 ;
+
+  // register rg_pend_27
+  assign rg_pend_27$D_IN = 256'h0 ;
+  assign rg_pend_27$EN = 1'b0 ;
+
+  // register rg_pend_28
+  assign rg_pend_28$D_IN = 256'h0 ;
+  assign rg_pend_28$EN = 1'b0 ;
+
+  // register rg_pend_29
+  assign rg_pend_29$D_IN = 256'h0 ;
+  assign rg_pend_29$EN = 1'b0 ;
+
+  // register rg_pend_3
+  assign rg_pend_3$D_IN = mx$get_beat[1023:768] ;
+  assign rg_pend_3$EN = CAN_FIRE_RL_rl_drain_merge ;
+
+  // register rg_pend_30
+  assign rg_pend_30$D_IN = 256'h0 ;
+  assign rg_pend_30$EN = 1'b0 ;
+
+  // register rg_pend_31
+  assign rg_pend_31$D_IN = 256'h0 ;
+  assign rg_pend_31$EN = 1'b0 ;
+
+  // register rg_pend_4
+  assign rg_pend_4$D_IN = mx$get_beat[1279:1024] ;
+  assign rg_pend_4$EN = CAN_FIRE_RL_rl_drain_merge ;
+
+  // register rg_pend_5
+  assign rg_pend_5$D_IN = mx$get_beat[1535:1280] ;
+  assign rg_pend_5$EN = CAN_FIRE_RL_rl_drain_merge ;
+
+  // register rg_pend_6
+  assign rg_pend_6$D_IN = mx$get_beat[1791:1536] ;
+  assign rg_pend_6$EN = CAN_FIRE_RL_rl_drain_merge ;
+
+  // register rg_pend_7
+  assign rg_pend_7$D_IN = mx$get_beat[2047:1792] ;
+  assign rg_pend_7$EN = CAN_FIRE_RL_rl_drain_merge ;
+
+  // register rg_pend_8
+  assign rg_pend_8$D_IN = 256'h0 ;
+  assign rg_pend_8$EN = 1'b0 ;
+
+  // register rg_pend_9
+  assign rg_pend_9$D_IN = 256'h0 ;
+  assign rg_pend_9$EN = 1'b0 ;
+
+  // register rg_pend_i
+  always@(WILL_FIRE_RL_rl_cfg_reset or
+	  WILL_FIRE_RL_rl_flush_pend or
+	  MUX_rg_pend_i$write_1__VAL_2 or WILL_FIRE_RL_rl_drain_merge)
+  case (1'b1)
+    WILL_FIRE_RL_rl_cfg_reset: rg_pend_i$D_IN = 6'd0;
+    WILL_FIRE_RL_rl_flush_pend: rg_pend_i$D_IN = MUX_rg_pend_i$write_1__VAL_2;
+    WILL_FIRE_RL_rl_drain_merge: rg_pend_i$D_IN = 6'd0;
+    default: rg_pend_i$D_IN = 6'b101010 /* unspecified value */ ;
+  endcase
+  assign rg_pend_i$EN =
+	     WILL_FIRE_RL_rl_flush_pend || WILL_FIRE_RL_rl_cfg_reset ||
+	     WILL_FIRE_RL_rl_drain_merge ;
 
   // register rg_pend_n
-  always@(WILL_FIRE_RL_rl_flush_pend or
-	  MUX_rg_pend_n$write_1__VAL_1 or
-	  WILL_FIRE_RL_rl_cfg_reset or
+  always@(WILL_FIRE_RL_rl_cfg_reset or
+	  WILL_FIRE_RL_rl_flush_pend or
+	  MUX_rg_pend_n$write_1__VAL_2 or
 	  WILL_FIRE_RL_rl_drain_merge or MUX_rg_pend_n$write_1__VAL_3)
   case (1'b1)
-    WILL_FIRE_RL_rl_flush_pend: rg_pend_n$D_IN = MUX_rg_pend_n$write_1__VAL_1;
-    WILL_FIRE_RL_rl_cfg_reset: rg_pend_n$D_IN = 4'd0;
+    WILL_FIRE_RL_rl_cfg_reset: rg_pend_n$D_IN = 6'd0;
+    WILL_FIRE_RL_rl_flush_pend: rg_pend_n$D_IN = MUX_rg_pend_n$write_1__VAL_2;
     WILL_FIRE_RL_rl_drain_merge:
 	rg_pend_n$D_IN = MUX_rg_pend_n$write_1__VAL_3;
-    default: rg_pend_n$D_IN = 4'b1010 /* unspecified value */ ;
+    default: rg_pend_n$D_IN = 6'b101010 /* unspecified value */ ;
   endcase
   assign rg_pend_n$EN =
 	     WILL_FIRE_RL_rl_drain_merge || WILL_FIRE_RL_rl_flush_pend ||
 	     WILL_FIRE_RL_rl_cfg_reset ;
+
+  // register rg_perf_frozen
+  always@(WILL_FIRE_RL_rl_lstart_clear_perf or
+	  MUX_rg_feed_closing$write_1__SEL_2 or
+	  WILL_FIRE_RL_rl_cfg_reset or
+	  MUX_rg_feed_closing$write_1__SEL_4 or
+	  WILL_FIRE_RL_rl_freeze_after_feed or
+	  MUX_rg_feed_closing$write_1__SEL_6 or
+	  MUX_rg_feed_closing$write_1__SEL_7)
+  case (1'b1)
+    WILL_FIRE_RL_rl_lstart_clear_perf || MUX_rg_feed_closing$write_1__SEL_2 ||
+    WILL_FIRE_RL_rl_cfg_reset ||
+    MUX_rg_feed_closing$write_1__SEL_4:
+	rg_perf_frozen$D_IN = 1'd0;
+    WILL_FIRE_RL_rl_freeze_after_feed: rg_perf_frozen$D_IN = 1'd1;
+    MUX_rg_feed_closing$write_1__SEL_6 || MUX_rg_feed_closing$write_1__SEL_7:
+	rg_perf_frozen$D_IN = 1'd0;
+    default: rg_perf_frozen$D_IN = 1'b0 /* unspecified value */ ;
+  endcase
+  assign rg_perf_frozen$EN =
+	     WILL_FIRE_RL_rl_lstream_put &&
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
+	     WILL_FIRE_RL_rl_stat_snap && rg_stat_sel == 32'd8 ||
+	     WILL_FIRE_RL_rl_stream_tick &&
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202 ||
+	     EN_req && (req_f3 == 3'b101 || req_f3 == 3'b111) &&
+	     req_v2 == 32'd0 ||
+	     WILL_FIRE_RL_rl_cfg_reset ||
+	     WILL_FIRE_RL_rl_lstart_clear_perf ||
+	     WILL_FIRE_RL_rl_freeze_after_feed ;
 
   // register rg_put_count
   always@(MUX_rg_put_count$write_1__SEL_1 or
@@ -982,9 +1328,9 @@ module mkWindowBuffer(CLK,
     endcase
   end
   assign rg_put_count$EN =
-	     WILL_FIRE_RL_rl_stream_tick && n__h4109 != 2'd0 &&
-	     px$put_ready &&
-	     rg_lpace == 5'd0 ||
+	     WILL_FIRE_RL_rl_stream_tick && n__h7434 != 2'd0 &&
+	     rg_lpace == 5'd0 &&
+	     px$put_ready ||
 	     WILL_FIRE_RL_rl_lstream_put ||
 	     WILL_FIRE_RL_rl_put ||
 	     WILL_FIRE_RL_rl_cfg_reset ;
@@ -992,49 +1338,25 @@ module mkWindowBuffer(CLK,
   // register rg_put_idx
   always@(MUX_rg_put_idx$write_1__SEL_1 or
 	  MUX_rg_put_idx$write_1__SEL_2 or
-	  x__h5223 or
+	  x__h8684 or
 	  MUX_rg_put_idx$write_1__SEL_3 or MUX_rg_put_idx$write_1__SEL_4)
   case (1'b1)
     MUX_rg_put_idx$write_1__SEL_1: rg_put_idx$D_IN = 32'd0;
-    MUX_rg_put_idx$write_1__SEL_2: rg_put_idx$D_IN = x__h5223;
-    MUX_rg_put_idx$write_1__SEL_3: rg_put_idx$D_IN = x__h5223;
-    MUX_rg_put_idx$write_1__SEL_4: rg_put_idx$D_IN = x__h5223;
+    MUX_rg_put_idx$write_1__SEL_2: rg_put_idx$D_IN = x__h8684;
+    MUX_rg_put_idx$write_1__SEL_3: rg_put_idx$D_IN = x__h8684;
+    MUX_rg_put_idx$write_1__SEL_4: rg_put_idx$D_IN = x__h8684;
     default: rg_put_idx$D_IN = 32'hAAAAAAAA /* unspecified value */ ;
   endcase
   assign rg_put_idx$EN =
 	     WILL_FIRE_RL_rl_lstream_put &&
-	     rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d106 ||
-	     WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 &&
-	     rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d200 ||
+	     WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 &&
+	     rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     EN_req &&
 	     (req_f3 == 3'b100 || req_f3 == 3'b101 || req_f3 == 3'b110 ||
 	      req_f3 == 3'b111) ;
-
-  // register rg_quiet_cy
-  assign rg_quiet_cy$D_IN =
-	     (WILL_FIRE_RL_rl_lstart_clear_perf ||
-	      MUX_rg_feed_closing$write_1__SEL_2 ||
-	      MUX_rg_feed_closing$write_1__SEL_3 ||
-	      WILL_FIRE_RL_rl_freeze_after_feed ||
-	      WILL_FIRE_RL_rl_cfg_reset ||
-	      MUX_rg_feed_closing$write_1__SEL_6 ||
-	      MUX_rg_feed_closing$write_1__SEL_7) ?
-	       2'd0 :
-	       MUX_rg_quiet_cy$write_1__VAL_8 ;
-  assign rg_quiet_cy$EN =
-	     WILL_FIRE_RL_rl_lstream_put &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
-	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108 ||
-	     WILL_FIRE_RL_rl_stat_snap && rg_stat_sel == 32'd8 ||
-	     EN_req && (req_f3 == 3'b101 || req_f3 == 3'b111) &&
-	     req_v2 == 32'd0 ||
-	     WILL_FIRE_RL_rl_feed_quiet_track ||
-	     WILL_FIRE_RL_rl_cfg_reset ||
-	     WILL_FIRE_RL_rl_lstart_clear_perf ||
-	     WILL_FIRE_RL_rl_freeze_after_feed ;
 
   // register rg_result
   always@(MUX_rg_result$write_1__SEL_1 or
@@ -1059,11 +1381,11 @@ module mkWindowBuffer(CLK,
   endcase
   assign rg_result$EN =
 	     WILL_FIRE_RL_rl_lstream_put &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108 ||
-	     WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202 ||
+	     WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 &&
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     MUX_rg_result$write_1__SEL_1 ||
 	     WILL_FIRE_RL_rl_get ||
 	     WILL_FIRE_RL_rl_stat_snap ||
@@ -1079,13 +1401,13 @@ module mkWindowBuffer(CLK,
 	     WILL_FIRE_RL_rl_stream_tick || WILL_FIRE_RL_rl_preload_tick ;
 
   // register rg_s1
-  assign rg_s1$D_IN = b__h4110 ;
+  assign rg_s1$D_IN = b__h7435 ;
   assign rg_s1$EN =
 	     WILL_FIRE_RL_rl_preload_tick || WILL_FIRE_RL_rl_stream_tick ;
 
   // register rg_ser_phase
   assign rg_ser_phase$D_IN =
-	     WILL_FIRE_RL_rl_get ? MUX_rg_ser_phase$write_1__VAL_1 : 2'd0 ;
+	     WILL_FIRE_RL_rl_get ? MUX_rg_ser_phase$write_1__VAL_1 : 4'd0 ;
   assign rg_ser_phase$EN = WILL_FIRE_RL_rl_get || WILL_FIRE_RL_rl_cfg_reset ;
 
   // register rg_ser_valid
@@ -1093,8 +1415,7 @@ module mkWindowBuffer(CLK,
 	     MUX_rg_ser_valid$write_1__SEL_1 && !rg_ser_valid ;
   assign rg_ser_valid$EN =
 	     WILL_FIRE_RL_rl_get &&
-	     (rg_ser_phase != 2'd0 && rg_ser_phase != 2'd1 ||
-	      !rg_ser_valid) ||
+	     (!rg_ser_phase_36_PLUS_1_37_ULT_3___d238 || !rg_ser_valid) ||
 	     WILL_FIRE_RL_rl_cfg_reset ;
 
   // register rg_ser_win
@@ -1109,8 +1430,8 @@ module mkWindowBuffer(CLK,
 	       rg_count ;
   assign rg_sram_filled$EN =
 	     EN_req && req_f3 == 3'b110 ||
-	     WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 &&
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     WILL_FIRE_RL_rl_cfg_reset ;
 
   // register rg_stat_sel
@@ -1120,18 +1441,19 @@ module mkWindowBuffer(CLK,
   // register rg_state
   always@(EN_req or
 	  MUX_rg_state$write_1__VAL_1 or
+	  WILL_FIRE_RL_rl_cfg_reset or
 	  WILL_FIRE_RL_rl_stat_snap or
 	  WILL_FIRE_RL_rl_get or
-	  WILL_FIRE_RL_rl_cfg_reset or
 	  MUX_rg_feed_closing$write_1__SEL_6 or
 	  MUX_rg_result$write_1__SEL_5 or
 	  MUX_rg_feed_closing$write_1__SEL_7 or
 	  WILL_FIRE_RL_rl_put or WILL_FIRE_RL_rl_cfg_done)
   case (1'b1)
     EN_req: rg_state$D_IN = MUX_rg_state$write_1__VAL_1;
-    WILL_FIRE_RL_rl_stat_snap || WILL_FIRE_RL_rl_get: rg_state$D_IN = 4'd9;
     WILL_FIRE_RL_rl_cfg_reset: rg_state$D_IN = 4'd2;
-    MUX_rg_feed_closing$write_1__SEL_6 || MUX_rg_result$write_1__SEL_5 ||
+    WILL_FIRE_RL_rl_stat_snap || WILL_FIRE_RL_rl_get ||
+    MUX_rg_feed_closing$write_1__SEL_6 ||
+    MUX_rg_result$write_1__SEL_5 ||
     MUX_rg_feed_closing$write_1__SEL_7 ||
     WILL_FIRE_RL_rl_put ||
     WILL_FIRE_RL_rl_cfg_done:
@@ -1140,17 +1462,25 @@ module mkWindowBuffer(CLK,
   endcase
   assign rg_state$EN =
 	     WILL_FIRE_RL_rl_lstream_put &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     WILL_FIRE_RL_rl_stream_tick &&
-	     NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108 ||
-	     WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ||
+	     NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202 ||
+	     WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 &&
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ||
 	     EN_req ||
 	     WILL_FIRE_RL_rl_cfg_reset ||
 	     WILL_FIRE_RL_rl_stat_snap ||
 	     WILL_FIRE_RL_rl_get ||
 	     WILL_FIRE_RL_rl_put ||
 	     WILL_FIRE_RL_rl_cfg_done ;
+
+  // register rg_strip_acc
+  assign rg_strip_acc$D_IN = 80'd0 ;
+  assign rg_strip_acc$EN = MUX_rg_state$write_1__SEL_2 ;
+
+  // register rg_strip_n
+  assign rg_strip_n$D_IN = 4'd0 ;
+  assign rg_strip_n$EN = MUX_rg_state$write_1__SEL_2 ;
 
   // register rg_v1
   assign rg_v1$D_IN = req_v1 ;
@@ -1162,27 +1492,107 @@ module mkWindowBuffer(CLK,
 
   // register rg_win_count
   assign rg_win_count$D_IN =
-	     WILL_FIRE_RL_rl_flush_pend ?
-	       MUX_rg_win_count$write_1__VAL_1 :
-	       32'd0 ;
+	     WILL_FIRE_RL_rl_cfg_reset ?
+	       32'd0 :
+	       MUX_rg_win_count$write_1__VAL_2 ;
   assign rg_win_count$EN =
 	     WILL_FIRE_RL_rl_flush_pend || WILL_FIRE_RL_rl_cfg_reset ;
 
+  // register sumQ_rCache
+  assign sumQ_rCache$D_IN = { 1'd1, sumQ_rWrPtr, x3__h1789 } ;
+  assign sumQ_rCache$EN =
+	     !MUX_rg_state$write_1__SEL_2 && MUX_rg_win_count$write_1__SEL_2 ;
+
+  // register sumQ_rRdPtr
+  assign sumQ_rRdPtr$D_IN = MUX_rg_state$write_1__SEL_2 ? 18'd0 : x__h1959 ;
+  assign sumQ_rRdPtr$EN = MUX_rg_state$write_1__SEL_2 || sumQ_pwDequeue$whas ;
+
+  // register sumQ_rWrPtr
+  assign sumQ_rWrPtr$D_IN = MUX_rg_state$write_1__SEL_2 ? 18'd0 : x__h1870 ;
+  assign sumQ_rWrPtr$EN =
+	     MUX_rg_state$write_1__SEL_2 || MUX_rg_win_count$write_1__SEL_2 ;
+
   // submodule f_win
-  assign f_win$D_IN = rg_pend0 ;
-  assign f_win$ENQ = MUX_rg_win_count$write_1__SEL_1 ;
+  always@(rg_pend_i or
+	  rg_pend_0 or
+	  rg_pend_1 or
+	  rg_pend_2 or
+	  rg_pend_3 or
+	  rg_pend_4 or
+	  rg_pend_5 or
+	  rg_pend_6 or
+	  rg_pend_7 or
+	  rg_pend_8 or
+	  rg_pend_9 or
+	  rg_pend_10 or
+	  rg_pend_11 or
+	  rg_pend_12 or
+	  rg_pend_13 or
+	  rg_pend_14 or
+	  rg_pend_15 or
+	  rg_pend_16 or
+	  rg_pend_17 or
+	  rg_pend_18 or
+	  rg_pend_19 or
+	  rg_pend_20 or
+	  rg_pend_21 or
+	  rg_pend_22 or
+	  rg_pend_23 or
+	  rg_pend_24 or
+	  rg_pend_25 or
+	  rg_pend_26 or
+	  rg_pend_27 or rg_pend_28 or rg_pend_29 or rg_pend_30 or rg_pend_31)
+  begin
+    case (rg_pend_i)
+      6'd0: f_win$D_IN = rg_pend_0;
+      6'd1: f_win$D_IN = rg_pend_1;
+      6'd2: f_win$D_IN = rg_pend_2;
+      6'd3: f_win$D_IN = rg_pend_3;
+      6'd4: f_win$D_IN = rg_pend_4;
+      6'd5: f_win$D_IN = rg_pend_5;
+      6'd6: f_win$D_IN = rg_pend_6;
+      6'd7: f_win$D_IN = rg_pend_7;
+      6'd8: f_win$D_IN = rg_pend_8;
+      6'd9: f_win$D_IN = rg_pend_9;
+      6'd10: f_win$D_IN = rg_pend_10;
+      6'd11: f_win$D_IN = rg_pend_11;
+      6'd12: f_win$D_IN = rg_pend_12;
+      6'd13: f_win$D_IN = rg_pend_13;
+      6'd14: f_win$D_IN = rg_pend_14;
+      6'd15: f_win$D_IN = rg_pend_15;
+      6'd16: f_win$D_IN = rg_pend_16;
+      6'd17: f_win$D_IN = rg_pend_17;
+      6'd18: f_win$D_IN = rg_pend_18;
+      6'd19: f_win$D_IN = rg_pend_19;
+      6'd20: f_win$D_IN = rg_pend_20;
+      6'd21: f_win$D_IN = rg_pend_21;
+      6'd22: f_win$D_IN = rg_pend_22;
+      6'd23: f_win$D_IN = rg_pend_23;
+      6'd24: f_win$D_IN = rg_pend_24;
+      6'd25: f_win$D_IN = rg_pend_25;
+      6'd26: f_win$D_IN = rg_pend_26;
+      6'd27: f_win$D_IN = rg_pend_27;
+      6'd28: f_win$D_IN = rg_pend_28;
+      6'd29: f_win$D_IN = rg_pend_29;
+      6'd30: f_win$D_IN = rg_pend_30;
+      6'd31: f_win$D_IN = rg_pend_31;
+      default: f_win$D_IN =
+		   256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
+    endcase
+  end
+  assign f_win$ENQ = MUX_rg_win_count$write_1__SEL_2 ;
   assign f_win$DEQ = WILL_FIRE_RL_rl_get && !rg_ser_valid ;
-  assign f_win$CLR = WILL_FIRE_RL_rl_cfg_reset && f_win$EMPTY_N ;
+  assign f_win$CLR = MUX_rg_state$write_1__SEL_2 ;
 
   // submodule mx
   assign mx$configure_a = 6'd3 ;
   assign mx$configure_br = 10'd0 ;
   assign mx$configure_bx = 4'd0 ;
   assign mx$configure_i = 4'd2 ;
-  assign mx$configure_m = 8'd3 ;
-  assign mx$configure_wx = 16'd4 ;
+  assign mx$configure_m = 8'd7 ;
+  assign mx$configure_wx = 16'd16 ;
   assign mx$put_datas = px$get ;
-  assign mx$EN_put = WILL_FIRE_RL_rl_line_to_merge ;
+  assign mx$EN_put = CAN_FIRE_RL_rl_line_to_merge ;
   assign mx$EN_get_beat = CAN_FIRE_RL_rl_drain_merge ;
   assign mx$EN_configure = MUX_rg_cfg_done$write_1__SEL_2 ;
   assign mx$EN_clear_perf =
@@ -1190,44 +1600,45 @@ module mkWindowBuffer(CLK,
 	     WILL_FIRE_RL_rl_cfg_do ||
 	     WILL_FIRE_RL_rl_cfg_reset ||
 	     WILL_FIRE_RL_rl_lstart_clear_perf ;
-  assign mx$EN_freeze_perf = rg_feed_closing && rg_quiet_cy == 2'd2 ;
-  assign mx$EN_clear_state = MUX_rg_cfg_done$write_1__SEL_1 ;
+  assign mx$EN_freeze_perf = rg_feed_closing && dw_fu_drained$wget ;
+  assign mx$EN_clear_state = MUX_rg_state$write_1__SEL_2 ;
 
   // submodule px
   assign px$configure__s1 = 10'd0 ;
-  assign px$configure__s2 = 10'd2 ;
-  assign px$configure__s3 = 10'd4 ;
+  assign px$configure__s2 = 10'd6 ;
+  assign px$configure__s3 = 10'd8 ;
   assign px$configure__s4 = 10'd2 ;
-  assign px$configure_ix = 10'd4 ;
+  assign px$configure_ix = 10'd16 ;
   assign px$configure_tx = 2'd0 ;
   always@(MUX_rg_put_count$write_1__SEL_1 or
-	  a__h4107 or
+	  MUX_px$put_1__VAL_1 or
 	  WILL_FIRE_RL_rl_put or
 	  MUX_px$put_1__VAL_2 or
-	  WILL_FIRE_RL_rl_lstream_put or rf_sram$D_OUT_1)
+	  WILL_FIRE_RL_rl_lstream_put or MUX_px$put_1__VAL_3)
   begin
     case (1'b1) // synopsys parallel_case
-      MUX_rg_put_count$write_1__SEL_1: px$put_datas = a__h4107[47:0];
+      MUX_rg_put_count$write_1__SEL_1: px$put_datas = MUX_px$put_1__VAL_1;
       WILL_FIRE_RL_rl_put: px$put_datas = MUX_px$put_1__VAL_2;
-      WILL_FIRE_RL_rl_lstream_put: px$put_datas = rf_sram$D_OUT_1[47:0];
-      default: px$put_datas = 48'hAAAAAAAAAAAA /* unspecified value */ ;
+      WILL_FIRE_RL_rl_lstream_put: px$put_datas = MUX_px$put_1__VAL_3;
+      default: px$put_datas =
+		   80'hAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
     endcase
   end
   assign px$EN_put =
-	     WILL_FIRE_RL_rl_stream_tick && n__h4109 != 2'd0 &&
-	     px$put_ready &&
-	     rg_lpace == 5'd0 ||
+	     WILL_FIRE_RL_rl_stream_tick && n__h7434 != 2'd0 &&
+	     rg_lpace == 5'd0 &&
+	     px$put_ready ||
 	     WILL_FIRE_RL_rl_put ||
 	     WILL_FIRE_RL_rl_lstream_put ;
-  assign px$EN_get = WILL_FIRE_RL_rl_line_to_merge ;
-  assign px$EN_clean_line = MUX_rg_cfg_done$write_1__SEL_1 ;
+  assign px$EN_get = CAN_FIRE_RL_rl_line_to_merge ;
+  assign px$EN_clean_line = MUX_rg_state$write_1__SEL_2 ;
   assign px$EN_configure = MUX_rg_cfg_done$write_1__SEL_2 ;
   assign px$EN_clear_perf =
 	     WILL_FIRE_RL_rl_stat_snap && rg_stat_sel == 32'd8 ||
 	     WILL_FIRE_RL_rl_cfg_do ||
 	     WILL_FIRE_RL_rl_cfg_reset ||
 	     WILL_FIRE_RL_rl_lstart_clear_perf ;
-  assign px$EN_freeze_perf = rg_feed_closing && rg_quiet_cy == 2'd2 ;
+  assign px$EN_freeze_perf = rg_feed_closing && dw_fu_drained$wget ;
 
   // submodule rf_sram
   assign rf_sram$ADDR_1 = rg_put_idx[5:0] ;
@@ -1236,52 +1647,91 @@ module mkWindowBuffer(CLK,
   assign rf_sram$ADDR_4 = 6'h0 ;
   assign rf_sram$ADDR_5 = 6'h0 ;
   assign rf_sram$ADDR_IN = rg_put_idx[5:0] ;
-  assign rf_sram$D_IN = a__h4107 ;
-  assign rf_sram$WE = WILL_FIRE_RL_rl_preload_tick && n__h4109 != 2'd0 ;
+  assign rf_sram$D_IN = a__h7432 ;
+  assign rf_sram$WE = WILL_FIRE_RL_rl_preload_tick && n__h7434 != 2'd0 ;
+
+  // submodule sumQ_memory
+  assign sumQ_memory$ADDRA = sumQ_rWrPtr[16:0] ;
+  assign sumQ_memory$ADDRB =
+	     sumQ_pwDequeue$whas ? x__h1959[16:0] : sumQ_rRdPtr[16:0] ;
+  assign sumQ_memory$DIA = x3__h1789 ;
+  assign sumQ_memory$DIB = 32'hAAAAAAAA /* unspecified value */  ;
+  assign sumQ_memory$WEA = MUX_rg_win_count$write_1__SEL_2 ;
+  assign sumQ_memory$WEB = 1'd0 ;
+  assign sumQ_memory$ENA = !MUX_rg_state$write_1__SEL_2 ;
+  assign sumQ_memory$ENB = !MUX_rg_state$write_1__SEL_2 ;
 
   // remaining internal signals
-  assign IF_rg_ser_valid_32_OR_f_win_notEmpty__9_36_THE_ETC___d168 =
+  assign IF_rg_ser_valid_28_OR_f_win_notEmpty__32_33_TH_ETC___d268 =
 	     (rg_ser_valid || f_win$EMPTY_N) ?
-	       st___2__h6133 :
-	       _theResult____h6132 ;
-  assign NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d106 =
-	     n__h4109 != 2'd0 && px$put_ready && rg_lpace == 5'd0 &&
-	     rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ;
-  assign NOT_IF_rw_mem_rsp_whas__1_THEN_rg_n_2_PLUS_1_3_ETC___d108 =
-	     n__h4109 != 2'd0 && px$put_ready && rg_lpace == 5'd0 &&
-	     !rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 ;
-  assign _theResult____h6132 = px$put_ready ? 32'd1 : 32'd0 ;
-  assign a__h4107 = EN_mem_rsp ? y_avValue_fst__h4100 : rg_s0 ;
-  assign b__h4110 = EN_mem_rsp ? y_avValue_snd_snd__h4119 : rg_s1 ;
-  assign n__h4109 = EN_mem_rsp ? y_avValue_snd_fst__h4747 : rg_n ;
-  assign rg_init_cols_ULT_2___d10 = rg_init_cols < 16'd2 ;
-  assign rg_put_idx_02_PLUS_1_03_ULT_rg_count_04___d105 =
-	     x__h5223 < rg_count ;
-  assign st___2__h6133 =
-	     { _theResult____h6132[31:2], 1'd1, _theResult____h6132[0] } ;
-  assign v__h5502 = { 24'd0, rg_ser_win[71:64] } ;
-  assign x__h2872 = rg_quiet_cy + 2'd1 ;
-  assign x__h5223 = rg_put_idx + 32'd1 ;
-  assign y_avValue_fst__h4100 = (rg_n == 2'd0) ? mem_rsp_data : rg_s0 ;
-  assign y_avValue_snd__h4505 = n__h4109 - 2'd1 ;
-  assign y_avValue_snd_fst__h4747 = rg_n + 2'd1 ;
-  assign y_avValue_snd_snd__h4119 = (rg_n == 2'd0) ? rg_s1 : mem_rsp_data ;
-  always@(rg_ser_phase)
-  begin
-    case (rg_ser_phase)
-      2'd0: CASE_rg_ser_phase_0_1_1_2_0__q1 = 2'd1;
-      2'd1: CASE_rg_ser_phase_0_1_1_2_0__q1 = 2'd2;
-      default: CASE_rg_ser_phase_0_1_1_2_0__q1 = 2'd0;
-    endcase
-  end
-  always@(rg_ser_phase or v__h5502 or rg_ser_win)
-  begin
-    case (rg_ser_phase)
-      2'd0: v__h5375 = rg_ser_win[31:0];
-      2'd1: v__h5375 = rg_ser_win[63:32];
-      default: v__h5375 = v__h5502;
-    endcase
-  end
+	       st___2__h9649 :
+	       _theResult_____2__h9648 ;
+  assign NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d193 =
+	     n__h7434 != 2'd0 && rg_lpace == 5'd0 && px$put_ready &&
+	     rg_put_count[6:0] == 7'd0 ;
+  assign NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d200 =
+	     n__h7434 != 2'd0 && rg_lpace == 5'd0 && px$put_ready &&
+	     rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ;
+  assign NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d202 =
+	     n__h7434 != 2'd0 && rg_lpace == 5'd0 && px$put_ready &&
+	     !rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 ;
+  assign _theResult_____2__h9530 =
+	     sumQ_rRdPtr_read__7_EQ_sumQ_rWrPtr_read___d254 ? 32'd0 : 32'd1 ;
+  assign _theResult_____2__h9648 = px$put_ready ? 32'd1 : 32'd0 ;
+  assign a__h7432 = EN_mem_rsp ? y_avValue_fst__h7425 : rg_s0 ;
+  assign b__h7435 = EN_mem_rsp ? y_avValue_snd_snd__h7444 : rg_s1 ;
+  assign n__h7434 = EN_mem_rsp ? y_avValue_snd_fst__h8149 : rg_n ;
+  assign rg_init_cols_9_ULT_14___d40 = rg_init_cols < 16'd14 ;
+  assign rg_put_idx_96_PLUS_1_97_ULT_rg_count_98___d199 =
+	     x__h8684 < rg_count ;
+  assign rg_ser_phase_36_PLUS_1_37_ULT_3___d238 =
+	     rg_ser_phase_36_PLUS_1___d237 < 4'd3 ;
+  assign rg_ser_phase_36_PLUS_1___d237 = rg_ser_phase + 4'd1 ;
+  assign sh__h8843 = { rg_ser_phase, 5'b0 } ;
+  assign st___2__h9531 = x__h9543 | y__h9544 ;
+  assign st___2__h9545 =
+	     { _theResult_____2__h9530[31:2],
+	       1'd1,
+	       _theResult_____2__h9530[0] } ;
+  assign st___2__h9649 =
+	     { _theResult_____2__h9648[31:2],
+	       1'd1,
+	       _theResult_____2__h9648[0] } ;
+  assign sumQ_rRdPtr_read__7_EQ_sumQ_rWrPtr_read___d254 =
+	     sumQ_rRdPtr == sumQ_rWrPtr ;
+  assign v__h9463 =
+	     sumQ_rRdPtr_read__7_EQ_sumQ_rWrPtr_read___d254 ?
+	       32'd0 :
+	       v__h9481 ;
+  assign v__h9481 =
+	     (sumQ_rCache[50] && sumQ_rCache[49:32] == sumQ_rRdPtr) ?
+	       sumQ_rCache[31:0] :
+	       sumQ_memory$DOB ;
+  assign x3__h1789 = MUX_rg_win_count$write_1__SEL_2 ? x_wget__h1571 : 32'd0 ;
+  assign x__h1870 = sumQ_rWrPtr + 18'd1 ;
+  assign x__h1959 = sumQ_rRdPtr + 18'd1 ;
+  assign x__h5784 = f_win$D_IN ;
+  assign x__h7193 = { rg_v2, rg_v1 } ;
+  assign x__h8684 = rg_put_idx + 32'd1 ;
+  assign x__h8993 = rg_ser_win >> sh__h8843 ;
+  assign x__h9543 =
+	     (rg_ser_valid || f_win$EMPTY_N) ?
+	       st___2__h9545 :
+	       _theResult_____2__h9530 ;
+  assign x_wget__h1571 =
+	     { 24'd0, x__h5784[7:0] } + { 24'd0, x__h5784[15:8] } +
+	     { 24'd0, x__h5784[23:16] } +
+	     { 24'd0, x__h5784[31:24] } +
+	     { 24'd0, x__h5784[39:32] } +
+	     { 24'd0, x__h5784[47:40] } +
+	     { 24'd0, x__h5784[55:48] } +
+	     { 24'd0, x__h5784[63:56] } +
+	     { 24'd0, x__h5784[71:64] } ;
+  assign y__h9544 = { rg_win_count[23:0], 8'd0 } ;
+  assign y_avValue_fst__h7425 = (rg_n == 2'd0) ? mem_rsp_data : rg_s0 ;
+  assign y_avValue_snd__h7907 = n__h7434 - 2'd1 ;
+  assign y_avValue_snd_fst__h8149 = rg_n + 2'd1 ;
+  assign y_avValue_snd_snd__h7444 = (rg_n == 2'd0) ? rg_s1 : mem_rsp_data ;
 
   // handling of inlined registers
 
@@ -1297,28 +1747,58 @@ module mkWindowBuffer(CLK,
 	rg_init_cols <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	rg_lpace <= `BSV_ASSIGNMENT_DELAY 5'd0;
 	rg_n <= `BSV_ASSIGNMENT_DELAY 2'd0;
-	rg_pend0 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend1 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend2 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend3 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend4 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend5 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend6 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend7 <= `BSV_ASSIGNMENT_DELAY 72'd0;
-	rg_pend_n <= `BSV_ASSIGNMENT_DELAY 4'd0;
+	rg_pend_0 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_1 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_10 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_11 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_12 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_13 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_14 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_15 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_16 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_17 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_18 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_19 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_2 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_20 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_21 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_22 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_23 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_24 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_25 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_26 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_27 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_28 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_29 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_3 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_30 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_31 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_4 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_5 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_6 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_7 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_8 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_9 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	rg_pend_i <= `BSV_ASSIGNMENT_DELAY 6'd0;
+	rg_pend_n <= `BSV_ASSIGNMENT_DELAY 6'd0;
+	rg_perf_frozen <= `BSV_ASSIGNMENT_DELAY 1'd0;
 	rg_put_count <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_put_idx <= `BSV_ASSIGNMENT_DELAY 32'd0;
-	rg_quiet_cy <= `BSV_ASSIGNMENT_DELAY 2'd0;
 	rg_result <= `BSV_ASSIGNMENT_DELAY 32'd0;
-	rg_ser_phase <= `BSV_ASSIGNMENT_DELAY 2'd0;
+	rg_ser_phase <= `BSV_ASSIGNMENT_DELAY 4'd0;
 	rg_ser_valid <= `BSV_ASSIGNMENT_DELAY 1'd0;
-	rg_ser_win <= `BSV_ASSIGNMENT_DELAY 72'd0;
+	rg_ser_win <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	rg_sram_filled <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_stat_sel <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_state <= `BSV_ASSIGNMENT_DELAY 4'd0;
+	rg_strip_acc <= `BSV_ASSIGNMENT_DELAY 80'd0;
+	rg_strip_n <= `BSV_ASSIGNMENT_DELAY 4'd0;
 	rg_v1 <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_v2 <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_win_count <= `BSV_ASSIGNMENT_DELAY 32'd0;
+	sumQ_rCache <= `BSV_ASSIGNMENT_DELAY 51'h2AAAAAAAAAAAA;
+	sumQ_rRdPtr <= `BSV_ASSIGNMENT_DELAY 18'd0;
+	sumQ_rWrPtr <= `BSV_ASSIGNMENT_DELAY 18'd0;
       end
     else
       begin
@@ -1334,21 +1814,68 @@ module mkWindowBuffer(CLK,
 	  rg_init_cols <= `BSV_ASSIGNMENT_DELAY rg_init_cols$D_IN;
 	if (rg_lpace$EN) rg_lpace <= `BSV_ASSIGNMENT_DELAY rg_lpace$D_IN;
 	if (rg_n$EN) rg_n <= `BSV_ASSIGNMENT_DELAY rg_n$D_IN;
-	if (rg_pend0$EN) rg_pend0 <= `BSV_ASSIGNMENT_DELAY rg_pend0$D_IN;
-	if (rg_pend1$EN) rg_pend1 <= `BSV_ASSIGNMENT_DELAY rg_pend1$D_IN;
-	if (rg_pend2$EN) rg_pend2 <= `BSV_ASSIGNMENT_DELAY rg_pend2$D_IN;
-	if (rg_pend3$EN) rg_pend3 <= `BSV_ASSIGNMENT_DELAY rg_pend3$D_IN;
-	if (rg_pend4$EN) rg_pend4 <= `BSV_ASSIGNMENT_DELAY rg_pend4$D_IN;
-	if (rg_pend5$EN) rg_pend5 <= `BSV_ASSIGNMENT_DELAY rg_pend5$D_IN;
-	if (rg_pend6$EN) rg_pend6 <= `BSV_ASSIGNMENT_DELAY rg_pend6$D_IN;
-	if (rg_pend7$EN) rg_pend7 <= `BSV_ASSIGNMENT_DELAY rg_pend7$D_IN;
+	if (rg_pend_0$EN) rg_pend_0 <= `BSV_ASSIGNMENT_DELAY rg_pend_0$D_IN;
+	if (rg_pend_1$EN) rg_pend_1 <= `BSV_ASSIGNMENT_DELAY rg_pend_1$D_IN;
+	if (rg_pend_10$EN)
+	  rg_pend_10 <= `BSV_ASSIGNMENT_DELAY rg_pend_10$D_IN;
+	if (rg_pend_11$EN)
+	  rg_pend_11 <= `BSV_ASSIGNMENT_DELAY rg_pend_11$D_IN;
+	if (rg_pend_12$EN)
+	  rg_pend_12 <= `BSV_ASSIGNMENT_DELAY rg_pend_12$D_IN;
+	if (rg_pend_13$EN)
+	  rg_pend_13 <= `BSV_ASSIGNMENT_DELAY rg_pend_13$D_IN;
+	if (rg_pend_14$EN)
+	  rg_pend_14 <= `BSV_ASSIGNMENT_DELAY rg_pend_14$D_IN;
+	if (rg_pend_15$EN)
+	  rg_pend_15 <= `BSV_ASSIGNMENT_DELAY rg_pend_15$D_IN;
+	if (rg_pend_16$EN)
+	  rg_pend_16 <= `BSV_ASSIGNMENT_DELAY rg_pend_16$D_IN;
+	if (rg_pend_17$EN)
+	  rg_pend_17 <= `BSV_ASSIGNMENT_DELAY rg_pend_17$D_IN;
+	if (rg_pend_18$EN)
+	  rg_pend_18 <= `BSV_ASSIGNMENT_DELAY rg_pend_18$D_IN;
+	if (rg_pend_19$EN)
+	  rg_pend_19 <= `BSV_ASSIGNMENT_DELAY rg_pend_19$D_IN;
+	if (rg_pend_2$EN) rg_pend_2 <= `BSV_ASSIGNMENT_DELAY rg_pend_2$D_IN;
+	if (rg_pend_20$EN)
+	  rg_pend_20 <= `BSV_ASSIGNMENT_DELAY rg_pend_20$D_IN;
+	if (rg_pend_21$EN)
+	  rg_pend_21 <= `BSV_ASSIGNMENT_DELAY rg_pend_21$D_IN;
+	if (rg_pend_22$EN)
+	  rg_pend_22 <= `BSV_ASSIGNMENT_DELAY rg_pend_22$D_IN;
+	if (rg_pend_23$EN)
+	  rg_pend_23 <= `BSV_ASSIGNMENT_DELAY rg_pend_23$D_IN;
+	if (rg_pend_24$EN)
+	  rg_pend_24 <= `BSV_ASSIGNMENT_DELAY rg_pend_24$D_IN;
+	if (rg_pend_25$EN)
+	  rg_pend_25 <= `BSV_ASSIGNMENT_DELAY rg_pend_25$D_IN;
+	if (rg_pend_26$EN)
+	  rg_pend_26 <= `BSV_ASSIGNMENT_DELAY rg_pend_26$D_IN;
+	if (rg_pend_27$EN)
+	  rg_pend_27 <= `BSV_ASSIGNMENT_DELAY rg_pend_27$D_IN;
+	if (rg_pend_28$EN)
+	  rg_pend_28 <= `BSV_ASSIGNMENT_DELAY rg_pend_28$D_IN;
+	if (rg_pend_29$EN)
+	  rg_pend_29 <= `BSV_ASSIGNMENT_DELAY rg_pend_29$D_IN;
+	if (rg_pend_3$EN) rg_pend_3 <= `BSV_ASSIGNMENT_DELAY rg_pend_3$D_IN;
+	if (rg_pend_30$EN)
+	  rg_pend_30 <= `BSV_ASSIGNMENT_DELAY rg_pend_30$D_IN;
+	if (rg_pend_31$EN)
+	  rg_pend_31 <= `BSV_ASSIGNMENT_DELAY rg_pend_31$D_IN;
+	if (rg_pend_4$EN) rg_pend_4 <= `BSV_ASSIGNMENT_DELAY rg_pend_4$D_IN;
+	if (rg_pend_5$EN) rg_pend_5 <= `BSV_ASSIGNMENT_DELAY rg_pend_5$D_IN;
+	if (rg_pend_6$EN) rg_pend_6 <= `BSV_ASSIGNMENT_DELAY rg_pend_6$D_IN;
+	if (rg_pend_7$EN) rg_pend_7 <= `BSV_ASSIGNMENT_DELAY rg_pend_7$D_IN;
+	if (rg_pend_8$EN) rg_pend_8 <= `BSV_ASSIGNMENT_DELAY rg_pend_8$D_IN;
+	if (rg_pend_9$EN) rg_pend_9 <= `BSV_ASSIGNMENT_DELAY rg_pend_9$D_IN;
+	if (rg_pend_i$EN) rg_pend_i <= `BSV_ASSIGNMENT_DELAY rg_pend_i$D_IN;
 	if (rg_pend_n$EN) rg_pend_n <= `BSV_ASSIGNMENT_DELAY rg_pend_n$D_IN;
+	if (rg_perf_frozen$EN)
+	  rg_perf_frozen <= `BSV_ASSIGNMENT_DELAY rg_perf_frozen$D_IN;
 	if (rg_put_count$EN)
 	  rg_put_count <= `BSV_ASSIGNMENT_DELAY rg_put_count$D_IN;
 	if (rg_put_idx$EN)
 	  rg_put_idx <= `BSV_ASSIGNMENT_DELAY rg_put_idx$D_IN;
-	if (rg_quiet_cy$EN)
-	  rg_quiet_cy <= `BSV_ASSIGNMENT_DELAY rg_quiet_cy$D_IN;
 	if (rg_result$EN) rg_result <= `BSV_ASSIGNMENT_DELAY rg_result$D_IN;
 	if (rg_ser_phase$EN)
 	  rg_ser_phase <= `BSV_ASSIGNMENT_DELAY rg_ser_phase$D_IN;
@@ -1361,10 +1888,20 @@ module mkWindowBuffer(CLK,
 	if (rg_stat_sel$EN)
 	  rg_stat_sel <= `BSV_ASSIGNMENT_DELAY rg_stat_sel$D_IN;
 	if (rg_state$EN) rg_state <= `BSV_ASSIGNMENT_DELAY rg_state$D_IN;
+	if (rg_strip_acc$EN)
+	  rg_strip_acc <= `BSV_ASSIGNMENT_DELAY rg_strip_acc$D_IN;
+	if (rg_strip_n$EN)
+	  rg_strip_n <= `BSV_ASSIGNMENT_DELAY rg_strip_n$D_IN;
 	if (rg_v1$EN) rg_v1 <= `BSV_ASSIGNMENT_DELAY rg_v1$D_IN;
 	if (rg_v2$EN) rg_v2 <= `BSV_ASSIGNMENT_DELAY rg_v2$D_IN;
 	if (rg_win_count$EN)
 	  rg_win_count <= `BSV_ASSIGNMENT_DELAY rg_win_count$D_IN;
+	if (sumQ_rCache$EN)
+	  sumQ_rCache <= `BSV_ASSIGNMENT_DELAY sumQ_rCache$D_IN;
+	if (sumQ_rRdPtr$EN)
+	  sumQ_rRdPtr <= `BSV_ASSIGNMENT_DELAY sumQ_rRdPtr$D_IN;
+	if (sumQ_rWrPtr$EN)
+	  sumQ_rWrPtr <= `BSV_ASSIGNMENT_DELAY sumQ_rWrPtr$D_IN;
       end
     if (rg_s0$EN) rg_s0 <= `BSV_ASSIGNMENT_DELAY rg_s0$D_IN;
     if (rg_s1$EN) rg_s1 <= `BSV_ASSIGNMENT_DELAY rg_s1$D_IN;
@@ -1383,30 +1920,93 @@ module mkWindowBuffer(CLK,
     rg_init_cols = 16'hAAAA;
     rg_lpace = 5'h0A;
     rg_n = 2'h2;
-    rg_pend0 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend1 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend2 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend3 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend4 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend5 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend6 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend7 = 72'hAAAAAAAAAAAAAAAAAA;
-    rg_pend_n = 4'hA;
+    rg_pend_0 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_1 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_10 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_11 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_12 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_13 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_14 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_15 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_16 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_17 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_18 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_19 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_2 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_20 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_21 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_22 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_23 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_24 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_25 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_26 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_27 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_28 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_29 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_3 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_30 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_31 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_4 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_5 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_6 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_7 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_8 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_9 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    rg_pend_i = 6'h2A;
+    rg_pend_n = 6'h2A;
+    rg_perf_frozen = 1'h0;
     rg_put_count = 32'hAAAAAAAA;
     rg_put_idx = 32'hAAAAAAAA;
-    rg_quiet_cy = 2'h2;
     rg_result = 32'hAAAAAAAA;
     rg_s0 = 64'hAAAAAAAAAAAAAAAA;
     rg_s1 = 64'hAAAAAAAAAAAAAAAA;
-    rg_ser_phase = 2'h2;
+    rg_ser_phase = 4'hA;
     rg_ser_valid = 1'h0;
-    rg_ser_win = 72'hAAAAAAAAAAAAAAAAAA;
+    rg_ser_win =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     rg_sram_filled = 32'hAAAAAAAA;
     rg_stat_sel = 32'hAAAAAAAA;
     rg_state = 4'hA;
+    rg_strip_acc = 80'hAAAAAAAAAAAAAAAAAAAA;
+    rg_strip_n = 4'hA;
     rg_v1 = 32'hAAAAAAAA;
     rg_v2 = 32'hAAAAAAAA;
     rg_win_count = 32'hAAAAAAAA;
+    sumQ_rCache = 51'h2AAAAAAAAAAAA;
+    sumQ_rRdPtr = 18'h2AAAA;
+    sumQ_rWrPtr = 18'h2AAAA;
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on
@@ -1420,18 +2020,44 @@ module mkWindowBuffer(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cfg_done)
 	begin
-	  v__h3800 = $stime;
+	  v__h7130 = $stime;
 	  #0;
 	end
-    v__h3794 = v__h3800 / 32'd10;
+    v__h7124 = v__h7130 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cfg_done)
 	$display("%0d: WindowBuffer: cfg done IMG=%0d K=%0d P=%0d MEMIN=%0d",
-		 v__h3794,
-		 $signed(32'd4),
+		 v__h7124,
+		 $signed(32'd16),
 		 $signed(32'd3),
-		 $signed(32'd4),
-		 $signed(32'd48));
+		 $signed(32'd8),
+		 $signed(32'd80));
+    if (RST_N != `BSV_RESET_VALUE)
+      if (WILL_FIRE_RL_rl_stream_tick &&
+	  NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d193)
+	begin
+	  v__h7591 = $stime;
+	  #0;
+	end
+    v__h7585 = v__h7591 / 32'd10;
+    if (RST_N != `BSV_RESET_VALUE)
+      if (WILL_FIRE_RL_rl_stream_tick &&
+	  NOT_IF_rw_mem_rsp_whas__60_THEN_rg_n_61_PLUS_1_ETC___d193)
+	$display("%0d: WindowBuffer: put#%0d (stream probe)",
+		 v__h7585,
+		 MUX_rg_put_count$write_1__VAL_1);
+    if (RST_N != `BSV_RESET_VALUE)
+      if (WILL_FIRE_RL_rl_lstream_put && rg_put_count[6:0] == 7'd0)
+	begin
+	  v__h8591 = $stime;
+	  #0;
+	end
+    v__h8585 = v__h8591 / 32'd10;
+    if (RST_N != `BSV_RESET_VALUE)
+      if (WILL_FIRE_RL_rl_lstream_put && rg_put_count[6:0] == 7'd0)
+	$display("%0d: WindowBuffer: put#%0d (stream probe)",
+		 v__h8585,
+		 MUX_rg_put_count$write_1__VAL_1);
   end
   // synopsys translate_on
 endmodule  // mkWindowBuffer

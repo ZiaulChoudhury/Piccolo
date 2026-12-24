@@ -20,6 +20,7 @@ interface Line;
 	method Bool     put_ready;
 	method Bool     get_ready;
 	method Bool     has_input;
+	method Bool     drained;   // nothing in flight (overlap mem may hold rows)
 	method Bit#(32) busy_cycles;
 	method Bit#(32) idle_cycles;
 	method Bit#(32) put_count;
@@ -56,6 +57,19 @@ Reg#(Bit#(32))         rg_gets       <- mkReg(0);
 Reg#(Bit#(32))         rg_full_stall <- mkReg(0);
 PulseWire              pw_active     <- mkPulseWire;
 
+// In/out counts per internal path; drained compares them. Plain registers so
+// reading drained never constrains the load rules (FIFO notEmpty would).
+Reg#(Bit#(16))         fl_in         <- mkReg(0);   // inQ enq
+Reg#(Bit#(16))         fl_take       <- mkReg(0);   // inQ deq
+Reg#(Bit#(16))         fl_sl_in      <- mkReg(0);   // shift_left
+Reg#(Bit#(16))         fl_sl_out     <- mkReg(0);
+Reg#(Bit#(16))         fl_sr_in      <- mkReg(0);   // shift_right
+Reg#(Bit#(16))         fl_sr_out     <- mkReg(0);
+Reg#(Bit#(16))         fl_sr2_in     <- mkReg(0);   // shift_right2
+Reg#(Bit#(16))         fl_sr2_out    <- mkReg(0);
+Reg#(Bit#(16))         fl_so_in      <- mkReg(0);   // shorOut0
+Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+
 	/*
 		This rule works togther with the steady state rule. 
 		The overlap elements are retreived and written back to the memory. 
@@ -64,6 +78,7 @@ PulseWire              pw_active     <- mkPulseWire;
                         let d <- shift_right2.get;
 			mem.enq(unpack(truncate(d)));
 			pw_active.send;
+			fl_sr2_out <= fl_sr2_out + 1;
 	endrule	
 
         /*
@@ -80,6 +95,7 @@ PulseWire              pw_active     <- mkPulseWire;
 			shorOut0.enq(d3);
 			shift_right2.put(d3);
 			pw_active.send;
+			fl_sl_out <= fl_sl_out + 1; fl_sr2_in <= fl_sr2_in + 1; fl_so_in <= fl_so_in + 1;
 	endrule
 	
 	/*
@@ -94,7 +110,8 @@ PulseWire              pw_active     <- mkPulseWire;
 			let d = inQ.first; inQ.deq;
 			shift_left.put(unpack(zeroExtend(d)));
 			pw_active.send;
-        endrule
+        		fl_take <= fl_take + 1; fl_sl_in <= fl_sl_in + 1;
+	endrule
 
 	
 	/*
@@ -108,6 +125,7 @@ PulseWire              pw_active     <- mkPulseWire;
 			mem.enq(unpack(truncate(d1)));
                         cx0 <= cx0 + 1;
 			pw_active.send;
+			fl_sr_out <= fl_sr_out + 1;
 	endrule
 	
 	
@@ -133,7 +151,8 @@ PulseWire              pw_active     <- mkPulseWire;
                         else
                                 cx2 <= cx2 + 1;
 			pw_active.send;
-        endrule
+        		fl_take <= fl_take + 1; fl_sr_in <= fl_sr_in + 1; fl_so_in <= fl_so_in + 1;
+	endrule
 
 
        /*
@@ -165,7 +184,8 @@ PulseWire              pw_active     <- mkPulseWire;
                         else
                                 cx1 <= cx1 + 1;
 			pw_active.send;
-        endrule
+        		fl_take <= fl_take + 1;
+	endrule
 
 	/*
 		This rule is used when P is less then K. For example P=2 and K=5. 
@@ -192,7 +212,8 @@ PulseWire              pw_active     <- mkPulseWire;
                         end
                         	cx0 <= cx0 + 1;
 			pw_active.send;
-        endrule
+        		fl_take <= fl_take + 1;
+	endrule
 
 	// Count busy vs idle once configured. (No fire_when_enabled: can
 	// CF with inQ.deq in the same cycle when also sampling notFull.)
@@ -210,11 +231,13 @@ PulseWire              pw_active     <- mkPulseWire;
  
 	method Action put(Bit#(MEMIN) datas);
 		inQ.enq(datas);
+		fl_in <= fl_in + 1;
 		rg_puts <= rg_puts + 1;
 	endmethod
         
 	method ActionValue#(Bit#(MEMOUT)) get;
 		shorOut0.deq;
+		fl_so_out <= fl_so_out + 1;
 		rg_gets <= rg_gets + 1;
 		return shorOut0.first;
 	endmethod
@@ -240,12 +263,18 @@ PulseWire              pw_active     <- mkPulseWire;
                         shift_right2.clean;
                         shorOut0.clear;
 			inQ.clear;
+			fl_in <= 0; fl_take <= 0; fl_sl_in <= 0; fl_sl_out <= 0;
+			fl_sr_in <= 0; fl_sr_out <= 0; fl_sr2_in <= 0; fl_sr2_out <= 0;
+			fl_so_in <= 0; fl_so_out <= 0;
 			rg_configured <= False;
         endmethod
 
 	method Bool put_ready = inQ.notFull;
 	method Bool get_ready = shorOut0.notEmpty;
 	method Bool has_input = inQ.notEmpty;
+	method Bool drained = (fl_in == fl_take) && (fl_sl_in == fl_sl_out) &&
+	                      (fl_sr_in == fl_sr_out) && (fl_sr2_in == fl_sr2_out) &&
+	                      (fl_so_in == fl_so_out);
 	method Bit#(32) busy_cycles = rg_busy;
 	method Bit#(32) idle_cycles = rg_idle;
 	method Bit#(32) put_count = rg_puts;

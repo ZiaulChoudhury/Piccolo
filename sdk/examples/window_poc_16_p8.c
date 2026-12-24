@@ -125,14 +125,15 @@ static int check_golden(void)
 
 static void print_eff(const char *tag, unsigned long feed,
                       unsigned lbusy, unsigned lidle, unsigned lputs,
-                      unsigned midle, unsigned mwins)
+                      unsigned mbusy, unsigned midle, unsigned mwins)
 {
     unsigned M = NWIN;
     unsigned N = lbusy + lidle;
     unsigned eff_x10 = N ? (M * 1000) / (N * (unsigned)P) : 0;
-    piccolo_printf("%s: feed=%d line busy=%d idle=%d puts=%d N=%d merge idle=%d wins=%d\n",
-                   tag, (int)feed, (int)lbusy, (int)lidle, (int)lputs, (int)N,
-                   (int)midle, (int)mwins);
+    piccolo_printf("%s: feed=%d line busy=%d idle=%d puts=%d N=%d\n",
+                   tag, (int)feed, (int)lbusy, (int)lidle, (int)lputs, (int)N);
+    piccolo_printf("%s: merge busy=%d idle=%d total=%d wins=%d\n",
+                   tag, (int)mbusy, (int)midle, (int)(mbusy + midle), (int)mwins);
     piccolo_printf("%s: eff M=%d N=%d P=%d  (M/N)/P*100 = %d.%d%%\n",
                    tag, (int)M, (int)N, P, (int)(eff_x10 / 10), (int)(eff_x10 % 10));
 }
@@ -140,7 +141,7 @@ static void print_eff(const char *tag, unsigned long feed,
 int main(void)
 {
     unsigned long t0, t1;
-    unsigned lbusy, lidle, lputs, midle, mwins;
+    unsigned lbusy, lidle, lputs, mbusy, midle, mwins;
     int rc;
 
     fill_image();
@@ -155,9 +156,11 @@ int main(void)
     t0 = rdcycle();
     __win_start(strips, NSTRIP);
     t1 = rdcycle();
+    if (!__win_wait_frozen(1000000ul))
+        piccolo_printf("dstart: counters never froze\n");
     print_eff("dstart", t1 - t0,
               __win_stat_sel(1), __win_stat_sel(2), __win_stat_sel(6),
-              __win_stat_sel(5), __win_stat_sel(7));
+              __win_stat_sel(4), __win_stat_sel(5), __win_stat_sel(7));
 
     /* Private SRAM: preload (untimed) then timed lstart */
     __win_cfg(K, P, IMG);
@@ -166,12 +169,15 @@ int main(void)
     t0 = rdcycle();
     __win_lstart(NSTRIP);
     t1 = rdcycle();
+    if (!__win_wait_frozen(1000000ul))
+        piccolo_printf("lstart: counters never froze\n");
     lbusy = __win_stat_sel(1);
     lidle = __win_stat_sel(2);
     lputs = __win_stat_sel(6);
+    mbusy = __win_stat_sel(4);
     midle = __win_stat_sel(5);
     mwins = __win_stat_sel(7);
-    print_eff("lstart", t1 - t0, lbusy, lidle, lputs, midle, mwins);
+    print_eff("lstart", t1 - t0, lbusy, lidle, lputs, mbusy, midle, mwins);
 
     rc = check_golden();
     if (rc) {
