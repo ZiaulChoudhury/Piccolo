@@ -379,8 +379,9 @@ gate9_one() {
   local g0_line dm_frame occ xor_ok puts win_count sel9 sel10 lbusy lidle mbusy midle
   g0_line=$(grep 'ROOF:' "$g0" | tail -1 || true)
   dm_frame=$(grep '^FRAME:' "$dm" | tail -1 || true)
-  # UART can split "START_OCC: ... cycles=N" across the freeze $display.
-  occ=$(grep -A1 'START_OCC' "$dm" | tr '\n' ' ' | sed -n 's/.*cycles=\([0-9][0-9]*\).*/\1/p' | head -1)
+  # UART can split "START_OCC: ... cycles=N" across a freeze $display
+  # (e.g. "START_OCC: frame=1 c" / "65143: WindowBuffer: freeze ..." / "ycles=29").
+  occ=$(grep -A1 'START_OCC' "$dm" | sed 's/[0-9][0-9]*: WindowBuffer:.*//' | tr -d '\n' | sed -n 's/.*cycles=\([0-9][0-9]*\).*/\1/p' | head -1)
   [[ "$occ" =~ ^[0-9]+$ ]] || occ=9999
   puts=$(grep 'FEED:' "$dm" | head -1 | sed 's/.*puts=\([0-9]*\).*/\1/' || true)
   xor_ok=0

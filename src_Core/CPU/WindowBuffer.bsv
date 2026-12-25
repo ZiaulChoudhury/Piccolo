@@ -6,7 +6,9 @@
 //
 // Note: Piccolo MMU_Cache D$ is strictly 1-outstanding. "Outstanding" on the
 // FU side means prefetch into this strip buf while a prior beat is in flight
-// at the cache (issued) — depth-2 is the safe client queue on top of that.
+// at the cache (issued). rg_dma_req is registered (avoids G0004) so it lags
+// rg_n by 1 cycle; a depth-4 beat buf with request threshold rg_n<2 keeps
+// 1-beat/cycle throughput and absorbs up to 2 cycles of that lag.
 
 package WindowBuffer;
 
@@ -90,12 +92,12 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bit #(32)) rg_fetch_idx <- mkReg (0);
    Reg #(Bit #(32)) rg_put_idx   <- mkReg (0);
 
-   // Depth-2 strip buf: slot0 = next put, slot1 = prefetch. RWire absorbs D$
-   // rsp so one rule can enq+put same cycle without FIFOF port conflicts.
-   RWire #(Bit #(64)) rw_mem_rsp <- mkRWire;
-   Reg #(Bit #(2))    rg_n       <- mkReg (0);
-   Reg #(Bit #(64))   rg_s0      <- mkRegU;
-   Reg #(Bit #(64))   rg_s1      <- mkRegU;
+   // Depth-4 strip buf (256b): head at slot 0. RWire absorbs D$ rsp so one
+   // rule can enq+put same cycle without FIFOF port conflicts. Request
+   // threshold stays rg_n<2; the extra two slots cover registered dma lag.
+   RWire #(Bit #(64))              rw_mem_rsp <- mkRWire;
+   Reg #(Bit #(3))                 rg_n       <- mkReg (0);
+   Vector #(4, Reg #(Bit #(64)))  rg_s       <- replicateM (mkRegU);
 
 `ifndef WIN_DRAIN_VECTOR
    FIFOF #(Bit #(OutBits)) drainQ <- mkSizedFIFOF (DRAIN_Q);
@@ -131,6 +133,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(WordXL)    rg_stall_v2     <- mkReg (0);
    // Registered copy of D$ request enable (avoids req vs mem_req_valid G0004).
    Reg #(Bool)      rg_dma_req      <- mkReg (False);
+   PulseWire        pw_dma_clear    <- mkPulseWire;
 
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
    Reg #(Bool)   dw_valid  <- mkDWire (False);
@@ -204,6 +207,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_fetch_idx <= 0;
 	 rg_put_idx   <= 0;
 	 rg_n         <= 0;
+	 pw_dma_clear.send;
 	 rg_lpace     <= 0;
 	 rg_beat_xor  <= 0;
 	 rg_perf_frozen <= False;
@@ -256,6 +260,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_ser_valid    <= False;
 	 rg_ser_phase    <= 0;
 	 rg_n            <= 0;
+	 pw_dma_clear.send;
 	 rg_feed_closing <= False;
 	 rg_perf_frozen     <= False;
 	 rg_nb_stream    <= False;
@@ -382,7 +387,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 #endif
    endfunction
 
-   // One rule: absorb D$ rsp into depth-2 buf and/or put head into mkLine.
+   // One rule: absorb D$ rsp into depth-4 buf and/or put head into mkLine.
    // Non-blocking start uses rg_nb_stream so the insn can retire while this
    // rule keeps running.
    rule rl_stream_tick (rg_nb_stream &&
@@ -392,26 +397,35 @@ module mkWindowBuffer (WindowBuffer_IFC);
       Bool have_rsp = isValid (rw_mem_rsp.wget);
       Bit #(64) rsp_d = fromMaybe (?, rw_mem_rsp.wget);
 
-      Bit #(2)  n  = rg_n;
-      Bit #(64) a  = rg_s0;
-      Bit #(64) b  = rg_s1;
+      Bit #(3) n = rg_n;
+      Vector #(4, Bit #(64)) s;
+      for (Integer i = 0; i < 4; i = i + 1)
+	 s[i] = rg_s[i];
 
       if (have_rsp) begin
-	 if (n == 0)
-	    a = rsp_d;
-	 else
-	    b = rsp_d;    // n == 1 (n == 2 must not request)
-	 n = n + 1;
-	 rg_fetch_idx <= rg_fetch_idx + 1;
-	 rg_beat_xor <= rg_beat_xor ^ truncate (rsp_d) ^ truncate (rsp_d >> 32);
+	 if (n >= 4) begin
+	    $display ("%0d: ERROR: WindowBuffer: beat buffer overflow n=%0d fetch=%0d count=%0d",
+		      cur_cycle, n, rg_fetch_idx, rg_count);
+	 end
+	 else begin
+	    if      (n == 0) s[0] = rsp_d;
+	    else if (n == 1) s[1] = rsp_d;
+	    else if (n == 2) s[2] = rsp_d;
+	    else             s[3] = rsp_d;
+	    n = n + 1;
+	    rg_fetch_idx <= rg_fetch_idx + 1;
+	    rg_beat_xor <= rg_beat_xor ^ truncate (rsp_d) ^ truncate (rsp_d >> 32);
+	 end
       end
 
       if ((n != 0) && (rg_lpace == 0) &&
 	  ((! fn_beat_needs_put) || px.put_ready)) begin
-	 fa_strip_put (a);
+	 fa_strip_put (s[0]);
 	 if (fn_beat_needs_put)
 	    rg_lpace <= fromInteger (LPACE);
-	 a = b;
+	 s[0] = s[1];
+	 s[1] = s[2];
+	 s[2] = s[3];
 	 n = n - 1;
 	 if (rg_put_idx + 1 < rg_count)
 	    rg_put_idx <= rg_put_idx + 1;
@@ -422,9 +436,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 end
       end
 
-      rg_n  <= n;
-      rg_s0 <= a;
-      rg_s1 <= b;
+      rg_n <= n;
+      for (Integer i = 0; i < 4; i = i + 1)
+	 rg_s[i] <= s[i];
    endrule
 
    rule rl_stream_pace (rg_nb_stream && (rg_lpace != 0));
@@ -491,7 +505,10 @@ module mkWindowBuffer (WindowBuffer_IFC);
    endrule
 
    rule rl_dma_req_valid;
-      rg_dma_req <= rg_nb_stream
+      // Threshold < 2 with depth 4: full 1-beat/cycle issue, 2-cycle lag slack.
+      // pw_dma_clear drops a stale registered grant on launch / WIN_CFG_RESET.
+      rg_dma_req <= (! pw_dma_clear)
+	 && rg_nb_stream
 	 && (rg_fetch_idx < rg_count) && (rg_n < 2);
    endrule
 
