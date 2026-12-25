@@ -1,7 +1,9 @@
 # Window buffer ↔ Piccolo POC (real `mkLine` + `mkMerge`)
 
+**Current feed/drain (drain-modes):** C2_dstart `win.start` only; scalar `win.get` or vector sim consumer. See [`window_isa.md`](window_isa.md) (`WIN_DRAIN_MODE=scalar|vector`) and [`drain_modes_validate.sh`](drain_modes_validate.sh).
+
 **Experiment log (all configs + measured cycles):** [`../piccolo_experiments.md`](../piccolo_experiments.md).  
-**ISA encoding:** [`window_isa.md`](window_isa.md) — Near_Mem-class `WindowBuffer` + `win.*` (E4).
+**ISA encoding:** [`window_isa.md`](window_isa.md) — Near_Mem-class `WindowBuffer` + `win.*`.
 
 **What this is:** Piccolo wraps the paper LineBuffer modules for a **3×3 sliding window over a 4×4 image**. Path A: fabric MMIO `accel0`. Path B (`-D ISA_WIN`): Stage2 `WindowBuffer` + `__win_*` `.insn`.
 

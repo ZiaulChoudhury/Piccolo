@@ -28,5 +28,3 @@
 #ifndef LPACE
 #define LPACE 0
 #endif
-// Private strip SRAM holds the whole image (2048 beats) for win.lstart.
-#define SRAM_AW 11

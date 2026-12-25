@@ -1223,17 +1223,13 @@ function ALU_Outputs fv_ALU (ALU_Inputs inputs);
 `endif
 
 `ifdef ISA_WIN
-   // custom-0 window FU: win.cfg / win.put / win.get / win.stat
+   // custom-0 window FU: win.cfg / win.get / win.stat / win.start
    else if (inputs.decoded_instr.opcode == op_CUSTOM_0) begin
       let f3 = inputs.decoded_instr.funct3;
       if (   (f3 == f3_WIN_CFG)
-	  || (f3 == f3_WIN_PUT)
 	  || (f3 == f3_WIN_GET)
 	  || (f3 == f3_WIN_STAT)
-	  || (f3 == f3_WIN_PUTPTR)
-	  || (f3 == f3_WIN_START)
-	  || (f3 == f3_WIN_PRELOAD)
-	  || (f3 == f3_WIN_LSTART)) begin
+	  || (f3 == f3_WIN_START)) begin
 	 alu_outputs.op_stage2 = OP_Stage2_WIN;
 	 alu_outputs.rd        = inputs.decoded_instr.rd;
 	 alu_outputs.val1      = inputs.rs1_val;

@@ -5,7 +5,7 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1 reg
-// get                            O    80
+// get                            O    48
 // RDY_get                        O     1
 // RDY_clean_line                 O     1 const
 // RDY_configure                  O     1 const
@@ -31,7 +31,7 @@
 // RDY_freeze_perf                O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    80
+// put_datas                      I    48
 // configure_ix                   I    10 reg
 // configure_tx                   I     2 reg
 // configure__s1                  I    10
@@ -125,13 +125,13 @@ module mkLine(CLK,
   input  RST_N;
 
   // action method put
-  input  [79 : 0] put_datas;
+  input  [47 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get
   input  EN_get;
-  output [79 : 0] get;
+  output [47 : 0] get;
   output RDY_get;
 
   // action method clean_line
@@ -193,7 +193,7 @@ module mkLine(CLK,
   output RDY_freeze_perf;
 
   // signals for module outputs
-  wire [79 : 0] get;
+  wire [47 : 0] get;
   wire [31 : 0] busy_cycles,
 		full_stall_cycles,
 		get_count,
@@ -341,6 +341,11 @@ module mkLine(CLK,
   wire [31 : 0] rg_idle$D_IN;
   wire rg_idle$EN;
 
+  // register rg_memn
+  reg [11 : 0] rg_memn;
+  wire [11 : 0] rg_memn$D_IN;
+  wire rg_memn$EN;
+
   // register rg_perf_enable
   reg rg_perf_enable;
   wire rg_perf_enable$D_IN, rg_perf_enable$EN;
@@ -372,7 +377,7 @@ module mkLine(CLK,
   wire inQ_beforeEnq$D_IN, inQ_beforeEnq$EN, inQ_beforeEnq$Q_OUT;
 
   // ports of submodule inQ_ff
-  wire [79 : 0] inQ_ff$D_IN, inQ_ff$D_OUT;
+  wire [47 : 0] inQ_ff$D_IN, inQ_ff$D_OUT;
   wire inQ_ff$CLR, inQ_ff$DEQ, inQ_ff$EMPTY_N, inQ_ff$ENQ, inQ_ff$FULL_N;
 
   // ports of submodule mem_memory
@@ -381,7 +386,7 @@ module mkLine(CLK,
   wire mem_memory$ENA, mem_memory$ENB, mem_memory$WEA, mem_memory$WEB;
 
   // ports of submodule shift_left
-  wire [79 : 0] shift_left$get, shift_left$put_datas;
+  wire [47 : 0] shift_left$get, shift_left$put_datas;
   wire [9 : 0] shift_left$configure_mx;
   wire shift_left$EN_clean,
        shift_left$EN_configure,
@@ -391,7 +396,7 @@ module mkLine(CLK,
        shift_left$RDY_put;
 
   // ports of submodule shift_right
-  wire [79 : 0] shift_right$get, shift_right$put_datas;
+  wire [47 : 0] shift_right$get, shift_right$put_datas;
   wire [9 : 0] shift_right$configure_mx;
   wire shift_right$EN_clean,
        shift_right$EN_configure,
@@ -401,7 +406,7 @@ module mkLine(CLK,
        shift_right$RDY_put;
 
   // ports of submodule shift_right2
-  wire [79 : 0] shift_right2$get, shift_right2$put_datas;
+  wire [47 : 0] shift_right2$get, shift_right2$put_datas;
   wire [9 : 0] shift_right2$configure_mx;
   wire shift_right2$EN_clean,
        shift_right2$EN_configure,
@@ -419,7 +424,7 @@ module mkLine(CLK,
   wire shorOut0_beforeEnq$D_IN, shorOut0_beforeEnq$EN;
 
   // ports of submodule shorOut0_ff
-  wire [79 : 0] shorOut0_ff$D_IN, shorOut0_ff$D_OUT;
+  wire [47 : 0] shorOut0_ff$D_IN, shorOut0_ff$D_OUT;
   wire shorOut0_ff$CLR,
        shorOut0_ff$DEQ,
        shorOut0_ff$EMPTY_N,
@@ -440,6 +445,7 @@ module mkLine(CLK,
        CAN_FIRE_RL_mem_portB,
        CAN_FIRE_RL_mem_portB_read_data,
        CAN_FIRE_RL_rl_full_stall,
+       CAN_FIRE_RL_rl_mem_occ,
        CAN_FIRE_RL_rl_perf_count,
        CAN_FIRE_RL_shorOut0_dequeue,
        CAN_FIRE_RL_shorOut0_enqueue,
@@ -462,6 +468,7 @@ module mkLine(CLK,
        WILL_FIRE_RL_mem_portB,
        WILL_FIRE_RL_mem_portB_read_data,
        WILL_FIRE_RL_rl_full_stall,
+       WILL_FIRE_RL_rl_mem_occ,
        WILL_FIRE_RL_rl_perf_count,
        WILL_FIRE_RL_shorOut0_dequeue,
        WILL_FIRE_RL_shorOut0_enqueue,
@@ -473,7 +480,7 @@ module mkLine(CLK,
        WILL_FIRE_put;
 
   // inputs to muxes for submodule ports
-  wire [79 : 0] MUX_shorOut0_enqw$wset_1__VAL_2;
+  wire [47 : 0] MUX_shorOut0_enqw$wset_1__VAL_2;
   wire [31 : 0] MUX_mem_wDataIn$wset_1__VAL_4,
 		MUX_rg_busy$write_1__VAL_2,
 		MUX_rg_full_stall$write_1__VAL_2,
@@ -490,6 +497,7 @@ module mkLine(CLK,
 		MUX_fl_sr_in$write_1__VAL_2,
 		MUX_fl_sr_out$write_1__VAL_2,
 		MUX_fl_take$write_1__VAL_2;
+  wire [11 : 0] MUX_rg_memn$write_1__VAL_2;
   wire [9 : 0] MUX_cx0$write_1__VAL_2,
 	       MUX_cx1$write_1__VAL_2,
 	       MUX_cx2$write_1__VAL_2,
@@ -503,19 +511,21 @@ module mkLine(CLK,
 
   // remaining internal signals
   reg [31 : 0] x_wget__h465;
-  wire [79 : 0] _d2__h3838, datas__h3116, x__h1272, x__h3911;
-  wire [31 : 0] d2__h2837, x3__h683, x_wget__h566;
+  wire [47 : 0] _d2__h4054, datas__h3298, x__h1272, x__h4127;
+  wire [31 : 0] d2__h3000, x3__h683, x_wget__h566;
   wire [13 : 0] x__h766, x__h855;
-  wire [9 : 0] image_width_7_MINUS_1___d118;
-  wire NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d67,
-       NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51,
-       cx0_6_EQ_image_width_7_MINUS_1_18___d151,
-       cx0_6_ULT_image_width_7___d58,
-       cx1_38_EQ_image_width_7_MINUS_1_18___d139,
-       cx2_17_EQ_image_width_7_MINUS_1_18___d119,
-       fl_in_72_EQ_fl_take_5_85_AND_fl_sl_in_7_EQ_fl__ETC___d189,
-       inQ_beforeDeq_read__7_AND_inQ_ff_i_notEmpty__3_ETC___d114,
-       th_42_PLUS_1_43_EQ_loop_over_03___d145;
+  wire [11 : 0] IF_pw_mem_enq_whas__0_THEN_rg_memn_1_PLUS_1_2__ETC___d53;
+  wire [9 : 0] image_width_4_MINUS_1___d128;
+  wire NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d77,
+       NOT_mem_rRdPtr_read__7_PLUS_4096_6_EQ_mem_rWrP_ETC___d58,
+       cx0_3_EQ_image_width_4_MINUS_1_28___d161,
+       cx0_3_ULT_image_width_4___d65,
+       cx1_48_EQ_image_width_4_MINUS_1_28___d149,
+       cx2_27_EQ_image_width_4_MINUS_1_28___d129,
+       fl_in_82_EQ_fl_take_05_95_AND_fl_sl_in_07_EQ_f_ETC___d199,
+       inQ_beforeDeq_read__7_AND_inQ_ff_i_notEmpty__3_ETC___d124,
+       tag_1_EQ_1_2_AND_NOT_cx0_3_ULT_image_width_4_5_ETC___d70,
+       th_52_PLUS_1_53_EQ_loop_over_13___d155;
 
   // action method put
   assign RDY_put = inQ_ff$FULL_N ;
@@ -555,7 +565,7 @@ module mkLine(CLK,
 
   // value method drained
   assign drained =
-	     fl_in_72_EQ_fl_take_5_85_AND_fl_sl_in_7_EQ_fl__ETC___d189 &&
+	     fl_in_82_EQ_fl_take_05_95_AND_fl_sl_in_07_EQ_f_ETC___d199 &&
 	     fl_sr2_in == fl_sr2_out &&
 	     fl_so_in == fl_so_out ;
   assign RDY_drained = 1'd1 ;
@@ -603,7 +613,7 @@ module mkLine(CLK,
 							.Q_OUT(inQ_beforeEnq$Q_OUT));
 
   // submodule inQ_ff
-  SizedFIFO #(.p1width(32'd80),
+  SizedFIFO #(.p1width(32'd48),
 	      .p2depth(32'd32),
 	      .p3cntr_width(32'd5),
 	      .guarded(1'd0)) inQ_ff(.RST(RST_N),
@@ -697,7 +707,7 @@ module mkLine(CLK,
 							     .Q_OUT());
 
   // submodule shorOut0_ff
-  SizedFIFO #(.p1width(32'd80),
+  SizedFIFO #(.p1width(32'd48),
 	      .p2depth(32'd64),
 	      .p3cntr_width(32'd6),
 	      .guarded(1'd0)) shorOut0_ff(.RST(RST_N),
@@ -712,18 +722,17 @@ module mkLine(CLK,
 
   // rule RL_load_steady_state_overlap_enq
   assign CAN_FIRE_RL_load_steady_state_overlap_enq =
-	     NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51 &&
+	     NOT_mem_rRdPtr_read__7_PLUS_4096_6_EQ_mem_rWrP_ETC___d58 &&
 	     shift_right2$RDY_get &&
-	     tag == 4'd1 &&
-	     !cx0_6_ULT_image_width_7___d58 ;
+	     tag_1_EQ_1_2_AND_NOT_cx0_3_ULT_image_width_4_5_ETC___d70 ;
   assign WILL_FIRE_RL_load_steady_state_overlap_enq =
 	     CAN_FIRE_RL_load_steady_state_overlap_enq ;
 
   // rule RL_load_when_P_more_K_store_overlap
   assign CAN_FIRE_RL_load_when_P_more_K_store_overlap =
-	     NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51 &&
+	     NOT_mem_rRdPtr_read__7_PLUS_4096_6_EQ_mem_rWrP_ETC___d58 &&
 	     shift_right$RDY_get &&
-	     (tag == 4'd0 || cx0_6_ULT_image_width_7___d58) &&
+	     (tag == 4'd0 || cx0_3_ULT_image_width_4___d65) &&
 	     loop_over == 2'd0 ;
   assign WILL_FIRE_RL_load_when_P_more_K_store_overlap =
 	     CAN_FIRE_RL_load_when_P_more_K_store_overlap ;
@@ -737,7 +746,7 @@ module mkLine(CLK,
 
   // rule RL_load_when_P_more_K
   assign CAN_FIRE_RL_load_when_P_more_K =
-	     inQ_beforeDeq_read__7_AND_inQ_ff_i_notEmpty__3_ETC___d114 &&
+	     inQ_beforeDeq_read__7_AND_inQ_ff_i_notEmpty__3_ETC___d124 &&
 	     tag == 4'd0 &&
 	     loop_over == 2'd0 ;
   assign WILL_FIRE_RL_load_when_P_more_K =
@@ -746,7 +755,7 @@ module mkLine(CLK,
 
   // rule RL_load_when_P_less_K
   assign CAN_FIRE_RL_load_when_P_less_K =
-	     NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51 &&
+	     NOT_mem_rRdPtr_read__7_PLUS_4096_6_EQ_mem_rWrP_ETC___d58 &&
 	     inQ_beforeDeq$Q_OUT &&
 	     (inQ_ff$EMPTY_N || EN_put) &&
 	     tag == 4'd0 &&
@@ -759,7 +768,7 @@ module mkLine(CLK,
 
   // rule RL_load_steady_state
   assign CAN_FIRE_RL_load_steady_state =
-	     NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d67 &&
+	     NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d77 &&
 	     shift_left$RDY_get &&
 	     shift_right2$RDY_put &&
 	     shorOut0_ff$FULL_N &&
@@ -782,14 +791,18 @@ module mkLine(CLK,
 
   // rule RL_load_when_P_less_K_loop_over_more_1
   assign CAN_FIRE_RL_load_when_P_less_K_loop_over_more_1 =
-	     NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51 &&
-	     NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d67 &&
+	     NOT_mem_rRdPtr_read__7_PLUS_4096_6_EQ_mem_rWrP_ETC___d58 &&
+	     NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d77 &&
 	     inQ_beforeDeq$Q_OUT &&
 	     (inQ_ff$EMPTY_N || EN_put) &&
 	     tag == 4'd4 &&
 	     loop_over != 2'd0 ;
   assign WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 =
 	     CAN_FIRE_RL_load_when_P_less_K_loop_over_more_1 ;
+
+  // rule RL_rl_mem_occ
+  assign CAN_FIRE_RL_rl_mem_occ = 1'd1 ;
+  assign WILL_FIRE_RL_rl_mem_occ = 1'd1 ;
 
   // rule RL_rl_perf_count
   assign CAN_FIRE_RL_rl_perf_count = rg_configured && rg_perf_enable ;
@@ -824,22 +837,22 @@ module mkLine(CLK,
   // inputs to muxes for submodule ports
   assign MUX_s1$write_1__SEL_3 =
 	     WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 &&
-	     cx1_38_EQ_image_width_7_MINUS_1_18___d139 ;
+	     cx1_48_EQ_image_width_4_MINUS_1_28___d149 ;
   assign MUX_tag$write_1__SEL_2 =
 	     WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 &&
-	     cx1_38_EQ_image_width_7_MINUS_1_18___d139 &&
-	     th_42_PLUS_1_43_EQ_loop_over_03___d145 ;
+	     cx1_48_EQ_image_width_4_MINUS_1_28___d149 &&
+	     th_52_PLUS_1_53_EQ_loop_over_13___d155 ;
   assign MUX_tag$write_1__SEL_3 =
 	     WILL_FIRE_RL_load_when_P_less_K &&
-	     cx0_6_EQ_image_width_7_MINUS_1_18___d151 ;
+	     cx0_3_EQ_image_width_4_MINUS_1_28___d161 ;
   assign MUX_tag$write_1__SEL_4 =
 	     WILL_FIRE_RL_load_when_P_more_K &&
-	     cx2_17_EQ_image_width_7_MINUS_1_18___d119 ;
+	     cx2_27_EQ_image_width_4_MINUS_1_28___d129 ;
   assign MUX_cx0$write_1__VAL_2 = cx0 + 10'd1 ;
   assign MUX_cx1$write_1__VAL_2 =
-	     cx1_38_EQ_image_width_7_MINUS_1_18___d139 ? 10'd0 : cx1 + 10'd1 ;
+	     cx1_48_EQ_image_width_4_MINUS_1_28___d149 ? 10'd0 : cx1 + 10'd1 ;
   assign MUX_cx2$write_1__VAL_2 =
-	     cx2_17_EQ_image_width_7_MINUS_1_18___d119 ? 10'd0 : cx2 + 10'd1 ;
+	     cx2_27_EQ_image_width_4_MINUS_1_28___d129 ? 10'd0 : cx2 + 10'd1 ;
   assign MUX_fl_in$write_1__VAL_2 = fl_in + 16'd1 ;
   assign MUX_fl_sl_in$write_1__VAL_2 = fl_sl_in + 16'd1 ;
   assign MUX_fl_sl_out$write_1__VAL_2 = fl_sl_out + 16'd1 ;
@@ -850,17 +863,22 @@ module mkLine(CLK,
   assign MUX_fl_sr_in$write_1__VAL_2 = fl_sr_in + 16'd1 ;
   assign MUX_fl_sr_out$write_1__VAL_2 = fl_sr_out + 16'd1 ;
   assign MUX_fl_take$write_1__VAL_2 = fl_take + 16'd1 ;
-  assign MUX_mem_wDataIn$wset_1__VAL_4 = d2__h2837 | _d2__h3838[31:0] ;
+  assign MUX_mem_wDataIn$wset_1__VAL_4 = d2__h3000 | _d2__h4054[31:0] ;
   assign MUX_rg_busy$write_1__VAL_2 = rg_busy + 32'd1 ;
   assign MUX_rg_full_stall$write_1__VAL_2 = rg_full_stall + 32'd1 ;
   assign MUX_rg_gets$write_1__VAL_2 = rg_gets + 32'd1 ;
   assign MUX_rg_idle$write_1__VAL_2 = rg_idle + 32'd1 ;
+  assign MUX_rg_memn$write_1__VAL_2 =
+	     mem_pwDequeue$whas ?
+	       IF_pw_mem_enq_whas__0_THEN_rg_memn_1_PLUS_1_2__ETC___d53 -
+	       12'd1 :
+	       IF_pw_mem_enq_whas__0_THEN_rg_memn_1_PLUS_1_2__ETC___d53 ;
   assign MUX_rg_puts$write_1__VAL_2 = rg_puts + 32'd1 ;
   assign MUX_s1$write_1__VAL_3 = s1 + s1 ;
   assign MUX_shorOut0_enqw$wset_1__VAL_2 =
-	     shift_left$get | { 48'd0, x_wget__h566 } ;
+	     shift_left$get | { 16'd0, x_wget__h566 } ;
   assign MUX_tag$write_1__VAL_3 =
-	     th_42_PLUS_1_43_EQ_loop_over_03___d145 ? 4'd1 : 4'd4 ;
+	     th_52_PLUS_1_53_EQ_loop_over_13___d155 ? 4'd1 : 4'd4 ;
   assign MUX_tag$write_1__VAL_4 = tag + 4'd1 ;
   assign MUX_th$write_1__VAL_2 = th + 2'd1 ;
 
@@ -1047,6 +1065,10 @@ module mkLine(CLK,
   assign rg_idle$EN =
 	     WILL_FIRE_RL_rl_perf_count && !pw_active$whas || EN_clear_perf ;
 
+  // register rg_memn
+  assign rg_memn$D_IN = EN_clean_line ? 12'd0 : MUX_rg_memn$write_1__VAL_2 ;
+  assign rg_memn$EN = 1'b1 ;
+
   // register rg_perf_enable
   assign rg_perf_enable$D_IN = !EN_freeze_perf ;
   assign rg_perf_enable$EN = EN_freeze_perf || EN_clear_perf ;
@@ -1067,7 +1089,7 @@ module mkLine(CLK,
   endcase
   assign s1$EN =
 	     WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 &&
-	     cx1_38_EQ_image_width_7_MINUS_1_18___d139 ||
+	     cx1_48_EQ_image_width_4_MINUS_1_28___d149 ||
 	     EN_configure ||
 	     EN_clean_line ;
 
@@ -1086,19 +1108,19 @@ module mkLine(CLK,
   endcase
   assign tag$EN =
 	     WILL_FIRE_RL_load_when_P_more_K &&
-	     cx2_17_EQ_image_width_7_MINUS_1_18___d119 ||
+	     cx2_27_EQ_image_width_4_MINUS_1_28___d129 ||
 	     WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 &&
-	     cx1_38_EQ_image_width_7_MINUS_1_18___d139 &&
-	     th_42_PLUS_1_43_EQ_loop_over_03___d145 ||
+	     cx1_48_EQ_image_width_4_MINUS_1_28___d149 &&
+	     th_52_PLUS_1_53_EQ_loop_over_13___d155 ||
 	     WILL_FIRE_RL_load_when_P_less_K &&
-	     cx0_6_EQ_image_width_7_MINUS_1_18___d151 ||
+	     cx0_3_EQ_image_width_4_MINUS_1_28___d161 ||
 	     EN_clean_line ;
 
   // register th
   assign th$D_IN = EN_clean_line ? 2'd0 : MUX_th$write_1__VAL_2 ;
   assign th$EN =
 	     WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 &&
-	     cx1_38_EQ_image_width_7_MINUS_1_18___d139 ||
+	     cx1_48_EQ_image_width_4_MINUS_1_28___d149 ||
 	     EN_clean_line ;
 
   // submodule inQ_beforeDeq
@@ -1128,7 +1150,7 @@ module mkLine(CLK,
 
   // submodule shift_left
   assign shift_left$configure_mx = configure__s4 ;
-  assign shift_left$put_datas = datas__h3116 ;
+  assign shift_left$put_datas = datas__h3298 ;
   assign shift_left$EN_put = WILL_FIRE_RL_load_when_P_less_K_loop_over_is_1 ;
   assign shift_left$EN_get = WILL_FIRE_RL_load_steady_state ;
   assign shift_left$EN_configure = EN_configure ;
@@ -1136,7 +1158,7 @@ module mkLine(CLK,
 
   // submodule shift_right
   assign shift_right$configure_mx = configure__s2 ;
-  assign shift_right$put_datas = datas__h3116 ;
+  assign shift_right$put_datas = datas__h3298 ;
   assign shift_right$EN_put = WILL_FIRE_RL_load_when_P_more_K ;
   assign shift_right$EN_get = CAN_FIRE_RL_load_when_P_more_K_store_overlap ;
   assign shift_right$EN_configure = EN_configure ;
@@ -1165,47 +1187,52 @@ module mkLine(CLK,
   assign shorOut0_ff$CLR = EN_clean_line ;
 
   // remaining internal signals
-  assign NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d67 =
+  assign IF_pw_mem_enq_whas__0_THEN_rg_memn_1_PLUS_1_2__ETC___d53 =
+	     mem_pwEnqueue$whas ? rg_memn + 12'd1 : rg_memn ;
+  assign NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d77 =
 	     mem_rRdPtr != mem_rWrPtr ;
-  assign NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51 =
+  assign NOT_mem_rRdPtr_read__7_PLUS_4096_6_EQ_mem_rWrP_ETC___d58 =
 	     mem_rRdPtr + 14'd4096 != mem_rWrPtr ;
-  assign _d2__h3838 = datas__h3116 << x__h3911 ;
-  assign cx0_6_EQ_image_width_7_MINUS_1_18___d151 =
-	     cx0 == image_width_7_MINUS_1___d118 ;
-  assign cx0_6_ULT_image_width_7___d58 = cx0 < image_width ;
-  assign cx1_38_EQ_image_width_7_MINUS_1_18___d139 =
-	     cx1 == image_width_7_MINUS_1___d118 ;
-  assign cx2_17_EQ_image_width_7_MINUS_1_18___d119 =
-	     cx2 == image_width_7_MINUS_1___d118 ;
-  assign d2__h2837 = x_wget__h566 ;
-  assign datas__h3116 = inQ_ff$EMPTY_N ? inQ_ff$D_OUT : put_datas ;
-  assign fl_in_72_EQ_fl_take_5_85_AND_fl_sl_in_7_EQ_fl__ETC___d189 =
-	     fl_in == fl_take && fl_sl_in == fl_sl_out &&
-	     fl_sr_in == fl_sr_out ;
-  assign image_width_7_MINUS_1___d118 = image_width - 10'd1 ;
-  assign inQ_beforeDeq_read__7_AND_inQ_ff_i_notEmpty__3_ETC___d114 =
-	     inQ_beforeDeq$Q_OUT && (inQ_ff$EMPTY_N || EN_put) &&
-	     shift_right$RDY_put &&
-	     shorOut0_ff$FULL_N ;
-  assign th_42_PLUS_1_43_EQ_loop_over_03___d145 = th + 2'd1 == loop_over ;
-  assign x3__h683 = mem_wDataIn$whas ? x_wget__h465 : 32'd0 ;
-  assign x__h1272 =
-	     WILL_FIRE_RL_load_when_P_more_K ?
-	       datas__h3116 :
-	       MUX_shorOut0_enqw$wset_1__VAL_2 ;
-  assign x__h3911 = { 67'd0, s1, 3'd0 } ;
-  assign x__h766 = mem_rWrPtr + 14'd1 ;
-  assign x__h855 = mem_rRdPtr + 14'd1 ;
-  assign x_wget__h566 =
+  assign _d2__h4054 = datas__h3298 << x__h4127 ;
+  assign cx0_3_EQ_image_width_4_MINUS_1_28___d161 =
+	     cx0 == image_width_4_MINUS_1___d128 ;
+  assign cx0_3_ULT_image_width_4___d65 = cx0 < image_width ;
+  assign cx1_48_EQ_image_width_4_MINUS_1_28___d149 =
+	     cx1 == image_width_4_MINUS_1___d128 ;
+  assign cx2_27_EQ_image_width_4_MINUS_1_28___d129 =
+	     cx2 == image_width_4_MINUS_1___d128 ;
+  assign d2__h3000 =
 	     (mem_rCache[46] && mem_rCache[45:32] == mem_rRdPtr) ?
 	       mem_rCache[31:0] :
 	       mem_memory$DOB ;
+  assign datas__h3298 = inQ_ff$EMPTY_N ? inQ_ff$D_OUT : put_datas ;
+  assign fl_in_82_EQ_fl_take_05_95_AND_fl_sl_in_07_EQ_f_ETC___d199 =
+	     fl_in == fl_take && fl_sl_in == fl_sl_out &&
+	     fl_sr_in == fl_sr_out ;
+  assign image_width_4_MINUS_1___d128 = image_width - 10'd1 ;
+  assign inQ_beforeDeq_read__7_AND_inQ_ff_i_notEmpty__3_ETC___d124 =
+	     inQ_beforeDeq$Q_OUT && (inQ_ff$EMPTY_N || EN_put) &&
+	     shift_right$RDY_put &&
+	     shorOut0_ff$FULL_N ;
+  assign tag_1_EQ_1_2_AND_NOT_cx0_3_ULT_image_width_4_5_ETC___d70 =
+	     tag == 4'd1 && !cx0_3_ULT_image_width_4___d65 &&
+	     rg_memn < { 2'd0, image_width } ;
+  assign th_52_PLUS_1_53_EQ_loop_over_13___d155 = th + 2'd1 == loop_over ;
+  assign x3__h683 = mem_wDataIn$whas ? x_wget__h465 : 32'd0 ;
+  assign x__h1272 =
+	     WILL_FIRE_RL_load_when_P_more_K ?
+	       datas__h3298 :
+	       MUX_shorOut0_enqw$wset_1__VAL_2 ;
+  assign x__h4127 = { 35'd0, s1, 3'd0 } ;
+  assign x__h766 = mem_rWrPtr + 14'd1 ;
+  assign x__h855 = mem_rRdPtr + 14'd1 ;
+  assign x_wget__h566 = d2__h3000 ;
   always@(WILL_FIRE_RL_load_steady_state_overlap_enq or
 	  shift_right2$get or
 	  WILL_FIRE_RL_load_when_P_more_K_store_overlap or
 	  shift_right$get or
 	  WILL_FIRE_RL_load_when_P_less_K or
-	  datas__h3116 or
+	  datas__h3298 or
 	  WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 or
 	  MUX_mem_wDataIn$wset_1__VAL_4)
   begin
@@ -1214,7 +1241,7 @@ module mkLine(CLK,
 	  x_wget__h465 = shift_right2$get[31:0];
       WILL_FIRE_RL_load_when_P_more_K_store_overlap:
 	  x_wget__h465 = shift_right$get[31:0];
-      WILL_FIRE_RL_load_when_P_less_K: x_wget__h465 = datas__h3116[31:0];
+      WILL_FIRE_RL_load_when_P_less_K: x_wget__h465 = datas__h3298[31:0];
       WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1:
 	  x_wget__h465 = MUX_mem_wDataIn$wset_1__VAL_4;
       default: x_wget__h465 = 32'hAAAAAAAA /* unspecified value */ ;
@@ -1250,6 +1277,7 @@ module mkLine(CLK,
 	rg_full_stall <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_gets <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_idle <= `BSV_ASSIGNMENT_DELAY 32'd0;
+	rg_memn <= `BSV_ASSIGNMENT_DELAY 12'd0;
 	rg_perf_enable <= `BSV_ASSIGNMENT_DELAY 1'd1;
 	rg_puts <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	s1 <= `BSV_ASSIGNMENT_DELAY 10'd0;
@@ -1288,6 +1316,7 @@ module mkLine(CLK,
 	  rg_full_stall <= `BSV_ASSIGNMENT_DELAY rg_full_stall$D_IN;
 	if (rg_gets$EN) rg_gets <= `BSV_ASSIGNMENT_DELAY rg_gets$D_IN;
 	if (rg_idle$EN) rg_idle <= `BSV_ASSIGNMENT_DELAY rg_idle$D_IN;
+	if (rg_memn$EN) rg_memn <= `BSV_ASSIGNMENT_DELAY rg_memn$D_IN;
 	if (rg_perf_enable$EN)
 	  rg_perf_enable <= `BSV_ASSIGNMENT_DELAY rg_perf_enable$D_IN;
 	if (rg_puts$EN) rg_puts <= `BSV_ASSIGNMENT_DELAY rg_puts$D_IN;
@@ -1325,6 +1354,7 @@ module mkLine(CLK,
     rg_full_stall = 32'hAAAAAAAA;
     rg_gets = 32'hAAAAAAAA;
     rg_idle = 32'hAAAAAAAA;
+    rg_memn = 12'hAAA;
     rg_perf_enable = 1'h0;
     rg_puts = 32'hAAAAAAAA;
     s1 = 10'h2AA;

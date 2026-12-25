@@ -28,17 +28,6 @@
 // v_from_masters_1_rdata         O    64 reg
 // v_from_masters_1_rresp         O     2 reg
 // v_from_masters_1_rlast         O     1 reg
-// v_from_masters_2_awready       O     1 reg
-// v_from_masters_2_wready        O     1 reg
-// v_from_masters_2_bvalid        O     1 reg
-// v_from_masters_2_bid           O     4 reg
-// v_from_masters_2_bresp         O     2 reg
-// v_from_masters_2_arready       O     1 reg
-// v_from_masters_2_rvalid        O     1 reg
-// v_from_masters_2_rid           O     4 reg
-// v_from_masters_2_rdata         O    64 reg
-// v_from_masters_2_rresp         O     2 reg
-// v_from_masters_2_rlast         O     1 reg
 // v_to_slaves_0_awvalid          O     1 reg
 // v_to_slaves_0_awid             O     4 reg
 // v_to_slaves_0_awaddr           O    64 reg
@@ -123,34 +112,6 @@
 // v_to_slaves_2_arqos            O     4 reg
 // v_to_slaves_2_arregion         O     4 reg
 // v_to_slaves_2_rready           O     1 reg
-// v_to_slaves_3_awvalid          O     1 reg
-// v_to_slaves_3_awid             O     4 reg
-// v_to_slaves_3_awaddr           O    64 reg
-// v_to_slaves_3_awlen            O     8 reg
-// v_to_slaves_3_awsize           O     3 reg
-// v_to_slaves_3_awburst          O     2 reg
-// v_to_slaves_3_awlock           O     1 reg
-// v_to_slaves_3_awcache          O     4 reg
-// v_to_slaves_3_awprot           O     3 reg
-// v_to_slaves_3_awqos            O     4 reg
-// v_to_slaves_3_awregion         O     4 reg
-// v_to_slaves_3_wvalid           O     1 reg
-// v_to_slaves_3_wdata            O    64 reg
-// v_to_slaves_3_wstrb            O     8 reg
-// v_to_slaves_3_wlast            O     1 reg
-// v_to_slaves_3_bready           O     1 reg
-// v_to_slaves_3_arvalid          O     1 reg
-// v_to_slaves_3_arid             O     4 reg
-// v_to_slaves_3_araddr           O    64 reg
-// v_to_slaves_3_arlen            O     8 reg
-// v_to_slaves_3_arsize           O     3 reg
-// v_to_slaves_3_arburst          O     2 reg
-// v_to_slaves_3_arlock           O     1 reg
-// v_to_slaves_3_arcache          O     4 reg
-// v_to_slaves_3_arprot           O     3 reg
-// v_to_slaves_3_arqos            O     4 reg
-// v_to_slaves_3_arregion         O     4 reg
-// v_to_slaves_3_rready           O     1 reg
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
 // set_verbosity_verbosity        I     4 reg
@@ -210,34 +171,6 @@
 // v_from_masters_1_arqos         I     4 reg
 // v_from_masters_1_arregion      I     4 reg
 // v_from_masters_1_rready        I     1
-// v_from_masters_2_awvalid       I     1
-// v_from_masters_2_awid          I     4 reg
-// v_from_masters_2_awaddr        I    64 reg
-// v_from_masters_2_awlen         I     8 reg
-// v_from_masters_2_awsize        I     3 reg
-// v_from_masters_2_awburst       I     2 reg
-// v_from_masters_2_awlock        I     1 reg
-// v_from_masters_2_awcache       I     4 reg
-// v_from_masters_2_awprot        I     3 reg
-// v_from_masters_2_awqos         I     4 reg
-// v_from_masters_2_awregion      I     4 reg
-// v_from_masters_2_wvalid        I     1
-// v_from_masters_2_wdata         I    64 reg
-// v_from_masters_2_wstrb         I     8 reg
-// v_from_masters_2_wlast         I     1 reg
-// v_from_masters_2_bready        I     1
-// v_from_masters_2_arvalid       I     1
-// v_from_masters_2_arid          I     4 reg
-// v_from_masters_2_araddr        I    64 reg
-// v_from_masters_2_arlen         I     8 reg
-// v_from_masters_2_arsize        I     3 reg
-// v_from_masters_2_arburst       I     2 reg
-// v_from_masters_2_arlock        I     1 reg
-// v_from_masters_2_arcache       I     4 reg
-// v_from_masters_2_arprot        I     3 reg
-// v_from_masters_2_arqos         I     4 reg
-// v_from_masters_2_arregion      I     4 reg
-// v_from_masters_2_rready        I     1
 // v_to_slaves_0_awready          I     1
 // v_to_slaves_0_wready           I     1
 // v_to_slaves_0_bvalid           I     1
@@ -271,17 +204,6 @@
 // v_to_slaves_2_rdata            I    64 reg
 // v_to_slaves_2_rresp            I     2 reg
 // v_to_slaves_2_rlast            I     1 reg
-// v_to_slaves_3_awready          I     1
-// v_to_slaves_3_wready           I     1
-// v_to_slaves_3_bvalid           I     1
-// v_to_slaves_3_bid              I     4 reg
-// v_to_slaves_3_bresp            I     2 reg
-// v_to_slaves_3_arready          I     1
-// v_to_slaves_3_rvalid           I     1
-// v_to_slaves_3_rid              I     4 reg
-// v_to_slaves_3_rdata            I    64 reg
-// v_to_slaves_3_rresp            I     2 reg
-// v_to_slaves_3_rlast            I     1 reg
 // EN_reset                       I     1
 // EN_set_verbosity               I     1
 //
@@ -421,61 +343,6 @@ module mkFabric_AXI4(CLK,
 		     v_from_masters_1_rlast,
 
 		     v_from_masters_1_rready,
-
-		     v_from_masters_2_awvalid,
-		     v_from_masters_2_awid,
-		     v_from_masters_2_awaddr,
-		     v_from_masters_2_awlen,
-		     v_from_masters_2_awsize,
-		     v_from_masters_2_awburst,
-		     v_from_masters_2_awlock,
-		     v_from_masters_2_awcache,
-		     v_from_masters_2_awprot,
-		     v_from_masters_2_awqos,
-		     v_from_masters_2_awregion,
-
-		     v_from_masters_2_awready,
-
-		     v_from_masters_2_wvalid,
-		     v_from_masters_2_wdata,
-		     v_from_masters_2_wstrb,
-		     v_from_masters_2_wlast,
-
-		     v_from_masters_2_wready,
-
-		     v_from_masters_2_bvalid,
-
-		     v_from_masters_2_bid,
-
-		     v_from_masters_2_bresp,
-
-		     v_from_masters_2_bready,
-
-		     v_from_masters_2_arvalid,
-		     v_from_masters_2_arid,
-		     v_from_masters_2_araddr,
-		     v_from_masters_2_arlen,
-		     v_from_masters_2_arsize,
-		     v_from_masters_2_arburst,
-		     v_from_masters_2_arlock,
-		     v_from_masters_2_arcache,
-		     v_from_masters_2_arprot,
-		     v_from_masters_2_arqos,
-		     v_from_masters_2_arregion,
-
-		     v_from_masters_2_arready,
-
-		     v_from_masters_2_rvalid,
-
-		     v_from_masters_2_rid,
-
-		     v_from_masters_2_rdata,
-
-		     v_from_masters_2_rresp,
-
-		     v_from_masters_2_rlast,
-
-		     v_from_masters_2_rready,
 
 		     v_to_slaves_0_awvalid,
 
@@ -691,79 +558,7 @@ module mkFabric_AXI4(CLK,
 		     v_to_slaves_2_rresp,
 		     v_to_slaves_2_rlast,
 
-		     v_to_slaves_2_rready,
-
-		     v_to_slaves_3_awvalid,
-
-		     v_to_slaves_3_awid,
-
-		     v_to_slaves_3_awaddr,
-
-		     v_to_slaves_3_awlen,
-
-		     v_to_slaves_3_awsize,
-
-		     v_to_slaves_3_awburst,
-
-		     v_to_slaves_3_awlock,
-
-		     v_to_slaves_3_awcache,
-
-		     v_to_slaves_3_awprot,
-
-		     v_to_slaves_3_awqos,
-
-		     v_to_slaves_3_awregion,
-
-		     v_to_slaves_3_awready,
-
-		     v_to_slaves_3_wvalid,
-
-		     v_to_slaves_3_wdata,
-
-		     v_to_slaves_3_wstrb,
-
-		     v_to_slaves_3_wlast,
-
-		     v_to_slaves_3_wready,
-
-		     v_to_slaves_3_bvalid,
-		     v_to_slaves_3_bid,
-		     v_to_slaves_3_bresp,
-
-		     v_to_slaves_3_bready,
-
-		     v_to_slaves_3_arvalid,
-
-		     v_to_slaves_3_arid,
-
-		     v_to_slaves_3_araddr,
-
-		     v_to_slaves_3_arlen,
-
-		     v_to_slaves_3_arsize,
-
-		     v_to_slaves_3_arburst,
-
-		     v_to_slaves_3_arlock,
-
-		     v_to_slaves_3_arcache,
-
-		     v_to_slaves_3_arprot,
-
-		     v_to_slaves_3_arqos,
-
-		     v_to_slaves_3_arregion,
-
-		     v_to_slaves_3_arready,
-
-		     v_to_slaves_3_rvalid,
-		     v_to_slaves_3_rid,
-		     v_to_slaves_3_rdata,
-		     v_to_slaves_3_rresp,
-		     v_to_slaves_3_rlast,
-
-		     v_to_slaves_3_rready);
+		     v_to_slaves_2_rready);
   input  CLK;
   input  RST_N;
 
@@ -925,81 +720,6 @@ module mkFabric_AXI4(CLK,
 
   // action method v_from_masters_1_m_rready
   input  v_from_masters_1_rready;
-
-  // action method v_from_masters_2_m_awvalid
-  input  v_from_masters_2_awvalid;
-  input  [3 : 0] v_from_masters_2_awid;
-  input  [63 : 0] v_from_masters_2_awaddr;
-  input  [7 : 0] v_from_masters_2_awlen;
-  input  [2 : 0] v_from_masters_2_awsize;
-  input  [1 : 0] v_from_masters_2_awburst;
-  input  v_from_masters_2_awlock;
-  input  [3 : 0] v_from_masters_2_awcache;
-  input  [2 : 0] v_from_masters_2_awprot;
-  input  [3 : 0] v_from_masters_2_awqos;
-  input  [3 : 0] v_from_masters_2_awregion;
-
-  // value method v_from_masters_2_m_awready
-  output v_from_masters_2_awready;
-
-  // action method v_from_masters_2_m_wvalid
-  input  v_from_masters_2_wvalid;
-  input  [63 : 0] v_from_masters_2_wdata;
-  input  [7 : 0] v_from_masters_2_wstrb;
-  input  v_from_masters_2_wlast;
-
-  // value method v_from_masters_2_m_wready
-  output v_from_masters_2_wready;
-
-  // value method v_from_masters_2_m_bvalid
-  output v_from_masters_2_bvalid;
-
-  // value method v_from_masters_2_m_bid
-  output [3 : 0] v_from_masters_2_bid;
-
-  // value method v_from_masters_2_m_bresp
-  output [1 : 0] v_from_masters_2_bresp;
-
-  // value method v_from_masters_2_m_buser
-
-  // action method v_from_masters_2_m_bready
-  input  v_from_masters_2_bready;
-
-  // action method v_from_masters_2_m_arvalid
-  input  v_from_masters_2_arvalid;
-  input  [3 : 0] v_from_masters_2_arid;
-  input  [63 : 0] v_from_masters_2_araddr;
-  input  [7 : 0] v_from_masters_2_arlen;
-  input  [2 : 0] v_from_masters_2_arsize;
-  input  [1 : 0] v_from_masters_2_arburst;
-  input  v_from_masters_2_arlock;
-  input  [3 : 0] v_from_masters_2_arcache;
-  input  [2 : 0] v_from_masters_2_arprot;
-  input  [3 : 0] v_from_masters_2_arqos;
-  input  [3 : 0] v_from_masters_2_arregion;
-
-  // value method v_from_masters_2_m_arready
-  output v_from_masters_2_arready;
-
-  // value method v_from_masters_2_m_rvalid
-  output v_from_masters_2_rvalid;
-
-  // value method v_from_masters_2_m_rid
-  output [3 : 0] v_from_masters_2_rid;
-
-  // value method v_from_masters_2_m_rdata
-  output [63 : 0] v_from_masters_2_rdata;
-
-  // value method v_from_masters_2_m_rresp
-  output [1 : 0] v_from_masters_2_rresp;
-
-  // value method v_from_masters_2_m_rlast
-  output v_from_masters_2_rlast;
-
-  // value method v_from_masters_2_m_ruser
-
-  // action method v_from_masters_2_m_rready
-  input  v_from_masters_2_rready;
 
   // value method v_to_slaves_0_m_awvalid
   output v_to_slaves_0_awvalid;
@@ -1334,121 +1054,9 @@ module mkFabric_AXI4(CLK,
   // value method v_to_slaves_2_m_rready
   output v_to_slaves_2_rready;
 
-  // value method v_to_slaves_3_m_awvalid
-  output v_to_slaves_3_awvalid;
-
-  // value method v_to_slaves_3_m_awid
-  output [3 : 0] v_to_slaves_3_awid;
-
-  // value method v_to_slaves_3_m_awaddr
-  output [63 : 0] v_to_slaves_3_awaddr;
-
-  // value method v_to_slaves_3_m_awlen
-  output [7 : 0] v_to_slaves_3_awlen;
-
-  // value method v_to_slaves_3_m_awsize
-  output [2 : 0] v_to_slaves_3_awsize;
-
-  // value method v_to_slaves_3_m_awburst
-  output [1 : 0] v_to_slaves_3_awburst;
-
-  // value method v_to_slaves_3_m_awlock
-  output v_to_slaves_3_awlock;
-
-  // value method v_to_slaves_3_m_awcache
-  output [3 : 0] v_to_slaves_3_awcache;
-
-  // value method v_to_slaves_3_m_awprot
-  output [2 : 0] v_to_slaves_3_awprot;
-
-  // value method v_to_slaves_3_m_awqos
-  output [3 : 0] v_to_slaves_3_awqos;
-
-  // value method v_to_slaves_3_m_awregion
-  output [3 : 0] v_to_slaves_3_awregion;
-
-  // value method v_to_slaves_3_m_awuser
-
-  // action method v_to_slaves_3_m_awready
-  input  v_to_slaves_3_awready;
-
-  // value method v_to_slaves_3_m_wvalid
-  output v_to_slaves_3_wvalid;
-
-  // value method v_to_slaves_3_m_wdata
-  output [63 : 0] v_to_slaves_3_wdata;
-
-  // value method v_to_slaves_3_m_wstrb
-  output [7 : 0] v_to_slaves_3_wstrb;
-
-  // value method v_to_slaves_3_m_wlast
-  output v_to_slaves_3_wlast;
-
-  // value method v_to_slaves_3_m_wuser
-
-  // action method v_to_slaves_3_m_wready
-  input  v_to_slaves_3_wready;
-
-  // action method v_to_slaves_3_m_bvalid
-  input  v_to_slaves_3_bvalid;
-  input  [3 : 0] v_to_slaves_3_bid;
-  input  [1 : 0] v_to_slaves_3_bresp;
-
-  // value method v_to_slaves_3_m_bready
-  output v_to_slaves_3_bready;
-
-  // value method v_to_slaves_3_m_arvalid
-  output v_to_slaves_3_arvalid;
-
-  // value method v_to_slaves_3_m_arid
-  output [3 : 0] v_to_slaves_3_arid;
-
-  // value method v_to_slaves_3_m_araddr
-  output [63 : 0] v_to_slaves_3_araddr;
-
-  // value method v_to_slaves_3_m_arlen
-  output [7 : 0] v_to_slaves_3_arlen;
-
-  // value method v_to_slaves_3_m_arsize
-  output [2 : 0] v_to_slaves_3_arsize;
-
-  // value method v_to_slaves_3_m_arburst
-  output [1 : 0] v_to_slaves_3_arburst;
-
-  // value method v_to_slaves_3_m_arlock
-  output v_to_slaves_3_arlock;
-
-  // value method v_to_slaves_3_m_arcache
-  output [3 : 0] v_to_slaves_3_arcache;
-
-  // value method v_to_slaves_3_m_arprot
-  output [2 : 0] v_to_slaves_3_arprot;
-
-  // value method v_to_slaves_3_m_arqos
-  output [3 : 0] v_to_slaves_3_arqos;
-
-  // value method v_to_slaves_3_m_arregion
-  output [3 : 0] v_to_slaves_3_arregion;
-
-  // value method v_to_slaves_3_m_aruser
-
-  // action method v_to_slaves_3_m_arready
-  input  v_to_slaves_3_arready;
-
-  // action method v_to_slaves_3_m_rvalid
-  input  v_to_slaves_3_rvalid;
-  input  [3 : 0] v_to_slaves_3_rid;
-  input  [63 : 0] v_to_slaves_3_rdata;
-  input  [1 : 0] v_to_slaves_3_rresp;
-  input  v_to_slaves_3_rlast;
-
-  // value method v_to_slaves_3_m_rready
-  output v_to_slaves_3_rready;
-
   // signals for module outputs
   wire [63 : 0] v_from_masters_0_rdata,
 		v_from_masters_1_rdata,
-		v_from_masters_2_rdata,
 		v_to_slaves_0_araddr,
 		v_to_slaves_0_awaddr,
 		v_to_slaves_0_wdata,
@@ -1457,10 +1065,7 @@ module mkFabric_AXI4(CLK,
 		v_to_slaves_1_wdata,
 		v_to_slaves_2_araddr,
 		v_to_slaves_2_awaddr,
-		v_to_slaves_2_wdata,
-		v_to_slaves_3_araddr,
-		v_to_slaves_3_awaddr,
-		v_to_slaves_3_wdata;
+		v_to_slaves_2_wdata;
   wire [7 : 0] v_to_slaves_0_arlen,
 	       v_to_slaves_0_awlen,
 	       v_to_slaves_0_wstrb,
@@ -1469,16 +1074,11 @@ module mkFabric_AXI4(CLK,
 	       v_to_slaves_1_wstrb,
 	       v_to_slaves_2_arlen,
 	       v_to_slaves_2_awlen,
-	       v_to_slaves_2_wstrb,
-	       v_to_slaves_3_arlen,
-	       v_to_slaves_3_awlen,
-	       v_to_slaves_3_wstrb;
+	       v_to_slaves_2_wstrb;
   wire [3 : 0] v_from_masters_0_bid,
 	       v_from_masters_0_rid,
 	       v_from_masters_1_bid,
 	       v_from_masters_1_rid,
-	       v_from_masters_2_bid,
-	       v_from_masters_2_rid,
 	       v_to_slaves_0_arcache,
 	       v_to_slaves_0_arid,
 	       v_to_slaves_0_arqos,
@@ -1502,15 +1102,7 @@ module mkFabric_AXI4(CLK,
 	       v_to_slaves_2_awcache,
 	       v_to_slaves_2_awid,
 	       v_to_slaves_2_awqos,
-	       v_to_slaves_2_awregion,
-	       v_to_slaves_3_arcache,
-	       v_to_slaves_3_arid,
-	       v_to_slaves_3_arqos,
-	       v_to_slaves_3_arregion,
-	       v_to_slaves_3_awcache,
-	       v_to_slaves_3_awid,
-	       v_to_slaves_3_awqos,
-	       v_to_slaves_3_awregion;
+	       v_to_slaves_2_awregion;
   wire [2 : 0] v_to_slaves_0_arprot,
 	       v_to_slaves_0_arsize,
 	       v_to_slaves_0_awprot,
@@ -1522,25 +1114,17 @@ module mkFabric_AXI4(CLK,
 	       v_to_slaves_2_arprot,
 	       v_to_slaves_2_arsize,
 	       v_to_slaves_2_awprot,
-	       v_to_slaves_2_awsize,
-	       v_to_slaves_3_arprot,
-	       v_to_slaves_3_arsize,
-	       v_to_slaves_3_awprot,
-	       v_to_slaves_3_awsize;
+	       v_to_slaves_2_awsize;
   wire [1 : 0] v_from_masters_0_bresp,
 	       v_from_masters_0_rresp,
 	       v_from_masters_1_bresp,
 	       v_from_masters_1_rresp,
-	       v_from_masters_2_bresp,
-	       v_from_masters_2_rresp,
 	       v_to_slaves_0_arburst,
 	       v_to_slaves_0_awburst,
 	       v_to_slaves_1_arburst,
 	       v_to_slaves_1_awburst,
 	       v_to_slaves_2_arburst,
-	       v_to_slaves_2_awburst,
-	       v_to_slaves_3_arburst,
-	       v_to_slaves_3_awburst;
+	       v_to_slaves_2_awburst;
   wire RDY_reset,
        RDY_set_verbosity,
        v_from_masters_0_arready,
@@ -1555,12 +1139,6 @@ module mkFabric_AXI4(CLK,
        v_from_masters_1_rlast,
        v_from_masters_1_rvalid,
        v_from_masters_1_wready,
-       v_from_masters_2_arready,
-       v_from_masters_2_awready,
-       v_from_masters_2_bvalid,
-       v_from_masters_2_rlast,
-       v_from_masters_2_rvalid,
-       v_from_masters_2_wready,
        v_to_slaves_0_arlock,
        v_to_slaves_0_arvalid,
        v_to_slaves_0_awlock,
@@ -1584,15 +1162,7 @@ module mkFabric_AXI4(CLK,
        v_to_slaves_2_bready,
        v_to_slaves_2_rready,
        v_to_slaves_2_wlast,
-       v_to_slaves_2_wvalid,
-       v_to_slaves_3_arlock,
-       v_to_slaves_3_arvalid,
-       v_to_slaves_3_awlock,
-       v_to_slaves_3_awvalid,
-       v_to_slaves_3_bready,
-       v_to_slaves_3_rready,
-       v_to_slaves_3_wlast,
-       v_to_slaves_3_wvalid;
+       v_to_slaves_2_wvalid;
 
   // register fabric_cfg_verbosity
   reg [3 : 0] fabric_cfg_verbosity;
@@ -1618,11 +1188,6 @@ module mkFabric_AXI4(CLK,
   reg [7 : 0] fabric_v_rg_r_beat_count_2$D_IN;
   wire fabric_v_rg_r_beat_count_2$EN;
 
-  // register fabric_v_rg_r_beat_count_3
-  reg [7 : 0] fabric_v_rg_r_beat_count_3;
-  reg [7 : 0] fabric_v_rg_r_beat_count_3$D_IN;
-  wire fabric_v_rg_r_beat_count_3$EN;
-
   // register fabric_v_rg_r_err_beat_count_0
   reg [7 : 0] fabric_v_rg_r_err_beat_count_0;
   wire [7 : 0] fabric_v_rg_r_err_beat_count_0$D_IN;
@@ -1633,11 +1198,6 @@ module mkFabric_AXI4(CLK,
   wire [7 : 0] fabric_v_rg_r_err_beat_count_1$D_IN;
   wire fabric_v_rg_r_err_beat_count_1$EN;
 
-  // register fabric_v_rg_r_err_beat_count_2
-  reg [7 : 0] fabric_v_rg_r_err_beat_count_2;
-  wire [7 : 0] fabric_v_rg_r_err_beat_count_2$D_IN;
-  wire fabric_v_rg_r_err_beat_count_2$EN;
-
   // register fabric_v_rg_wd_beat_count_0
   reg [7 : 0] fabric_v_rg_wd_beat_count_0;
   wire [7 : 0] fabric_v_rg_wd_beat_count_0$D_IN;
@@ -1647,11 +1207,6 @@ module mkFabric_AXI4(CLK,
   reg [7 : 0] fabric_v_rg_wd_beat_count_1;
   wire [7 : 0] fabric_v_rg_wd_beat_count_1$D_IN;
   wire fabric_v_rg_wd_beat_count_1$EN;
-
-  // register fabric_v_rg_wd_beat_count_2
-  reg [7 : 0] fabric_v_rg_wd_beat_count_2;
-  wire [7 : 0] fabric_v_rg_wd_beat_count_2$D_IN;
-  wire fabric_v_rg_wd_beat_count_2$EN;
 
   // ports of submodule fabric_v_f_rd_err_info_0
   wire [11 : 0] fabric_v_f_rd_err_info_0$D_IN, fabric_v_f_rd_err_info_0$D_OUT;
@@ -1669,17 +1224,8 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_rd_err_info_1$ENQ,
        fabric_v_f_rd_err_info_1$FULL_N;
 
-  // ports of submodule fabric_v_f_rd_err_info_2
-  wire [11 : 0] fabric_v_f_rd_err_info_2$D_IN, fabric_v_f_rd_err_info_2$D_OUT;
-  wire fabric_v_f_rd_err_info_2$CLR,
-       fabric_v_f_rd_err_info_2$DEQ,
-       fabric_v_f_rd_err_info_2$EMPTY_N,
-       fabric_v_f_rd_err_info_2$ENQ,
-       fabric_v_f_rd_err_info_2$FULL_N;
-
   // ports of submodule fabric_v_f_rd_mis_0
-  reg [9 : 0] fabric_v_f_rd_mis_0$D_IN;
-  wire [9 : 0] fabric_v_f_rd_mis_0$D_OUT;
+  wire [9 : 0] fabric_v_f_rd_mis_0$D_IN, fabric_v_f_rd_mis_0$D_OUT;
   wire fabric_v_f_rd_mis_0$CLR,
        fabric_v_f_rd_mis_0$DEQ,
        fabric_v_f_rd_mis_0$EMPTY_N,
@@ -1687,8 +1233,7 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_rd_mis_0$FULL_N;
 
   // ports of submodule fabric_v_f_rd_mis_1
-  reg [9 : 0] fabric_v_f_rd_mis_1$D_IN;
-  wire [9 : 0] fabric_v_f_rd_mis_1$D_OUT;
+  wire [9 : 0] fabric_v_f_rd_mis_1$D_IN, fabric_v_f_rd_mis_1$D_OUT;
   wire fabric_v_f_rd_mis_1$CLR,
        fabric_v_f_rd_mis_1$DEQ,
        fabric_v_f_rd_mis_1$EMPTY_N,
@@ -1696,26 +1241,16 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_rd_mis_1$FULL_N;
 
   // ports of submodule fabric_v_f_rd_mis_2
-  reg [9 : 0] fabric_v_f_rd_mis_2$D_IN;
-  wire [9 : 0] fabric_v_f_rd_mis_2$D_OUT;
+  wire [9 : 0] fabric_v_f_rd_mis_2$D_IN, fabric_v_f_rd_mis_2$D_OUT;
   wire fabric_v_f_rd_mis_2$CLR,
        fabric_v_f_rd_mis_2$DEQ,
        fabric_v_f_rd_mis_2$EMPTY_N,
        fabric_v_f_rd_mis_2$ENQ,
        fabric_v_f_rd_mis_2$FULL_N;
 
-  // ports of submodule fabric_v_f_rd_mis_3
-  reg [9 : 0] fabric_v_f_rd_mis_3$D_IN;
-  wire [9 : 0] fabric_v_f_rd_mis_3$D_OUT;
-  wire fabric_v_f_rd_mis_3$CLR,
-       fabric_v_f_rd_mis_3$DEQ,
-       fabric_v_f_rd_mis_3$EMPTY_N,
-       fabric_v_f_rd_mis_3$ENQ,
-       fabric_v_f_rd_mis_3$FULL_N;
-
   // ports of submodule fabric_v_f_rd_sjs_0
-  reg [2 : 0] fabric_v_f_rd_sjs_0$D_IN;
-  wire [2 : 0] fabric_v_f_rd_sjs_0$D_OUT;
+  reg [1 : 0] fabric_v_f_rd_sjs_0$D_IN;
+  wire [1 : 0] fabric_v_f_rd_sjs_0$D_OUT;
   wire fabric_v_f_rd_sjs_0$CLR,
        fabric_v_f_rd_sjs_0$DEQ,
        fabric_v_f_rd_sjs_0$EMPTY_N,
@@ -1723,26 +1258,17 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_rd_sjs_0$FULL_N;
 
   // ports of submodule fabric_v_f_rd_sjs_1
-  reg [2 : 0] fabric_v_f_rd_sjs_1$D_IN;
-  wire [2 : 0] fabric_v_f_rd_sjs_1$D_OUT;
+  reg [1 : 0] fabric_v_f_rd_sjs_1$D_IN;
+  wire [1 : 0] fabric_v_f_rd_sjs_1$D_OUT;
   wire fabric_v_f_rd_sjs_1$CLR,
        fabric_v_f_rd_sjs_1$DEQ,
        fabric_v_f_rd_sjs_1$EMPTY_N,
        fabric_v_f_rd_sjs_1$ENQ,
        fabric_v_f_rd_sjs_1$FULL_N;
 
-  // ports of submodule fabric_v_f_rd_sjs_2
-  reg [2 : 0] fabric_v_f_rd_sjs_2$D_IN;
-  wire [2 : 0] fabric_v_f_rd_sjs_2$D_OUT;
-  wire fabric_v_f_rd_sjs_2$CLR,
-       fabric_v_f_rd_sjs_2$DEQ,
-       fabric_v_f_rd_sjs_2$EMPTY_N,
-       fabric_v_f_rd_sjs_2$ENQ,
-       fabric_v_f_rd_sjs_2$FULL_N;
-
   // ports of submodule fabric_v_f_wd_tasks_0
-  reg [10 : 0] fabric_v_f_wd_tasks_0$D_IN;
-  wire [10 : 0] fabric_v_f_wd_tasks_0$D_OUT;
+  reg [9 : 0] fabric_v_f_wd_tasks_0$D_IN;
+  wire [9 : 0] fabric_v_f_wd_tasks_0$D_OUT;
   wire fabric_v_f_wd_tasks_0$CLR,
        fabric_v_f_wd_tasks_0$DEQ,
        fabric_v_f_wd_tasks_0$EMPTY_N,
@@ -1750,22 +1276,13 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_wd_tasks_0$FULL_N;
 
   // ports of submodule fabric_v_f_wd_tasks_1
-  reg [10 : 0] fabric_v_f_wd_tasks_1$D_IN;
-  wire [10 : 0] fabric_v_f_wd_tasks_1$D_OUT;
+  reg [9 : 0] fabric_v_f_wd_tasks_1$D_IN;
+  wire [9 : 0] fabric_v_f_wd_tasks_1$D_OUT;
   wire fabric_v_f_wd_tasks_1$CLR,
        fabric_v_f_wd_tasks_1$DEQ,
        fabric_v_f_wd_tasks_1$EMPTY_N,
        fabric_v_f_wd_tasks_1$ENQ,
        fabric_v_f_wd_tasks_1$FULL_N;
-
-  // ports of submodule fabric_v_f_wd_tasks_2
-  reg [10 : 0] fabric_v_f_wd_tasks_2$D_IN;
-  wire [10 : 0] fabric_v_f_wd_tasks_2$D_OUT;
-  wire fabric_v_f_wd_tasks_2$CLR,
-       fabric_v_f_wd_tasks_2$DEQ,
-       fabric_v_f_wd_tasks_2$EMPTY_N,
-       fabric_v_f_wd_tasks_2$ENQ,
-       fabric_v_f_wd_tasks_2$FULL_N;
 
   // ports of submodule fabric_v_f_wr_err_info_0
   wire [3 : 0] fabric_v_f_wr_err_info_0$D_IN, fabric_v_f_wr_err_info_0$D_OUT;
@@ -1783,17 +1300,8 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_wr_err_info_1$ENQ,
        fabric_v_f_wr_err_info_1$FULL_N;
 
-  // ports of submodule fabric_v_f_wr_err_info_2
-  wire [3 : 0] fabric_v_f_wr_err_info_2$D_IN, fabric_v_f_wr_err_info_2$D_OUT;
-  wire fabric_v_f_wr_err_info_2$CLR,
-       fabric_v_f_wr_err_info_2$DEQ,
-       fabric_v_f_wr_err_info_2$EMPTY_N,
-       fabric_v_f_wr_err_info_2$ENQ,
-       fabric_v_f_wr_err_info_2$FULL_N;
-
   // ports of submodule fabric_v_f_wr_mis_0
-  reg [1 : 0] fabric_v_f_wr_mis_0$D_IN;
-  wire [1 : 0] fabric_v_f_wr_mis_0$D_OUT;
+  wire [1 : 0] fabric_v_f_wr_mis_0$D_IN, fabric_v_f_wr_mis_0$D_OUT;
   wire fabric_v_f_wr_mis_0$CLR,
        fabric_v_f_wr_mis_0$DEQ,
        fabric_v_f_wr_mis_0$EMPTY_N,
@@ -1801,8 +1309,7 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_wr_mis_0$FULL_N;
 
   // ports of submodule fabric_v_f_wr_mis_1
-  reg [1 : 0] fabric_v_f_wr_mis_1$D_IN;
-  wire [1 : 0] fabric_v_f_wr_mis_1$D_OUT;
+  wire [1 : 0] fabric_v_f_wr_mis_1$D_IN, fabric_v_f_wr_mis_1$D_OUT;
   wire fabric_v_f_wr_mis_1$CLR,
        fabric_v_f_wr_mis_1$DEQ,
        fabric_v_f_wr_mis_1$EMPTY_N,
@@ -1810,26 +1317,16 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_wr_mis_1$FULL_N;
 
   // ports of submodule fabric_v_f_wr_mis_2
-  reg [1 : 0] fabric_v_f_wr_mis_2$D_IN;
-  wire [1 : 0] fabric_v_f_wr_mis_2$D_OUT;
+  wire [1 : 0] fabric_v_f_wr_mis_2$D_IN, fabric_v_f_wr_mis_2$D_OUT;
   wire fabric_v_f_wr_mis_2$CLR,
        fabric_v_f_wr_mis_2$DEQ,
        fabric_v_f_wr_mis_2$EMPTY_N,
        fabric_v_f_wr_mis_2$ENQ,
        fabric_v_f_wr_mis_2$FULL_N;
 
-  // ports of submodule fabric_v_f_wr_mis_3
-  reg [1 : 0] fabric_v_f_wr_mis_3$D_IN;
-  wire [1 : 0] fabric_v_f_wr_mis_3$D_OUT;
-  wire fabric_v_f_wr_mis_3$CLR,
-       fabric_v_f_wr_mis_3$DEQ,
-       fabric_v_f_wr_mis_3$EMPTY_N,
-       fabric_v_f_wr_mis_3$ENQ,
-       fabric_v_f_wr_mis_3$FULL_N;
-
   // ports of submodule fabric_v_f_wr_sjs_0
-  reg [2 : 0] fabric_v_f_wr_sjs_0$D_IN;
-  wire [2 : 0] fabric_v_f_wr_sjs_0$D_OUT;
+  reg [1 : 0] fabric_v_f_wr_sjs_0$D_IN;
+  wire [1 : 0] fabric_v_f_wr_sjs_0$D_OUT;
   wire fabric_v_f_wr_sjs_0$CLR,
        fabric_v_f_wr_sjs_0$DEQ,
        fabric_v_f_wr_sjs_0$EMPTY_N,
@@ -1837,22 +1334,13 @@ module mkFabric_AXI4(CLK,
        fabric_v_f_wr_sjs_0$FULL_N;
 
   // ports of submodule fabric_v_f_wr_sjs_1
-  reg [2 : 0] fabric_v_f_wr_sjs_1$D_IN;
-  wire [2 : 0] fabric_v_f_wr_sjs_1$D_OUT;
+  reg [1 : 0] fabric_v_f_wr_sjs_1$D_IN;
+  wire [1 : 0] fabric_v_f_wr_sjs_1$D_OUT;
   wire fabric_v_f_wr_sjs_1$CLR,
        fabric_v_f_wr_sjs_1$DEQ,
        fabric_v_f_wr_sjs_1$EMPTY_N,
        fabric_v_f_wr_sjs_1$ENQ,
        fabric_v_f_wr_sjs_1$FULL_N;
-
-  // ports of submodule fabric_v_f_wr_sjs_2
-  reg [2 : 0] fabric_v_f_wr_sjs_2$D_IN;
-  wire [2 : 0] fabric_v_f_wr_sjs_2$D_OUT;
-  wire fabric_v_f_wr_sjs_2$CLR,
-       fabric_v_f_wr_sjs_2$DEQ,
-       fabric_v_f_wr_sjs_2$EMPTY_N,
-       fabric_v_f_wr_sjs_2$ENQ,
-       fabric_v_f_wr_sjs_2$FULL_N;
 
   // ports of submodule fabric_xactors_from_masters_0_f_rd_addr
   wire [96 : 0] fabric_xactors_from_masters_0_f_rd_addr$D_IN,
@@ -1944,54 +1432,9 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_from_masters_1_f_wr_resp$ENQ,
        fabric_xactors_from_masters_1_f_wr_resp$FULL_N;
 
-  // ports of submodule fabric_xactors_from_masters_2_f_rd_addr
-  wire [96 : 0] fabric_xactors_from_masters_2_f_rd_addr$D_IN,
-		fabric_xactors_from_masters_2_f_rd_addr$D_OUT;
-  wire fabric_xactors_from_masters_2_f_rd_addr$CLR,
-       fabric_xactors_from_masters_2_f_rd_addr$DEQ,
-       fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N,
-       fabric_xactors_from_masters_2_f_rd_addr$ENQ,
-       fabric_xactors_from_masters_2_f_rd_addr$FULL_N;
-
-  // ports of submodule fabric_xactors_from_masters_2_f_rd_data
-  reg [70 : 0] fabric_xactors_from_masters_2_f_rd_data$D_IN;
-  wire [70 : 0] fabric_xactors_from_masters_2_f_rd_data$D_OUT;
-  wire fabric_xactors_from_masters_2_f_rd_data$CLR,
-       fabric_xactors_from_masters_2_f_rd_data$DEQ,
-       fabric_xactors_from_masters_2_f_rd_data$EMPTY_N,
-       fabric_xactors_from_masters_2_f_rd_data$ENQ,
-       fabric_xactors_from_masters_2_f_rd_data$FULL_N;
-
-  // ports of submodule fabric_xactors_from_masters_2_f_wr_addr
-  wire [96 : 0] fabric_xactors_from_masters_2_f_wr_addr$D_IN,
-		fabric_xactors_from_masters_2_f_wr_addr$D_OUT;
-  wire fabric_xactors_from_masters_2_f_wr_addr$CLR,
-       fabric_xactors_from_masters_2_f_wr_addr$DEQ,
-       fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N,
-       fabric_xactors_from_masters_2_f_wr_addr$ENQ,
-       fabric_xactors_from_masters_2_f_wr_addr$FULL_N;
-
-  // ports of submodule fabric_xactors_from_masters_2_f_wr_data
-  wire [72 : 0] fabric_xactors_from_masters_2_f_wr_data$D_IN,
-		fabric_xactors_from_masters_2_f_wr_data$D_OUT;
-  wire fabric_xactors_from_masters_2_f_wr_data$CLR,
-       fabric_xactors_from_masters_2_f_wr_data$DEQ,
-       fabric_xactors_from_masters_2_f_wr_data$EMPTY_N,
-       fabric_xactors_from_masters_2_f_wr_data$ENQ,
-       fabric_xactors_from_masters_2_f_wr_data$FULL_N;
-
-  // ports of submodule fabric_xactors_from_masters_2_f_wr_resp
-  reg [5 : 0] fabric_xactors_from_masters_2_f_wr_resp$D_IN;
-  wire [5 : 0] fabric_xactors_from_masters_2_f_wr_resp$D_OUT;
-  wire fabric_xactors_from_masters_2_f_wr_resp$CLR,
-       fabric_xactors_from_masters_2_f_wr_resp$DEQ,
-       fabric_xactors_from_masters_2_f_wr_resp$EMPTY_N,
-       fabric_xactors_from_masters_2_f_wr_resp$ENQ,
-       fabric_xactors_from_masters_2_f_wr_resp$FULL_N;
-
   // ports of submodule fabric_xactors_to_slaves_0_f_rd_addr
-  reg [96 : 0] fabric_xactors_to_slaves_0_f_rd_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_0_f_rd_addr$D_OUT;
+  wire [96 : 0] fabric_xactors_to_slaves_0_f_rd_addr$D_IN,
+		fabric_xactors_to_slaves_0_f_rd_addr$D_OUT;
   wire fabric_xactors_to_slaves_0_f_rd_addr$CLR,
        fabric_xactors_to_slaves_0_f_rd_addr$DEQ,
        fabric_xactors_to_slaves_0_f_rd_addr$EMPTY_N,
@@ -2008,8 +1451,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_0_f_rd_data$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_0_f_wr_addr
-  reg [96 : 0] fabric_xactors_to_slaves_0_f_wr_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_0_f_wr_addr$D_OUT;
+  wire [96 : 0] fabric_xactors_to_slaves_0_f_wr_addr$D_IN,
+		fabric_xactors_to_slaves_0_f_wr_addr$D_OUT;
   wire fabric_xactors_to_slaves_0_f_wr_addr$CLR,
        fabric_xactors_to_slaves_0_f_wr_addr$DEQ,
        fabric_xactors_to_slaves_0_f_wr_addr$EMPTY_N,
@@ -2017,8 +1460,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_0_f_wr_addr$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_0_f_wr_data
-  reg [72 : 0] fabric_xactors_to_slaves_0_f_wr_data$D_IN;
-  wire [72 : 0] fabric_xactors_to_slaves_0_f_wr_data$D_OUT;
+  wire [72 : 0] fabric_xactors_to_slaves_0_f_wr_data$D_IN,
+		fabric_xactors_to_slaves_0_f_wr_data$D_OUT;
   wire fabric_xactors_to_slaves_0_f_wr_data$CLR,
        fabric_xactors_to_slaves_0_f_wr_data$DEQ,
        fabric_xactors_to_slaves_0_f_wr_data$EMPTY_N,
@@ -2035,8 +1478,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_0_f_wr_resp$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_1_f_rd_addr
-  reg [96 : 0] fabric_xactors_to_slaves_1_f_rd_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_1_f_rd_addr$D_OUT;
+  wire [96 : 0] fabric_xactors_to_slaves_1_f_rd_addr$D_IN,
+		fabric_xactors_to_slaves_1_f_rd_addr$D_OUT;
   wire fabric_xactors_to_slaves_1_f_rd_addr$CLR,
        fabric_xactors_to_slaves_1_f_rd_addr$DEQ,
        fabric_xactors_to_slaves_1_f_rd_addr$EMPTY_N,
@@ -2053,8 +1496,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_1_f_rd_data$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_1_f_wr_addr
-  reg [96 : 0] fabric_xactors_to_slaves_1_f_wr_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_1_f_wr_addr$D_OUT;
+  wire [96 : 0] fabric_xactors_to_slaves_1_f_wr_addr$D_IN,
+		fabric_xactors_to_slaves_1_f_wr_addr$D_OUT;
   wire fabric_xactors_to_slaves_1_f_wr_addr$CLR,
        fabric_xactors_to_slaves_1_f_wr_addr$DEQ,
        fabric_xactors_to_slaves_1_f_wr_addr$EMPTY_N,
@@ -2062,8 +1505,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_1_f_wr_addr$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_1_f_wr_data
-  reg [72 : 0] fabric_xactors_to_slaves_1_f_wr_data$D_IN;
-  wire [72 : 0] fabric_xactors_to_slaves_1_f_wr_data$D_OUT;
+  wire [72 : 0] fabric_xactors_to_slaves_1_f_wr_data$D_IN,
+		fabric_xactors_to_slaves_1_f_wr_data$D_OUT;
   wire fabric_xactors_to_slaves_1_f_wr_data$CLR,
        fabric_xactors_to_slaves_1_f_wr_data$DEQ,
        fabric_xactors_to_slaves_1_f_wr_data$EMPTY_N,
@@ -2080,8 +1523,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_1_f_wr_resp$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_2_f_rd_addr
-  reg [96 : 0] fabric_xactors_to_slaves_2_f_rd_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_2_f_rd_addr$D_OUT;
+  wire [96 : 0] fabric_xactors_to_slaves_2_f_rd_addr$D_IN,
+		fabric_xactors_to_slaves_2_f_rd_addr$D_OUT;
   wire fabric_xactors_to_slaves_2_f_rd_addr$CLR,
        fabric_xactors_to_slaves_2_f_rd_addr$DEQ,
        fabric_xactors_to_slaves_2_f_rd_addr$EMPTY_N,
@@ -2098,8 +1541,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_2_f_rd_data$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_2_f_wr_addr
-  reg [96 : 0] fabric_xactors_to_slaves_2_f_wr_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_2_f_wr_addr$D_OUT;
+  wire [96 : 0] fabric_xactors_to_slaves_2_f_wr_addr$D_IN,
+		fabric_xactors_to_slaves_2_f_wr_addr$D_OUT;
   wire fabric_xactors_to_slaves_2_f_wr_addr$CLR,
        fabric_xactors_to_slaves_2_f_wr_addr$DEQ,
        fabric_xactors_to_slaves_2_f_wr_addr$EMPTY_N,
@@ -2107,8 +1550,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_2_f_wr_addr$FULL_N;
 
   // ports of submodule fabric_xactors_to_slaves_2_f_wr_data
-  reg [72 : 0] fabric_xactors_to_slaves_2_f_wr_data$D_IN;
-  wire [72 : 0] fabric_xactors_to_slaves_2_f_wr_data$D_OUT;
+  wire [72 : 0] fabric_xactors_to_slaves_2_f_wr_data$D_IN,
+		fabric_xactors_to_slaves_2_f_wr_data$D_OUT;
   wire fabric_xactors_to_slaves_2_f_wr_data$CLR,
        fabric_xactors_to_slaves_2_f_wr_data$DEQ,
        fabric_xactors_to_slaves_2_f_wr_data$EMPTY_N,
@@ -2124,55 +1567,8 @@ module mkFabric_AXI4(CLK,
        fabric_xactors_to_slaves_2_f_wr_resp$ENQ,
        fabric_xactors_to_slaves_2_f_wr_resp$FULL_N;
 
-  // ports of submodule fabric_xactors_to_slaves_3_f_rd_addr
-  reg [96 : 0] fabric_xactors_to_slaves_3_f_rd_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_3_f_rd_addr$D_OUT;
-  wire fabric_xactors_to_slaves_3_f_rd_addr$CLR,
-       fabric_xactors_to_slaves_3_f_rd_addr$DEQ,
-       fabric_xactors_to_slaves_3_f_rd_addr$EMPTY_N,
-       fabric_xactors_to_slaves_3_f_rd_addr$ENQ,
-       fabric_xactors_to_slaves_3_f_rd_addr$FULL_N;
-
-  // ports of submodule fabric_xactors_to_slaves_3_f_rd_data
-  wire [70 : 0] fabric_xactors_to_slaves_3_f_rd_data$D_IN,
-		fabric_xactors_to_slaves_3_f_rd_data$D_OUT;
-  wire fabric_xactors_to_slaves_3_f_rd_data$CLR,
-       fabric_xactors_to_slaves_3_f_rd_data$DEQ,
-       fabric_xactors_to_slaves_3_f_rd_data$EMPTY_N,
-       fabric_xactors_to_slaves_3_f_rd_data$ENQ,
-       fabric_xactors_to_slaves_3_f_rd_data$FULL_N;
-
-  // ports of submodule fabric_xactors_to_slaves_3_f_wr_addr
-  reg [96 : 0] fabric_xactors_to_slaves_3_f_wr_addr$D_IN;
-  wire [96 : 0] fabric_xactors_to_slaves_3_f_wr_addr$D_OUT;
-  wire fabric_xactors_to_slaves_3_f_wr_addr$CLR,
-       fabric_xactors_to_slaves_3_f_wr_addr$DEQ,
-       fabric_xactors_to_slaves_3_f_wr_addr$EMPTY_N,
-       fabric_xactors_to_slaves_3_f_wr_addr$ENQ,
-       fabric_xactors_to_slaves_3_f_wr_addr$FULL_N;
-
-  // ports of submodule fabric_xactors_to_slaves_3_f_wr_data
-  reg [72 : 0] fabric_xactors_to_slaves_3_f_wr_data$D_IN;
-  wire [72 : 0] fabric_xactors_to_slaves_3_f_wr_data$D_OUT;
-  wire fabric_xactors_to_slaves_3_f_wr_data$CLR,
-       fabric_xactors_to_slaves_3_f_wr_data$DEQ,
-       fabric_xactors_to_slaves_3_f_wr_data$EMPTY_N,
-       fabric_xactors_to_slaves_3_f_wr_data$ENQ,
-       fabric_xactors_to_slaves_3_f_wr_data$FULL_N;
-
-  // ports of submodule fabric_xactors_to_slaves_3_f_wr_resp
-  wire [5 : 0] fabric_xactors_to_slaves_3_f_wr_resp$D_IN,
-	       fabric_xactors_to_slaves_3_f_wr_resp$D_OUT;
-  wire fabric_xactors_to_slaves_3_f_wr_resp$CLR,
-       fabric_xactors_to_slaves_3_f_wr_resp$DEQ,
-       fabric_xactors_to_slaves_3_f_wr_resp$EMPTY_N,
-       fabric_xactors_to_slaves_3_f_wr_resp$ENQ,
-       fabric_xactors_to_slaves_3_f_wr_resp$FULL_N;
-
   // ports of submodule soc_map
-  wire [63 : 0] soc_map$m_accel0_addr_base,
-		soc_map$m_accel0_addr_lim,
-		soc_map$m_boot_rom_addr_base,
+  wire [63 : 0] soc_map$m_boot_rom_addr_base,
 		soc_map$m_boot_rom_addr_lim,
 		soc_map$m_is_IO_addr_addr,
 		soc_map$m_is_mem_addr_addr,
@@ -2185,68 +1581,39 @@ module mkFabric_AXI4(CLK,
   // rule scheduling signals
   wire CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master,
        CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_1,
-       CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_2,
        CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master,
        CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1,
-       CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10,
-       CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11,
        CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2,
        CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3,
        CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4,
        CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5,
-       CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6,
-       CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7,
-       CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8,
-       CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9,
        CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave,
        CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11,
        CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2,
        CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3,
        CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4,
        CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9,
        CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave,
        CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1,
-       CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2,
        CAN_FIRE_RL_fabric_rl_reset,
        CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master,
        CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_1,
-       CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_2,
        CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master,
        CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1,
-       CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10,
-       CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11,
        CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2,
        CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3,
        CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4,
        CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5,
-       CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6,
-       CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7,
-       CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8,
-       CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data,
        CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2,
        CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave,
        CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1,
-       CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2,
        CAN_FIRE_reset,
        CAN_FIRE_set_verbosity,
        CAN_FIRE_v_from_masters_0_m_arvalid,
@@ -2259,11 +1626,6 @@ module mkFabric_AXI4(CLK,
        CAN_FIRE_v_from_masters_1_m_bready,
        CAN_FIRE_v_from_masters_1_m_rready,
        CAN_FIRE_v_from_masters_1_m_wvalid,
-       CAN_FIRE_v_from_masters_2_m_arvalid,
-       CAN_FIRE_v_from_masters_2_m_awvalid,
-       CAN_FIRE_v_from_masters_2_m_bready,
-       CAN_FIRE_v_from_masters_2_m_rready,
-       CAN_FIRE_v_from_masters_2_m_wvalid,
        CAN_FIRE_v_to_slaves_0_m_arready,
        CAN_FIRE_v_to_slaves_0_m_awready,
        CAN_FIRE_v_to_slaves_0_m_bvalid,
@@ -2279,75 +1641,41 @@ module mkFabric_AXI4(CLK,
        CAN_FIRE_v_to_slaves_2_m_bvalid,
        CAN_FIRE_v_to_slaves_2_m_rvalid,
        CAN_FIRE_v_to_slaves_2_m_wready,
-       CAN_FIRE_v_to_slaves_3_m_arready,
-       CAN_FIRE_v_to_slaves_3_m_awready,
-       CAN_FIRE_v_to_slaves_3_m_bvalid,
-       CAN_FIRE_v_to_slaves_3_m_rvalid,
-       CAN_FIRE_v_to_slaves_3_m_wready,
        WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master,
        WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1,
-       WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2,
        WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master,
        WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1,
-       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10,
-       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11,
        WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2,
        WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3,
        WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4,
        WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5,
-       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6,
-       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7,
-       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8,
-       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9,
        WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave,
        WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11,
        WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2,
        WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3,
        WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4,
        WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9,
        WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave,
        WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1,
-       WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2,
        WILL_FIRE_RL_fabric_rl_reset,
        WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master,
        WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1,
-       WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2,
        WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master,
        WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1,
-       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10,
-       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11,
        WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2,
        WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3,
        WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4,
        WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5,
-       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6,
-       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7,
-       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8,
-       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data,
        WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2,
        WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave,
        WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1,
-       WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2,
        WILL_FIRE_reset,
        WILL_FIRE_set_verbosity,
        WILL_FIRE_v_from_masters_0_m_arvalid,
@@ -2360,11 +1688,6 @@ module mkFabric_AXI4(CLK,
        WILL_FIRE_v_from_masters_1_m_bready,
        WILL_FIRE_v_from_masters_1_m_rready,
        WILL_FIRE_v_from_masters_1_m_wvalid,
-       WILL_FIRE_v_from_masters_2_m_arvalid,
-       WILL_FIRE_v_from_masters_2_m_awvalid,
-       WILL_FIRE_v_from_masters_2_m_bready,
-       WILL_FIRE_v_from_masters_2_m_rready,
-       WILL_FIRE_v_from_masters_2_m_wvalid,
        WILL_FIRE_v_to_slaves_0_m_arready,
        WILL_FIRE_v_to_slaves_0_m_awready,
        WILL_FIRE_v_to_slaves_0_m_bvalid,
@@ -2379,329 +1702,185 @@ module mkFabric_AXI4(CLK,
        WILL_FIRE_v_to_slaves_2_m_awready,
        WILL_FIRE_v_to_slaves_2_m_bvalid,
        WILL_FIRE_v_to_slaves_2_m_rvalid,
-       WILL_FIRE_v_to_slaves_2_m_wready,
-       WILL_FIRE_v_to_slaves_3_m_arready,
-       WILL_FIRE_v_to_slaves_3_m_awready,
-       WILL_FIRE_v_to_slaves_3_m_bvalid,
-       WILL_FIRE_v_to_slaves_3_m_rvalid,
-       WILL_FIRE_v_to_slaves_3_m_wready;
+       WILL_FIRE_v_to_slaves_2_m_wready;
 
   // inputs to muxes for submodule ports
   wire [70 : 0] MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_1,
 		MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2,
 		MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3,
 		MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4,
-		MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_5,
-		MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_5,
-		MUX_fabric_xactors_from_masters_2_f_rd_data$enq_1__VAL_5;
-  wire [10 : 0] MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_1,
-		MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_2,
-		MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_3,
-		MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4,
-		MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_5,
-		MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_1,
-		MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_2,
-		MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_3,
-		MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4,
-		MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_5,
-		MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_1,
-		MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_2,
-		MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_3,
-		MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_4,
-		MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_5;
+		MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_4;
   wire [9 : 0] MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1,
 	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2,
-	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3;
+	       MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_1,
+	       MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_2,
+	       MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_3,
+	       MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4,
+	       MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_1,
+	       MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_2,
+	       MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_3,
+	       MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4;
   wire [7 : 0] MUX_fabric_v_rg_r_beat_count_0$write_1__VAL_2,
 	       MUX_fabric_v_rg_r_beat_count_1$write_1__VAL_2,
 	       MUX_fabric_v_rg_r_beat_count_2$write_1__VAL_2,
-	       MUX_fabric_v_rg_r_beat_count_3$write_1__VAL_2,
 	       MUX_fabric_v_rg_wd_beat_count_0$write_1__VAL_2,
-	       MUX_fabric_v_rg_wd_beat_count_1$write_1__VAL_2,
-	       MUX_fabric_v_rg_wd_beat_count_2$write_1__VAL_2;
-  wire [5 : 0] MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_5,
-	       MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_5,
-	       MUX_fabric_xactors_from_masters_2_f_wr_resp$enq_1__VAL_5;
+	       MUX_fabric_v_rg_wd_beat_count_1$write_1__VAL_2;
+  wire [5 : 0] MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_4,
+	       MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_4;
   wire MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_1,
-       MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_2,
-       MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_3,
        MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_1,
-       MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_2,
-       MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_3,
-       MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_1,
-       MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_2,
-       MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_3,
-       MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_1,
-       MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_2,
-       MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_3;
+       MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_1;
 
   // declarations used by system tasks
   // synopsys translate_off
-  reg [31 : 0] v__h11319;
-  reg [31 : 0] v__h11706;
-  reg [31 : 0] v__h12093;
-  reg [31 : 0] v__h12480;
-  reg [31 : 0] v__h12930;
-  reg [31 : 0] v__h13311;
-  reg [31 : 0] v__h13692;
-  reg [31 : 0] v__h14073;
-  reg [31 : 0] v__h14523;
-  reg [31 : 0] v__h14904;
-  reg [31 : 0] v__h15285;
-  reg [31 : 0] v__h15666;
-  reg [31 : 0] v__h16027;
-  reg [31 : 0] v__h16358;
-  reg [31 : 0] v__h16689;
-  reg [31 : 0] v__h17073;
-  reg [31 : 0] v__h17320;
-  reg [31 : 0] v__h17691;
-  reg [31 : 0] v__h17938;
-  reg [31 : 0] v__h18309;
-  reg [31 : 0] v__h18556;
-  reg [31 : 0] v__h18913;
-  reg [31 : 0] v__h19183;
-  reg [31 : 0] v__h19453;
-  reg [31 : 0] v__h19723;
-  reg [31 : 0] v__h19997;
-  reg [31 : 0] v__h20241;
-  reg [31 : 0] v__h20485;
-  reg [31 : 0] v__h20729;
-  reg [31 : 0] v__h21003;
-  reg [31 : 0] v__h21247;
-  reg [31 : 0] v__h21491;
-  reg [31 : 0] v__h21735;
-  reg [31 : 0] v__h21969;
-  reg [31 : 0] v__h22179;
-  reg [31 : 0] v__h22389;
-  reg [31 : 0] v__h22829;
-  reg [31 : 0] v__h23203;
-  reg [31 : 0] v__h23577;
-  reg [31 : 0] v__h23951;
-  reg [31 : 0] v__h24379;
-  reg [31 : 0] v__h24729;
-  reg [31 : 0] v__h25079;
-  reg [31 : 0] v__h25429;
-  reg [31 : 0] v__h25857;
-  reg [31 : 0] v__h26207;
-  reg [31 : 0] v__h26557;
-  reg [31 : 0] v__h26907;
-  reg [31 : 0] v__h27243;
-  reg [31 : 0] v__h27543;
-  reg [31 : 0] v__h27843;
-  reg [31 : 0] v__h28237;
-  reg [31 : 0] v__h28518;
-  reg [31 : 0] v__h28886;
-  reg [31 : 0] v__h29157;
-  reg [31 : 0] v__h29525;
-  reg [31 : 0] v__h29796;
-  reg [31 : 0] v__h30164;
-  reg [31 : 0] v__h30435;
-  reg [31 : 0] v__h30783;
-  reg [31 : 0] v__h31064;
-  reg [31 : 0] v__h31387;
-  reg [31 : 0] v__h31658;
-  reg [31 : 0] v__h31981;
-  reg [31 : 0] v__h32252;
-  reg [31 : 0] v__h32575;
-  reg [31 : 0] v__h32846;
-  reg [31 : 0] v__h33194;
-  reg [31 : 0] v__h33475;
-  reg [31 : 0] v__h33798;
-  reg [31 : 0] v__h34069;
-  reg [31 : 0] v__h34392;
-  reg [31 : 0] v__h34663;
-  reg [31 : 0] v__h34986;
-  reg [31 : 0] v__h35257;
-  reg [31 : 0] v__h35764;
-  reg [31 : 0] v__h36146;
-  reg [31 : 0] v__h36528;
-  reg [31 : 0] v__h7753;
-  reg [31 : 0] v__h7747;
-  reg [31 : 0] v__h11313;
-  reg [31 : 0] v__h11700;
-  reg [31 : 0] v__h12087;
-  reg [31 : 0] v__h12474;
-  reg [31 : 0] v__h12924;
-  reg [31 : 0] v__h13305;
-  reg [31 : 0] v__h13686;
-  reg [31 : 0] v__h14067;
-  reg [31 : 0] v__h14517;
-  reg [31 : 0] v__h14898;
-  reg [31 : 0] v__h15279;
-  reg [31 : 0] v__h15660;
-  reg [31 : 0] v__h16021;
-  reg [31 : 0] v__h16352;
-  reg [31 : 0] v__h16683;
-  reg [31 : 0] v__h17067;
-  reg [31 : 0] v__h17314;
-  reg [31 : 0] v__h17685;
-  reg [31 : 0] v__h17932;
-  reg [31 : 0] v__h18303;
-  reg [31 : 0] v__h18550;
-  reg [31 : 0] v__h18907;
-  reg [31 : 0] v__h19177;
-  reg [31 : 0] v__h19447;
-  reg [31 : 0] v__h19717;
-  reg [31 : 0] v__h19991;
-  reg [31 : 0] v__h20235;
-  reg [31 : 0] v__h20479;
-  reg [31 : 0] v__h20723;
-  reg [31 : 0] v__h20997;
-  reg [31 : 0] v__h21241;
-  reg [31 : 0] v__h21485;
-  reg [31 : 0] v__h21729;
-  reg [31 : 0] v__h21963;
-  reg [31 : 0] v__h22173;
-  reg [31 : 0] v__h22383;
-  reg [31 : 0] v__h22823;
-  reg [31 : 0] v__h23197;
-  reg [31 : 0] v__h23571;
-  reg [31 : 0] v__h23945;
-  reg [31 : 0] v__h24373;
-  reg [31 : 0] v__h24723;
-  reg [31 : 0] v__h25073;
-  reg [31 : 0] v__h25423;
-  reg [31 : 0] v__h25851;
-  reg [31 : 0] v__h26201;
-  reg [31 : 0] v__h26551;
-  reg [31 : 0] v__h26901;
-  reg [31 : 0] v__h27237;
-  reg [31 : 0] v__h27537;
-  reg [31 : 0] v__h27837;
-  reg [31 : 0] v__h28231;
-  reg [31 : 0] v__h28512;
-  reg [31 : 0] v__h28880;
-  reg [31 : 0] v__h29151;
-  reg [31 : 0] v__h29519;
-  reg [31 : 0] v__h29790;
-  reg [31 : 0] v__h30158;
-  reg [31 : 0] v__h30429;
-  reg [31 : 0] v__h30777;
-  reg [31 : 0] v__h31058;
-  reg [31 : 0] v__h31381;
-  reg [31 : 0] v__h31652;
-  reg [31 : 0] v__h31975;
-  reg [31 : 0] v__h32246;
-  reg [31 : 0] v__h32569;
-  reg [31 : 0] v__h32840;
-  reg [31 : 0] v__h33188;
-  reg [31 : 0] v__h33469;
-  reg [31 : 0] v__h33792;
-  reg [31 : 0] v__h34063;
-  reg [31 : 0] v__h34386;
-  reg [31 : 0] v__h34657;
-  reg [31 : 0] v__h34980;
-  reg [31 : 0] v__h35251;
-  reg [31 : 0] v__h35758;
-  reg [31 : 0] v__h36140;
-  reg [31 : 0] v__h36522;
+  reg [31 : 0] v__h8499;
+  reg [31 : 0] v__h8871;
+  reg [31 : 0] v__h9243;
+  reg [31 : 0] v__h9678;
+  reg [31 : 0] v__h10044;
+  reg [31 : 0] v__h10410;
+  reg [31 : 0] v__h10756;
+  reg [31 : 0] v__h11072;
+  reg [31 : 0] v__h11430;
+  reg [31 : 0] v__h11677;
+  reg [31 : 0] v__h12031;
+  reg [31 : 0] v__h12278;
+  reg [31 : 0] v__h12635;
+  reg [31 : 0] v__h12905;
+  reg [31 : 0] v__h13175;
+  reg [31 : 0] v__h13449;
+  reg [31 : 0] v__h13693;
+  reg [31 : 0] v__h13937;
+  reg [31 : 0] v__h14171;
+  reg [31 : 0] v__h14381;
+  reg [31 : 0] v__h14806;
+  reg [31 : 0] v__h15165;
+  reg [31 : 0] v__h15524;
+  reg [31 : 0] v__h15937;
+  reg [31 : 0] v__h16272;
+  reg [31 : 0] v__h16607;
+  reg [31 : 0] v__h16928;
+  reg [31 : 0] v__h17213;
+  reg [31 : 0] v__h17607;
+  reg [31 : 0] v__h17888;
+  reg [31 : 0] v__h18256;
+  reg [31 : 0] v__h18527;
+  reg [31 : 0] v__h18895;
+  reg [31 : 0] v__h19166;
+  reg [31 : 0] v__h19514;
+  reg [31 : 0] v__h19795;
+  reg [31 : 0] v__h20118;
+  reg [31 : 0] v__h20389;
+  reg [31 : 0] v__h20712;
+  reg [31 : 0] v__h20983;
+  reg [31 : 0] v__h21463;
+  reg [31 : 0] v__h21845;
+  reg [31 : 0] v__h5786;
+  reg [31 : 0] v__h5780;
+  reg [31 : 0] v__h8493;
+  reg [31 : 0] v__h8865;
+  reg [31 : 0] v__h9237;
+  reg [31 : 0] v__h9672;
+  reg [31 : 0] v__h10038;
+  reg [31 : 0] v__h10404;
+  reg [31 : 0] v__h10750;
+  reg [31 : 0] v__h11066;
+  reg [31 : 0] v__h11424;
+  reg [31 : 0] v__h11671;
+  reg [31 : 0] v__h12025;
+  reg [31 : 0] v__h12272;
+  reg [31 : 0] v__h12629;
+  reg [31 : 0] v__h12899;
+  reg [31 : 0] v__h13169;
+  reg [31 : 0] v__h13443;
+  reg [31 : 0] v__h13687;
+  reg [31 : 0] v__h13931;
+  reg [31 : 0] v__h14165;
+  reg [31 : 0] v__h14375;
+  reg [31 : 0] v__h14800;
+  reg [31 : 0] v__h15159;
+  reg [31 : 0] v__h15518;
+  reg [31 : 0] v__h15931;
+  reg [31 : 0] v__h16266;
+  reg [31 : 0] v__h16601;
+  reg [31 : 0] v__h16922;
+  reg [31 : 0] v__h17207;
+  reg [31 : 0] v__h17601;
+  reg [31 : 0] v__h17882;
+  reg [31 : 0] v__h18250;
+  reg [31 : 0] v__h18521;
+  reg [31 : 0] v__h18889;
+  reg [31 : 0] v__h19160;
+  reg [31 : 0] v__h19508;
+  reg [31 : 0] v__h19789;
+  reg [31 : 0] v__h20112;
+  reg [31 : 0] v__h20383;
+  reg [31 : 0] v__h20706;
+  reg [31 : 0] v__h20977;
+  reg [31 : 0] v__h21457;
+  reg [31 : 0] v__h21839;
   // synopsys translate_on
 
   // remaining internal signals
-  reg CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286,
-      CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321,
-      CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356;
-  wire [7 : 0] x__h17222,
-	       x__h17840,
-	       x__h18458,
-	       x__h28401,
-	       x__h29050,
-	       x__h29689,
-	       x__h30328,
-	       x__h35701,
-	       x__h36083,
-	       x__h36465;
-  wire [1 : 0] IF_fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_ETC___d815,
-	       IF_fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_ETC___d850,
-	       IF_fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_ETC___d885,
-	       IF_fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_ETC___d920,
-	       x1_avValue_rresp__h28379,
-	       x1_avValue_rresp__h29028,
-	       x1_avValue_rresp__h29667,
-	       x1_avValue_rresp__h30306;
-  wire NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d242,
-       NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d256,
-       NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d270,
-       NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d751,
-       NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d764,
-       NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d777,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d147,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d161,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d214,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d228,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d599,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d615,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d664,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d677,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d72,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d726,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d739,
-       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d93,
+  reg CASE_fabric_v_f_wd_tasks_0D_OUT_BITS_9_TO_8_0_ETC__q1,
+      CASE_fabric_v_f_wd_tasks_1D_OUT_BITS_9_TO_8_0_ETC__q2;
+  wire [7 : 0] x__h11579,
+	       x__h12180,
+	       x__h17771,
+	       x__h18420,
+	       x__h19059,
+	       x__h21400,
+	       x__h21782;
+  wire [1 : 0] IF_fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_ETC___d471,
+	       IF_fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_ETC___d506,
+	       IF_fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_ETC___d541,
+	       x1_avValue_rresp__h17749,
+	       x1_avValue_rresp__h18398,
+	       x1_avValue_rresp__h19037;
+  wire NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d138,
+       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d151,
+       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d422,
+       NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d434,
        _dor1fabric_v_f_rd_mis_0$EN_deq,
        _dor1fabric_v_f_rd_mis_1$EN_deq,
        _dor1fabric_v_f_rd_mis_2$EN_deq,
-       _dor1fabric_v_f_rd_mis_3$EN_deq,
-       fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280,
-       fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319,
-       fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354,
-       fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799,
-       fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834,
-       fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869,
-       fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904,
-       fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023,
-       fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041,
-       fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059,
-       fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309,
-       fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344,
-       fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379,
-       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558,
-       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d562,
-       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d596,
-       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d609,
+       fabric_v_f_wd_tasks_0_i_notEmpty__57_AND_fabri_ETC___d166,
+       fabric_v_f_wd_tasks_1_i_notEmpty__89_AND_fabri_ETC___d195,
+       fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455,
+       fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490,
+       fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525,
+       fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590,
+       fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608,
+       fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182,
+       fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211,
+       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d322,
+       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d326,
+       fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d357,
        fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d22,
        fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d28,
-       fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d69,
-       fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d87,
-       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629,
-       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d633,
-       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d661,
-       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d671,
-       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111,
-       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d115,
-       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d144,
-       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d155,
-       fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691,
-       fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d695,
-       fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d723,
-       fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d733,
-       fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178,
-       fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d182,
-       fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d211,
-       fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d222,
-       soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d154,
-       soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d221,
-       soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d608,
-       soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d670,
-       soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d732,
-       soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d85,
-       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d114,
-       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d181,
+       fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d66,
+       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d376,
+       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d380,
+       fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d405,
+       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d119,
+       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d89,
+       fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d93,
        soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d26,
-       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d561,
-       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d632,
-       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d694,
-       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109,
-       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176,
+       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d325,
+       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d379,
+       soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d92,
        soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d19,
-       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556,
-       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627,
-       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689,
-       soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d143,
-       soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d210,
-       soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d595,
-       soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d660,
-       soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d67,
-       soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d722;
+       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d320,
+       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d374,
+       soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d87,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d118,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d125,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d356,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d363,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d404,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d411,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d64,
+       soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d72;
 
   // action method reset
   assign RDY_reset = !fabric_rg_reset ;
@@ -2840,70 +2019,6 @@ module mkFabric_AXI4(CLK,
   // action method v_from_masters_1_m_rready
   assign CAN_FIRE_v_from_masters_1_m_rready = 1'd1 ;
   assign WILL_FIRE_v_from_masters_1_m_rready = 1'd1 ;
-
-  // action method v_from_masters_2_m_awvalid
-  assign CAN_FIRE_v_from_masters_2_m_awvalid = 1'd1 ;
-  assign WILL_FIRE_v_from_masters_2_m_awvalid = 1'd1 ;
-
-  // value method v_from_masters_2_m_awready
-  assign v_from_masters_2_awready =
-	     fabric_xactors_from_masters_2_f_wr_addr$FULL_N ;
-
-  // action method v_from_masters_2_m_wvalid
-  assign CAN_FIRE_v_from_masters_2_m_wvalid = 1'd1 ;
-  assign WILL_FIRE_v_from_masters_2_m_wvalid = 1'd1 ;
-
-  // value method v_from_masters_2_m_wready
-  assign v_from_masters_2_wready =
-	     fabric_xactors_from_masters_2_f_wr_data$FULL_N ;
-
-  // value method v_from_masters_2_m_bvalid
-  assign v_from_masters_2_bvalid =
-	     fabric_xactors_from_masters_2_f_wr_resp$EMPTY_N ;
-
-  // value method v_from_masters_2_m_bid
-  assign v_from_masters_2_bid =
-	     fabric_xactors_from_masters_2_f_wr_resp$D_OUT[5:2] ;
-
-  // value method v_from_masters_2_m_bresp
-  assign v_from_masters_2_bresp =
-	     fabric_xactors_from_masters_2_f_wr_resp$D_OUT[1:0] ;
-
-  // action method v_from_masters_2_m_bready
-  assign CAN_FIRE_v_from_masters_2_m_bready = 1'd1 ;
-  assign WILL_FIRE_v_from_masters_2_m_bready = 1'd1 ;
-
-  // action method v_from_masters_2_m_arvalid
-  assign CAN_FIRE_v_from_masters_2_m_arvalid = 1'd1 ;
-  assign WILL_FIRE_v_from_masters_2_m_arvalid = 1'd1 ;
-
-  // value method v_from_masters_2_m_arready
-  assign v_from_masters_2_arready =
-	     fabric_xactors_from_masters_2_f_rd_addr$FULL_N ;
-
-  // value method v_from_masters_2_m_rvalid
-  assign v_from_masters_2_rvalid =
-	     fabric_xactors_from_masters_2_f_rd_data$EMPTY_N ;
-
-  // value method v_from_masters_2_m_rid
-  assign v_from_masters_2_rid =
-	     fabric_xactors_from_masters_2_f_rd_data$D_OUT[70:67] ;
-
-  // value method v_from_masters_2_m_rdata
-  assign v_from_masters_2_rdata =
-	     fabric_xactors_from_masters_2_f_rd_data$D_OUT[66:3] ;
-
-  // value method v_from_masters_2_m_rresp
-  assign v_from_masters_2_rresp =
-	     fabric_xactors_from_masters_2_f_rd_data$D_OUT[2:1] ;
-
-  // value method v_from_masters_2_m_rlast
-  assign v_from_masters_2_rlast =
-	     fabric_xactors_from_masters_2_f_rd_data$D_OUT[0] ;
-
-  // action method v_from_masters_2_m_rready
-  assign CAN_FIRE_v_from_masters_2_m_rready = 1'd1 ;
-  assign WILL_FIRE_v_from_masters_2_m_rready = 1'd1 ;
 
   // value method v_to_slaves_0_m_awvalid
   assign v_to_slaves_0_awvalid =
@@ -3289,134 +2404,6 @@ module mkFabric_AXI4(CLK,
   // value method v_to_slaves_2_m_rready
   assign v_to_slaves_2_rready = fabric_xactors_to_slaves_2_f_rd_data$FULL_N ;
 
-  // value method v_to_slaves_3_m_awvalid
-  assign v_to_slaves_3_awvalid =
-	     fabric_xactors_to_slaves_3_f_wr_addr$EMPTY_N ;
-
-  // value method v_to_slaves_3_m_awid
-  assign v_to_slaves_3_awid =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[96:93] ;
-
-  // value method v_to_slaves_3_m_awaddr
-  assign v_to_slaves_3_awaddr =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[92:29] ;
-
-  // value method v_to_slaves_3_m_awlen
-  assign v_to_slaves_3_awlen =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[28:21] ;
-
-  // value method v_to_slaves_3_m_awsize
-  assign v_to_slaves_3_awsize =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[20:18] ;
-
-  // value method v_to_slaves_3_m_awburst
-  assign v_to_slaves_3_awburst =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[17:16] ;
-
-  // value method v_to_slaves_3_m_awlock
-  assign v_to_slaves_3_awlock =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[15] ;
-
-  // value method v_to_slaves_3_m_awcache
-  assign v_to_slaves_3_awcache =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[14:11] ;
-
-  // value method v_to_slaves_3_m_awprot
-  assign v_to_slaves_3_awprot =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[10:8] ;
-
-  // value method v_to_slaves_3_m_awqos
-  assign v_to_slaves_3_awqos =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[7:4] ;
-
-  // value method v_to_slaves_3_m_awregion
-  assign v_to_slaves_3_awregion =
-	     fabric_xactors_to_slaves_3_f_wr_addr$D_OUT[3:0] ;
-
-  // action method v_to_slaves_3_m_awready
-  assign CAN_FIRE_v_to_slaves_3_m_awready = 1'd1 ;
-  assign WILL_FIRE_v_to_slaves_3_m_awready = 1'd1 ;
-
-  // value method v_to_slaves_3_m_wvalid
-  assign v_to_slaves_3_wvalid = fabric_xactors_to_slaves_3_f_wr_data$EMPTY_N ;
-
-  // value method v_to_slaves_3_m_wdata
-  assign v_to_slaves_3_wdata =
-	     fabric_xactors_to_slaves_3_f_wr_data$D_OUT[72:9] ;
-
-  // value method v_to_slaves_3_m_wstrb
-  assign v_to_slaves_3_wstrb =
-	     fabric_xactors_to_slaves_3_f_wr_data$D_OUT[8:1] ;
-
-  // value method v_to_slaves_3_m_wlast
-  assign v_to_slaves_3_wlast = fabric_xactors_to_slaves_3_f_wr_data$D_OUT[0] ;
-
-  // action method v_to_slaves_3_m_wready
-  assign CAN_FIRE_v_to_slaves_3_m_wready = 1'd1 ;
-  assign WILL_FIRE_v_to_slaves_3_m_wready = 1'd1 ;
-
-  // action method v_to_slaves_3_m_bvalid
-  assign CAN_FIRE_v_to_slaves_3_m_bvalid = 1'd1 ;
-  assign WILL_FIRE_v_to_slaves_3_m_bvalid = 1'd1 ;
-
-  // value method v_to_slaves_3_m_bready
-  assign v_to_slaves_3_bready = fabric_xactors_to_slaves_3_f_wr_resp$FULL_N ;
-
-  // value method v_to_slaves_3_m_arvalid
-  assign v_to_slaves_3_arvalid =
-	     fabric_xactors_to_slaves_3_f_rd_addr$EMPTY_N ;
-
-  // value method v_to_slaves_3_m_arid
-  assign v_to_slaves_3_arid =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[96:93] ;
-
-  // value method v_to_slaves_3_m_araddr
-  assign v_to_slaves_3_araddr =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[92:29] ;
-
-  // value method v_to_slaves_3_m_arlen
-  assign v_to_slaves_3_arlen =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[28:21] ;
-
-  // value method v_to_slaves_3_m_arsize
-  assign v_to_slaves_3_arsize =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[20:18] ;
-
-  // value method v_to_slaves_3_m_arburst
-  assign v_to_slaves_3_arburst =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[17:16] ;
-
-  // value method v_to_slaves_3_m_arlock
-  assign v_to_slaves_3_arlock =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[15] ;
-
-  // value method v_to_slaves_3_m_arcache
-  assign v_to_slaves_3_arcache =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[14:11] ;
-
-  // value method v_to_slaves_3_m_arprot
-  assign v_to_slaves_3_arprot =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[10:8] ;
-
-  // value method v_to_slaves_3_m_arqos
-  assign v_to_slaves_3_arqos =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[7:4] ;
-
-  // value method v_to_slaves_3_m_arregion
-  assign v_to_slaves_3_arregion =
-	     fabric_xactors_to_slaves_3_f_rd_addr$D_OUT[3:0] ;
-
-  // action method v_to_slaves_3_m_arready
-  assign CAN_FIRE_v_to_slaves_3_m_arready = 1'd1 ;
-  assign WILL_FIRE_v_to_slaves_3_m_arready = 1'd1 ;
-
-  // action method v_to_slaves_3_m_rvalid
-  assign CAN_FIRE_v_to_slaves_3_m_rvalid = 1'd1 ;
-  assign WILL_FIRE_v_to_slaves_3_m_rvalid = 1'd1 ;
-
-  // value method v_to_slaves_3_m_rready
-  assign v_to_slaves_3_rready = fabric_xactors_to_slaves_3_f_rd_data$FULL_N ;
-
   // submodule fabric_v_f_rd_err_info_0
   SizedFIFO #(.p1width(32'd12),
 	      .p2depth(32'd8),
@@ -3444,20 +2431,6 @@ module mkFabric_AXI4(CLK,
 						       .D_OUT(fabric_v_f_rd_err_info_1$D_OUT),
 						       .FULL_N(fabric_v_f_rd_err_info_1$FULL_N),
 						       .EMPTY_N(fabric_v_f_rd_err_info_1$EMPTY_N));
-
-  // submodule fabric_v_f_rd_err_info_2
-  SizedFIFO #(.p1width(32'd12),
-	      .p2depth(32'd8),
-	      .p3cntr_width(32'd3),
-	      .guarded(1'd1)) fabric_v_f_rd_err_info_2(.RST(RST_N),
-						       .CLK(CLK),
-						       .D_IN(fabric_v_f_rd_err_info_2$D_IN),
-						       .ENQ(fabric_v_f_rd_err_info_2$ENQ),
-						       .DEQ(fabric_v_f_rd_err_info_2$DEQ),
-						       .CLR(fabric_v_f_rd_err_info_2$CLR),
-						       .D_OUT(fabric_v_f_rd_err_info_2$D_OUT),
-						       .FULL_N(fabric_v_f_rd_err_info_2$FULL_N),
-						       .EMPTY_N(fabric_v_f_rd_err_info_2$EMPTY_N));
 
   // submodule fabric_v_f_rd_mis_0
   SizedFIFO #(.p1width(32'd10),
@@ -3501,22 +2474,8 @@ module mkFabric_AXI4(CLK,
 						  .FULL_N(fabric_v_f_rd_mis_2$FULL_N),
 						  .EMPTY_N(fabric_v_f_rd_mis_2$EMPTY_N));
 
-  // submodule fabric_v_f_rd_mis_3
-  SizedFIFO #(.p1width(32'd10),
-	      .p2depth(32'd8),
-	      .p3cntr_width(32'd3),
-	      .guarded(1'd1)) fabric_v_f_rd_mis_3(.RST(RST_N),
-						  .CLK(CLK),
-						  .D_IN(fabric_v_f_rd_mis_3$D_IN),
-						  .ENQ(fabric_v_f_rd_mis_3$ENQ),
-						  .DEQ(fabric_v_f_rd_mis_3$DEQ),
-						  .CLR(fabric_v_f_rd_mis_3$CLR),
-						  .D_OUT(fabric_v_f_rd_mis_3$D_OUT),
-						  .FULL_N(fabric_v_f_rd_mis_3$FULL_N),
-						  .EMPTY_N(fabric_v_f_rd_mis_3$EMPTY_N));
-
   // submodule fabric_v_f_rd_sjs_0
-  SizedFIFO #(.p1width(32'd3),
+  SizedFIFO #(.p1width(32'd2),
 	      .p2depth(32'd8),
 	      .p3cntr_width(32'd3),
 	      .guarded(1'd1)) fabric_v_f_rd_sjs_0(.RST(RST_N),
@@ -3530,7 +2489,7 @@ module mkFabric_AXI4(CLK,
 						  .EMPTY_N(fabric_v_f_rd_sjs_0$EMPTY_N));
 
   // submodule fabric_v_f_rd_sjs_1
-  SizedFIFO #(.p1width(32'd3),
+  SizedFIFO #(.p1width(32'd2),
 	      .p2depth(32'd8),
 	      .p3cntr_width(32'd3),
 	      .guarded(1'd1)) fabric_v_f_rd_sjs_1(.RST(RST_N),
@@ -3543,22 +2502,8 @@ module mkFabric_AXI4(CLK,
 						  .FULL_N(fabric_v_f_rd_sjs_1$FULL_N),
 						  .EMPTY_N(fabric_v_f_rd_sjs_1$EMPTY_N));
 
-  // submodule fabric_v_f_rd_sjs_2
-  SizedFIFO #(.p1width(32'd3),
-	      .p2depth(32'd8),
-	      .p3cntr_width(32'd3),
-	      .guarded(1'd1)) fabric_v_f_rd_sjs_2(.RST(RST_N),
-						  .CLK(CLK),
-						  .D_IN(fabric_v_f_rd_sjs_2$D_IN),
-						  .ENQ(fabric_v_f_rd_sjs_2$ENQ),
-						  .DEQ(fabric_v_f_rd_sjs_2$DEQ),
-						  .CLR(fabric_v_f_rd_sjs_2$CLR),
-						  .D_OUT(fabric_v_f_rd_sjs_2$D_OUT),
-						  .FULL_N(fabric_v_f_rd_sjs_2$FULL_N),
-						  .EMPTY_N(fabric_v_f_rd_sjs_2$EMPTY_N));
-
   // submodule fabric_v_f_wd_tasks_0
-  FIFO2 #(.width(32'd11), .guarded(1'd1)) fabric_v_f_wd_tasks_0(.RST(RST_N),
+  FIFO2 #(.width(32'd10), .guarded(1'd1)) fabric_v_f_wd_tasks_0(.RST(RST_N),
 								.CLK(CLK),
 								.D_IN(fabric_v_f_wd_tasks_0$D_IN),
 								.ENQ(fabric_v_f_wd_tasks_0$ENQ),
@@ -3569,7 +2514,7 @@ module mkFabric_AXI4(CLK,
 								.EMPTY_N(fabric_v_f_wd_tasks_0$EMPTY_N));
 
   // submodule fabric_v_f_wd_tasks_1
-  FIFO2 #(.width(32'd11), .guarded(1'd1)) fabric_v_f_wd_tasks_1(.RST(RST_N),
+  FIFO2 #(.width(32'd10), .guarded(1'd1)) fabric_v_f_wd_tasks_1(.RST(RST_N),
 								.CLK(CLK),
 								.D_IN(fabric_v_f_wd_tasks_1$D_IN),
 								.ENQ(fabric_v_f_wd_tasks_1$ENQ),
@@ -3578,17 +2523,6 @@ module mkFabric_AXI4(CLK,
 								.D_OUT(fabric_v_f_wd_tasks_1$D_OUT),
 								.FULL_N(fabric_v_f_wd_tasks_1$FULL_N),
 								.EMPTY_N(fabric_v_f_wd_tasks_1$EMPTY_N));
-
-  // submodule fabric_v_f_wd_tasks_2
-  FIFO2 #(.width(32'd11), .guarded(1'd1)) fabric_v_f_wd_tasks_2(.RST(RST_N),
-								.CLK(CLK),
-								.D_IN(fabric_v_f_wd_tasks_2$D_IN),
-								.ENQ(fabric_v_f_wd_tasks_2$ENQ),
-								.DEQ(fabric_v_f_wd_tasks_2$DEQ),
-								.CLR(fabric_v_f_wd_tasks_2$CLR),
-								.D_OUT(fabric_v_f_wd_tasks_2$D_OUT),
-								.FULL_N(fabric_v_f_wd_tasks_2$FULL_N),
-								.EMPTY_N(fabric_v_f_wd_tasks_2$EMPTY_N));
 
   // submodule fabric_v_f_wr_err_info_0
   SizedFIFO #(.p1width(32'd4),
@@ -3617,20 +2551,6 @@ module mkFabric_AXI4(CLK,
 						       .D_OUT(fabric_v_f_wr_err_info_1$D_OUT),
 						       .FULL_N(fabric_v_f_wr_err_info_1$FULL_N),
 						       .EMPTY_N(fabric_v_f_wr_err_info_1$EMPTY_N));
-
-  // submodule fabric_v_f_wr_err_info_2
-  SizedFIFO #(.p1width(32'd4),
-	      .p2depth(32'd8),
-	      .p3cntr_width(32'd3),
-	      .guarded(1'd1)) fabric_v_f_wr_err_info_2(.RST(RST_N),
-						       .CLK(CLK),
-						       .D_IN(fabric_v_f_wr_err_info_2$D_IN),
-						       .ENQ(fabric_v_f_wr_err_info_2$ENQ),
-						       .DEQ(fabric_v_f_wr_err_info_2$DEQ),
-						       .CLR(fabric_v_f_wr_err_info_2$CLR),
-						       .D_OUT(fabric_v_f_wr_err_info_2$D_OUT),
-						       .FULL_N(fabric_v_f_wr_err_info_2$FULL_N),
-						       .EMPTY_N(fabric_v_f_wr_err_info_2$EMPTY_N));
 
   // submodule fabric_v_f_wr_mis_0
   SizedFIFO #(.p1width(32'd2),
@@ -3674,22 +2594,8 @@ module mkFabric_AXI4(CLK,
 						  .FULL_N(fabric_v_f_wr_mis_2$FULL_N),
 						  .EMPTY_N(fabric_v_f_wr_mis_2$EMPTY_N));
 
-  // submodule fabric_v_f_wr_mis_3
-  SizedFIFO #(.p1width(32'd2),
-	      .p2depth(32'd8),
-	      .p3cntr_width(32'd3),
-	      .guarded(1'd1)) fabric_v_f_wr_mis_3(.RST(RST_N),
-						  .CLK(CLK),
-						  .D_IN(fabric_v_f_wr_mis_3$D_IN),
-						  .ENQ(fabric_v_f_wr_mis_3$ENQ),
-						  .DEQ(fabric_v_f_wr_mis_3$DEQ),
-						  .CLR(fabric_v_f_wr_mis_3$CLR),
-						  .D_OUT(fabric_v_f_wr_mis_3$D_OUT),
-						  .FULL_N(fabric_v_f_wr_mis_3$FULL_N),
-						  .EMPTY_N(fabric_v_f_wr_mis_3$EMPTY_N));
-
   // submodule fabric_v_f_wr_sjs_0
-  SizedFIFO #(.p1width(32'd3),
+  SizedFIFO #(.p1width(32'd2),
 	      .p2depth(32'd8),
 	      .p3cntr_width(32'd3),
 	      .guarded(1'd1)) fabric_v_f_wr_sjs_0(.RST(RST_N),
@@ -3703,7 +2609,7 @@ module mkFabric_AXI4(CLK,
 						  .EMPTY_N(fabric_v_f_wr_sjs_0$EMPTY_N));
 
   // submodule fabric_v_f_wr_sjs_1
-  SizedFIFO #(.p1width(32'd3),
+  SizedFIFO #(.p1width(32'd2),
 	      .p2depth(32'd8),
 	      .p3cntr_width(32'd3),
 	      .guarded(1'd1)) fabric_v_f_wr_sjs_1(.RST(RST_N),
@@ -3715,20 +2621,6 @@ module mkFabric_AXI4(CLK,
 						  .D_OUT(fabric_v_f_wr_sjs_1$D_OUT),
 						  .FULL_N(fabric_v_f_wr_sjs_1$FULL_N),
 						  .EMPTY_N(fabric_v_f_wr_sjs_1$EMPTY_N));
-
-  // submodule fabric_v_f_wr_sjs_2
-  SizedFIFO #(.p1width(32'd3),
-	      .p2depth(32'd8),
-	      .p3cntr_width(32'd3),
-	      .guarded(1'd1)) fabric_v_f_wr_sjs_2(.RST(RST_N),
-						  .CLK(CLK),
-						  .D_IN(fabric_v_f_wr_sjs_2$D_IN),
-						  .ENQ(fabric_v_f_wr_sjs_2$ENQ),
-						  .DEQ(fabric_v_f_wr_sjs_2$DEQ),
-						  .CLR(fabric_v_f_wr_sjs_2$CLR),
-						  .D_OUT(fabric_v_f_wr_sjs_2$D_OUT),
-						  .FULL_N(fabric_v_f_wr_sjs_2$FULL_N),
-						  .EMPTY_N(fabric_v_f_wr_sjs_2$EMPTY_N));
 
   // submodule fabric_xactors_from_masters_0_f_rd_addr
   FIFO2 #(.width(32'd97),
@@ -3849,66 +2741,6 @@ module mkFabric_AXI4(CLK,
 								  .D_OUT(fabric_xactors_from_masters_1_f_wr_resp$D_OUT),
 								  .FULL_N(fabric_xactors_from_masters_1_f_wr_resp$FULL_N),
 								  .EMPTY_N(fabric_xactors_from_masters_1_f_wr_resp$EMPTY_N));
-
-  // submodule fabric_xactors_from_masters_2_f_rd_addr
-  FIFO2 #(.width(32'd97),
-	  .guarded(1'd1)) fabric_xactors_from_masters_2_f_rd_addr(.RST(RST_N),
-								  .CLK(CLK),
-								  .D_IN(fabric_xactors_from_masters_2_f_rd_addr$D_IN),
-								  .ENQ(fabric_xactors_from_masters_2_f_rd_addr$ENQ),
-								  .DEQ(fabric_xactors_from_masters_2_f_rd_addr$DEQ),
-								  .CLR(fabric_xactors_from_masters_2_f_rd_addr$CLR),
-								  .D_OUT(fabric_xactors_from_masters_2_f_rd_addr$D_OUT),
-								  .FULL_N(fabric_xactors_from_masters_2_f_rd_addr$FULL_N),
-								  .EMPTY_N(fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N));
-
-  // submodule fabric_xactors_from_masters_2_f_rd_data
-  FIFO2 #(.width(32'd71),
-	  .guarded(1'd1)) fabric_xactors_from_masters_2_f_rd_data(.RST(RST_N),
-								  .CLK(CLK),
-								  .D_IN(fabric_xactors_from_masters_2_f_rd_data$D_IN),
-								  .ENQ(fabric_xactors_from_masters_2_f_rd_data$ENQ),
-								  .DEQ(fabric_xactors_from_masters_2_f_rd_data$DEQ),
-								  .CLR(fabric_xactors_from_masters_2_f_rd_data$CLR),
-								  .D_OUT(fabric_xactors_from_masters_2_f_rd_data$D_OUT),
-								  .FULL_N(fabric_xactors_from_masters_2_f_rd_data$FULL_N),
-								  .EMPTY_N(fabric_xactors_from_masters_2_f_rd_data$EMPTY_N));
-
-  // submodule fabric_xactors_from_masters_2_f_wr_addr
-  FIFO2 #(.width(32'd97),
-	  .guarded(1'd1)) fabric_xactors_from_masters_2_f_wr_addr(.RST(RST_N),
-								  .CLK(CLK),
-								  .D_IN(fabric_xactors_from_masters_2_f_wr_addr$D_IN),
-								  .ENQ(fabric_xactors_from_masters_2_f_wr_addr$ENQ),
-								  .DEQ(fabric_xactors_from_masters_2_f_wr_addr$DEQ),
-								  .CLR(fabric_xactors_from_masters_2_f_wr_addr$CLR),
-								  .D_OUT(fabric_xactors_from_masters_2_f_wr_addr$D_OUT),
-								  .FULL_N(fabric_xactors_from_masters_2_f_wr_addr$FULL_N),
-								  .EMPTY_N(fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N));
-
-  // submodule fabric_xactors_from_masters_2_f_wr_data
-  FIFO2 #(.width(32'd73),
-	  .guarded(1'd1)) fabric_xactors_from_masters_2_f_wr_data(.RST(RST_N),
-								  .CLK(CLK),
-								  .D_IN(fabric_xactors_from_masters_2_f_wr_data$D_IN),
-								  .ENQ(fabric_xactors_from_masters_2_f_wr_data$ENQ),
-								  .DEQ(fabric_xactors_from_masters_2_f_wr_data$DEQ),
-								  .CLR(fabric_xactors_from_masters_2_f_wr_data$CLR),
-								  .D_OUT(fabric_xactors_from_masters_2_f_wr_data$D_OUT),
-								  .FULL_N(fabric_xactors_from_masters_2_f_wr_data$FULL_N),
-								  .EMPTY_N(fabric_xactors_from_masters_2_f_wr_data$EMPTY_N));
-
-  // submodule fabric_xactors_from_masters_2_f_wr_resp
-  FIFO2 #(.width(32'd6),
-	  .guarded(1'd1)) fabric_xactors_from_masters_2_f_wr_resp(.RST(RST_N),
-								  .CLK(CLK),
-								  .D_IN(fabric_xactors_from_masters_2_f_wr_resp$D_IN),
-								  .ENQ(fabric_xactors_from_masters_2_f_wr_resp$ENQ),
-								  .DEQ(fabric_xactors_from_masters_2_f_wr_resp$DEQ),
-								  .CLR(fabric_xactors_from_masters_2_f_wr_resp$CLR),
-								  .D_OUT(fabric_xactors_from_masters_2_f_wr_resp$D_OUT),
-								  .FULL_N(fabric_xactors_from_masters_2_f_wr_resp$FULL_N),
-								  .EMPTY_N(fabric_xactors_from_masters_2_f_wr_resp$EMPTY_N));
 
   // submodule fabric_xactors_to_slaves_0_f_rd_addr
   FIFO2 #(.width(32'd97),
@@ -4090,66 +2922,6 @@ module mkFabric_AXI4(CLK,
 							       .FULL_N(fabric_xactors_to_slaves_2_f_wr_resp$FULL_N),
 							       .EMPTY_N(fabric_xactors_to_slaves_2_f_wr_resp$EMPTY_N));
 
-  // submodule fabric_xactors_to_slaves_3_f_rd_addr
-  FIFO2 #(.width(32'd97),
-	  .guarded(1'd1)) fabric_xactors_to_slaves_3_f_rd_addr(.RST(RST_N),
-							       .CLK(CLK),
-							       .D_IN(fabric_xactors_to_slaves_3_f_rd_addr$D_IN),
-							       .ENQ(fabric_xactors_to_slaves_3_f_rd_addr$ENQ),
-							       .DEQ(fabric_xactors_to_slaves_3_f_rd_addr$DEQ),
-							       .CLR(fabric_xactors_to_slaves_3_f_rd_addr$CLR),
-							       .D_OUT(fabric_xactors_to_slaves_3_f_rd_addr$D_OUT),
-							       .FULL_N(fabric_xactors_to_slaves_3_f_rd_addr$FULL_N),
-							       .EMPTY_N(fabric_xactors_to_slaves_3_f_rd_addr$EMPTY_N));
-
-  // submodule fabric_xactors_to_slaves_3_f_rd_data
-  FIFO2 #(.width(32'd71),
-	  .guarded(1'd1)) fabric_xactors_to_slaves_3_f_rd_data(.RST(RST_N),
-							       .CLK(CLK),
-							       .D_IN(fabric_xactors_to_slaves_3_f_rd_data$D_IN),
-							       .ENQ(fabric_xactors_to_slaves_3_f_rd_data$ENQ),
-							       .DEQ(fabric_xactors_to_slaves_3_f_rd_data$DEQ),
-							       .CLR(fabric_xactors_to_slaves_3_f_rd_data$CLR),
-							       .D_OUT(fabric_xactors_to_slaves_3_f_rd_data$D_OUT),
-							       .FULL_N(fabric_xactors_to_slaves_3_f_rd_data$FULL_N),
-							       .EMPTY_N(fabric_xactors_to_slaves_3_f_rd_data$EMPTY_N));
-
-  // submodule fabric_xactors_to_slaves_3_f_wr_addr
-  FIFO2 #(.width(32'd97),
-	  .guarded(1'd1)) fabric_xactors_to_slaves_3_f_wr_addr(.RST(RST_N),
-							       .CLK(CLK),
-							       .D_IN(fabric_xactors_to_slaves_3_f_wr_addr$D_IN),
-							       .ENQ(fabric_xactors_to_slaves_3_f_wr_addr$ENQ),
-							       .DEQ(fabric_xactors_to_slaves_3_f_wr_addr$DEQ),
-							       .CLR(fabric_xactors_to_slaves_3_f_wr_addr$CLR),
-							       .D_OUT(fabric_xactors_to_slaves_3_f_wr_addr$D_OUT),
-							       .FULL_N(fabric_xactors_to_slaves_3_f_wr_addr$FULL_N),
-							       .EMPTY_N(fabric_xactors_to_slaves_3_f_wr_addr$EMPTY_N));
-
-  // submodule fabric_xactors_to_slaves_3_f_wr_data
-  FIFO2 #(.width(32'd73),
-	  .guarded(1'd1)) fabric_xactors_to_slaves_3_f_wr_data(.RST(RST_N),
-							       .CLK(CLK),
-							       .D_IN(fabric_xactors_to_slaves_3_f_wr_data$D_IN),
-							       .ENQ(fabric_xactors_to_slaves_3_f_wr_data$ENQ),
-							       .DEQ(fabric_xactors_to_slaves_3_f_wr_data$DEQ),
-							       .CLR(fabric_xactors_to_slaves_3_f_wr_data$CLR),
-							       .D_OUT(fabric_xactors_to_slaves_3_f_wr_data$D_OUT),
-							       .FULL_N(fabric_xactors_to_slaves_3_f_wr_data$FULL_N),
-							       .EMPTY_N(fabric_xactors_to_slaves_3_f_wr_data$EMPTY_N));
-
-  // submodule fabric_xactors_to_slaves_3_f_wr_resp
-  FIFO2 #(.width(32'd6),
-	  .guarded(1'd1)) fabric_xactors_to_slaves_3_f_wr_resp(.RST(RST_N),
-							       .CLK(CLK),
-							       .D_IN(fabric_xactors_to_slaves_3_f_wr_resp$D_IN),
-							       .ENQ(fabric_xactors_to_slaves_3_f_wr_resp$ENQ),
-							       .DEQ(fabric_xactors_to_slaves_3_f_wr_resp$DEQ),
-							       .CLR(fabric_xactors_to_slaves_3_f_wr_resp$CLR),
-							       .D_OUT(fabric_xactors_to_slaves_3_f_wr_resp$D_OUT),
-							       .FULL_N(fabric_xactors_to_slaves_3_f_wr_resp$FULL_N),
-							       .EMPTY_N(fabric_xactors_to_slaves_3_f_wr_resp$EMPTY_N));
-
   // submodule soc_map
   mkSoC_Map soc_map(.CLK(CLK),
 		    .RST_N(RST_N),
@@ -4165,9 +2937,6 @@ module mkFabric_AXI4(CLK,
 		    .m_uart0_addr_base(soc_map$m_uart0_addr_base),
 		    .m_uart0_addr_size(),
 		    .m_uart0_addr_lim(soc_map$m_uart0_addr_lim),
-		    .m_accel0_addr_base(soc_map$m_accel0_addr_base),
-		    .m_accel0_addr_size(),
-		    .m_accel0_addr_lim(soc_map$m_accel0_addr_lim),
 		    .m_boot_rom_addr_base(soc_map$m_boot_rom_addr_base),
 		    .m_boot_rom_addr_size(),
 		    .m_boot_rom_addr_lim(soc_map$m_boot_rom_addr_lim),
@@ -4217,134 +2986,49 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_wr_sjs_0$FULL_N &&
 	     fabric_xactors_to_slaves_2_f_wr_addr$FULL_N &&
 	     fabric_v_f_wr_mis_2$FULL_N &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d72 ;
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d72 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ;
 
   // rule RL_fabric_rl_wr_xaction_master_to_slave_3
   assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 =
-	     fabric_xactors_from_masters_0_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_0$FULL_N &&
-	     fabric_v_f_wr_sjs_0$FULL_N &&
-	     fabric_xactors_to_slaves_3_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_3$FULL_N &&
-	     soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d85 &&
-	     fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d87 &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d93 ;
+	     fabric_xactors_to_slaves_0_f_wr_addr$FULL_N &&
+	     fabric_v_f_wr_mis_0$FULL_N &&
+	     fabric_xactors_from_masters_1_f_wr_addr$EMPTY_N &&
+	     fabric_v_f_wd_tasks_1$FULL_N &&
+	     fabric_v_f_wr_sjs_1$FULL_N &&
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d87 ||
+	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d89) &&
+	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d92 &&
+	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d93 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ;
+	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
+	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ;
 
   // rule RL_fabric_rl_wr_xaction_master_to_slave_4
   assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 =
-	     fabric_xactors_to_slaves_0_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_0$FULL_N &&
+	     fabric_xactors_to_slaves_1_f_wr_addr$FULL_N &&
+	     fabric_v_f_wr_mis_1$FULL_N &&
 	     fabric_xactors_from_masters_1_f_wr_addr$EMPTY_N &&
 	     fabric_v_f_wd_tasks_1$FULL_N &&
 	     fabric_v_f_wr_sjs_1$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111) &&
-	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d114 &&
-	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d115 ;
+	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d87 &&
+	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d89 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ;
+	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ;
 
   // rule RL_fabric_rl_wr_xaction_master_to_slave_5
   assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 =
-	     fabric_xactors_to_slaves_1_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_1$FULL_N &&
+	     fabric_xactors_to_slaves_2_f_wr_addr$FULL_N &&
+	     fabric_v_f_wr_mis_2$FULL_N &&
 	     fabric_xactors_from_masters_1_f_wr_addr$EMPTY_N &&
 	     fabric_v_f_wd_tasks_1$FULL_N &&
 	     fabric_v_f_wr_sjs_1$FULL_N &&
-	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109 &&
-	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111 ;
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d125 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_6
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 =
-	     fabric_xactors_to_slaves_2_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_2$FULL_N &&
-	     fabric_xactors_from_masters_1_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_1$FULL_N &&
-	     fabric_v_f_wr_sjs_1$FULL_N &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d147 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
 	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_7
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 =
-	     fabric_xactors_to_slaves_3_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_3$FULL_N &&
-	     fabric_xactors_from_masters_1_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_1$FULL_N &&
-	     fabric_v_f_wr_sjs_1$FULL_N &&
-	     soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d154 &&
-	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d155 &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d161 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_8
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 =
-	     fabric_xactors_to_slaves_0_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_0$FULL_N &&
-	     fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_2$FULL_N &&
-	     fabric_v_f_wr_sjs_2$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178) &&
-	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d181 &&
-	     fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d182 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_9
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 =
-	     fabric_xactors_to_slaves_1_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_1$FULL_N &&
-	     fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_2$FULL_N &&
-	     fabric_v_f_wr_sjs_2$FULL_N &&
-	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176 &&
-	     fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_10
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 =
-	     fabric_xactors_to_slaves_2_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_2$FULL_N &&
-	     fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_2$FULL_N &&
-	     fabric_v_f_wr_sjs_2$FULL_N &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d214 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_11
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 =
-	     fabric_xactors_to_slaves_3_f_wr_addr$FULL_N &&
-	     fabric_v_f_wr_mis_3$FULL_N &&
-	     fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_2$FULL_N &&
-	     fabric_v_f_wr_sjs_2$FULL_N &&
-	     soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d221 &&
-	     fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d222 &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d228 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ;
 
   // rule RL_fabric_rl_wr_xaction_no_such_slave
   assign CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave =
@@ -4352,9 +3036,7 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_wd_tasks_0$FULL_N &&
 	     fabric_v_f_wr_sjs_0$FULL_N &&
 	     fabric_v_f_wr_err_info_0$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d19 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d22) &&
-	     NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d242 ;
+	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d138 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave ;
 
@@ -4364,52 +3046,23 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_wd_tasks_1$FULL_N &&
 	     fabric_v_f_wr_sjs_1$FULL_N &&
 	     fabric_v_f_wr_err_info_1$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111) &&
-	     NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d256 ;
+	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d151 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 ;
-
-  // rule RL_fabric_rl_wr_xaction_no_such_slave_2
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 =
-	     fabric_xactors_from_masters_2_f_wr_addr$EMPTY_N &&
-	     fabric_v_f_wd_tasks_2$FULL_N &&
-	     fabric_v_f_wr_sjs_2$FULL_N &&
-	     fabric_v_f_wr_err_info_2$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178) &&
-	     NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d270 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 ;
 
   // rule RL_fabric_rl_wr_xaction_master_to_slave_data
   assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data =
 	     fabric_xactors_from_masters_0_f_wr_data$EMPTY_N &&
-	     fabric_v_f_wd_tasks_0$EMPTY_N &&
-	     (!fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ||
-	      CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286) ;
+	     fabric_v_f_wd_tasks_0_i_notEmpty__57_AND_fabri_ETC___d166 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data ;
 
   // rule RL_fabric_rl_wr_xaction_master_to_slave_data_1
   assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 =
 	     fabric_xactors_from_masters_1_f_wr_data$EMPTY_N &&
-	     fabric_v_f_wd_tasks_1$EMPTY_N &&
-	     (!fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ||
-	      CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321) ;
+	     fabric_v_f_wd_tasks_1_i_notEmpty__89_AND_fabri_ETC___d195 ;
   assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 =
 	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data ;
-
-  // rule RL_fabric_rl_wr_xaction_master_to_slave_data_2
-  assign CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 =
-	     fabric_xactors_from_masters_2_f_wr_data$EMPTY_N &&
-	     fabric_v_f_wd_tasks_2$EMPTY_N &&
-	     (!fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ||
-	      CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356) ;
-  assign WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
 	     !WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data ;
 
   // rule RL_fabric_rl_wr_resp_slave_to_master
@@ -4418,7 +3071,7 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_to_slaves_0_f_wr_resp$EMPTY_N &&
 	     fabric_xactors_from_masters_0_f_wr_resp$FULL_N &&
 	     fabric_v_f_wr_mis_0$D_OUT == 2'd0 &&
-	     fabric_v_f_wr_sjs_0$D_OUT == 3'd0 ;
+	     fabric_v_f_wr_sjs_0$D_OUT == 2'd0 ;
   assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master =
 	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master ;
 
@@ -4429,7 +3082,7 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_wr_mis_1$EMPTY_N &&
 	     fabric_xactors_to_slaves_1_f_wr_resp$EMPTY_N &&
 	     fabric_v_f_wr_mis_1$D_OUT == 2'd0 &&
-	     fabric_v_f_wr_sjs_0$D_OUT == 3'd1 ;
+	     fabric_v_f_wr_sjs_0$D_OUT == 2'd1 ;
   assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 =
 	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 ;
 
@@ -4440,115 +3093,49 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_wr_mis_2$EMPTY_N &&
 	     fabric_xactors_to_slaves_2_f_wr_resp$EMPTY_N &&
 	     fabric_v_f_wr_mis_2$D_OUT == 2'd0 &&
-	     fabric_v_f_wr_sjs_0$D_OUT == 3'd2 ;
+	     fabric_v_f_wr_sjs_0$D_OUT == 2'd2 ;
   assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 =
 	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 ;
 
   // rule RL_fabric_rl_wr_resp_slave_to_master_3
   assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 =
-	     fabric_v_f_wr_sjs_0$EMPTY_N &&
-	     fabric_xactors_from_masters_0_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_mis_3$EMPTY_N &&
-	     fabric_xactors_to_slaves_3_f_wr_resp$EMPTY_N &&
-	     fabric_v_f_wr_mis_3$D_OUT == 2'd0 &&
-	     fabric_v_f_wr_sjs_0$D_OUT == 3'd3 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ;
-
-  // rule RL_fabric_rl_wr_resp_slave_to_master_4
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 =
 	     fabric_v_f_wr_mis_0$EMPTY_N &&
 	     fabric_xactors_to_slaves_0_f_wr_resp$EMPTY_N &&
 	     fabric_v_f_wr_sjs_1$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_wr_resp$FULL_N &&
 	     fabric_v_f_wr_mis_0$D_OUT == 2'd1 &&
-	     fabric_v_f_wr_sjs_1$D_OUT == 3'd0 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ;
+	     fabric_v_f_wr_sjs_1$D_OUT == 2'd0 ;
+  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 =
+	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ;
 
-  // rule RL_fabric_rl_wr_resp_slave_to_master_5
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 =
+  // rule RL_fabric_rl_wr_resp_slave_to_master_4
+  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 =
 	     fabric_v_f_wr_mis_1$EMPTY_N &&
 	     fabric_xactors_to_slaves_1_f_wr_resp$EMPTY_N &&
 	     fabric_v_f_wr_sjs_1$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_wr_resp$FULL_N &&
 	     fabric_v_f_wr_mis_1$D_OUT == 2'd1 &&
-	     fabric_v_f_wr_sjs_1$D_OUT == 3'd1 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ;
+	     fabric_v_f_wr_sjs_1$D_OUT == 2'd1 ;
+  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 =
+	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ;
 
-  // rule RL_fabric_rl_wr_resp_slave_to_master_6
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 =
+  // rule RL_fabric_rl_wr_resp_slave_to_master_5
+  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 =
 	     fabric_v_f_wr_mis_2$EMPTY_N &&
 	     fabric_xactors_to_slaves_2_f_wr_resp$EMPTY_N &&
 	     fabric_v_f_wr_sjs_1$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_wr_resp$FULL_N &&
 	     fabric_v_f_wr_mis_2$D_OUT == 2'd1 &&
-	     fabric_v_f_wr_sjs_1$D_OUT == 3'd2 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 ;
-
-  // rule RL_fabric_rl_wr_resp_slave_to_master_7
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 =
-	     fabric_v_f_wr_mis_3$EMPTY_N &&
-	     fabric_xactors_to_slaves_3_f_wr_resp$EMPTY_N &&
-	     fabric_v_f_wr_sjs_1$EMPTY_N &&
-	     fabric_xactors_from_masters_1_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_mis_3$D_OUT == 2'd1 &&
-	     fabric_v_f_wr_sjs_1$D_OUT == 3'd3 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 ;
-
-  // rule RL_fabric_rl_wr_resp_slave_to_master_8
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 =
-	     fabric_v_f_wr_mis_0$EMPTY_N &&
-	     fabric_xactors_to_slaves_0_f_wr_resp$EMPTY_N &&
-	     fabric_v_f_wr_sjs_2$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_mis_0$D_OUT == 2'd2 &&
-	     fabric_v_f_wr_sjs_2$D_OUT == 3'd0 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 ;
-
-  // rule RL_fabric_rl_wr_resp_slave_to_master_9
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 =
-	     fabric_v_f_wr_mis_1$EMPTY_N &&
-	     fabric_xactors_to_slaves_1_f_wr_resp$EMPTY_N &&
-	     fabric_v_f_wr_sjs_2$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_mis_1$D_OUT == 2'd2 &&
-	     fabric_v_f_wr_sjs_2$D_OUT == 3'd1 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 ;
-
-  // rule RL_fabric_rl_wr_resp_slave_to_master_10
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 =
-	     fabric_v_f_wr_mis_2$EMPTY_N &&
-	     fabric_xactors_to_slaves_2_f_wr_resp$EMPTY_N &&
-	     fabric_v_f_wr_sjs_2$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_mis_2$D_OUT == 2'd2 &&
-	     fabric_v_f_wr_sjs_2$D_OUT == 3'd2 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 ;
-
-  // rule RL_fabric_rl_wr_resp_slave_to_master_11
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 =
-	     fabric_v_f_wr_mis_3$EMPTY_N &&
-	     fabric_xactors_to_slaves_3_f_wr_resp$EMPTY_N &&
-	     fabric_v_f_wr_sjs_2$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_mis_3$D_OUT == 2'd2 &&
-	     fabric_v_f_wr_sjs_2$D_OUT == 3'd3 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 ;
+	     fabric_v_f_wr_sjs_1$D_OUT == 2'd2 ;
+  assign WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 =
+	     CAN_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ;
 
   // rule RL_fabric_rl_wr_resp_err_to_master
   assign CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master =
 	     fabric_v_f_wr_sjs_0$EMPTY_N &&
 	     fabric_xactors_from_masters_0_f_wr_resp$FULL_N &&
 	     fabric_v_f_wr_err_info_0$EMPTY_N &&
-	     fabric_v_f_wr_sjs_0$D_OUT == 3'd4 ;
+	     fabric_v_f_wr_sjs_0$D_OUT == 2'd3 ;
   assign WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master =
 	     CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master ;
 
@@ -4557,18 +3144,9 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_wr_sjs_1$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_wr_resp$FULL_N &&
 	     fabric_v_f_wr_err_info_1$EMPTY_N &&
-	     fabric_v_f_wr_sjs_1$D_OUT == 3'd4 ;
+	     fabric_v_f_wr_sjs_1$D_OUT == 2'd3 ;
   assign WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 =
 	     CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 ;
-
-  // rule RL_fabric_rl_wr_resp_err_to_master_2
-  assign CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 =
-	     fabric_v_f_wr_sjs_2$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_wr_resp$FULL_N &&
-	     fabric_v_f_wr_err_info_2$EMPTY_N &&
-	     fabric_v_f_wr_sjs_2$D_OUT == 3'd4 ;
-  assign WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 ;
 
   // rule RL_fabric_rl_rd_xaction_master_to_slave
   assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave =
@@ -4576,10 +3154,10 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_to_slaves_0_f_rd_addr$FULL_N &&
 	     fabric_v_f_rd_mis_0$FULL_N &&
 	     fabric_v_f_rd_sjs_0$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558) &&
-	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d561 &&
-	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d562 ;
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d320 ||
+	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d322) &&
+	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d325 &&
+	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d326 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ;
 
@@ -4589,8 +3167,8 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_rd_sjs_0$FULL_N &&
 	     fabric_xactors_to_slaves_1_f_rd_addr$FULL_N &&
 	     fabric_v_f_rd_mis_1$FULL_N &&
-	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556 &&
-	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558 ;
+	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d320 &&
+	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d322 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ;
 
@@ -4600,134 +3178,53 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_rd_sjs_0$FULL_N &&
 	     fabric_xactors_to_slaves_2_f_rd_addr$FULL_N &&
 	     fabric_v_f_rd_mis_2$FULL_N &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d599 ;
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d363 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ;
 
   // rule RL_fabric_rl_rd_xaction_master_to_slave_3
   assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 =
-	     fabric_xactors_from_masters_0_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_0$FULL_N &&
-	     fabric_xactors_to_slaves_3_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_3$FULL_N &&
-	     soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d608 &&
-	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d609 &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d615 ;
+	     fabric_xactors_to_slaves_0_f_rd_addr$FULL_N &&
+	     fabric_v_f_rd_mis_0$FULL_N &&
+	     fabric_xactors_from_masters_1_f_rd_addr$EMPTY_N &&
+	     fabric_v_f_rd_sjs_1$FULL_N &&
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d374 ||
+	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d376) &&
+	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d379 &&
+	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d380 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ;
+	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
+	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ;
 
   // rule RL_fabric_rl_rd_xaction_master_to_slave_4
   assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 =
-	     fabric_xactors_to_slaves_0_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_0$FULL_N &&
+	     fabric_xactors_to_slaves_1_f_rd_addr$FULL_N &&
+	     fabric_v_f_rd_mis_1$FULL_N &&
 	     fabric_xactors_from_masters_1_f_rd_addr$EMPTY_N &&
 	     fabric_v_f_rd_sjs_1$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629) &&
-	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d632 &&
-	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d633 ;
+	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d374 &&
+	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d376 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ;
+	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ;
 
   // rule RL_fabric_rl_rd_xaction_master_to_slave_5
   assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 =
-	     fabric_xactors_to_slaves_1_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_1$FULL_N &&
+	     fabric_xactors_to_slaves_2_f_rd_addr$FULL_N &&
+	     fabric_v_f_rd_mis_2$FULL_N &&
 	     fabric_xactors_from_masters_1_f_rd_addr$EMPTY_N &&
 	     fabric_v_f_rd_sjs_1$FULL_N &&
-	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627 &&
-	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629 ;
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d411 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ;
-
-  // rule RL_fabric_rl_rd_xaction_master_to_slave_6
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 =
-	     fabric_xactors_to_slaves_2_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_2$FULL_N &&
-	     fabric_xactors_from_masters_1_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_1$FULL_N &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d664 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
 	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ;
-
-  // rule RL_fabric_rl_rd_xaction_master_to_slave_7
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 =
-	     fabric_xactors_to_slaves_3_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_3$FULL_N &&
-	     fabric_xactors_from_masters_1_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_1$FULL_N &&
-	     soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d670 &&
-	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d671 &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d677 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ;
-
-  // rule RL_fabric_rl_rd_xaction_master_to_slave_8
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 =
-	     fabric_xactors_to_slaves_0_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_0$FULL_N &&
-	     fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_2$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691) &&
-	     soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d694 &&
-	     fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d695 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ;
-
-  // rule RL_fabric_rl_rd_xaction_master_to_slave_9
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 =
-	     fabric_xactors_to_slaves_1_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_1$FULL_N &&
-	     fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_2$FULL_N &&
-	     soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689 &&
-	     fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ;
-
-  // rule RL_fabric_rl_rd_xaction_master_to_slave_10
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 =
-	     fabric_xactors_to_slaves_2_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_2$FULL_N &&
-	     fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_2$FULL_N &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d726 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ;
-
-  // rule RL_fabric_rl_rd_xaction_master_to_slave_11
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 =
-	     fabric_xactors_to_slaves_3_f_rd_addr$FULL_N &&
-	     fabric_v_f_rd_mis_3$FULL_N &&
-	     fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_2$FULL_N &&
-	     soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d732 &&
-	     fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d733 &&
-	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d739 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	     !WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ;
 
   // rule RL_fabric_rl_rd_xaction_no_such_slave
   assign CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave =
 	     fabric_xactors_from_masters_0_f_rd_addr$EMPTY_N &&
 	     fabric_v_f_rd_sjs_0$FULL_N &&
 	     fabric_v_f_rd_err_info_0$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558) &&
-	     NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d751 ;
+	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d422 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave ;
 
@@ -4736,22 +3233,9 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_from_masters_1_f_rd_addr$EMPTY_N &&
 	     fabric_v_f_rd_sjs_1$FULL_N &&
 	     fabric_v_f_rd_err_info_1$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629) &&
-	     NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d764 ;
+	     NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d434 ;
   assign WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 =
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 ;
-
-  // rule RL_fabric_rl_rd_xaction_no_such_slave_2
-  assign CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 =
-	     fabric_xactors_from_masters_2_f_rd_addr$EMPTY_N &&
-	     fabric_v_f_rd_sjs_2$FULL_N &&
-	     fabric_v_f_rd_err_info_2$FULL_N &&
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691) &&
-	     NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d777 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 ;
 
   // rule RL_fabric_rl_rd_resp_slave_to_master
   assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master =
@@ -4760,7 +3244,7 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_from_masters_0_f_rd_data$FULL_N &&
 	     fabric_v_f_rd_sjs_0$EMPTY_N &&
 	     fabric_v_f_rd_mis_0$D_OUT[9:8] == 2'd0 &&
-	     fabric_v_f_rd_sjs_0$D_OUT == 3'd0 ;
+	     fabric_v_f_rd_sjs_0$D_OUT == 2'd0 ;
   assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master ;
 
@@ -4771,7 +3255,7 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_to_slaves_1_f_rd_data$EMPTY_N &&
 	     fabric_v_f_rd_sjs_0$EMPTY_N &&
 	     fabric_v_f_rd_mis_1$D_OUT[9:8] == 2'd0 &&
-	     fabric_v_f_rd_sjs_0$D_OUT == 3'd1 ;
+	     fabric_v_f_rd_sjs_0$D_OUT == 2'd1 ;
   assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 ;
 
@@ -4782,115 +3266,49 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_to_slaves_2_f_rd_data$EMPTY_N &&
 	     fabric_v_f_rd_sjs_0$EMPTY_N &&
 	     fabric_v_f_rd_mis_2$D_OUT[9:8] == 2'd0 &&
-	     fabric_v_f_rd_sjs_0$D_OUT == 3'd2 ;
+	     fabric_v_f_rd_sjs_0$D_OUT == 2'd2 ;
   assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 ;
 
   // rule RL_fabric_rl_rd_resp_slave_to_master_3
   assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 =
-	     fabric_xactors_from_masters_0_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_mis_3$EMPTY_N &&
-	     fabric_xactors_to_slaves_3_f_rd_data$EMPTY_N &&
-	     fabric_v_f_rd_sjs_0$EMPTY_N &&
-	     fabric_v_f_rd_mis_3$D_OUT[9:8] == 2'd0 &&
-	     fabric_v_f_rd_sjs_0$D_OUT == 3'd3 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ;
-
-  // rule RL_fabric_rl_rd_resp_slave_to_master_4
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 =
 	     fabric_v_f_rd_mis_0$EMPTY_N &&
 	     fabric_xactors_to_slaves_0_f_rd_data$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_rd_data$FULL_N &&
 	     fabric_v_f_rd_sjs_1$EMPTY_N &&
 	     fabric_v_f_rd_mis_0$D_OUT[9:8] == 2'd1 &&
-	     fabric_v_f_rd_sjs_1$D_OUT == 3'd0 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ;
+	     fabric_v_f_rd_sjs_1$D_OUT == 2'd0 ;
+  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 =
+	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ;
 
-  // rule RL_fabric_rl_rd_resp_slave_to_master_5
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 =
+  // rule RL_fabric_rl_rd_resp_slave_to_master_4
+  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 =
 	     fabric_v_f_rd_mis_1$EMPTY_N &&
 	     fabric_xactors_to_slaves_1_f_rd_data$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_rd_data$FULL_N &&
 	     fabric_v_f_rd_sjs_1$EMPTY_N &&
 	     fabric_v_f_rd_mis_1$D_OUT[9:8] == 2'd1 &&
-	     fabric_v_f_rd_sjs_1$D_OUT == 3'd1 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ;
+	     fabric_v_f_rd_sjs_1$D_OUT == 2'd1 ;
+  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 =
+	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ;
 
-  // rule RL_fabric_rl_rd_resp_slave_to_master_6
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 =
+  // rule RL_fabric_rl_rd_resp_slave_to_master_5
+  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 =
 	     fabric_v_f_rd_mis_2$EMPTY_N &&
 	     fabric_xactors_to_slaves_2_f_rd_data$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_rd_data$FULL_N &&
 	     fabric_v_f_rd_sjs_1$EMPTY_N &&
 	     fabric_v_f_rd_mis_2$D_OUT[9:8] == 2'd1 &&
-	     fabric_v_f_rd_sjs_1$D_OUT == 3'd2 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 ;
-
-  // rule RL_fabric_rl_rd_resp_slave_to_master_7
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 =
-	     fabric_v_f_rd_mis_3$EMPTY_N &&
-	     fabric_xactors_to_slaves_3_f_rd_data$EMPTY_N &&
-	     fabric_xactors_from_masters_1_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_sjs_1$EMPTY_N &&
-	     fabric_v_f_rd_mis_3$D_OUT[9:8] == 2'd1 &&
-	     fabric_v_f_rd_sjs_1$D_OUT == 3'd3 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 ;
-
-  // rule RL_fabric_rl_rd_resp_slave_to_master_8
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 =
-	     fabric_v_f_rd_mis_0$EMPTY_N &&
-	     fabric_xactors_to_slaves_0_f_rd_data$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_sjs_2$EMPTY_N &&
-	     fabric_v_f_rd_mis_0$D_OUT[9:8] == 2'd2 &&
-	     fabric_v_f_rd_sjs_2$D_OUT == 3'd0 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 ;
-
-  // rule RL_fabric_rl_rd_resp_slave_to_master_9
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 =
-	     fabric_v_f_rd_mis_1$EMPTY_N &&
-	     fabric_xactors_to_slaves_1_f_rd_data$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_sjs_2$EMPTY_N &&
-	     fabric_v_f_rd_mis_1$D_OUT[9:8] == 2'd2 &&
-	     fabric_v_f_rd_sjs_2$D_OUT == 3'd1 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 ;
-
-  // rule RL_fabric_rl_rd_resp_slave_to_master_10
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 =
-	     fabric_v_f_rd_mis_2$EMPTY_N &&
-	     fabric_xactors_to_slaves_2_f_rd_data$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_sjs_2$EMPTY_N &&
-	     fabric_v_f_rd_mis_2$D_OUT[9:8] == 2'd2 &&
-	     fabric_v_f_rd_sjs_2$D_OUT == 3'd2 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 ;
-
-  // rule RL_fabric_rl_rd_resp_slave_to_master_11
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 =
-	     fabric_v_f_rd_mis_3$EMPTY_N &&
-	     fabric_xactors_to_slaves_3_f_rd_data$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_sjs_2$EMPTY_N &&
-	     fabric_v_f_rd_mis_3$D_OUT[9:8] == 2'd2 &&
-	     fabric_v_f_rd_sjs_2$D_OUT == 3'd3 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 ;
+	     fabric_v_f_rd_sjs_1$D_OUT == 2'd2 ;
+  assign WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 =
+	     CAN_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ;
 
   // rule RL_fabric_rl_rd_resp_err_to_master
   assign CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master =
 	     fabric_v_f_rd_sjs_0$EMPTY_N &&
 	     fabric_xactors_from_masters_0_f_rd_data$FULL_N &&
 	     fabric_v_f_rd_err_info_0$EMPTY_N &&
-	     fabric_v_f_rd_sjs_0$D_OUT == 3'd4 ;
+	     fabric_v_f_rd_sjs_0$D_OUT == 2'd3 ;
   assign WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master ;
 
@@ -4899,18 +3317,9 @@ module mkFabric_AXI4(CLK,
 	     fabric_v_f_rd_sjs_1$EMPTY_N &&
 	     fabric_xactors_from_masters_1_f_rd_data$FULL_N &&
 	     fabric_v_f_rd_err_info_1$EMPTY_N &&
-	     fabric_v_f_rd_sjs_1$D_OUT == 3'd4 ;
+	     fabric_v_f_rd_sjs_1$D_OUT == 2'd3 ;
   assign WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 ;
-
-  // rule RL_fabric_rl_rd_resp_err_to_master_2
-  assign CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 =
-	     fabric_v_f_rd_sjs_2$EMPTY_N &&
-	     fabric_xactors_from_masters_2_f_rd_data$FULL_N &&
-	     fabric_v_f_rd_err_info_2$EMPTY_N &&
-	     fabric_v_f_rd_sjs_2$D_OUT == 3'd4 ;
-  assign WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 ;
 
   // rule RL_fabric_rl_reset
   assign CAN_FIRE_RL_fabric_rl_reset = fabric_rg_reset ;
@@ -4919,150 +3328,77 @@ module mkFabric_AXI4(CLK,
   // inputs to muxes for submodule ports
   assign MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_1 =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd0 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ;
-  assign MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_2 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd0 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ;
-  assign MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_3 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd0 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
+	     fabric_v_f_wd_tasks_0$D_OUT[9:8] == 2'd0 ;
   assign MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_1 =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd1 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ;
-  assign MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_2 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd1 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ;
-  assign MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_3 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd1 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
+	     fabric_v_f_wd_tasks_0$D_OUT[9:8] == 2'd1 ;
   assign MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_1 =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd2 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ;
-  assign MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_2 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd2 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ;
-  assign MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_3 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd2 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
-  assign MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_1 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd3 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ;
-  assign MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_2 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd3 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ;
-  assign MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_3 =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd3 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
+	     fabric_v_f_wd_tasks_0$D_OUT[9:8] == 2'd2 ;
   assign MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 =
 	     { 2'd0, fabric_xactors_from_masters_0_f_rd_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 =
 	     { 2'd1, fabric_xactors_from_masters_1_f_rd_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3 =
-	     { 2'd2, fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_1 =
-	     { 3'd0, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd0, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_2 =
-	     { 3'd1, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd1, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_3 =
-	     { 3'd2, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd2, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4 =
-	     { 3'd3, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_5 =
-	     { 3'd4, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd3, fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_1 =
-	     { 3'd0, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd0, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_2 =
-	     { 3'd1, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd1, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_3 =
-	     { 3'd2, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd2, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4 =
-	     { 3'd3, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_5 =
-	     { 3'd4, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_1 =
-	     { 3'd0, fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_2 =
-	     { 3'd1, fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_3 =
-	     { 3'd2, fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_4 =
-	     { 3'd3, fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21] } ;
-  assign MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_5 =
-	     { 3'd4, fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21] } ;
+	     { 2'd3, fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21] } ;
   assign MUX_fabric_v_rg_r_beat_count_0$write_1__VAL_2 =
-	     fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 ?
+	     fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 ?
 	       8'd0 :
-	       x__h28401 ;
+	       x__h17771 ;
   assign MUX_fabric_v_rg_r_beat_count_1$write_1__VAL_2 =
-	     fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 ?
+	     fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 ?
 	       8'd0 :
-	       x__h29050 ;
+	       x__h18420 ;
   assign MUX_fabric_v_rg_r_beat_count_2$write_1__VAL_2 =
-	     fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 ?
+	     fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 ?
 	       8'd0 :
-	       x__h29689 ;
-  assign MUX_fabric_v_rg_r_beat_count_3$write_1__VAL_2 =
-	     fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 ?
-	       8'd0 :
-	       x__h30328 ;
+	       x__h19059 ;
   assign MUX_fabric_v_rg_wd_beat_count_0$write_1__VAL_2 =
-	     fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 ?
+	     fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 ?
 	       8'd0 :
-	       x__h17222 ;
+	       x__h11579 ;
   assign MUX_fabric_v_rg_wd_beat_count_1$write_1__VAL_2 =
-	     fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 ?
+	     fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 ?
 	       8'd0 :
-	       x__h17840 ;
-  assign MUX_fabric_v_rg_wd_beat_count_2$write_1__VAL_2 =
-	     fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 ?
-	       8'd0 :
-	       x__h18458 ;
+	       x__h12180 ;
   assign MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_1 =
 	     { fabric_xactors_to_slaves_0_f_rd_data$D_OUT[70:3],
-	       IF_fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_ETC___d815,
+	       IF_fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_ETC___d471,
 	       fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0] } ;
   assign MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2 =
 	     { fabric_xactors_to_slaves_1_f_rd_data$D_OUT[70:3],
-	       IF_fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_ETC___d850,
+	       IF_fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_ETC___d506,
 	       fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0] } ;
   assign MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3 =
 	     { fabric_xactors_to_slaves_2_f_rd_data$D_OUT[70:3],
-	       IF_fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_ETC___d885,
+	       IF_fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_ETC___d541,
 	       fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0] } ;
   assign MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4 =
-	     { fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:3],
-	       IF_fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_ETC___d920,
-	       fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0] } ;
-  assign MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_5 =
 	     { fabric_v_f_rd_err_info_0$D_OUT[3:0],
 	       66'd3,
-	       fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023 } ;
-  assign MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_5 =
+	       fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590 } ;
+  assign MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_4 =
 	     { fabric_v_f_wr_err_info_0$D_OUT, 2'd3 } ;
-  assign MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_5 =
+  assign MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_4 =
 	     { fabric_v_f_rd_err_info_1$D_OUT[3:0],
 	       66'd3,
-	       fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041 } ;
-  assign MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_5 =
+	       fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608 } ;
+  assign MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_4 =
 	     { fabric_v_f_wr_err_info_1$D_OUT, 2'd3 } ;
-  assign MUX_fabric_xactors_from_masters_2_f_rd_data$enq_1__VAL_5 =
-	     { fabric_v_f_rd_err_info_2$D_OUT[3:0],
-	       66'd3,
-	       fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059 } ;
-  assign MUX_fabric_xactors_from_masters_2_f_wr_resp$enq_1__VAL_5 =
-	     { fabric_v_f_wr_err_info_2$D_OUT, 2'd3 } ;
 
   // register fabric_cfg_verbosity
   assign fabric_cfg_verbosity$D_IN = set_verbosity_verbosity ;
@@ -5074,16 +3410,12 @@ module mkFabric_AXI4(CLK,
 
   // register fabric_v_rg_r_beat_count_0
   always@(fabric_rg_reset or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 or
+	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 or
 	  MUX_fabric_v_rg_r_beat_count_0$write_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 or
 	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master)
   case (1'b1)
     fabric_rg_reset: fabric_v_rg_r_beat_count_0$D_IN = 8'd0;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8:
-	fabric_v_rg_r_beat_count_0$D_IN =
-	    MUX_fabric_v_rg_r_beat_count_0$write_1__VAL_2;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4:
+    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3:
 	fabric_v_rg_r_beat_count_0$D_IN =
 	    MUX_fabric_v_rg_r_beat_count_0$write_1__VAL_2;
     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master:
@@ -5093,23 +3425,18 @@ module mkFabric_AXI4(CLK,
 		 8'b10101010 /* unspecified value */ ;
   endcase
   assign fabric_v_rg_r_beat_count_0$EN =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master ||
 	     fabric_rg_reset ;
 
   // register fabric_v_rg_r_beat_count_1
   always@(fabric_rg_reset or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 or
+	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 or
 	  MUX_fabric_v_rg_r_beat_count_1$write_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 or
 	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1)
   case (1'b1)
     fabric_rg_reset: fabric_v_rg_r_beat_count_1$D_IN = 8'd0;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9:
-	fabric_v_rg_r_beat_count_1$D_IN =
-	    MUX_fabric_v_rg_r_beat_count_1$write_1__VAL_2;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5:
+    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4:
 	fabric_v_rg_r_beat_count_1$D_IN =
 	    MUX_fabric_v_rg_r_beat_count_1$write_1__VAL_2;
     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1:
@@ -5119,23 +3446,18 @@ module mkFabric_AXI4(CLK,
 		 8'b10101010 /* unspecified value */ ;
   endcase
   assign fabric_v_rg_r_beat_count_1$EN =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 ||
 	     fabric_rg_reset ;
 
   // register fabric_v_rg_r_beat_count_2
   always@(fabric_rg_reset or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 or
+	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 or
 	  MUX_fabric_v_rg_r_beat_count_2$write_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 or
 	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2)
   case (1'b1)
     fabric_rg_reset: fabric_v_rg_r_beat_count_2$D_IN = 8'd0;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10:
-	fabric_v_rg_r_beat_count_2$D_IN =
-	    MUX_fabric_v_rg_r_beat_count_2$write_1__VAL_2;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6:
+    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5:
 	fabric_v_rg_r_beat_count_2$D_IN =
 	    MUX_fabric_v_rg_r_beat_count_2$write_1__VAL_2;
     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2:
@@ -5145,60 +3467,25 @@ module mkFabric_AXI4(CLK,
 		 8'b10101010 /* unspecified value */ ;
   endcase
   assign fabric_v_rg_r_beat_count_2$EN =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 ||
-	     fabric_rg_reset ;
-
-  // register fabric_v_rg_r_beat_count_3
-  always@(fabric_rg_reset or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 or
-	  MUX_fabric_v_rg_r_beat_count_3$write_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3)
-  case (1'b1)
-    fabric_rg_reset: fabric_v_rg_r_beat_count_3$D_IN = 8'd0;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11:
-	fabric_v_rg_r_beat_count_3$D_IN =
-	    MUX_fabric_v_rg_r_beat_count_3$write_1__VAL_2;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7:
-	fabric_v_rg_r_beat_count_3$D_IN =
-	    MUX_fabric_v_rg_r_beat_count_3$write_1__VAL_2;
-    WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3:
-	fabric_v_rg_r_beat_count_3$D_IN =
-	    MUX_fabric_v_rg_r_beat_count_3$write_1__VAL_2;
-    default: fabric_v_rg_r_beat_count_3$D_IN =
-		 8'b10101010 /* unspecified value */ ;
-  endcase
-  assign fabric_v_rg_r_beat_count_3$EN =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ||
 	     fabric_rg_reset ;
 
   // register fabric_v_rg_r_err_beat_count_0
   assign fabric_v_rg_r_err_beat_count_0$D_IN =
-	     fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023 ?
+	     fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590 ?
 	       8'd0 :
-	       x__h35701 ;
+	       x__h21400 ;
   assign fabric_v_rg_r_err_beat_count_0$EN =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master ;
 
   // register fabric_v_rg_r_err_beat_count_1
   assign fabric_v_rg_r_err_beat_count_1$D_IN =
-	     fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041 ?
+	     fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608 ?
 	       8'd0 :
-	       x__h36083 ;
+	       x__h21782 ;
   assign fabric_v_rg_r_err_beat_count_1$EN =
 	     CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 ;
-
-  // register fabric_v_rg_r_err_beat_count_2
-  assign fabric_v_rg_r_err_beat_count_2$D_IN =
-	     fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059 ?
-	       8'd0 :
-	       x__h36465 ;
-  assign fabric_v_rg_r_err_beat_count_2$EN =
-	     CAN_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 ;
 
   // register fabric_v_rg_wd_beat_count_0
   assign fabric_v_rg_wd_beat_count_0$D_IN =
@@ -5218,15 +3505,6 @@ module mkFabric_AXI4(CLK,
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 ||
 	     fabric_rg_reset ;
 
-  // register fabric_v_rg_wd_beat_count_2
-  assign fabric_v_rg_wd_beat_count_2$D_IN =
-	     fabric_rg_reset ?
-	       8'd0 :
-	       MUX_fabric_v_rg_wd_beat_count_2$write_1__VAL_2 ;
-  assign fabric_v_rg_wd_beat_count_2$EN =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 ||
-	     fabric_rg_reset ;
-
   // submodule fabric_v_f_rd_err_info_0
   assign fabric_v_f_rd_err_info_0$D_IN =
 	     { fabric_xactors_from_masters_0_f_rd_addr$D_OUT[28:21],
@@ -5235,7 +3513,7 @@ module mkFabric_AXI4(CLK,
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave ;
   assign fabric_v_f_rd_err_info_0$DEQ =
 	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
-	     fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023 ;
+	     fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590 ;
   assign fabric_v_f_rd_err_info_0$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_rd_err_info_1
@@ -5246,251 +3524,115 @@ module mkFabric_AXI4(CLK,
 	     CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 ;
   assign fabric_v_f_rd_err_info_1$DEQ =
 	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
-	     fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041 ;
+	     fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608 ;
   assign fabric_v_f_rd_err_info_1$CLR = fabric_rg_reset ;
 
-  // submodule fabric_v_f_rd_err_info_2
-  assign fabric_v_f_rd_err_info_2$D_IN =
-	     { fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21],
-	       fabric_xactors_from_masters_2_f_rd_addr$D_OUT[96:93] } ;
-  assign fabric_v_f_rd_err_info_2$ENQ =
-	     CAN_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 ;
-  assign fabric_v_f_rd_err_info_2$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	     fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059 ;
-  assign fabric_v_f_rd_err_info_2$CLR = fabric_rg_reset ;
-
   // submodule fabric_v_f_rd_mis_0
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave:
-	  fabric_v_f_rd_mis_0$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4:
-	  fabric_v_f_rd_mis_0$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8:
-	  fabric_v_f_rd_mis_0$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3;
-      default: fabric_v_f_rd_mis_0$D_IN =
-		   10'b1010101010 /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_v_f_rd_mis_0$D_IN =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ?
+	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 :
+	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 ;
   assign fabric_v_f_rd_mis_0$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ;
   assign fabric_v_f_rd_mis_0$DEQ =
 	     _dor1fabric_v_f_rd_mis_0$EN_deq &&
-	     fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 ;
+	     fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 ;
   assign fabric_v_f_rd_mis_0$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_rd_mis_1
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1:
-	  fabric_v_f_rd_mis_1$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5:
-	  fabric_v_f_rd_mis_1$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9:
-	  fabric_v_f_rd_mis_1$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3;
-      default: fabric_v_f_rd_mis_1$D_IN =
-		   10'b1010101010 /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_v_f_rd_mis_1$D_IN =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ?
+	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 :
+	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 ;
   assign fabric_v_f_rd_mis_1$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ;
   assign fabric_v_f_rd_mis_1$DEQ =
 	     _dor1fabric_v_f_rd_mis_1$EN_deq &&
-	     fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 ;
+	     fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 ;
   assign fabric_v_f_rd_mis_1$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_rd_mis_2
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2:
-	  fabric_v_f_rd_mis_2$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6:
-	  fabric_v_f_rd_mis_2$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10:
-	  fabric_v_f_rd_mis_2$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3;
-      default: fabric_v_f_rd_mis_2$D_IN =
-		   10'b1010101010 /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_v_f_rd_mis_2$D_IN =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ?
+	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 :
+	       MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 ;
   assign fabric_v_f_rd_mis_2$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 ;
   assign fabric_v_f_rd_mis_2$DEQ =
 	     _dor1fabric_v_f_rd_mis_2$EN_deq &&
-	     fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 ;
+	     fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 ;
   assign fabric_v_f_rd_mis_2$CLR = fabric_rg_reset ;
-
-  // submodule fabric_v_f_rd_mis_3
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 or
-	  MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3:
-	  fabric_v_f_rd_mis_3$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7:
-	  fabric_v_f_rd_mis_3$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11:
-	  fabric_v_f_rd_mis_3$D_IN = MUX_fabric_v_f_rd_mis_0$enq_1__VAL_3;
-      default: fabric_v_f_rd_mis_3$D_IN =
-		   10'b1010101010 /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_v_f_rd_mis_3$ENQ =
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 ;
-  assign fabric_v_f_rd_mis_3$DEQ =
-	     _dor1fabric_v_f_rd_mis_3$EN_deq &&
-	     fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 ;
-  assign fabric_v_f_rd_mis_3$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_rd_sjs_0
   always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave or
 	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 or
 	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 or
 	  WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave)
   begin
     case (1'b1) // synopsys parallel_case
       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave:
-	  fabric_v_f_rd_sjs_0$D_IN = 3'd0;
+	  fabric_v_f_rd_sjs_0$D_IN = 2'd0;
       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1:
-	  fabric_v_f_rd_sjs_0$D_IN = 3'd1;
+	  fabric_v_f_rd_sjs_0$D_IN = 2'd1;
       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2:
-	  fabric_v_f_rd_sjs_0$D_IN = 3'd2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3:
-	  fabric_v_f_rd_sjs_0$D_IN = 3'd3;
+	  fabric_v_f_rd_sjs_0$D_IN = 2'd2;
       WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave:
-	  fabric_v_f_rd_sjs_0$D_IN = 3'd4;
-      default: fabric_v_f_rd_sjs_0$D_IN = 3'b010 /* unspecified value */ ;
+	  fabric_v_f_rd_sjs_0$D_IN = 2'd3;
+      default: fabric_v_f_rd_sjs_0$D_IN = 2'b10 /* unspecified value */ ;
     endcase
   end
   assign fabric_v_f_rd_sjs_0$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave ;
   assign fabric_v_f_rd_sjs_0$DEQ =
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	     fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 ||
+	     fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	     fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 ||
+	     fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	     fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	     fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 ||
+	     fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
-	     fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023 ;
+	     fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590 ;
   assign fabric_v_f_rd_sjs_0$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_rd_sjs_1
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 or
+  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 or
+	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 or
 	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 or
 	  WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1)
   begin
     case (1'b1) // synopsys parallel_case
+      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3:
+	  fabric_v_f_rd_sjs_1$D_IN = 2'd0;
       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4:
-	  fabric_v_f_rd_sjs_1$D_IN = 3'd0;
+	  fabric_v_f_rd_sjs_1$D_IN = 2'd1;
       WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5:
-	  fabric_v_f_rd_sjs_1$D_IN = 3'd1;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6:
-	  fabric_v_f_rd_sjs_1$D_IN = 3'd2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7:
-	  fabric_v_f_rd_sjs_1$D_IN = 3'd3;
+	  fabric_v_f_rd_sjs_1$D_IN = 2'd2;
       WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1:
-	  fabric_v_f_rd_sjs_1$D_IN = 3'd4;
-      default: fabric_v_f_rd_sjs_1$D_IN = 3'b010 /* unspecified value */ ;
+	  fabric_v_f_rd_sjs_1$D_IN = 2'd3;
+      default: fabric_v_f_rd_sjs_1$D_IN = 2'b10 /* unspecified value */ ;
     endcase
   end
   assign fabric_v_f_rd_sjs_1$ENQ =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 ;
   assign fabric_v_f_rd_sjs_1$DEQ =
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	     fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	     fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 ||
+	     fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	     fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	     fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	     fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 ||
+	     fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
-	     fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041 ;
+	     fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608 ;
   assign fabric_v_f_rd_sjs_1$CLR = fabric_rg_reset ;
-
-  // submodule fabric_v_f_rd_sjs_2
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8:
-	  fabric_v_f_rd_sjs_2$D_IN = 3'd0;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9:
-	  fabric_v_f_rd_sjs_2$D_IN = 3'd1;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10:
-	  fabric_v_f_rd_sjs_2$D_IN = 3'd2;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11:
-	  fabric_v_f_rd_sjs_2$D_IN = 3'd3;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2:
-	  fabric_v_f_rd_sjs_2$D_IN = 3'd4;
-      default: fabric_v_f_rd_sjs_2$D_IN = 3'b010 /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_v_f_rd_sjs_2$ENQ =
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 ;
-  assign fabric_v_f_rd_sjs_2$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	     fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	     fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	     fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	     fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	     fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059 ;
-  assign fabric_v_f_rd_sjs_2$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wd_tasks_0
   always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave or
@@ -5499,10 +3641,8 @@ module mkFabric_AXI4(CLK,
 	  MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_2 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 or
 	  MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_3 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 or
-	  MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave or
-	  MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_5)
+	  MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4)
   begin
     case (1'b1) // synopsys parallel_case
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave:
@@ -5511,100 +3651,54 @@ module mkFabric_AXI4(CLK,
 	  fabric_v_f_wd_tasks_0$D_IN = MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_2;
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2:
 	  fabric_v_f_wd_tasks_0$D_IN = MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_3;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3:
-	  fabric_v_f_wd_tasks_0$D_IN = MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4;
       WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave:
-	  fabric_v_f_wd_tasks_0$D_IN = MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_5;
+	  fabric_v_f_wd_tasks_0$D_IN = MUX_fabric_v_f_wd_tasks_0$enq_1__VAL_4;
       default: fabric_v_f_wd_tasks_0$D_IN =
-		   11'b01010101010 /* unspecified value */ ;
+		   10'b1010101010 /* unspecified value */ ;
     endcase
   end
   assign fabric_v_f_wd_tasks_0$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave ;
   assign fabric_v_f_wd_tasks_0$DEQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 ;
+	     fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 ;
   assign fabric_v_f_wd_tasks_0$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wd_tasks_1
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 or
+  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 or
 	  MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 or
+	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 or
 	  MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 or
+	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 or
 	  MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_3 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 or
-	  MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 or
-	  MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_5)
+	  MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4)
   begin
     case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4:
+      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3:
 	  fabric_v_f_wd_tasks_1$D_IN = MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5:
+      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4:
 	  fabric_v_f_wd_tasks_1$D_IN = MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6:
+      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5:
 	  fabric_v_f_wd_tasks_1$D_IN = MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_3;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7:
-	  fabric_v_f_wd_tasks_1$D_IN = MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4;
       WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1:
-	  fabric_v_f_wd_tasks_1$D_IN = MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_5;
+	  fabric_v_f_wd_tasks_1$D_IN = MUX_fabric_v_f_wd_tasks_1$enq_1__VAL_4;
       default: fabric_v_f_wd_tasks_1$D_IN =
-		   11'b01010101010 /* unspecified value */ ;
+		   10'b1010101010 /* unspecified value */ ;
     endcase
   end
   assign fabric_v_f_wd_tasks_1$ENQ =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 ;
   assign fabric_v_f_wd_tasks_1$DEQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 ;
+	     fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 ;
   assign fabric_v_f_wd_tasks_1$CLR = fabric_rg_reset ;
-
-  // submodule fabric_v_f_wd_tasks_2
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 or
-	  MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 or
-	  MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 or
-	  MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_3 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 or
-	  MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_4 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 or
-	  MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_5)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8:
-	  fabric_v_f_wd_tasks_2$D_IN = MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9:
-	  fabric_v_f_wd_tasks_2$D_IN = MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10:
-	  fabric_v_f_wd_tasks_2$D_IN = MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_3;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11:
-	  fabric_v_f_wd_tasks_2$D_IN = MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_4;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2:
-	  fabric_v_f_wd_tasks_2$D_IN = MUX_fabric_v_f_wd_tasks_2$enq_1__VAL_5;
-      default: fabric_v_f_wd_tasks_2$D_IN =
-		   11'b01010101010 /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_v_f_wd_tasks_2$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 ;
-  assign fabric_v_f_wd_tasks_2$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 ;
-  assign fabric_v_f_wd_tasks_2$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wr_err_info_0
   assign fabric_v_f_wr_err_info_0$D_IN =
@@ -5624,219 +3718,102 @@ module mkFabric_AXI4(CLK,
 	     CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 ;
   assign fabric_v_f_wr_err_info_1$CLR = fabric_rg_reset ;
 
-  // submodule fabric_v_f_wr_err_info_2
-  assign fabric_v_f_wr_err_info_2$D_IN =
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[96:93] ;
-  assign fabric_v_f_wr_err_info_2$ENQ =
-	     CAN_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 ;
-  assign fabric_v_f_wr_err_info_2$DEQ =
-	     CAN_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 ;
-  assign fabric_v_f_wr_err_info_2$CLR = fabric_rg_reset ;
-
   // submodule fabric_v_f_wr_mis_0
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave:
-	  fabric_v_f_wr_mis_0$D_IN = 2'd0;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4:
-	  fabric_v_f_wr_mis_0$D_IN = 2'd1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8:
-	  fabric_v_f_wr_mis_0$D_IN = 2'd2;
-      default: fabric_v_f_wr_mis_0$D_IN = 2'b10 /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_v_f_wr_mis_0$D_IN =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ? 2'd0 : 2'd1 ;
   assign fabric_v_f_wr_mis_0$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ;
   assign fabric_v_f_wr_mis_0$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master ;
   assign fabric_v_f_wr_mis_0$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wr_mis_1
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1:
-	  fabric_v_f_wr_mis_1$D_IN = 2'd0;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5:
-	  fabric_v_f_wr_mis_1$D_IN = 2'd1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9:
-	  fabric_v_f_wr_mis_1$D_IN = 2'd2;
-      default: fabric_v_f_wr_mis_1$D_IN = 2'b10 /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_v_f_wr_mis_1$D_IN =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ?
+	       2'd0 :
+	       2'd1 ;
   assign fabric_v_f_wr_mis_1$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ;
   assign fabric_v_f_wr_mis_1$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 ;
   assign fabric_v_f_wr_mis_1$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wr_mis_2
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2:
-	  fabric_v_f_wr_mis_2$D_IN = 2'd0;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6:
-	  fabric_v_f_wr_mis_2$D_IN = 2'd1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10:
-	  fabric_v_f_wr_mis_2$D_IN = 2'd2;
-      default: fabric_v_f_wr_mis_2$D_IN = 2'b10 /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_v_f_wr_mis_2$D_IN =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ?
+	       2'd0 :
+	       2'd1 ;
   assign fabric_v_f_wr_mis_2$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ;
   assign fabric_v_f_wr_mis_2$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 ;
   assign fabric_v_f_wr_mis_2$CLR = fabric_rg_reset ;
-
-  // submodule fabric_v_f_wr_mis_3
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3:
-	  fabric_v_f_wr_mis_3$D_IN = 2'd0;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7:
-	  fabric_v_f_wr_mis_3$D_IN = 2'd1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11:
-	  fabric_v_f_wr_mis_3$D_IN = 2'd2;
-      default: fabric_v_f_wr_mis_3$D_IN = 2'b10 /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_v_f_wr_mis_3$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 ;
-  assign fabric_v_f_wr_mis_3$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ;
-  assign fabric_v_f_wr_mis_3$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wr_sjs_0
   always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave)
   begin
     case (1'b1) // synopsys parallel_case
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave:
-	  fabric_v_f_wr_sjs_0$D_IN = 3'd0;
+	  fabric_v_f_wr_sjs_0$D_IN = 2'd0;
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1:
-	  fabric_v_f_wr_sjs_0$D_IN = 3'd1;
+	  fabric_v_f_wr_sjs_0$D_IN = 2'd1;
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2:
-	  fabric_v_f_wr_sjs_0$D_IN = 3'd2;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3:
-	  fabric_v_f_wr_sjs_0$D_IN = 3'd3;
+	  fabric_v_f_wr_sjs_0$D_IN = 2'd2;
       WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave:
-	  fabric_v_f_wr_sjs_0$D_IN = 3'd4;
-      default: fabric_v_f_wr_sjs_0$D_IN = 3'b010 /* unspecified value */ ;
+	  fabric_v_f_wr_sjs_0$D_IN = 2'd3;
+      default: fabric_v_f_wr_sjs_0$D_IN = 2'b10 /* unspecified value */ ;
     endcase
   end
   assign fabric_v_f_wr_sjs_0$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave ;
   assign fabric_v_f_wr_sjs_0$DEQ =
 	     WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master ;
   assign fabric_v_f_wr_sjs_0$CLR = fabric_rg_reset ;
 
   // submodule fabric_v_f_wr_sjs_1
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 or
+  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 or
+	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 or
 	  WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1)
   begin
     case (1'b1) // synopsys parallel_case
+      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3:
+	  fabric_v_f_wr_sjs_1$D_IN = 2'd0;
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4:
-	  fabric_v_f_wr_sjs_1$D_IN = 3'd0;
+	  fabric_v_f_wr_sjs_1$D_IN = 2'd1;
       WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5:
-	  fabric_v_f_wr_sjs_1$D_IN = 3'd1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6:
-	  fabric_v_f_wr_sjs_1$D_IN = 3'd2;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7:
-	  fabric_v_f_wr_sjs_1$D_IN = 3'd3;
+	  fabric_v_f_wr_sjs_1$D_IN = 2'd2;
       WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1:
-	  fabric_v_f_wr_sjs_1$D_IN = 3'd4;
-      default: fabric_v_f_wr_sjs_1$D_IN = 3'b010 /* unspecified value */ ;
+	  fabric_v_f_wr_sjs_1$D_IN = 2'd3;
+      default: fabric_v_f_wr_sjs_1$D_IN = 2'b10 /* unspecified value */ ;
     endcase
   end
   assign fabric_v_f_wr_sjs_1$ENQ =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 ;
   assign fabric_v_f_wr_sjs_1$DEQ =
 	     WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ;
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ;
   assign fabric_v_f_wr_sjs_1$CLR = fabric_rg_reset ;
-
-  // submodule fabric_v_f_wr_sjs_2
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8:
-	  fabric_v_f_wr_sjs_2$D_IN = 3'd0;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9:
-	  fabric_v_f_wr_sjs_2$D_IN = 3'd1;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10:
-	  fabric_v_f_wr_sjs_2$D_IN = 3'd2;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11:
-	  fabric_v_f_wr_sjs_2$D_IN = 3'd3;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2:
-	  fabric_v_f_wr_sjs_2$D_IN = 3'd4;
-      default: fabric_v_f_wr_sjs_2$D_IN = 3'b010 /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_v_f_wr_sjs_2$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 ;
-  assign fabric_v_f_wr_sjs_2$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 ;
-  assign fabric_v_f_wr_sjs_2$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_from_masters_0_f_rd_addr
   assign fabric_xactors_from_masters_0_f_rd_addr$D_IN =
@@ -5855,7 +3832,6 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_from_masters_0_f_rd_addr$FULL_N ;
   assign fabric_xactors_from_masters_0_f_rd_addr$DEQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ;
@@ -5868,10 +3844,8 @@ module mkFabric_AXI4(CLK,
 	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2 or
 	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 or
 	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4 or
 	  WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_5)
+	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4)
   begin
     case (1'b1) // synopsys parallel_case
       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master:
@@ -5883,12 +3857,9 @@ module mkFabric_AXI4(CLK,
       WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2:
 	  fabric_xactors_from_masters_0_f_rd_data$D_IN =
 	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3:
-	  fabric_xactors_from_masters_0_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4;
       WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master:
 	  fabric_xactors_from_masters_0_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_5;
+	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4;
       default: fabric_xactors_from_masters_0_f_rd_data$D_IN =
 		   71'h2AAAAAAAAAAAAAAAAA /* unspecified value */ ;
     endcase
@@ -5897,7 +3868,6 @@ module mkFabric_AXI4(CLK,
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master ;
   assign fabric_xactors_from_masters_0_f_rd_data$DEQ =
 	     v_from_masters_0_rready &&
@@ -5921,7 +3891,6 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_from_masters_0_f_wr_addr$FULL_N ;
   assign fabric_xactors_from_masters_0_f_wr_addr$DEQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ;
@@ -5946,10 +3915,8 @@ module mkFabric_AXI4(CLK,
 	  fabric_xactors_to_slaves_0_f_wr_resp$D_OUT or
 	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 or
 	  fabric_xactors_to_slaves_2_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 or
-	  fabric_xactors_to_slaves_3_f_wr_resp$D_OUT or
 	  WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master or
-	  MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_5)
+	  MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_4)
   begin
     case (1'b1) // synopsys parallel_case
       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1:
@@ -5961,12 +3928,9 @@ module mkFabric_AXI4(CLK,
       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2:
 	  fabric_xactors_from_masters_0_f_wr_resp$D_IN =
 	      fabric_xactors_to_slaves_2_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3:
-	  fabric_xactors_from_masters_0_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_3_f_wr_resp$D_OUT;
       WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master:
 	  fabric_xactors_from_masters_0_f_wr_resp$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_5;
+	      MUX_fabric_xactors_from_masters_0_f_wr_resp$enq_1__VAL_4;
       default: fabric_xactors_from_masters_0_f_wr_resp$D_IN =
 		   6'b101010 /* unspecified value */ ;
     endcase
@@ -5975,7 +3939,6 @@ module mkFabric_AXI4(CLK,
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master ;
   assign fabric_xactors_from_masters_0_f_wr_resp$DEQ =
 	     v_from_masters_0_bready &&
@@ -5999,49 +3962,42 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_from_masters_1_f_rd_addr$FULL_N ;
   assign fabric_xactors_from_masters_1_f_rd_addr$DEQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 ||
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ||
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ;
   assign fabric_xactors_from_masters_1_f_rd_addr$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_from_masters_1_f_rd_data
-  always@(WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 or
+  always@(WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 or
 	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 or
+	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 or
 	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 or
+	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 or
 	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4 or
 	  WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 or
-	  MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_5)
+	  MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_4)
   begin
     case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4:
+      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3:
 	  fabric_xactors_from_masters_1_f_rd_data$D_IN =
 	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5:
+      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4:
 	  fabric_xactors_from_masters_1_f_rd_data$D_IN =
 	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6:
+      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5:
 	  fabric_xactors_from_masters_1_f_rd_data$D_IN =
 	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7:
-	  fabric_xactors_from_masters_1_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4;
       WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1:
 	  fabric_xactors_from_masters_1_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_5;
+	      MUX_fabric_xactors_from_masters_1_f_rd_data$enq_1__VAL_4;
       default: fabric_xactors_from_masters_1_f_rd_data$D_IN =
 		   71'h2AAAAAAAAAAAAAAAAA /* unspecified value */ ;
     endcase
   end
   assign fabric_xactors_from_masters_1_f_rd_data$ENQ =
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 ;
   assign fabric_xactors_from_masters_1_f_rd_data$DEQ =
 	     v_from_masters_1_rready &&
@@ -6065,10 +4021,9 @@ module mkFabric_AXI4(CLK,
 	     fabric_xactors_from_masters_1_f_wr_addr$FULL_N ;
   assign fabric_xactors_from_masters_1_f_wr_addr$DEQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ||
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ;
   assign fabric_xactors_from_masters_1_f_wr_addr$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_from_masters_1_f_wr_data
@@ -6084,218 +4039,50 @@ module mkFabric_AXI4(CLK,
   assign fabric_xactors_from_masters_1_f_wr_data$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_from_masters_1_f_wr_resp
-  always@(WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 or
+  always@(WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 or
 	  fabric_xactors_to_slaves_1_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 or
+	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 or
 	  fabric_xactors_to_slaves_0_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 or
+	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 or
 	  fabric_xactors_to_slaves_2_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 or
-	  fabric_xactors_to_slaves_3_f_wr_resp$D_OUT or
 	  WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 or
-	  MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_5)
+	  MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_4)
   begin
     case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5:
-	  fabric_xactors_from_masters_1_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_1_f_wr_resp$D_OUT;
       WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4:
 	  fabric_xactors_from_masters_1_f_wr_resp$D_IN =
+	      fabric_xactors_to_slaves_1_f_wr_resp$D_OUT;
+      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3:
+	  fabric_xactors_from_masters_1_f_wr_resp$D_IN =
 	      fabric_xactors_to_slaves_0_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6:
+      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5:
 	  fabric_xactors_from_masters_1_f_wr_resp$D_IN =
 	      fabric_xactors_to_slaves_2_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7:
-	  fabric_xactors_from_masters_1_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_3_f_wr_resp$D_OUT;
       WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1:
 	  fabric_xactors_from_masters_1_f_wr_resp$D_IN =
-	      MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_5;
+	      MUX_fabric_xactors_from_masters_1_f_wr_resp$enq_1__VAL_4;
       default: fabric_xactors_from_masters_1_f_wr_resp$D_IN =
 		   6'b101010 /* unspecified value */ ;
     endcase
   end
   assign fabric_xactors_from_masters_1_f_wr_resp$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 ;
   assign fabric_xactors_from_masters_1_f_wr_resp$DEQ =
 	     v_from_masters_1_bready &&
 	     fabric_xactors_from_masters_1_f_wr_resp$EMPTY_N ;
   assign fabric_xactors_from_masters_1_f_wr_resp$CLR = fabric_rg_reset ;
 
-  // submodule fabric_xactors_from_masters_2_f_rd_addr
-  assign fabric_xactors_from_masters_2_f_rd_addr$D_IN =
-	     { v_from_masters_2_arid,
-	       v_from_masters_2_araddr,
-	       v_from_masters_2_arlen,
-	       v_from_masters_2_arsize,
-	       v_from_masters_2_arburst,
-	       v_from_masters_2_arlock,
-	       v_from_masters_2_arcache,
-	       v_from_masters_2_arprot,
-	       v_from_masters_2_arqos,
-	       v_from_masters_2_arregion } ;
-  assign fabric_xactors_from_masters_2_f_rd_addr$ENQ =
-	     v_from_masters_2_arvalid &&
-	     fabric_xactors_from_masters_2_f_rd_addr$FULL_N ;
-  assign fabric_xactors_from_masters_2_f_rd_addr$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 ;
-  assign fabric_xactors_from_masters_2_f_rd_addr$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_from_masters_2_f_rd_data
-  always@(WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_1 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 or
-	  MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4 or
-	  WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 or
-	  MUX_fabric_xactors_from_masters_2_f_rd_data$enq_1__VAL_5)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8:
-	  fabric_xactors_from_masters_2_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_1;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9:
-	  fabric_xactors_from_masters_2_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_2;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10:
-	  fabric_xactors_from_masters_2_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_3;
-      WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11:
-	  fabric_xactors_from_masters_2_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_0_f_rd_data$enq_1__VAL_4;
-      WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2:
-	  fabric_xactors_from_masters_2_f_rd_data$D_IN =
-	      MUX_fabric_xactors_from_masters_2_f_rd_data$enq_1__VAL_5;
-      default: fabric_xactors_from_masters_2_f_rd_data$D_IN =
-		   71'h2AAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_xactors_from_masters_2_f_rd_data$ENQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 ;
-  assign fabric_xactors_from_masters_2_f_rd_data$DEQ =
-	     v_from_masters_2_rready &&
-	     fabric_xactors_from_masters_2_f_rd_data$EMPTY_N ;
-  assign fabric_xactors_from_masters_2_f_rd_data$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_from_masters_2_f_wr_addr
-  assign fabric_xactors_from_masters_2_f_wr_addr$D_IN =
-	     { v_from_masters_2_awid,
-	       v_from_masters_2_awaddr,
-	       v_from_masters_2_awlen,
-	       v_from_masters_2_awsize,
-	       v_from_masters_2_awburst,
-	       v_from_masters_2_awlock,
-	       v_from_masters_2_awcache,
-	       v_from_masters_2_awprot,
-	       v_from_masters_2_awqos,
-	       v_from_masters_2_awregion } ;
-  assign fabric_xactors_from_masters_2_f_wr_addr$ENQ =
-	     v_from_masters_2_awvalid &&
-	     fabric_xactors_from_masters_2_f_wr_addr$FULL_N ;
-  assign fabric_xactors_from_masters_2_f_wr_addr$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 ;
-  assign fabric_xactors_from_masters_2_f_wr_addr$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_from_masters_2_f_wr_data
-  assign fabric_xactors_from_masters_2_f_wr_data$D_IN =
-	     { v_from_masters_2_wdata,
-	       v_from_masters_2_wstrb,
-	       v_from_masters_2_wlast } ;
-  assign fabric_xactors_from_masters_2_f_wr_data$ENQ =
-	     v_from_masters_2_wvalid &&
-	     fabric_xactors_from_masters_2_f_wr_data$FULL_N ;
-  assign fabric_xactors_from_masters_2_f_wr_data$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 ;
-  assign fabric_xactors_from_masters_2_f_wr_data$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_from_masters_2_f_wr_resp
-  always@(WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 or
-	  fabric_xactors_to_slaves_1_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 or
-	  fabric_xactors_to_slaves_0_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 or
-	  fabric_xactors_to_slaves_2_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 or
-	  fabric_xactors_to_slaves_3_f_wr_resp$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 or
-	  MUX_fabric_xactors_from_masters_2_f_wr_resp$enq_1__VAL_5)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9:
-	  fabric_xactors_from_masters_2_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_1_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8:
-	  fabric_xactors_from_masters_2_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_0_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10:
-	  fabric_xactors_from_masters_2_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_2_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11:
-	  fabric_xactors_from_masters_2_f_wr_resp$D_IN =
-	      fabric_xactors_to_slaves_3_f_wr_resp$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2:
-	  fabric_xactors_from_masters_2_f_wr_resp$D_IN =
-	      MUX_fabric_xactors_from_masters_2_f_wr_resp$enq_1__VAL_5;
-      default: fabric_xactors_from_masters_2_f_wr_resp$D_IN =
-		   6'b101010 /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_xactors_from_masters_2_f_wr_resp$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 ;
-  assign fabric_xactors_from_masters_2_f_wr_resp$DEQ =
-	     v_from_masters_2_bready &&
-	     fabric_xactors_from_masters_2_f_wr_resp$EMPTY_N ;
-  assign fabric_xactors_from_masters_2_f_wr_resp$CLR = fabric_rg_reset ;
-
   // submodule fabric_xactors_to_slaves_0_f_rd_addr
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave or
-	  fabric_xactors_from_masters_0_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 or
-	  fabric_xactors_from_masters_1_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 or
-	  fabric_xactors_from_masters_2_f_rd_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave:
-	  fabric_xactors_to_slaves_0_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4:
-	  fabric_xactors_to_slaves_0_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8:
-	  fabric_xactors_to_slaves_0_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_rd_addr$D_OUT;
-      default: fabric_xactors_to_slaves_0_f_rd_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_0_f_rd_addr$D_IN =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ?
+	       fabric_xactors_from_masters_0_f_rd_addr$D_OUT :
+	       fabric_xactors_from_masters_1_f_rd_addr$D_OUT ;
   assign fabric_xactors_to_slaves_0_f_rd_addr$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ;
   assign fabric_xactors_to_slaves_0_f_rd_addr$DEQ =
 	     fabric_xactors_to_slaves_0_f_rd_addr$EMPTY_N &&
 	     v_to_slaves_0_arready ;
@@ -6311,74 +4098,33 @@ module mkFabric_AXI4(CLK,
 	     v_to_slaves_0_rvalid &&
 	     fabric_xactors_to_slaves_0_f_rd_data$FULL_N ;
   assign fabric_xactors_to_slaves_0_f_rd_data$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master ;
   assign fabric_xactors_to_slaves_0_f_rd_data$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_0_f_wr_addr
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave or
-	  fabric_xactors_from_masters_0_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 or
-	  fabric_xactors_from_masters_1_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 or
-	  fabric_xactors_from_masters_2_f_wr_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave:
-	  fabric_xactors_to_slaves_0_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4:
-	  fabric_xactors_to_slaves_0_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8:
-	  fabric_xactors_to_slaves_0_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_addr$D_OUT;
-      default: fabric_xactors_to_slaves_0_f_wr_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_0_f_wr_addr$D_IN =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ?
+	       fabric_xactors_from_masters_0_f_wr_addr$D_OUT :
+	       fabric_xactors_from_masters_1_f_wr_addr$D_OUT ;
   assign fabric_xactors_to_slaves_0_f_wr_addr$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ;
   assign fabric_xactors_to_slaves_0_f_wr_addr$DEQ =
 	     fabric_xactors_to_slaves_0_f_wr_addr$EMPTY_N &&
 	     v_to_slaves_0_awready ;
   assign fabric_xactors_to_slaves_0_f_wr_addr$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_0_f_wr_data
-  always@(MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_1 or
-	  fabric_xactors_from_masters_0_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_2 or
-	  fabric_xactors_from_masters_1_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_3 or
-	  fabric_xactors_from_masters_2_f_wr_data$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_1:
-	  fabric_xactors_to_slaves_0_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_2:
-	  fabric_xactors_to_slaves_0_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_3:
-	  fabric_xactors_to_slaves_0_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_data$D_OUT;
-      default: fabric_xactors_to_slaves_0_f_wr_data$D_IN =
-		   73'h0AAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_0_f_wr_data$D_IN =
+	     MUX_fabric_xactors_to_slaves_0_f_wr_data$enq_1__SEL_1 ?
+	       fabric_xactors_from_masters_0_f_wr_data$D_OUT :
+	       fabric_xactors_from_masters_1_f_wr_data$D_OUT ;
   assign fabric_xactors_to_slaves_0_f_wr_data$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd0 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ||
+	     fabric_v_f_wd_tasks_0$D_OUT[9:8] == 2'd0 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd0 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd0 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
+	     fabric_v_f_wd_tasks_1$D_OUT[9:8] == 2'd0 ;
   assign fabric_xactors_to_slaves_0_f_wr_data$DEQ =
 	     fabric_xactors_to_slaves_0_f_wr_data$EMPTY_N &&
 	     v_to_slaves_0_wready ;
@@ -6391,37 +4137,18 @@ module mkFabric_AXI4(CLK,
 	     v_to_slaves_0_bvalid &&
 	     fabric_xactors_to_slaves_0_f_wr_resp$FULL_N ;
   assign fabric_xactors_to_slaves_0_f_wr_resp$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master ;
   assign fabric_xactors_to_slaves_0_f_wr_resp$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_1_f_rd_addr
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 or
-	  fabric_xactors_from_masters_0_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 or
-	  fabric_xactors_from_masters_1_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 or
-	  fabric_xactors_from_masters_2_f_rd_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1:
-	  fabric_xactors_to_slaves_1_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5:
-	  fabric_xactors_to_slaves_1_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9:
-	  fabric_xactors_to_slaves_1_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_rd_addr$D_OUT;
-      default: fabric_xactors_to_slaves_1_f_rd_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_1_f_rd_addr$D_IN =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ?
+	       fabric_xactors_from_masters_0_f_rd_addr$D_OUT :
+	       fabric_xactors_from_masters_1_f_rd_addr$D_OUT ;
   assign fabric_xactors_to_slaves_1_f_rd_addr$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 ;
   assign fabric_xactors_to_slaves_1_f_rd_addr$DEQ =
 	     fabric_xactors_to_slaves_1_f_rd_addr$EMPTY_N &&
 	     v_to_slaves_1_arready ;
@@ -6437,74 +4164,33 @@ module mkFabric_AXI4(CLK,
 	     v_to_slaves_1_rvalid &&
 	     fabric_xactors_to_slaves_1_f_rd_data$FULL_N ;
   assign fabric_xactors_to_slaves_1_f_rd_data$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 ;
   assign fabric_xactors_to_slaves_1_f_rd_data$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_1_f_wr_addr
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 or
-	  fabric_xactors_from_masters_0_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 or
-	  fabric_xactors_from_masters_1_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 or
-	  fabric_xactors_from_masters_2_f_wr_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1:
-	  fabric_xactors_to_slaves_1_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5:
-	  fabric_xactors_to_slaves_1_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9:
-	  fabric_xactors_to_slaves_1_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_addr$D_OUT;
-      default: fabric_xactors_to_slaves_1_f_wr_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_1_f_wr_addr$D_IN =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ?
+	       fabric_xactors_from_masters_0_f_wr_addr$D_OUT :
+	       fabric_xactors_from_masters_1_f_wr_addr$D_OUT ;
   assign fabric_xactors_to_slaves_1_f_wr_addr$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 ;
   assign fabric_xactors_to_slaves_1_f_wr_addr$DEQ =
 	     fabric_xactors_to_slaves_1_f_wr_addr$EMPTY_N &&
 	     v_to_slaves_1_awready ;
   assign fabric_xactors_to_slaves_1_f_wr_addr$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_1_f_wr_data
-  always@(MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_1 or
-	  fabric_xactors_from_masters_0_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_2 or
-	  fabric_xactors_from_masters_1_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_3 or
-	  fabric_xactors_from_masters_2_f_wr_data$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_1:
-	  fabric_xactors_to_slaves_1_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_2:
-	  fabric_xactors_to_slaves_1_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_3:
-	  fabric_xactors_to_slaves_1_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_data$D_OUT;
-      default: fabric_xactors_to_slaves_1_f_wr_data$D_IN =
-		   73'h0AAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_1_f_wr_data$D_IN =
+	     MUX_fabric_xactors_to_slaves_1_f_wr_data$enq_1__SEL_1 ?
+	       fabric_xactors_from_masters_0_f_wr_data$D_OUT :
+	       fabric_xactors_from_masters_1_f_wr_data$D_OUT ;
   assign fabric_xactors_to_slaves_1_f_wr_data$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd1 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ||
+	     fabric_v_f_wd_tasks_0$D_OUT[9:8] == 2'd1 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd1 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd1 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
+	     fabric_v_f_wd_tasks_1$D_OUT[9:8] == 2'd1 ;
   assign fabric_xactors_to_slaves_1_f_wr_data$DEQ =
 	     fabric_xactors_to_slaves_1_f_wr_data$EMPTY_N &&
 	     v_to_slaves_1_wready ;
@@ -6517,37 +4203,18 @@ module mkFabric_AXI4(CLK,
 	     v_to_slaves_1_bvalid &&
 	     fabric_xactors_to_slaves_1_f_wr_resp$FULL_N ;
   assign fabric_xactors_to_slaves_1_f_wr_resp$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 ;
   assign fabric_xactors_to_slaves_1_f_wr_resp$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_2_f_rd_addr
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 or
-	  fabric_xactors_from_masters_0_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 or
-	  fabric_xactors_from_masters_1_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 or
-	  fabric_xactors_from_masters_2_f_rd_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2:
-	  fabric_xactors_to_slaves_2_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6:
-	  fabric_xactors_to_slaves_2_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10:
-	  fabric_xactors_to_slaves_2_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_rd_addr$D_OUT;
-      default: fabric_xactors_to_slaves_2_f_rd_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_2_f_rd_addr$D_IN =
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ?
+	       fabric_xactors_from_masters_0_f_rd_addr$D_OUT :
+	       fabric_xactors_from_masters_1_f_rd_addr$D_OUT ;
   assign fabric_xactors_to_slaves_2_f_rd_addr$ENQ =
 	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 ;
+	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 ;
   assign fabric_xactors_to_slaves_2_f_rd_addr$DEQ =
 	     fabric_xactors_to_slaves_2_f_rd_addr$EMPTY_N &&
 	     v_to_slaves_2_arready ;
@@ -6563,74 +4230,33 @@ module mkFabric_AXI4(CLK,
 	     v_to_slaves_2_rvalid &&
 	     fabric_xactors_to_slaves_2_f_rd_data$FULL_N ;
   assign fabric_xactors_to_slaves_2_f_rd_data$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 ;
   assign fabric_xactors_to_slaves_2_f_rd_data$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_2_f_wr_addr
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 or
-	  fabric_xactors_from_masters_0_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 or
-	  fabric_xactors_from_masters_1_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 or
-	  fabric_xactors_from_masters_2_f_wr_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2:
-	  fabric_xactors_to_slaves_2_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6:
-	  fabric_xactors_to_slaves_2_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10:
-	  fabric_xactors_to_slaves_2_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_addr$D_OUT;
-      default: fabric_xactors_to_slaves_2_f_wr_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_2_f_wr_addr$D_IN =
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ?
+	       fabric_xactors_from_masters_0_f_wr_addr$D_OUT :
+	       fabric_xactors_from_masters_1_f_wr_addr$D_OUT ;
   assign fabric_xactors_to_slaves_2_f_wr_addr$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 ;
+	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 ;
   assign fabric_xactors_to_slaves_2_f_wr_addr$DEQ =
 	     fabric_xactors_to_slaves_2_f_wr_addr$EMPTY_N &&
 	     v_to_slaves_2_awready ;
   assign fabric_xactors_to_slaves_2_f_wr_addr$CLR = fabric_rg_reset ;
 
   // submodule fabric_xactors_to_slaves_2_f_wr_data
-  always@(MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_1 or
-	  fabric_xactors_from_masters_0_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_2 or
-	  fabric_xactors_from_masters_1_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_3 or
-	  fabric_xactors_from_masters_2_f_wr_data$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_1:
-	  fabric_xactors_to_slaves_2_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_2:
-	  fabric_xactors_to_slaves_2_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_3:
-	  fabric_xactors_to_slaves_2_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_data$D_OUT;
-      default: fabric_xactors_to_slaves_2_f_wr_data$D_IN =
-		   73'h0AAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
+  assign fabric_xactors_to_slaves_2_f_wr_data$D_IN =
+	     MUX_fabric_xactors_to_slaves_2_f_wr_data$enq_1__SEL_1 ?
+	       fabric_xactors_from_masters_0_f_wr_data$D_OUT :
+	       fabric_xactors_from_masters_1_f_wr_data$D_OUT ;
   assign fabric_xactors_to_slaves_2_f_wr_data$ENQ =
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd2 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ||
+	     fabric_v_f_wd_tasks_0$D_OUT[9:8] == 2'd2 ||
 	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd2 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd2 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
+	     fabric_v_f_wd_tasks_1$D_OUT[9:8] == 2'd2 ;
   assign fabric_xactors_to_slaves_2_f_wr_data$DEQ =
 	     fabric_xactors_to_slaves_2_f_wr_data$EMPTY_N &&
 	     v_to_slaves_2_wready ;
@@ -6643,136 +4269,9 @@ module mkFabric_AXI4(CLK,
 	     v_to_slaves_2_bvalid &&
 	     fabric_xactors_to_slaves_2_f_wr_resp$FULL_N ;
   assign fabric_xactors_to_slaves_2_f_wr_resp$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 ||
+	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 ;
   assign fabric_xactors_to_slaves_2_f_wr_resp$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_to_slaves_3_f_rd_addr
-  always@(WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 or
-	  fabric_xactors_from_masters_0_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 or
-	  fabric_xactors_from_masters_1_f_rd_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 or
-	  fabric_xactors_from_masters_2_f_rd_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3:
-	  fabric_xactors_to_slaves_3_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7:
-	  fabric_xactors_to_slaves_3_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_rd_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11:
-	  fabric_xactors_to_slaves_3_f_rd_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_rd_addr$D_OUT;
-      default: fabric_xactors_to_slaves_3_f_rd_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_xactors_to_slaves_3_f_rd_addr$ENQ =
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 ||
-	     WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 ;
-  assign fabric_xactors_to_slaves_3_f_rd_addr$DEQ =
-	     fabric_xactors_to_slaves_3_f_rd_addr$EMPTY_N &&
-	     v_to_slaves_3_arready ;
-  assign fabric_xactors_to_slaves_3_f_rd_addr$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_to_slaves_3_f_rd_data
-  assign fabric_xactors_to_slaves_3_f_rd_data$D_IN =
-	     { v_to_slaves_3_rid,
-	       v_to_slaves_3_rdata,
-	       v_to_slaves_3_rresp,
-	       v_to_slaves_3_rlast } ;
-  assign fabric_xactors_to_slaves_3_f_rd_data$ENQ =
-	     v_to_slaves_3_rvalid &&
-	     fabric_xactors_to_slaves_3_f_rd_data$FULL_N ;
-  assign fabric_xactors_to_slaves_3_f_rd_data$DEQ =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ;
-  assign fabric_xactors_to_slaves_3_f_rd_data$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_to_slaves_3_f_wr_addr
-  always@(WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 or
-	  fabric_xactors_from_masters_0_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 or
-	  fabric_xactors_from_masters_1_f_wr_addr$D_OUT or
-	  WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 or
-	  fabric_xactors_from_masters_2_f_wr_addr$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3:
-	  fabric_xactors_to_slaves_3_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7:
-	  fabric_xactors_to_slaves_3_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_addr$D_OUT;
-      WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11:
-	  fabric_xactors_to_slaves_3_f_wr_addr$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_addr$D_OUT;
-      default: fabric_xactors_to_slaves_3_f_wr_addr$D_IN =
-		   97'h0AAAAAAAAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_xactors_to_slaves_3_f_wr_addr$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 ;
-  assign fabric_xactors_to_slaves_3_f_wr_addr$DEQ =
-	     fabric_xactors_to_slaves_3_f_wr_addr$EMPTY_N &&
-	     v_to_slaves_3_awready ;
-  assign fabric_xactors_to_slaves_3_f_wr_addr$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_to_slaves_3_f_wr_data
-  always@(MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_1 or
-	  fabric_xactors_from_masters_0_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_2 or
-	  fabric_xactors_from_masters_1_f_wr_data$D_OUT or
-	  MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_3 or
-	  fabric_xactors_from_masters_2_f_wr_data$D_OUT)
-  begin
-    case (1'b1) // synopsys parallel_case
-      MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_1:
-	  fabric_xactors_to_slaves_3_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_0_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_2:
-	  fabric_xactors_to_slaves_3_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_1_f_wr_data$D_OUT;
-      MUX_fabric_xactors_to_slaves_3_f_wr_data$enq_1__SEL_3:
-	  fabric_xactors_to_slaves_3_f_wr_data$D_IN =
-	      fabric_xactors_from_masters_2_f_wr_data$D_OUT;
-      default: fabric_xactors_to_slaves_3_f_wr_data$D_IN =
-		   73'h0AAAAAAAAAAAAAAAAAA /* unspecified value */ ;
-    endcase
-  end
-  assign fabric_xactors_to_slaves_3_f_wr_data$ENQ =
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] == 3'd3 &&
-	     fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] == 3'd3 &&
-	     fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 ||
-	     WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] == 3'd3 &&
-	     fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 ;
-  assign fabric_xactors_to_slaves_3_f_wr_data$DEQ =
-	     fabric_xactors_to_slaves_3_f_wr_data$EMPTY_N &&
-	     v_to_slaves_3_wready ;
-  assign fabric_xactors_to_slaves_3_f_wr_data$CLR = fabric_rg_reset ;
-
-  // submodule fabric_xactors_to_slaves_3_f_wr_resp
-  assign fabric_xactors_to_slaves_3_f_wr_resp$D_IN =
-	     { v_to_slaves_3_bid, v_to_slaves_3_bresp } ;
-  assign fabric_xactors_to_slaves_3_f_wr_resp$ENQ =
-	     v_to_slaves_3_bvalid &&
-	     fabric_xactors_to_slaves_3_f_wr_resp$FULL_N ;
-  assign fabric_xactors_to_slaves_3_f_wr_resp$DEQ =
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 ||
-	     WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 ;
-  assign fabric_xactors_to_slaves_3_f_wr_resp$CLR = fabric_rg_reset ;
 
   // submodule soc_map
   assign soc_map$m_is_IO_addr_addr = 64'h0 ;
@@ -6780,434 +4279,233 @@ module mkFabric_AXI4(CLK,
   assign soc_map$m_is_near_mem_IO_addr_addr = 64'h0 ;
 
   // remaining internal signals
-  assign IF_fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_ETC___d815 =
-	     fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 ?
-	       x1_avValue_rresp__h28379 :
+  assign IF_fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_ETC___d471 =
+	     fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 ?
+	       x1_avValue_rresp__h17749 :
 	       fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] ;
-  assign IF_fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_ETC___d850 =
-	     fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 ?
-	       x1_avValue_rresp__h29028 :
+  assign IF_fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_ETC___d506 =
+	     fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 ?
+	       x1_avValue_rresp__h18398 :
 	       fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] ;
-  assign IF_fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_ETC___d885 =
-	     fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 ?
-	       x1_avValue_rresp__h29667 :
+  assign IF_fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_ETC___d541 =
+	     fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 ?
+	       x1_avValue_rresp__h19037 :
 	       fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] ;
-  assign IF_fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_ETC___d920 =
-	     fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 ?
-	       x1_avValue_rresp__h30306 :
-	       fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] ;
-  assign NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d242 =
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d26 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d28) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d67 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d69) &&
-	     (!soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d85 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d87) ;
-  assign NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d256 =
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d114 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d115) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d143 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d144) &&
-	     (!soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d154 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d155) ;
-  assign NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d270 =
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d181 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d182) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d210 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d211) &&
-	     (!soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d221 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d222) ;
-  assign NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d751 =
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d561 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d562) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d595 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d596) &&
-	     (!soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d608 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d609) ;
-  assign NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d764 =
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d632 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d633) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d660 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d661) &&
-	     (!soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d670 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d671) ;
-  assign NOT_soc_map_m_boot_rom_addr_base__5_ULE_fabric_ETC___d777 =
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d694 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d695) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d722 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d723) &&
-	     (!soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d732 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d733) ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d147 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d114 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d115) &&
-	     soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d143 &&
-	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d144 ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d161 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d114 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d115) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d143 ||
-	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d144) ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d214 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d181 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d182) &&
-	     soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d210 &&
-	     fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d211 ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d228 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d181 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d182) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d210 ||
-	      !fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d211) ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d599 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d561 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d562) &&
-	     soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d595 &&
-	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d596 ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d615 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d561 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d562) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d595 ||
-	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d596) ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d664 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d632 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d633) &&
-	     soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d660 &&
-	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d661 ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d677 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d632 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d633) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d660 ||
-	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d661) ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d72 =
+  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d138 =
 	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d19 ||
 	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d22) &&
 	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d26 ||
 	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d28) &&
-	     soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d67 &&
-	     fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d69 ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d726 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d694 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d695) &&
-	     soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d722 &&
-	     fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d723 ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d739 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d694 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d695) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d722 ||
-	      !fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d723) ;
-  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d93 =
-	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d19 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d22) &&
-	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d26 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d28) &&
-	     (!soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d67 ||
-	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d69) ;
+	     (!soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d64 ||
+	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d66) ;
+  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d151 =
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d87 ||
+	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d89) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d92 ||
+	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d93) &&
+	     (!soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d118 ||
+	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d119) ;
+  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d422 =
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d320 ||
+	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d322) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d325 ||
+	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d326) &&
+	     (!soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d356 ||
+	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d357) ;
+  assign NOT_soc_map_m_mem0_controller_addr_base__6_ULE_ETC___d434 =
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d374 ||
+	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d376) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d379 ||
+	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d380) &&
+	     (!soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d404 ||
+	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d405) ;
   assign _dor1fabric_v_f_rd_mis_0$EN_deq =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master ;
   assign _dor1fabric_v_f_rd_mis_1$EN_deq =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 ;
   assign _dor1fabric_v_f_rd_mis_2$EN_deq =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 ||
+	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 ||
 	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 ;
-  assign _dor1fabric_v_f_rd_mis_3$EN_deq =
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 ||
-	     WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 ;
-  assign fabric_v_f_wd_tasks_0_first__78_BITS_10_TO_8_7_ETC___d280 =
-	     fabric_v_f_wd_tasks_0$D_OUT[10:8] < 3'd4 ;
-  assign fabric_v_f_wd_tasks_1_first__17_BITS_10_TO_8_1_ETC___d319 =
-	     fabric_v_f_wd_tasks_1$D_OUT[10:8] < 3'd4 ;
-  assign fabric_v_f_wd_tasks_2_first__52_BITS_10_TO_8_5_ETC___d354 =
-	     fabric_v_f_wd_tasks_2$D_OUT[10:8] < 3'd4 ;
-  assign fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 =
+  assign fabric_v_f_wd_tasks_0_i_notEmpty__57_AND_fabri_ETC___d166 =
+	     fabric_v_f_wd_tasks_0$EMPTY_N &&
+	     CASE_fabric_v_f_wd_tasks_0D_OUT_BITS_9_TO_8_0_ETC__q1 ;
+  assign fabric_v_f_wd_tasks_1_i_notEmpty__89_AND_fabri_ETC___d195 =
+	     fabric_v_f_wd_tasks_1$EMPTY_N &&
+	     CASE_fabric_v_f_wd_tasks_1D_OUT_BITS_9_TO_8_0_ETC__q2 ;
+  assign fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 =
 	     fabric_v_rg_r_beat_count_0 == fabric_v_f_rd_mis_0$D_OUT[7:0] ;
-  assign fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 =
+  assign fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 =
 	     fabric_v_rg_r_beat_count_1 == fabric_v_f_rd_mis_1$D_OUT[7:0] ;
-  assign fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 =
+  assign fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 =
 	     fabric_v_rg_r_beat_count_2 == fabric_v_f_rd_mis_2$D_OUT[7:0] ;
-  assign fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 =
-	     fabric_v_rg_r_beat_count_3 == fabric_v_f_rd_mis_3$D_OUT[7:0] ;
-  assign fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023 =
+  assign fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590 =
 	     fabric_v_rg_r_err_beat_count_0 ==
 	     fabric_v_f_rd_err_info_0$D_OUT[11:4] ;
-  assign fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041 =
+  assign fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608 =
 	     fabric_v_rg_r_err_beat_count_1 ==
 	     fabric_v_f_rd_err_info_1$D_OUT[11:4] ;
-  assign fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059 =
-	     fabric_v_rg_r_err_beat_count_2 ==
-	     fabric_v_f_rd_err_info_2$D_OUT[11:4] ;
-  assign fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 =
+  assign fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 =
 	     fabric_v_rg_wd_beat_count_0 == fabric_v_f_wd_tasks_0$D_OUT[7:0] ;
-  assign fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 =
+  assign fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 =
 	     fabric_v_rg_wd_beat_count_1 == fabric_v_f_wd_tasks_1$D_OUT[7:0] ;
-  assign fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 =
-	     fabric_v_rg_wd_beat_count_2 == fabric_v_f_wd_tasks_2$D_OUT[7:0] ;
-  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d558 =
+  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d322 =
 	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_mem0_controller_addr_lim ;
-  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d562 =
+  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d326 =
 	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_boot_rom_addr_lim ;
-  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d596 =
+  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d357 =
 	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_uart0_addr_lim ;
-  assign fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d609 =
-	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] <
-	     soc_map$m_accel0_addr_lim ;
   assign fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d22 =
 	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] <
 	     soc_map$m_mem0_controller_addr_lim ;
   assign fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d28 =
 	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] <
 	     soc_map$m_boot_rom_addr_lim ;
-  assign fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d69 =
+  assign fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d66 =
 	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] <
 	     soc_map$m_uart0_addr_lim ;
-  assign fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d87 =
-	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_accel0_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d629 =
+  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d376 =
 	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_mem0_controller_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d633 =
+  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d380 =
 	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_boot_rom_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d661 =
+  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d405 =
 	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_uart0_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d671 =
-	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] <
-	     soc_map$m_accel0_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d111 =
-	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_mem0_controller_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d115 =
-	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_boot_rom_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d144 =
+  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d119 =
 	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] <
 	     soc_map$m_uart0_addr_lim ;
-  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d155 =
+  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d89 =
 	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_accel0_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d691 =
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] <
 	     soc_map$m_mem0_controller_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d695 =
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] <
+  assign fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d93 =
+	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] <
 	     soc_map$m_boot_rom_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d723 =
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] <
-	     soc_map$m_uart0_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_rd_addr_first__ETC___d733 =
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] <
-	     soc_map$m_accel0_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d178 =
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_mem0_controller_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d182 =
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_boot_rom_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d211 =
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_uart0_addr_lim ;
-  assign fabric_xactors_from_masters_2_f_wr_addr_first__ETC___d222 =
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] <
-	     soc_map$m_accel0_addr_lim ;
-  assign soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d154 =
-	     soc_map$m_accel0_addr_base <=
-	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d221 =
-	     soc_map$m_accel0_addr_base <=
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d608 =
-	     soc_map$m_accel0_addr_base <=
-	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d670 =
-	     soc_map$m_accel0_addr_base <=
-	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d732 =
-	     soc_map$m_accel0_addr_base <=
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_accel0_addr_base__4_ULE_fabric_xacto_ETC___d85 =
-	     soc_map$m_accel0_addr_base <=
-	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d114 =
-	     soc_map$m_boot_rom_addr_base <=
-	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d181 =
-	     soc_map$m_boot_rom_addr_base <=
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] ;
   assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d26 =
 	     soc_map$m_boot_rom_addr_base <=
 	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d561 =
+  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d325 =
 	     soc_map$m_boot_rom_addr_base <=
 	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d632 =
+  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d379 =
 	     soc_map$m_boot_rom_addr_base <=
 	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d694 =
+  assign soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d92 =
 	     soc_map$m_boot_rom_addr_base <=
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d109 =
-	     soc_map$m_mem0_controller_addr_base <=
 	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d176 =
-	     soc_map$m_mem0_controller_addr_base <=
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] ;
   assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d19 =
 	     soc_map$m_mem0_controller_addr_base <=
 	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d556 =
+  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d320 =
 	     soc_map$m_mem0_controller_addr_base <=
 	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d627 =
+  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d374 =
 	     soc_map$m_mem0_controller_addr_base <=
 	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d689 =
+  assign soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d87 =
 	     soc_map$m_mem0_controller_addr_base <=
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d143 =
+	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] ;
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d118 =
 	     soc_map$m_uart0_addr_base <=
 	     fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d210 =
-	     soc_map$m_uart0_addr_base <=
-	     fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d595 =
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d125 =
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d118 &&
+	     fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d119 &&
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d87 ||
+	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d89) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d92 ||
+	      !fabric_xactors_from_masters_1_f_wr_addr_first__ETC___d93) ;
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d356 =
 	     soc_map$m_uart0_addr_base <=
 	     fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d660 =
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d363 =
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d356 &&
+	     fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d357 &&
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d320 ||
+	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d322) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d325 ||
+	      !fabric_xactors_from_masters_0_f_rd_addr_first__ETC___d326) ;
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d404 =
 	     soc_map$m_uart0_addr_base <=
 	     fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29] ;
-  assign soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d67 =
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d411 =
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d404 &&
+	     fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d405 &&
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d374 ||
+	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d376) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d379 ||
+	      !fabric_xactors_from_masters_1_f_rd_addr_first__ETC___d380) ;
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d64 =
 	     soc_map$m_uart0_addr_base <=
 	     fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29] ;
-  assign soc_map_m_uart0_addr_base__6_ULE_fabric_xactor_ETC___d722 =
-	     soc_map$m_uart0_addr_base <=
-	     fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29] ;
-  assign x1_avValue_rresp__h28379 =
+  assign soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d72 =
+	     soc_map_m_uart0_addr_base__3_ULE_fabric_xactor_ETC___d64 &&
+	     fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d66 &&
+	     (!soc_map_m_mem0_controller_addr_base__6_ULE_fab_ETC___d19 ||
+	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d22) &&
+	     (!soc_map_m_boot_rom_addr_base__5_ULE_fabric_xac_ETC___d26 ||
+	      !fabric_xactors_from_masters_0_f_wr_addr_first__ETC___d28) ;
+  assign x1_avValue_rresp__h17749 =
 	     (fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	      !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0]) ?
 	       2'b10 :
 	       fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] ;
-  assign x1_avValue_rresp__h29028 =
+  assign x1_avValue_rresp__h18398 =
 	     (fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	      !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0]) ?
 	       2'b10 :
 	       fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] ;
-  assign x1_avValue_rresp__h29667 =
+  assign x1_avValue_rresp__h19037 =
 	     (fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	      !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0]) ?
 	       2'b10 :
 	       fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] ;
-  assign x1_avValue_rresp__h30306 =
-	     (fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	      !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0]) ?
-	       2'b10 :
-	       fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] ;
-  assign x__h17222 = fabric_v_rg_wd_beat_count_0 + 8'd1 ;
-  assign x__h17840 = fabric_v_rg_wd_beat_count_1 + 8'd1 ;
-  assign x__h18458 = fabric_v_rg_wd_beat_count_2 + 8'd1 ;
-  assign x__h28401 = fabric_v_rg_r_beat_count_0 + 8'd1 ;
-  assign x__h29050 = fabric_v_rg_r_beat_count_1 + 8'd1 ;
-  assign x__h29689 = fabric_v_rg_r_beat_count_2 + 8'd1 ;
-  assign x__h30328 = fabric_v_rg_r_beat_count_3 + 8'd1 ;
-  assign x__h35701 = fabric_v_rg_r_err_beat_count_0 + 8'd1 ;
-  assign x__h36083 = fabric_v_rg_r_err_beat_count_1 + 8'd1 ;
-  assign x__h36465 = fabric_v_rg_r_err_beat_count_2 + 8'd1 ;
+  assign x__h11579 = fabric_v_rg_wd_beat_count_0 + 8'd1 ;
+  assign x__h12180 = fabric_v_rg_wd_beat_count_1 + 8'd1 ;
+  assign x__h17771 = fabric_v_rg_r_beat_count_0 + 8'd1 ;
+  assign x__h18420 = fabric_v_rg_r_beat_count_1 + 8'd1 ;
+  assign x__h19059 = fabric_v_rg_r_beat_count_2 + 8'd1 ;
+  assign x__h21400 = fabric_v_rg_r_err_beat_count_0 + 8'd1 ;
+  assign x__h21782 = fabric_v_rg_r_err_beat_count_1 + 8'd1 ;
   always@(fabric_v_f_wd_tasks_0$D_OUT or
 	  fabric_xactors_to_slaves_0_f_wr_data$FULL_N or
 	  fabric_xactors_to_slaves_1_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_2_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_3_f_wr_data$FULL_N)
+	  fabric_xactors_to_slaves_2_f_wr_data$FULL_N)
   begin
-    case (fabric_v_f_wd_tasks_0$D_OUT[10:8])
-      3'd0:
-	  CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286 =
+    case (fabric_v_f_wd_tasks_0$D_OUT[9:8])
+      2'd0:
+	  CASE_fabric_v_f_wd_tasks_0D_OUT_BITS_9_TO_8_0_ETC__q1 =
 	      fabric_xactors_to_slaves_0_f_wr_data$FULL_N;
-      3'd1:
-	  CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286 =
+      2'd1:
+	  CASE_fabric_v_f_wd_tasks_0D_OUT_BITS_9_TO_8_0_ETC__q1 =
 	      fabric_xactors_to_slaves_1_f_wr_data$FULL_N;
-      3'd2:
-	  CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286 =
+      2'd2:
+	  CASE_fabric_v_f_wd_tasks_0D_OUT_BITS_9_TO_8_0_ETC__q1 =
 	      fabric_xactors_to_slaves_2_f_wr_data$FULL_N;
-      3'd3:
-	  CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286 =
-	      fabric_xactors_to_slaves_3_f_wr_data$FULL_N;
-      default: CASE_fabric_v_f_wd_tasks_0_first__78_BITS_10_T_ETC___d286 =
-		   1'd1;
+      2'd3: CASE_fabric_v_f_wd_tasks_0D_OUT_BITS_9_TO_8_0_ETC__q1 = 1'd1;
     endcase
   end
   always@(fabric_v_f_wd_tasks_1$D_OUT or
 	  fabric_xactors_to_slaves_0_f_wr_data$FULL_N or
 	  fabric_xactors_to_slaves_1_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_2_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_3_f_wr_data$FULL_N)
+	  fabric_xactors_to_slaves_2_f_wr_data$FULL_N)
   begin
-    case (fabric_v_f_wd_tasks_1$D_OUT[10:8])
-      3'd0:
-	  CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321 =
+    case (fabric_v_f_wd_tasks_1$D_OUT[9:8])
+      2'd0:
+	  CASE_fabric_v_f_wd_tasks_1D_OUT_BITS_9_TO_8_0_ETC__q2 =
 	      fabric_xactors_to_slaves_0_f_wr_data$FULL_N;
-      3'd1:
-	  CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321 =
+      2'd1:
+	  CASE_fabric_v_f_wd_tasks_1D_OUT_BITS_9_TO_8_0_ETC__q2 =
 	      fabric_xactors_to_slaves_1_f_wr_data$FULL_N;
-      3'd2:
-	  CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321 =
+      2'd2:
+	  CASE_fabric_v_f_wd_tasks_1D_OUT_BITS_9_TO_8_0_ETC__q2 =
 	      fabric_xactors_to_slaves_2_f_wr_data$FULL_N;
-      3'd3:
-	  CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321 =
-	      fabric_xactors_to_slaves_3_f_wr_data$FULL_N;
-      default: CASE_fabric_v_f_wd_tasks_1_first__17_BITS_10_T_ETC___d321 =
-		   1'd1;
-    endcase
-  end
-  always@(fabric_v_f_wd_tasks_2$D_OUT or
-	  fabric_xactors_to_slaves_0_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_1_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_2_f_wr_data$FULL_N or
-	  fabric_xactors_to_slaves_3_f_wr_data$FULL_N)
-  begin
-    case (fabric_v_f_wd_tasks_2$D_OUT[10:8])
-      3'd0:
-	  CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356 =
-	      fabric_xactors_to_slaves_0_f_wr_data$FULL_N;
-      3'd1:
-	  CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356 =
-	      fabric_xactors_to_slaves_1_f_wr_data$FULL_N;
-      3'd2:
-	  CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356 =
-	      fabric_xactors_to_slaves_2_f_wr_data$FULL_N;
-      3'd3:
-	  CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356 =
-	      fabric_xactors_to_slaves_3_f_wr_data$FULL_N;
-      default: CASE_fabric_v_f_wd_tasks_2_first__52_BITS_10_T_ETC___d356 =
-		   1'd1;
+      2'd3: CASE_fabric_v_f_wd_tasks_1D_OUT_BITS_9_TO_8_0_ETC__q2 = 1'd1;
     endcase
   end
 
@@ -7222,13 +4520,10 @@ module mkFabric_AXI4(CLK,
 	fabric_v_rg_r_beat_count_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	fabric_v_rg_r_beat_count_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	fabric_v_rg_r_beat_count_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	fabric_v_rg_r_beat_count_3 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	fabric_v_rg_r_err_beat_count_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	fabric_v_rg_r_err_beat_count_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	fabric_v_rg_r_err_beat_count_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	fabric_v_rg_wd_beat_count_0 <= `BSV_ASSIGNMENT_DELAY 8'd0;
 	fabric_v_rg_wd_beat_count_1 <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	fabric_v_rg_wd_beat_count_2 <= `BSV_ASSIGNMENT_DELAY 8'd0;
       end
     else
       begin
@@ -7246,27 +4541,18 @@ module mkFabric_AXI4(CLK,
 	if (fabric_v_rg_r_beat_count_2$EN)
 	  fabric_v_rg_r_beat_count_2 <= `BSV_ASSIGNMENT_DELAY
 	      fabric_v_rg_r_beat_count_2$D_IN;
-	if (fabric_v_rg_r_beat_count_3$EN)
-	  fabric_v_rg_r_beat_count_3 <= `BSV_ASSIGNMENT_DELAY
-	      fabric_v_rg_r_beat_count_3$D_IN;
 	if (fabric_v_rg_r_err_beat_count_0$EN)
 	  fabric_v_rg_r_err_beat_count_0 <= `BSV_ASSIGNMENT_DELAY
 	      fabric_v_rg_r_err_beat_count_0$D_IN;
 	if (fabric_v_rg_r_err_beat_count_1$EN)
 	  fabric_v_rg_r_err_beat_count_1 <= `BSV_ASSIGNMENT_DELAY
 	      fabric_v_rg_r_err_beat_count_1$D_IN;
-	if (fabric_v_rg_r_err_beat_count_2$EN)
-	  fabric_v_rg_r_err_beat_count_2 <= `BSV_ASSIGNMENT_DELAY
-	      fabric_v_rg_r_err_beat_count_2$D_IN;
 	if (fabric_v_rg_wd_beat_count_0$EN)
 	  fabric_v_rg_wd_beat_count_0 <= `BSV_ASSIGNMENT_DELAY
 	      fabric_v_rg_wd_beat_count_0$D_IN;
 	if (fabric_v_rg_wd_beat_count_1$EN)
 	  fabric_v_rg_wd_beat_count_1 <= `BSV_ASSIGNMENT_DELAY
 	      fabric_v_rg_wd_beat_count_1$D_IN;
-	if (fabric_v_rg_wd_beat_count_2$EN)
-	  fabric_v_rg_wd_beat_count_2 <= `BSV_ASSIGNMENT_DELAY
-	      fabric_v_rg_wd_beat_count_2$D_IN;
       end
   end
 
@@ -7280,13 +4566,10 @@ module mkFabric_AXI4(CLK,
     fabric_v_rg_r_beat_count_0 = 8'hAA;
     fabric_v_rg_r_beat_count_1 = 8'hAA;
     fabric_v_rg_r_beat_count_2 = 8'hAA;
-    fabric_v_rg_r_beat_count_3 = 8'hAA;
     fabric_v_rg_r_err_beat_count_0 = 8'hAA;
     fabric_v_rg_r_err_beat_count_1 = 8'hAA;
-    fabric_v_rg_r_err_beat_count_2 = 8'hAA;
     fabric_v_rg_wd_beat_count_0 = 8'hAA;
     fabric_v_rg_wd_beat_count_1 = 8'hAA;
-    fabric_v_rg_wd_beat_count_2 = 8'hAA;
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on
@@ -7301,15 +4584,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h11319 = $stime;
+	  v__h8499 = $stime;
 	  #0;
 	end
-    v__h11313 = v__h11319 / 32'd10;
+    v__h8493 = v__h8499 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h11313,
+		 v__h8493,
 		 $signed(32'd0),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
@@ -7412,15 +4695,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h11706 = $stime;
+	  v__h8871 = $stime;
 	  #0;
 	end
-    v__h11700 = v__h11706 / 32'd10;
+    v__h8865 = v__h8871 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h11700,
+		 v__h8865,
 		 $signed(32'd0),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
@@ -7523,15 +4806,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h12093 = $stime;
+	  v__h9243 = $stime;
 	  #0;
 	end
-    v__h12087 = v__h12093 / 32'd10;
+    v__h9237 = v__h9243 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h12087,
+		 v__h9237,
 		 $signed(32'd0),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
@@ -7634,1014 +4917,348 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h12480 = $stime;
+	  v__h9678 = $stime;
 	  #0;
 	end
-    v__h12474 = v__h12480 / 32'd10;
+    v__h9672 = v__h9678 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h12474,
-		 $signed(32'd0),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h12930 = $stime;
-	  #0;
-	end
-    v__h12924 = v__h12930 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h12924,
+		 v__h9672,
 		 $signed(32'd1),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Wr_Addr { ", "awid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[96:93]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awaddr: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awlen: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awsize: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[20:18]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awburst: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[17:16]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awlock: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[15]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awcache: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[14:11]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awprot: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[10:8]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awqos: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[7:4]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awregion: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[3:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awuser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h13311 = $stime;
+	  v__h10044 = $stime;
 	  #0;
 	end
-    v__h13305 = v__h13311 / 32'd10;
+    v__h10038 = v__h10044 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h13305,
+		 v__h10038,
 		 $signed(32'd1),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Wr_Addr { ", "awid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[96:93]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awaddr: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awlen: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awsize: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[20:18]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awburst: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[17:16]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awlock: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[15]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awcache: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[14:11]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awprot: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[10:8]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awqos: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[7:4]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awregion: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[3:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awuser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h13692 = $stime;
+	  v__h10410 = $stime;
 	  #0;
 	end
-    v__h13686 = v__h13692 / 32'd10;
+    v__h10404 = v__h10410 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h13686,
+		 v__h10404,
 		 $signed(32'd1),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Wr_Addr { ", "awid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[96:93]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awaddr: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awlen: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awsize: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[20:18]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awburst: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[17:16]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awlock: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[15]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awcache: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[14:11]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awprot: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[10:8]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awqos: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[7:4]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awregion: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[3:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "awuser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_6 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h14073 = $stime;
-	  #0;
-	end
-    v__h14067 = v__h14073 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h14067,
-		 $signed(32'd1),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h14523 = $stime;
-	  #0;
-	end
-    v__h14517 = v__h14523 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h14517,
-		 $signed(32'd2),
-		 $signed(32'd0));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h14904 = $stime;
-	  #0;
-	end
-    v__h14898 = v__h14904 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h14898,
-		 $signed(32'd2),
-		 $signed(32'd1));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h15285 = $stime;
-	  #0;
-	end
-    v__h15279 = v__h15285 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h15279,
-		 $signed(32'd2),
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h15666 = $stime;
-	  #0;
-	end
-    v__h15660 = v__h15666 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h15660,
-		 $signed(32'd2),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_11 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h16027 = $stime;
+	  v__h10756 = $stime;
 	  #0;
 	end
-    v__h16021 = v__h16027 / 32'd10;
+    v__h10750 = v__h10756 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_no_such_slave: m%0d -> ?",
-		 v__h16021,
+		 v__h10750,
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave &&
@@ -8743,15 +5360,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h16358 = $stime;
+	  v__h11072 = $stime;
 	  #0;
 	end
-    v__h16352 = v__h16358 / 32'd10;
+    v__h11066 = v__h11072 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_no_such_slave: m%0d -> ?",
-		 v__h16352,
+		 v__h11066,
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 &&
@@ -8847,133 +5464,23 @@ module mkFabric_AXI4(CLK,
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_1 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h16689 = $stime;
-	  #0;
-	end
-    v__h16683 = v__h16689 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_no_such_slave: m%0d -> ?",
-		 v__h16683,
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Addr { ", "awid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awaddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "awuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_no_such_slave_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h17073 = $stime;
+	  v__h11430 = $stime;
 	  #0;
 	end
-    v__h17067 = v__h17073 / 32'd10;
+    v__h11424 = v__h11430 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave_data: m%0d -> s%0d, beat %0d/%0d",
-		 v__h17067,
+		 v__h11424,
 		 $signed(32'd0),
-		 fabric_v_f_wd_tasks_0$D_OUT[10:8],
+		 fabric_v_f_wd_tasks_0$D_OUT[9:8],
 		 fabric_v_rg_wd_beat_count_0,
 		 fabric_v_f_wd_tasks_0$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
@@ -9024,92 +5531,92 @@ module mkFabric_AXI4(CLK,
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	begin
-	  v__h17320 = $stime;
+	  v__h11677 = $stime;
 	  #0;
 	end
-    v__h17314 = v__h17320 / 32'd10;
+    v__h11671 = v__h11677 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$display("%0d: %m.rl_wr_xaction_master_to_slave_data: ERROR: m%0d -> s%0d",
-		 v__h17314,
+		 v__h11671,
 		 $signed(32'd0),
-		 fabric_v_f_wd_tasks_0$D_OUT[10:8]);
+		 fabric_v_f_wd_tasks_0$D_OUT[9:8]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$display("    WLAST not set on final data beat (awlen = %0d)",
 		 fabric_v_f_wd_tasks_0$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("AXI4_Wr_Data { ", "wdata: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_from_masters_0_f_wr_data$D_OUT[72:9]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write(", ", "wstrb: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_from_masters_0_f_wr_data$D_OUT[8:1]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write(", ", "wlast: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write(", ", "wuser: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data &&
-	  fabric_v_rg_wd_beat_count_0_01_EQ_fabric_v_f_w_ETC___d309 &&
+	  fabric_v_rg_wd_beat_count_0_74_EQ_fabric_v_f_w_ETC___d182 &&
 	  !fabric_xactors_from_masters_0_f_wr_data$D_OUT[0])
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h17691 = $stime;
+	  v__h12031 = $stime;
 	  #0;
 	end
-    v__h17685 = v__h17691 / 32'd10;
+    v__h12025 = v__h12031 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_xaction_master_to_slave_data: m%0d -> s%0d, beat %0d/%0d",
-		 v__h17685,
+		 v__h12025,
 		 $signed(32'd1),
-		 fabric_v_f_wd_tasks_1$D_OUT[10:8],
+		 fabric_v_f_wd_tasks_1$D_OUT[9:8],
 		 fabric_v_rg_wd_beat_count_1,
 		 fabric_v_f_wd_tasks_1$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
@@ -9160,226 +5667,90 @@ module mkFabric_AXI4(CLK,
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	begin
-	  v__h17938 = $stime;
+	  v__h12278 = $stime;
 	  #0;
 	end
-    v__h17932 = v__h17938 / 32'd10;
+    v__h12272 = v__h12278 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$display("%0d: %m.rl_wr_xaction_master_to_slave_data: ERROR: m%0d -> s%0d",
-		 v__h17932,
+		 v__h12272,
 		 $signed(32'd1),
-		 fabric_v_f_wd_tasks_1$D_OUT[10:8]);
+		 fabric_v_f_wd_tasks_1$D_OUT[9:8]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$display("    WLAST not set on final data beat (awlen = %0d)",
 		 fabric_v_f_wd_tasks_1$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write("AXI4_Wr_Data { ", "wdata: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_data$D_OUT[72:9]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write(", ", "wstrb: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_from_masters_1_f_wr_data$D_OUT[8:1]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write(", ", "wlast: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write(", ", "wuser: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_1 &&
-	  fabric_v_rg_wd_beat_count_1_36_EQ_fabric_v_f_w_ETC___d344 &&
+	  fabric_v_rg_wd_beat_count_1_03_EQ_fabric_v_f_w_ETC___d211 &&
 	  !fabric_xactors_from_masters_1_f_wr_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h18309 = $stime;
-	  #0;
-	end
-    v__h18303 = v__h18309 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_xaction_master_to_slave_data: m%0d -> s%0d, beat %0d/%0d",
-		 v__h18303,
-		 $signed(32'd2),
-		 fabric_v_f_wd_tasks_2$D_OUT[10:8],
-		 fabric_v_rg_wd_beat_count_2,
-		 fabric_v_f_wd_tasks_2$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Data { ", "wdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_data$D_OUT[72:9]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "wstrb: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_data$D_OUT[8:1]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "wlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "wuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	begin
-	  v__h18556 = $stime;
-	  #0;
-	end
-    v__h18550 = v__h18556 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$display("%0d: %m.rl_wr_xaction_master_to_slave_data: ERROR: m%0d -> s%0d",
-		 v__h18550,
-		 $signed(32'd2),
-		 fabric_v_f_wd_tasks_2$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$display("    WLAST not set on final data beat (awlen = %0d)",
-		 fabric_v_f_wd_tasks_2$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("AXI4_Wr_Data { ", "wdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_data$D_OUT[72:9]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write(", ", "wstrb: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_from_masters_2_f_wr_data$D_OUT[8:1]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write(", ", "wlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write(", ", "wuser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_xaction_master_to_slave_data_2 &&
-	  fabric_v_rg_wd_beat_count_2_71_EQ_fabric_v_f_w_ETC___d379 &&
-	  !fabric_xactors_from_masters_2_f_wr_data$D_OUT[0])
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h18913 = $stime;
+	  v__h12635 = $stime;
 	  #0;
 	end
-    v__h18907 = v__h18913 / 32'd10;
+    v__h12629 = v__h12635 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h18907,
+		 v__h12629,
 		 $signed(32'd0),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
@@ -9418,15 +5789,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h19183 = $stime;
+	  v__h12905 = $stime;
 	  #0;
 	end
-    v__h19177 = v__h19183 / 32'd10;
+    v__h12899 = v__h12905 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h19177,
+		 v__h12899,
 		 $signed(32'd0),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
@@ -9465,15 +5836,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h19453 = $stime;
+	  v__h13175 = $stime;
 	  #0;
 	end
-    v__h19447 = v__h19453 / 32'd10;
+    v__h13169 = v__h13175 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h19447,
+		 v__h13169,
 		 $signed(32'd0),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
@@ -9512,438 +5883,156 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h19723 = $stime;
+	  v__h13449 = $stime;
 	  #0;
 	end
-    v__h19717 = v__h19723 / 32'd10;
+    v__h13443 = v__h13449 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h19717,
-		 $signed(32'd0),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_wr_resp$D_OUT[5:2]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_wr_resp$D_OUT[1:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h19997 = $stime;
-	  #0;
-	end
-    v__h19991 = v__h19997 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h19991,
+		 v__h13443,
 		 $signed(32'd1),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("        ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Wr_Resp { ", "bid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_0_f_wr_resp$D_OUT[5:2]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "bresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_0_f_wr_resp$D_OUT[1:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "buser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h20241 = $stime;
+	  v__h13693 = $stime;
 	  #0;
 	end
-    v__h20235 = v__h20241 / 32'd10;
+    v__h13687 = v__h13693 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h20235,
+		 v__h13687,
 		 $signed(32'd1),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("        ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Wr_Resp { ", "bid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_1_f_wr_resp$D_OUT[5:2]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "bresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_1_f_wr_resp$D_OUT[1:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "buser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h20485 = $stime;
+	  v__h13937 = $stime;
 	  #0;
 	end
-    v__h20479 = v__h20485 / 32'd10;
+    v__h13931 = v__h13937 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h20479,
+		 v__h13931,
 		 $signed(32'd1),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("        ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Wr_Resp { ", "bid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_2_f_wr_resp$D_OUT[5:2]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "bresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_2_f_wr_resp$D_OUT[1:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "buser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_6 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h20729 = $stime;
-	  #0;
-	end
-    v__h20723 = v__h20729 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h20723,
-		 $signed(32'd1),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_wr_resp$D_OUT[5:2]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_wr_resp$D_OUT[1:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h21003 = $stime;
-	  #0;
-	end
-    v__h20997 = v__h21003 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h20997,
-		 $signed(32'd2),
-		 $signed(32'd0));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_0_f_wr_resp$D_OUT[5:2]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_0_f_wr_resp$D_OUT[1:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h21247 = $stime;
-	  #0;
-	end
-    v__h21241 = v__h21247 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h21241,
-		 $signed(32'd2),
-		 $signed(32'd1));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_1_f_wr_resp$D_OUT[5:2]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_1_f_wr_resp$D_OUT[1:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h21491 = $stime;
-	  #0;
-	end
-    v__h21485 = v__h21491 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h21485,
-		 $signed(32'd2),
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_2_f_wr_resp$D_OUT[5:2]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_2_f_wr_resp$D_OUT[1:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h21735 = $stime;
-	  #0;
-	end
-    v__h21729 = v__h21735 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_slave_to_master: m%0d <- s%0d",
-		 v__h21729,
-		 $signed(32'd2),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_wr_resp$D_OUT[5:2]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_wr_resp$D_OUT[1:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_11 &&
+      if (WILL_FIRE_RL_fabric_rl_wr_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h21969 = $stime;
+	  v__h14171 = $stime;
 	  #0;
 	end
-    v__h21963 = v__h21969 / 32'd10;
+    v__h14165 = v__h14171 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_err_to_master: m%0d <- err",
-		 v__h21963,
+		 v__h14165,
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master &&
@@ -9981,15 +6070,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h22179 = $stime;
+	  v__h14381 = $stime;
 	  #0;
 	end
-    v__h22173 = v__h22179 / 32'd10;
+    v__h14375 = v__h14381 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_wr_resp_err_to_master: m%0d <- err",
-		 v__h22173,
+		 v__h14375,
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_1 &&
@@ -10024,64 +6113,18 @@ module mkFabric_AXI4(CLK,
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h22389 = $stime;
-	  #0;
-	end
-    v__h22383 = v__h22389 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_wr_resp_err_to_master: m%0d <- err",
-		 v__h22383,
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Wr_Resp { ", "bid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_v_f_wr_err_info_2$D_OUT);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "bresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 2'b11);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "buser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_wr_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h22829 = $stime;
+	  v__h14806 = $stime;
 	  #0;
 	end
-    v__h22823 = v__h22829 / 32'd10;
+    v__h14800 = v__h14806 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h22823,
+		 v__h14800,
 		 $signed(32'd0),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
@@ -10184,15 +6227,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h23203 = $stime;
+	  v__h15165 = $stime;
 	  #0;
 	end
-    v__h23197 = v__h23203 / 32'd10;
+    v__h15159 = v__h15165 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h23197,
+		 v__h15159,
 		 $signed(32'd0),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
@@ -10295,15 +6338,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h23577 = $stime;
+	  v__h15524 = $stime;
 	  #0;
 	end
-    v__h23571 = v__h23577 / 32'd10;
+    v__h15518 = v__h15524 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h23571,
+		 v__h15518,
 		 $signed(32'd0),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
@@ -10406,1014 +6449,348 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h23951 = $stime;
+	  v__h15937 = $stime;
 	  #0;
 	end
-    v__h23945 = v__h23951 / 32'd10;
+    v__h15931 = v__h15937 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h23945,
-		 $signed(32'd0),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_0_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h24379 = $stime;
-	  #0;
-	end
-    v__h24373 = v__h24379 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h24373,
+		 v__h15931,
 		 $signed(32'd1),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("        ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Rd_Addr { ", "arid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[96:93]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "araddr: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arlen: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[28:21]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arsize: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[20:18]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arburst: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[17:16]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arlock: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[15]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arcache: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[14:11]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arprot: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[10:8]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arqos: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[7:4]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arregion: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[3:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "aruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h24729 = $stime;
+	  v__h16272 = $stime;
 	  #0;
 	end
-    v__h24723 = v__h24729 / 32'd10;
+    v__h16266 = v__h16272 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h24723,
+		 v__h16266,
 		 $signed(32'd1),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("        ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Rd_Addr { ", "arid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[96:93]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "araddr: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arlen: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[28:21]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arsize: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[20:18]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arburst: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[17:16]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arlock: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[15]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arcache: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[14:11]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arprot: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[10:8]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arqos: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[7:4]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arregion: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[3:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "aruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h25079 = $stime;
+	  v__h16607 = $stime;
 	  #0;
 	end
-    v__h25073 = v__h25079 / 32'd10;
+    v__h16601 = v__h16607 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h25073,
+		 v__h16601,
 		 $signed(32'd1),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("        ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Rd_Addr { ", "arid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[96:93]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "araddr: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arlen: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[28:21]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arsize: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[20:18]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arburst: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[17:16]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arlock: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[15]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arcache: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[14:11]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arprot: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[10:8]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arqos: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[7:4]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "arregion: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[3:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "aruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_6 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h25429 = $stime;
-	  #0;
-	end
-    v__h25423 = v__h25429 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h25423,
-		 $signed(32'd1),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_1_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h25857 = $stime;
-	  #0;
-	end
-    v__h25851 = v__h25857 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h25851,
-		 $signed(32'd2),
-		 $signed(32'd0));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h26207 = $stime;
-	  #0;
-	end
-    v__h26201 = v__h26207 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h26201,
-		 $signed(32'd2),
-		 $signed(32'd1));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h26557 = $stime;
-	  #0;
-	end
-    v__h26551 = v__h26557 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h26551,
-		 $signed(32'd2),
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h26907 = $stime;
-	  #0;
-	end
-    v__h26901 = v__h26907 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_master_to_slave: m%0d -> s%0d",
-		 v__h26901,
-		 $signed(32'd2),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_11 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_xaction_master_to_slave_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h27243 = $stime;
+	  v__h16928 = $stime;
 	  #0;
 	end
-    v__h27237 = v__h27243 / 32'd10;
+    v__h16922 = v__h16928 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_no_such_slave: m%0d -> ?",
-		 v__h27237,
+		 v__h16922,
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave &&
@@ -11515,15 +6892,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h27543 = $stime;
+	  v__h17213 = $stime;
 	  #0;
 	end
-    v__h27537 = v__h27543 / 32'd10;
+    v__h17207 = v__h17213 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_xaction_no_such_slave: m%0d -> ?",
-		 v__h27537,
+		 v__h17207,
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 &&
@@ -11619,213 +6996,103 @@ module mkFabric_AXI4(CLK,
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_1 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h27843 = $stime;
-	  #0;
-	end
-    v__h27837 = v__h27843 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_xaction_no_such_slave: m%0d -> ?",
-		 v__h27837,
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("        ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Addr { ", "arid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[96:93]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "araddr: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[92:29]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlen: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[28:21]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arsize: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[20:18]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arburst: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[17:16]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arlock: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[15]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arcache: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[14:11]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arprot: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[10:8]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arqos: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[7:4]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "arregion: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_from_masters_2_f_rd_addr$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "aruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_xaction_no_such_slave_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	begin
-	  v__h28237 = $stime;
+	  v__h17607 = $stime;
 	  #0;
 	end
-    v__h28231 = v__h28237 / 32'd10;
+    v__h17601 = v__h17607 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h28231,
+		 v__h17601,
 		 $signed(32'd0),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$display("    RLAST not set on final data beat (arlen = %0d)",
 		 fabric_v_f_rd_mis_0$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", 2'b10);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("\n");
@@ -11833,15 +7100,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h28518 = $stime;
+	  v__h17888 = $stime;
 	  #0;
 	end
-    v__h28512 = v__h28518 / 32'd10;
+    v__h17882 = v__h17888 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h28512,
+		 v__h17882,
 		 $signed(32'd0),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
@@ -11872,7 +7139,7 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_ETC___d815);
+	       IF_fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_ETC___d471);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
@@ -11901,99 +7168,99 @@ module mkFabric_AXI4(CLK,
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	begin
-	  v__h28886 = $stime;
+	  v__h18256 = $stime;
 	  #0;
 	end
-    v__h28880 = v__h28886 / 32'd10;
+    v__h18250 = v__h18256 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h28880,
+		 v__h18250,
 		 $signed(32'd0),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$display("    RLAST not set on final data beat (arlen = %0d)",
 		 fabric_v_f_rd_mis_1$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", 2'b10);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("\n");
@@ -12001,15 +7268,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h29157 = $stime;
+	  v__h18527 = $stime;
 	  #0;
 	end
-    v__h29151 = v__h29157 / 32'd10;
+    v__h18521 = v__h18527 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h29151,
+		 v__h18521,
 		 $signed(32'd0),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
@@ -12040,7 +7307,7 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_ETC___d850);
+	       IF_fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_ETC___d506);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
@@ -12069,99 +7336,99 @@ module mkFabric_AXI4(CLK,
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	begin
-	  v__h29525 = $stime;
+	  v__h18895 = $stime;
 	  #0;
 	end
-    v__h29519 = v__h29525 / 32'd10;
+    v__h18889 = v__h18895 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h29519,
+		 v__h18889,
 		 $signed(32'd0),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$display("    RLAST not set on final data beat (arlen = %0d)",
 		 fabric_v_f_rd_mis_2$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", 2'b10);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("\n");
@@ -12169,15 +7436,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h29796 = $stime;
+	  v__h19166 = $stime;
 	  #0;
 	end
-    v__h29790 = v__h29796 / 32'd10;
+    v__h19160 = v__h19166 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h29790,
+		 v__h19160,
 		 $signed(32'd0),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
@@ -12208,7 +7475,7 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_ETC___d885);
+	       IF_fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_ETC___d541);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_2 &&
 	  fabric_cfg_verbosity != 4'd0)
@@ -12237,1529 +7504,521 @@ module mkFabric_AXI4(CLK,
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	begin
-	  v__h30164 = $stime;
-	  #0;
-	end
-    v__h30158 = v__h30164 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h30158,
-		 $signed(32'd0),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$display("    RLAST not set on final data beat (arlen = %0d)",
-		 fabric_v_f_rd_mis_3$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", 2'b10);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h30435 = $stime;
-	  #0;
-	end
-    v__h30429 = v__h30435 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h30429,
-		 $signed(32'd0),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_ETC___d920);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	begin
-	  v__h30783 = $stime;
+	  v__h19514 = $stime;
 	  #0;
 	end
-    v__h30777 = v__h30783 / 32'd10;
+    v__h19508 = v__h19514 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h30777,
+		 v__h19508,
 		 $signed(32'd1),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$display("    RLAST not set on final data beat (arlen = %0d)",
 		 fabric_v_f_rd_mis_0$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", 2'b10);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
+	  fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_rd_ETC___d455 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h31064 = $stime;
+	  v__h19795 = $stime;
 	  #0;
 	end
-    v__h31058 = v__h31064 / 32'd10;
+    v__h19789 = v__h19795 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h31058,
+		 v__h19789,
 		 $signed(32'd1),
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("    r: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_ETC___d815);
+	       IF_fabric_v_rg_r_beat_count_0_53_EQ_fabric_v_f_ETC___d471);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0 &&
 	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("True");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0 &&
 	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_3 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	begin
-	  v__h31387 = $stime;
+	  v__h20118 = $stime;
 	  #0;
 	end
-    v__h31381 = v__h31387 / 32'd10;
+    v__h20112 = v__h20118 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h31381,
+		 v__h20112,
 		 $signed(32'd1),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$display("    RLAST not set on final data beat (arlen = %0d)",
 		 fabric_v_f_rd_mis_1$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", 2'b10);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
+	  fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_rd_ETC___d490 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h31658 = $stime;
+	  v__h20389 = $stime;
 	  #0;
 	end
-    v__h31652 = v__h31658 / 32'd10;
+    v__h20383 = v__h20389 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h31652,
+		 v__h20383,
 		 $signed(32'd1),
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("    r: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_ETC___d850);
+	       IF_fabric_v_rg_r_beat_count_1_88_EQ_fabric_v_f_ETC___d506);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0 &&
 	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("True");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0 &&
 	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_4 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	begin
-	  v__h31981 = $stime;
+	  v__h20712 = $stime;
 	  #0;
 	end
-    v__h31975 = v__h31981 / 32'd10;
+    v__h20706 = v__h20712 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h31975,
+		 v__h20706,
 		 $signed(32'd1),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$display("    RLAST not set on final data beat (arlen = %0d)",
 		 fabric_v_f_rd_mis_2$D_OUT[7:0]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("    ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", 2'b10);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
+	  fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_rd_ETC___d525 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h32252 = $stime;
+	  v__h20983 = $stime;
 	  #0;
 	end
-    v__h32246 = v__h32252 / 32'd10;
+    v__h20977 = v__h20983 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h32246,
+		 v__h20977,
 		 $signed(32'd1),
 		 $signed(32'd2));
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("    r: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("AXI4_Rd_Data { ", "rid: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[70:67]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rdata: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[66:3]);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rresp: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_ETC___d885);
+	       IF_fabric_v_rg_r_beat_count_2_23_EQ_fabric_v_f_ETC___d541);
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "rlast: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0 &&
 	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("True");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0 &&
 	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write(", ", "ruser: ");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("'h%h", 1'd0, " }");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_6 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	begin
-	  v__h32575 = $stime;
-	  #0;
-	end
-    v__h32569 = v__h32575 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h32569,
-		 $signed(32'd1),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$display("    RLAST not set on final data beat (arlen = %0d)",
-		 fabric_v_f_rd_mis_3$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", 2'b10);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h32846 = $stime;
-	  #0;
-	end
-    v__h32840 = v__h32846 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h32840,
-		 $signed(32'd1),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_ETC___d920);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_7 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	begin
-	  v__h33194 = $stime;
-	  #0;
-	end
-    v__h33188 = v__h33194 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h33188,
-		 $signed(32'd2),
-		 $signed(32'd0));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$display("    RLAST not set on final data beat (arlen = %0d)",
-		 fabric_v_f_rd_mis_0$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("'h%h", 2'b10);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_rd_ETC___d799 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h33475 = $stime;
-	  #0;
-	end
-    v__h33469 = v__h33475 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h33469,
-		 $signed(32'd2),
-		 $signed(32'd0));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_0_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_0_97_EQ_fabric_v_f_ETC___d815);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_to_slaves_0_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_8 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	begin
-	  v__h33798 = $stime;
-	  #0;
-	end
-    v__h33792 = v__h33798 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h33792,
-		 $signed(32'd2),
-		 $signed(32'd1));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$display("    RLAST not set on final data beat (arlen = %0d)",
-		 fabric_v_f_rd_mis_1$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("'h%h", 2'b10);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_rd_ETC___d834 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h34069 = $stime;
-	  #0;
-	end
-    v__h34063 = v__h34069 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h34063,
-		 $signed(32'd2),
-		 $signed(32'd1));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_1_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_1_32_EQ_fabric_v_f_ETC___d850);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_to_slaves_1_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_9 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	begin
-	  v__h34392 = $stime;
-	  #0;
-	end
-    v__h34386 = v__h34392 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h34386,
-		 $signed(32'd2),
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$display("    RLAST not set on final data beat (arlen = %0d)",
-		 fabric_v_f_rd_mis_2$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("'h%h", 2'b10);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_rd_ETC___d869 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h34663 = $stime;
-	  #0;
-	end
-    v__h34657 = v__h34663 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h34657,
-		 $signed(32'd2),
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_2_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_2_67_EQ_fabric_v_f_ETC___d885);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_to_slaves_2_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_10 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	begin
-	  v__h34986 = $stime;
-	  #0;
-	end
-    v__h34980 = v__h34986 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$display("%0d: %m.rl_rd_resp_slave_to_master: ERROR: m%0d <- s%0d",
-		 v__h34980,
-		 $signed(32'd2),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$display("    RLAST not set on final data beat (arlen = %0d)",
-		 fabric_v_f_rd_mis_3$D_OUT[7:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("    ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", 2'b10);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_rd_ETC___d904 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[2:1] == 2'b0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h35257 = $stime;
-	  #0;
-	end
-    v__h35251 = v__h35257 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_slave_to_master: m%0d <- s%0d",
-		 v__h35251,
-		 $signed(32'd2),
-		 $signed(32'd3));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[70:67]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_xactors_to_slaves_3_f_rd_data$D_OUT[66:3]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h",
-	       IF_fabric_v_rg_r_beat_count_3_02_EQ_fabric_v_f_ETC___d920);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_xactors_to_slaves_3_f_rd_data$D_OUT[0])
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_11 &&
+      if (WILL_FIRE_RL_fabric_rl_rd_resp_slave_to_master_5 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h35764 = $stime;
+	  v__h21463 = $stime;
 	  #0;
 	end
-    v__h35758 = v__h35764 / 32'd10;
+    v__h21457 = v__h21463 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_err_to_master: m%0d <- err",
-		 v__h35758,
+		 v__h21457,
 		 $signed(32'd0));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
@@ -13796,12 +8055,12 @@ module mkFabric_AXI4(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
 	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023)
+	  fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590)
 	$write("True");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
 	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_v_rg_r_err_beat_count_0_021_EQ_fabric_v_ETC___d1023)
+	  !fabric_v_rg_r_err_beat_count_0_88_EQ_fabric_v__ETC___d590)
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master &&
@@ -13819,15 +8078,15 @@ module mkFabric_AXI4(CLK,
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h36146 = $stime;
+	  v__h21845 = $stime;
 	  #0;
 	end
-    v__h36140 = v__h36146 / 32'd10;
+    v__h21839 = v__h21845 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0)
 	$display("%0d: %m.rl_rd_resp_err_to_master: m%0d <- err",
-		 v__h36140,
+		 v__h21839,
 		 $signed(32'd1));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
@@ -13864,12 +8123,12 @@ module mkFabric_AXI4(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041)
+	  fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608)
 	$write("True");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
 	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_v_rg_r_err_beat_count_1_039_EQ_fabric_v_ETC___d1041)
+	  !fabric_v_rg_r_err_beat_count_1_06_EQ_fabric_v__ETC___d608)
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_1 &&
@@ -13884,83 +8143,15 @@ module mkFabric_AXI4(CLK,
 	  fabric_cfg_verbosity != 4'd0)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	begin
-	  v__h36528 = $stime;
-	  #0;
-	end
-    v__h36522 = v__h36528 / 32'd10;
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_rd_resp_err_to_master: m%0d <- err",
-		 v__h36522,
-		 $signed(32'd2));
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("    r: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("AXI4_Rd_Data { ", "rid: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", fabric_v_f_rd_err_info_2$D_OUT[3:0]);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rdata: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 64'd0);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rresp: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 2'b11);
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "rlast: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059)
-	$write("True");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0 &&
-	  !fabric_v_rg_r_err_beat_count_2_057_EQ_fabric_v_ETC___d1059)
-	$write("False");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write(", ", "ruser: ");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("'h%h", 1'd0, " }");
-    if (RST_N != `BSV_RESET_VALUE)
-      if (WILL_FIRE_RL_fabric_rl_rd_resp_err_to_master_2 &&
-	  fabric_cfg_verbosity != 4'd0)
-	$write("\n");
-    if (RST_N != `BSV_RESET_VALUE)
       if (fabric_rg_reset && fabric_cfg_verbosity != 4'd0)
 	begin
-	  v__h7753 = $stime;
+	  v__h5786 = $stime;
 	  #0;
 	end
-    v__h7747 = v__h7753 / 32'd10;
+    v__h5780 = v__h5786 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (fabric_rg_reset && fabric_cfg_verbosity != 4'd0)
-	$display("%0d: %m.rl_reset", v__h7747);
+	$display("%0d: %m.rl_reset", v__h5780);
   end
   // synopsys translate_on
 endmodule  // mkFabric_AXI4

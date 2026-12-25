@@ -62,7 +62,16 @@ simulator:
 	@echo "INFO: Linking verilated files"
 	cp  -p  $(VERILATOR_RESOURCES)/sim_main.cpp  obj_dir/sim_main.cpp
 	cd obj_dir; \
-	   make -j -f V$(TOPMODULE)_edited.mk  $(VTOP); \
+	   make -j -f V$(TOPMODULE)_edited.mk  $(VTOP) || true; \
+	   if [ ! -x $(VTOP) ]; then \
+	     echo "INFO: Verilator ALL.a fallback (xargs ARG_MAX)"; \
+	     rm -f $(VTOP)__ALL.a; \
+	     for f in $(VTOP)*.o; do ar -rc $(VTOP)__ALL.a $$f; done; \
+	     ar -s $(VTOP)__ALL.a; \
+	     c++ -Wl,-U,__Z15vl_time_stamp64v,-U,__Z13sc_time_stampv \
+	       C_Imported_Functions.o sim_main.o verilated.o verilated_dpi.o verilated_threads.o \
+	       $(VTOP)__ALL.a -pthread -lpthread -o $(VTOP); \
+	   fi; \
 	   cp -p  $(VTOP)  ../$(SIM_EXE_FILE)
 	@echo "INFO: Created verilator executable:    $(SIM_EXE_FILE)"
 

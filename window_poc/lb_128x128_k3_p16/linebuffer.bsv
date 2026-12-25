@@ -34,6 +34,11 @@ endinterface
 module mkLine(Line);
 FIFOF#(Bit#(WORDSIZE)) mem 		<- mkSizedBRAMFIFOF(4096);
 FIFOF#(Bit#(MEMOUT))   shorOut0 	<- mkSizedBypassFIFOF(64);
+// Keep overlap occupancy at one row (image_width). Extra words under
+// backpressure stretch the delay line and corrupt later columns.
+Reg#(UInt#(12))        rg_memn      <- mkReg(0);
+PulseWire              pw_mem_enq   <- mkPulseWire;
+PulseWire              pw_mem_deq   <- mkPulseWire;
 // Bypass FIFOF: enq+deq same cycle (mkSizedFIFOF conflicts → ~0.5 strip/cy).
 FIFOF#(Bit#(MEMIN))    inQ		<- mkSizedBypassFIFOF(32);
 BARRELL		       shift_left 	<- mkBarrelL;
@@ -74,9 +79,18 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 		This rule works togther with the steady state rule. 
 		The overlap elements are retreived and written back to the memory. 
         */
-	rule load_steady_state_overlap_enq (tag == 1 && cx0 >= image_width);	
+	rule rl_mem_occ;
+			UInt#(12) n = rg_memn;
+			if (pw_mem_enq) n = n + 1;
+			if (pw_mem_deq) n = n - 1;
+			rg_memn <= n;
+	endrule
+
+	rule load_steady_state_overlap_enq (tag == 1 && cx0 >= image_width
+					    && rg_memn < zeroExtend(image_width));
                         let d <- shift_right2.get;
 			mem.enq(unpack(truncate(d)));
+			pw_mem_enq.send;
 			pw_active.send;
 			fl_sr2_out <= fl_sr2_out + 1;
 	endrule	
@@ -91,6 +105,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
         rule load_steady_state (tag == 1 );
 			let d1 <- shift_left.get;
 			let d2 = mem.first; mem.deq;
+			pw_mem_deq.send;
                         Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);
 			shorOut0.enq(d3);
 			shift_right2.put(d3);
@@ -123,6 +138,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 	rule load_when_P_more_K_store_overlap ((tag == 0 || cx0 < image_width) && loop_over == 0);
 			let d1 <- shift_right.get;
 			mem.enq(unpack(truncate(d1)));
+			pw_mem_enq.send;
                         cx0 <= cx0 + 1;
 			pw_active.send;
 			fl_sr_out <= fl_sr_out + 1;
@@ -167,12 +183,14 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 	*/
        rule load_when_P_less_K_loop_over_more_1 (tag == 4 && loop_over > 0);
                         let d0 = mem.first; mem.deq;
+			pw_mem_deq.send;
                         let _d2 = inQ.first; inQ.deq;
                         UInt#(MEMIN) shift = zeroExtend(unpack(s1));
                         _d2 = _d2 << (shift * B);
                         Bit#(WORDSIZE) d1 = truncate(_d2);
                         Bit#(WORDSIZE) d2 = d0 | d1;
                         mem.enq(d2);
+			pw_mem_enq.send;
 
                         if(cx1 == image_width-1) begin
                                 th <= th + 1;
@@ -202,6 +220,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                         
                         let d = inQ.first; inQ.deq;
                         mem.enq(truncate(d));
+			pw_mem_enq.send;
                         
                         if(cx0 == image_width - 1) 
 			begin
@@ -258,6 +277,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                         cx1 <= 0;
                         cx2 <= 0;
                         mem.clear;
+			rg_memn <= 0;
                         shift_left.clean;
                         shift_right.clean;
                         shift_right2.clean;

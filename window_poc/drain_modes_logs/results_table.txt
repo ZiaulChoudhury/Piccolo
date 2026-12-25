@@ -1,0 +1,88 @@
+drain_modes_validate Fri Dec 25 02:14:52 IST 2026 commit=6422db8
+
+### leftover grep
+LEFTOVER PASS
+### generate P=4/P=16 snapshots
+WARN: (IMG-(K-1))%P = 2 (paper still runs)
+✅ lb_16x16_k3_p4  MEMIN=48  REPL1=2
+WARN: (IMG-(K-1))%P = 14 (paper still runs)
+✅ lb_16x16_k3_p16  MEMIN=144  REPL1=14
+WARN: (IMG-(K-1))%P = 2 (paper still runs)
+✅ lb_128x128_k3_p4  MEMIN=48  REPL1=2
+WARN: (IMG-(K-1))%P = 14 (paper still runs)
+✅ lb_128x128_k3_p16  MEMIN=144  REPL1=14
+
+| config | mode | test | nwin | status |
+|--------|------|------|-----:|--------|
+=== BUILD lb_16x16_k3_p8 scalar ===
+| lb_16x16_k3_p8 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | g3_INJECT_BAD_PIXEL | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | g3_INJECT_DROP_WIN | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | g3_INJECT_SWAP_WIN | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | illegal | 0 | PASS |
+=== BUILD lb_16x16_k3_p4 scalar ===
+| lb_16x16_k3_p4 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | during | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | after | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | SLOW_DRAIN | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | RAND_STALL | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | c4 | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p4 vector ===
+| lb_16x16_k3_p4 | vector | build | 196 | PASS |
+VEC_DUMP GOLDEN PASS 196/196 windows frames=1 (pixels+sums)
+| lb_16x16_k3_p4 | vector | during | 196 | PASS |
+| lb_16x16_k3_p4 | vector | after | 196 | PASS |
+| lb_16x16_k3_p4 | vector | vec_stall_slow | 196 | PASS |
+| lb_16x16_k3_p4 | vector | vec_stall_random | 196 | PASS |
+| lb_16x16_k3_p4 | vector | c4 | 196 | PASS |
+| lb_16x16_k3_p4 | vector | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p8 scalar ===
+| lb_16x16_k3_p8 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | during | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | after | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | SLOW_DRAIN | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | RAND_STALL | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | c4 | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p8 vector ===
+| lb_16x16_k3_p8 | vector | build | 196 | PASS |
+VEC_DUMP GOLDEN PASS 196/196 windows frames=1 (pixels+sums)
+| lb_16x16_k3_p8 | vector | during | 196 | PASS |
+| lb_16x16_k3_p8 | vector | after | 196 | PASS |
+| lb_16x16_k3_p8 | vector | vec_stall_slow | 196 | PASS |
+| lb_16x16_k3_p8 | vector | vec_stall_random | 196 | PASS |
+| lb_16x16_k3_p8 | vector | c4 | 196 | PASS |
+| lb_16x16_k3_p8 | vector | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p16 scalar ===
+| lb_16x16_k3_p16 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | during | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | after | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | SLOW_DRAIN | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | RAND_STALL | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | c4 | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p16 vector ===
+| lb_16x16_k3_p16 | vector | build | 196 | PASS |
+VEC_DUMP GOLDEN PASS 196/196 windows frames=1 (pixels+sums)
+| lb_16x16_k3_p16 | vector | during | 196 | PASS |
+| lb_16x16_k3_p16 | vector | after | 196 | PASS |
+| lb_16x16_k3_p16 | vector | vec_stall_slow | 196 | PASS |
+| lb_16x16_k3_p16 | vector | vec_stall_random | 196 | PASS |
+| lb_16x16_k3_p16 | vector | c4 | 196 | PASS |
+| lb_16x16_k3_p16 | vector | stress | 196 | PASS |
+=== BUILD lb_128x128_k3_p4 scalar ===
+| lb_128x128_k3_p4 | scalar | build | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | during | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | after | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | SLOW_DRAIN | 15876 | FAIL |
+| lb_128x128_k3_p4 | scalar | RAND_STALL | 15876 | FAIL |
+| lb_128x128_k3_p4 | scalar | c4 | 15876 | FAIL |
+| lb_128x128_k3_p4 | scalar | stress | 15876 | FAIL |
+=== BUILD lb_128x128_k3_p4 vector ===
+| lb_128x128_k3_p4 | vector | build | 15876 | PASS |
+VEC_DUMP GOLDEN PASS 15876/15876 windows frames=1 (pixels+sums)
+| lb_128x128_k3_p4 | vector | during | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | after | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | vec_stall_slow | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | vec_stall_random | 15876 | PASS |

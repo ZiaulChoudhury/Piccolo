@@ -13,9 +13,6 @@
 // m_uart0_addr_base              O    64 const
 // m_uart0_addr_size              O    64 const
 // m_uart0_addr_lim               O    64 const
-// m_accel0_addr_base             O    64 const
-// m_accel0_addr_size             O    64 const
-// m_accel0_addr_lim              O    64 const
 // m_boot_rom_addr_base           O    64 const
 // m_boot_rom_addr_size           O    64 const
 // m_boot_rom_addr_lim            O    64 const
@@ -77,12 +74,6 @@ module mkSoC_Map(CLK,
 		 m_uart0_addr_size,
 
 		 m_uart0_addr_lim,
-
-		 m_accel0_addr_base,
-
-		 m_accel0_addr_size,
-
-		 m_accel0_addr_lim,
 
 		 m_boot_rom_addr_base,
 
@@ -146,15 +137,6 @@ module mkSoC_Map(CLK,
   // value method m_uart0_addr_lim
   output [63 : 0] m_uart0_addr_lim;
 
-  // value method m_accel0_addr_base
-  output [63 : 0] m_accel0_addr_base;
-
-  // value method m_accel0_addr_size
-  output [63 : 0] m_accel0_addr_size;
-
-  // value method m_accel0_addr_lim
-  output [63 : 0] m_accel0_addr_lim;
-
   // value method m_boot_rom_addr_base
   output [63 : 0] m_boot_rom_addr_base;
 
@@ -204,10 +186,7 @@ module mkSoC_Map(CLK,
   output [63 : 0] m_nmivec_reset_value;
 
   // signals for module outputs
-  wire [63 : 0] m_accel0_addr_base,
-		m_accel0_addr_lim,
-		m_accel0_addr_size,
-		m_boot_rom_addr_base,
+  wire [63 : 0] m_boot_rom_addr_base,
 		m_boot_rom_addr_lim,
 		m_boot_rom_addr_size,
 		m_mem0_controller_addr_base,
@@ -257,15 +236,6 @@ module mkSoC_Map(CLK,
   // value method m_uart0_addr_lim
   assign m_uart0_addr_lim = 64'h00000000C0000080 ;
 
-  // value method m_accel0_addr_base
-  assign m_accel0_addr_base = 64'h00000000C0002000 ;
-
-  // value method m_accel0_addr_size
-  assign m_accel0_addr_size = 64'h0000000000001000 ;
-
-  // value method m_accel0_addr_lim
-  assign m_accel0_addr_lim = 64'h00000000C0003000 ;
-
   // value method m_boot_rom_addr_base
   assign m_boot_rom_addr_base = 64'h0000000000001000 ;
 
@@ -307,9 +277,7 @@ module mkSoC_Map(CLK,
 	     m_is_IO_addr_addr >= 64'h000000000C000000 &&
 	     m_is_IO_addr_addr < 64'd205520896 ||
 	     m_is_IO_addr_addr >= 64'h00000000C0000000 &&
-	     m_is_IO_addr_addr < 64'h00000000C0000080 ||
-	     m_is_IO_addr_addr >= 64'h00000000C0002000 &&
-	     m_is_IO_addr_addr < 64'h00000000C0003000 ;
+	     m_is_IO_addr_addr < 64'h00000000C0000080 ;
 
   // value method m_is_near_mem_IO_addr
   assign m_is_near_mem_IO_addr =

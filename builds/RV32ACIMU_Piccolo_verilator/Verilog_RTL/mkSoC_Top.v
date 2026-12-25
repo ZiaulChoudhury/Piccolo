@@ -128,91 +128,6 @@ module mkSoC_Top(CLK,
   wire [1 : 0] rg_state$D_IN;
   wire rg_state$EN;
 
-  // ports of submodule accel0
-  wire [63 : 0] accel0$init_addr_base,
-		accel0$init_addr_lim,
-		accel0$master_araddr,
-		accel0$master_awaddr,
-		accel0$master_rdata,
-		accel0$master_wdata,
-		accel0$slave_araddr,
-		accel0$slave_awaddr,
-		accel0$slave_rdata,
-		accel0$slave_wdata;
-  wire [7 : 0] accel0$master_arlen,
-	       accel0$master_awlen,
-	       accel0$master_wstrb,
-	       accel0$slave_arlen,
-	       accel0$slave_awlen,
-	       accel0$slave_wstrb;
-  wire [3 : 0] accel0$init_axi4_id,
-	       accel0$master_arcache,
-	       accel0$master_arid,
-	       accel0$master_arqos,
-	       accel0$master_arregion,
-	       accel0$master_awcache,
-	       accel0$master_awid,
-	       accel0$master_awqos,
-	       accel0$master_awregion,
-	       accel0$master_bid,
-	       accel0$master_rid,
-	       accel0$slave_arcache,
-	       accel0$slave_arid,
-	       accel0$slave_arqos,
-	       accel0$slave_arregion,
-	       accel0$slave_awcache,
-	       accel0$slave_awid,
-	       accel0$slave_awqos,
-	       accel0$slave_awregion,
-	       accel0$slave_bid,
-	       accel0$slave_rid;
-  wire [2 : 0] accel0$master_arprot,
-	       accel0$master_arsize,
-	       accel0$master_awprot,
-	       accel0$master_awsize,
-	       accel0$slave_arprot,
-	       accel0$slave_arsize,
-	       accel0$slave_awprot,
-	       accel0$slave_awsize;
-  wire [1 : 0] accel0$master_arburst,
-	       accel0$master_awburst,
-	       accel0$master_bresp,
-	       accel0$master_rresp,
-	       accel0$slave_arburst,
-	       accel0$slave_awburst,
-	       accel0$slave_bresp,
-	       accel0$slave_rresp;
-  wire accel0$EN_init,
-       accel0$interrupt_req,
-       accel0$master_arlock,
-       accel0$master_arready,
-       accel0$master_arvalid,
-       accel0$master_awlock,
-       accel0$master_awready,
-       accel0$master_awvalid,
-       accel0$master_bready,
-       accel0$master_bvalid,
-       accel0$master_rlast,
-       accel0$master_rready,
-       accel0$master_rvalid,
-       accel0$master_wlast,
-       accel0$master_wready,
-       accel0$master_wvalid,
-       accel0$slave_arlock,
-       accel0$slave_arready,
-       accel0$slave_arvalid,
-       accel0$slave_awlock,
-       accel0$slave_awready,
-       accel0$slave_awvalid,
-       accel0$slave_bready,
-       accel0$slave_bvalid,
-       accel0$slave_rlast,
-       accel0$slave_rready,
-       accel0$slave_rvalid,
-       accel0$slave_wlast,
-       accel0$slave_wready,
-       accel0$slave_wvalid;
-
   // ports of submodule boot_rom
   wire [63 : 0] boot_rom$set_addr_map_addr_base,
 		boot_rom$set_addr_map_addr_lim,
@@ -452,10 +367,6 @@ module mkSoC_Top(CLK,
 		fabric$v_from_masters_1_awaddr,
 		fabric$v_from_masters_1_rdata,
 		fabric$v_from_masters_1_wdata,
-		fabric$v_from_masters_2_araddr,
-		fabric$v_from_masters_2_awaddr,
-		fabric$v_from_masters_2_rdata,
-		fabric$v_from_masters_2_wdata,
 		fabric$v_to_slaves_0_araddr,
 		fabric$v_to_slaves_0_awaddr,
 		fabric$v_to_slaves_0_rdata,
@@ -467,20 +378,13 @@ module mkSoC_Top(CLK,
 		fabric$v_to_slaves_2_araddr,
 		fabric$v_to_slaves_2_awaddr,
 		fabric$v_to_slaves_2_rdata,
-		fabric$v_to_slaves_2_wdata,
-		fabric$v_to_slaves_3_araddr,
-		fabric$v_to_slaves_3_awaddr,
-		fabric$v_to_slaves_3_rdata,
-		fabric$v_to_slaves_3_wdata;
+		fabric$v_to_slaves_2_wdata;
   wire [7 : 0] fabric$v_from_masters_0_arlen,
 	       fabric$v_from_masters_0_awlen,
 	       fabric$v_from_masters_0_wstrb,
 	       fabric$v_from_masters_1_arlen,
 	       fabric$v_from_masters_1_awlen,
 	       fabric$v_from_masters_1_wstrb,
-	       fabric$v_from_masters_2_arlen,
-	       fabric$v_from_masters_2_awlen,
-	       fabric$v_from_masters_2_wstrb,
 	       fabric$v_to_slaves_0_arlen,
 	       fabric$v_to_slaves_0_awlen,
 	       fabric$v_to_slaves_0_wstrb,
@@ -489,10 +393,7 @@ module mkSoC_Top(CLK,
 	       fabric$v_to_slaves_1_wstrb,
 	       fabric$v_to_slaves_2_arlen,
 	       fabric$v_to_slaves_2_awlen,
-	       fabric$v_to_slaves_2_wstrb,
-	       fabric$v_to_slaves_3_arlen,
-	       fabric$v_to_slaves_3_awlen,
-	       fabric$v_to_slaves_3_wstrb;
+	       fabric$v_to_slaves_2_wstrb;
   wire [3 : 0] fabric$set_verbosity_verbosity,
 	       fabric$v_from_masters_0_arcache,
 	       fabric$v_from_masters_0_arid,
@@ -514,16 +415,6 @@ module mkSoC_Top(CLK,
 	       fabric$v_from_masters_1_awregion,
 	       fabric$v_from_masters_1_bid,
 	       fabric$v_from_masters_1_rid,
-	       fabric$v_from_masters_2_arcache,
-	       fabric$v_from_masters_2_arid,
-	       fabric$v_from_masters_2_arqos,
-	       fabric$v_from_masters_2_arregion,
-	       fabric$v_from_masters_2_awcache,
-	       fabric$v_from_masters_2_awid,
-	       fabric$v_from_masters_2_awqos,
-	       fabric$v_from_masters_2_awregion,
-	       fabric$v_from_masters_2_bid,
-	       fabric$v_from_masters_2_rid,
 	       fabric$v_to_slaves_0_arcache,
 	       fabric$v_to_slaves_0_arid,
 	       fabric$v_to_slaves_0_arqos,
@@ -553,17 +444,7 @@ module mkSoC_Top(CLK,
 	       fabric$v_to_slaves_2_awqos,
 	       fabric$v_to_slaves_2_awregion,
 	       fabric$v_to_slaves_2_bid,
-	       fabric$v_to_slaves_2_rid,
-	       fabric$v_to_slaves_3_arcache,
-	       fabric$v_to_slaves_3_arid,
-	       fabric$v_to_slaves_3_arqos,
-	       fabric$v_to_slaves_3_arregion,
-	       fabric$v_to_slaves_3_awcache,
-	       fabric$v_to_slaves_3_awid,
-	       fabric$v_to_slaves_3_awqos,
-	       fabric$v_to_slaves_3_awregion,
-	       fabric$v_to_slaves_3_bid,
-	       fabric$v_to_slaves_3_rid;
+	       fabric$v_to_slaves_2_rid;
   wire [2 : 0] fabric$v_from_masters_0_arprot,
 	       fabric$v_from_masters_0_arsize,
 	       fabric$v_from_masters_0_awprot,
@@ -572,10 +453,6 @@ module mkSoC_Top(CLK,
 	       fabric$v_from_masters_1_arsize,
 	       fabric$v_from_masters_1_awprot,
 	       fabric$v_from_masters_1_awsize,
-	       fabric$v_from_masters_2_arprot,
-	       fabric$v_from_masters_2_arsize,
-	       fabric$v_from_masters_2_awprot,
-	       fabric$v_from_masters_2_awsize,
 	       fabric$v_to_slaves_0_arprot,
 	       fabric$v_to_slaves_0_arsize,
 	       fabric$v_to_slaves_0_awprot,
@@ -587,11 +464,7 @@ module mkSoC_Top(CLK,
 	       fabric$v_to_slaves_2_arprot,
 	       fabric$v_to_slaves_2_arsize,
 	       fabric$v_to_slaves_2_awprot,
-	       fabric$v_to_slaves_2_awsize,
-	       fabric$v_to_slaves_3_arprot,
-	       fabric$v_to_slaves_3_arsize,
-	       fabric$v_to_slaves_3_awprot,
-	       fabric$v_to_slaves_3_awsize;
+	       fabric$v_to_slaves_2_awsize;
   wire [1 : 0] fabric$v_from_masters_0_arburst,
 	       fabric$v_from_masters_0_awburst,
 	       fabric$v_from_masters_0_bresp,
@@ -600,10 +473,6 @@ module mkSoC_Top(CLK,
 	       fabric$v_from_masters_1_awburst,
 	       fabric$v_from_masters_1_bresp,
 	       fabric$v_from_masters_1_rresp,
-	       fabric$v_from_masters_2_arburst,
-	       fabric$v_from_masters_2_awburst,
-	       fabric$v_from_masters_2_bresp,
-	       fabric$v_from_masters_2_rresp,
 	       fabric$v_to_slaves_0_arburst,
 	       fabric$v_to_slaves_0_awburst,
 	       fabric$v_to_slaves_0_bresp,
@@ -615,11 +484,7 @@ module mkSoC_Top(CLK,
 	       fabric$v_to_slaves_2_arburst,
 	       fabric$v_to_slaves_2_awburst,
 	       fabric$v_to_slaves_2_bresp,
-	       fabric$v_to_slaves_2_rresp,
-	       fabric$v_to_slaves_3_arburst,
-	       fabric$v_to_slaves_3_awburst,
-	       fabric$v_to_slaves_3_bresp,
-	       fabric$v_to_slaves_3_rresp;
+	       fabric$v_to_slaves_2_rresp;
   wire fabric$EN_reset,
        fabric$EN_set_verbosity,
        fabric$RDY_reset,
@@ -651,20 +516,6 @@ module mkSoC_Top(CLK,
        fabric$v_from_masters_1_wlast,
        fabric$v_from_masters_1_wready,
        fabric$v_from_masters_1_wvalid,
-       fabric$v_from_masters_2_arlock,
-       fabric$v_from_masters_2_arready,
-       fabric$v_from_masters_2_arvalid,
-       fabric$v_from_masters_2_awlock,
-       fabric$v_from_masters_2_awready,
-       fabric$v_from_masters_2_awvalid,
-       fabric$v_from_masters_2_bready,
-       fabric$v_from_masters_2_bvalid,
-       fabric$v_from_masters_2_rlast,
-       fabric$v_from_masters_2_rready,
-       fabric$v_from_masters_2_rvalid,
-       fabric$v_from_masters_2_wlast,
-       fabric$v_from_masters_2_wready,
-       fabric$v_from_masters_2_wvalid,
        fabric$v_to_slaves_0_arlock,
        fabric$v_to_slaves_0_arready,
        fabric$v_to_slaves_0_arvalid,
@@ -706,21 +557,7 @@ module mkSoC_Top(CLK,
        fabric$v_to_slaves_2_rvalid,
        fabric$v_to_slaves_2_wlast,
        fabric$v_to_slaves_2_wready,
-       fabric$v_to_slaves_2_wvalid,
-       fabric$v_to_slaves_3_arlock,
-       fabric$v_to_slaves_3_arready,
-       fabric$v_to_slaves_3_arvalid,
-       fabric$v_to_slaves_3_awlock,
-       fabric$v_to_slaves_3_awready,
-       fabric$v_to_slaves_3_awvalid,
-       fabric$v_to_slaves_3_bready,
-       fabric$v_to_slaves_3_bvalid,
-       fabric$v_to_slaves_3_rlast,
-       fabric$v_to_slaves_3_rready,
-       fabric$v_to_slaves_3_rvalid,
-       fabric$v_to_slaves_3_wlast,
-       fabric$v_to_slaves_3_wready,
-       fabric$v_to_slaves_3_wvalid;
+       fabric$v_to_slaves_2_wvalid;
 
   // ports of submodule mem0_controller
   wire [352 : 0] mem0_controller$to_raw_mem_request_get;
@@ -863,9 +700,7 @@ module mkSoC_Top(CLK,
        mem0_controller_axi4_deburster$to_slave_wvalid;
 
   // ports of submodule soc_map
-  wire [63 : 0] soc_map$m_accel0_addr_base,
-		soc_map$m_accel0_addr_lim,
-		soc_map$m_boot_rom_addr_base,
+  wire [63 : 0] soc_map$m_boot_rom_addr_base,
 		soc_map$m_boot_rom_addr_lim,
 		soc_map$m_is_IO_addr_addr,
 		soc_map$m_is_mem_addr_addr,
@@ -939,8 +774,6 @@ module mkSoC_Top(CLK,
        CAN_FIRE_RL_rl_rd_addr_channel_4,
        CAN_FIRE_RL_rl_rd_addr_channel_5,
        CAN_FIRE_RL_rl_rd_addr_channel_6,
-       CAN_FIRE_RL_rl_rd_addr_channel_7,
-       CAN_FIRE_RL_rl_rd_addr_channel_8,
        CAN_FIRE_RL_rl_rd_data_channel,
        CAN_FIRE_RL_rl_rd_data_channel_1,
        CAN_FIRE_RL_rl_rd_data_channel_2,
@@ -948,8 +781,6 @@ module mkSoC_Top(CLK,
        CAN_FIRE_RL_rl_rd_data_channel_4,
        CAN_FIRE_RL_rl_rd_data_channel_5,
        CAN_FIRE_RL_rl_rd_data_channel_6,
-       CAN_FIRE_RL_rl_rd_data_channel_7,
-       CAN_FIRE_RL_rl_rd_data_channel_8,
        CAN_FIRE_RL_rl_reset_complete_initial,
        CAN_FIRE_RL_rl_reset_start_initial,
        CAN_FIRE_RL_rl_wr_addr_channel,
@@ -959,8 +790,6 @@ module mkSoC_Top(CLK,
        CAN_FIRE_RL_rl_wr_addr_channel_4,
        CAN_FIRE_RL_rl_wr_addr_channel_5,
        CAN_FIRE_RL_rl_wr_addr_channel_6,
-       CAN_FIRE_RL_rl_wr_addr_channel_7,
-       CAN_FIRE_RL_rl_wr_addr_channel_8,
        CAN_FIRE_RL_rl_wr_data_channel,
        CAN_FIRE_RL_rl_wr_data_channel_1,
        CAN_FIRE_RL_rl_wr_data_channel_2,
@@ -968,8 +797,6 @@ module mkSoC_Top(CLK,
        CAN_FIRE_RL_rl_wr_data_channel_4,
        CAN_FIRE_RL_rl_wr_data_channel_5,
        CAN_FIRE_RL_rl_wr_data_channel_6,
-       CAN_FIRE_RL_rl_wr_data_channel_7,
-       CAN_FIRE_RL_rl_wr_data_channel_8,
        CAN_FIRE_RL_rl_wr_response_channel,
        CAN_FIRE_RL_rl_wr_response_channel_1,
        CAN_FIRE_RL_rl_wr_response_channel_2,
@@ -977,8 +804,6 @@ module mkSoC_Top(CLK,
        CAN_FIRE_RL_rl_wr_response_channel_4,
        CAN_FIRE_RL_rl_wr_response_channel_5,
        CAN_FIRE_RL_rl_wr_response_channel_6,
-       CAN_FIRE_RL_rl_wr_response_channel_7,
-       CAN_FIRE_RL_rl_wr_response_channel_8,
        CAN_FIRE_get_to_console_get,
        CAN_FIRE_put_from_console_put,
        CAN_FIRE_set_verbosity,
@@ -993,8 +818,6 @@ module mkSoC_Top(CLK,
        WILL_FIRE_RL_rl_rd_addr_channel_4,
        WILL_FIRE_RL_rl_rd_addr_channel_5,
        WILL_FIRE_RL_rl_rd_addr_channel_6,
-       WILL_FIRE_RL_rl_rd_addr_channel_7,
-       WILL_FIRE_RL_rl_rd_addr_channel_8,
        WILL_FIRE_RL_rl_rd_data_channel,
        WILL_FIRE_RL_rl_rd_data_channel_1,
        WILL_FIRE_RL_rl_rd_data_channel_2,
@@ -1002,8 +825,6 @@ module mkSoC_Top(CLK,
        WILL_FIRE_RL_rl_rd_data_channel_4,
        WILL_FIRE_RL_rl_rd_data_channel_5,
        WILL_FIRE_RL_rl_rd_data_channel_6,
-       WILL_FIRE_RL_rl_rd_data_channel_7,
-       WILL_FIRE_RL_rl_rd_data_channel_8,
        WILL_FIRE_RL_rl_reset_complete_initial,
        WILL_FIRE_RL_rl_reset_start_initial,
        WILL_FIRE_RL_rl_wr_addr_channel,
@@ -1013,8 +834,6 @@ module mkSoC_Top(CLK,
        WILL_FIRE_RL_rl_wr_addr_channel_4,
        WILL_FIRE_RL_rl_wr_addr_channel_5,
        WILL_FIRE_RL_rl_wr_addr_channel_6,
-       WILL_FIRE_RL_rl_wr_addr_channel_7,
-       WILL_FIRE_RL_rl_wr_addr_channel_8,
        WILL_FIRE_RL_rl_wr_data_channel,
        WILL_FIRE_RL_rl_wr_data_channel_1,
        WILL_FIRE_RL_rl_wr_data_channel_2,
@@ -1022,8 +841,6 @@ module mkSoC_Top(CLK,
        WILL_FIRE_RL_rl_wr_data_channel_4,
        WILL_FIRE_RL_rl_wr_data_channel_5,
        WILL_FIRE_RL_rl_wr_data_channel_6,
-       WILL_FIRE_RL_rl_wr_data_channel_7,
-       WILL_FIRE_RL_rl_wr_data_channel_8,
        WILL_FIRE_RL_rl_wr_response_channel,
        WILL_FIRE_RL_rl_wr_response_channel_1,
        WILL_FIRE_RL_rl_wr_response_channel_2,
@@ -1031,8 +848,6 @@ module mkSoC_Top(CLK,
        WILL_FIRE_RL_rl_wr_response_channel_4,
        WILL_FIRE_RL_rl_wr_response_channel_5,
        WILL_FIRE_RL_rl_wr_response_channel_6,
-       WILL_FIRE_RL_rl_wr_response_channel_7,
-       WILL_FIRE_RL_rl_wr_response_channel_8,
        WILL_FIRE_get_to_console_get,
        WILL_FIRE_put_from_console_put,
        WILL_FIRE_set_verbosity,
@@ -1045,10 +860,10 @@ module mkSoC_Top(CLK,
 
   // declarations used by system tasks
   // synopsys translate_off
-  reg [31 : 0] v__h13222;
-  reg [31 : 0] v__h13512;
-  reg [31 : 0] v__h13216;
-  reg [31 : 0] v__h13506;
+  reg [31 : 0] v__h10678;
+  reg [31 : 0] v__h10932;
+  reg [31 : 0] v__h10672;
+  reg [31 : 0] v__h10926;
   // synopsys translate_on
 
   // action method set_verbosity
@@ -1089,95 +904,6 @@ module mkSoC_Top(CLK,
   assign RDY_set_watch_tohost = 1'd1 ;
   assign CAN_FIRE_set_watch_tohost = 1'd1 ;
   assign WILL_FIRE_set_watch_tohost = EN_set_watch_tohost ;
-
-  // submodule accel0
-  mkAXI4_Accel accel0(.CLK(CLK),
-		      .RST_N(RST_N),
-		      .init_addr_base(accel0$init_addr_base),
-		      .init_addr_lim(accel0$init_addr_lim),
-		      .init_axi4_id(accel0$init_axi4_id),
-		      .master_arready(accel0$master_arready),
-		      .master_awready(accel0$master_awready),
-		      .master_bid(accel0$master_bid),
-		      .master_bresp(accel0$master_bresp),
-		      .master_bvalid(accel0$master_bvalid),
-		      .master_rdata(accel0$master_rdata),
-		      .master_rid(accel0$master_rid),
-		      .master_rlast(accel0$master_rlast),
-		      .master_rresp(accel0$master_rresp),
-		      .master_rvalid(accel0$master_rvalid),
-		      .master_wready(accel0$master_wready),
-		      .slave_araddr(accel0$slave_araddr),
-		      .slave_arburst(accel0$slave_arburst),
-		      .slave_arcache(accel0$slave_arcache),
-		      .slave_arid(accel0$slave_arid),
-		      .slave_arlen(accel0$slave_arlen),
-		      .slave_arlock(accel0$slave_arlock),
-		      .slave_arprot(accel0$slave_arprot),
-		      .slave_arqos(accel0$slave_arqos),
-		      .slave_arregion(accel0$slave_arregion),
-		      .slave_arsize(accel0$slave_arsize),
-		      .slave_arvalid(accel0$slave_arvalid),
-		      .slave_awaddr(accel0$slave_awaddr),
-		      .slave_awburst(accel0$slave_awburst),
-		      .slave_awcache(accel0$slave_awcache),
-		      .slave_awid(accel0$slave_awid),
-		      .slave_awlen(accel0$slave_awlen),
-		      .slave_awlock(accel0$slave_awlock),
-		      .slave_awprot(accel0$slave_awprot),
-		      .slave_awqos(accel0$slave_awqos),
-		      .slave_awregion(accel0$slave_awregion),
-		      .slave_awsize(accel0$slave_awsize),
-		      .slave_awvalid(accel0$slave_awvalid),
-		      .slave_bready(accel0$slave_bready),
-		      .slave_rready(accel0$slave_rready),
-		      .slave_wdata(accel0$slave_wdata),
-		      .slave_wlast(accel0$slave_wlast),
-		      .slave_wstrb(accel0$slave_wstrb),
-		      .slave_wvalid(accel0$slave_wvalid),
-		      .EN_init(accel0$EN_init),
-		      .RDY_init(),
-		      .slave_awready(accel0$slave_awready),
-		      .slave_wready(accel0$slave_wready),
-		      .slave_bvalid(accel0$slave_bvalid),
-		      .slave_bid(accel0$slave_bid),
-		      .slave_bresp(accel0$slave_bresp),
-		      .slave_arready(accel0$slave_arready),
-		      .slave_rvalid(accel0$slave_rvalid),
-		      .slave_rid(accel0$slave_rid),
-		      .slave_rdata(accel0$slave_rdata),
-		      .slave_rresp(accel0$slave_rresp),
-		      .slave_rlast(accel0$slave_rlast),
-		      .interrupt_req(accel0$interrupt_req),
-		      .RDY_interrupt_req(),
-		      .master_awvalid(accel0$master_awvalid),
-		      .master_awid(accel0$master_awid),
-		      .master_awaddr(accel0$master_awaddr),
-		      .master_awlen(accel0$master_awlen),
-		      .master_awsize(accel0$master_awsize),
-		      .master_awburst(accel0$master_awburst),
-		      .master_awlock(accel0$master_awlock),
-		      .master_awcache(accel0$master_awcache),
-		      .master_awprot(accel0$master_awprot),
-		      .master_awqos(accel0$master_awqos),
-		      .master_awregion(accel0$master_awregion),
-		      .master_wvalid(accel0$master_wvalid),
-		      .master_wdata(accel0$master_wdata),
-		      .master_wstrb(accel0$master_wstrb),
-		      .master_wlast(accel0$master_wlast),
-		      .master_bready(accel0$master_bready),
-		      .master_arvalid(accel0$master_arvalid),
-		      .master_arid(accel0$master_arid),
-		      .master_araddr(accel0$master_araddr),
-		      .master_arlen(accel0$master_arlen),
-		      .master_arsize(accel0$master_arsize),
-		      .master_arburst(accel0$master_arburst),
-		      .master_arlock(accel0$master_arlock),
-		      .master_arcache(accel0$master_arcache),
-		      .master_arprot(accel0$master_arprot),
-		      .master_arqos(accel0$master_arqos),
-		      .master_arregion(accel0$master_arregion),
-		      .master_rready(accel0$master_rready));
 
   // submodule boot_rom
   mkBoot_ROM boot_rom(.CLK(CLK),
@@ -1479,34 +1205,6 @@ module mkSoC_Top(CLK,
 		       .v_from_masters_1_wlast(fabric$v_from_masters_1_wlast),
 		       .v_from_masters_1_wstrb(fabric$v_from_masters_1_wstrb),
 		       .v_from_masters_1_wvalid(fabric$v_from_masters_1_wvalid),
-		       .v_from_masters_2_araddr(fabric$v_from_masters_2_araddr),
-		       .v_from_masters_2_arburst(fabric$v_from_masters_2_arburst),
-		       .v_from_masters_2_arcache(fabric$v_from_masters_2_arcache),
-		       .v_from_masters_2_arid(fabric$v_from_masters_2_arid),
-		       .v_from_masters_2_arlen(fabric$v_from_masters_2_arlen),
-		       .v_from_masters_2_arlock(fabric$v_from_masters_2_arlock),
-		       .v_from_masters_2_arprot(fabric$v_from_masters_2_arprot),
-		       .v_from_masters_2_arqos(fabric$v_from_masters_2_arqos),
-		       .v_from_masters_2_arregion(fabric$v_from_masters_2_arregion),
-		       .v_from_masters_2_arsize(fabric$v_from_masters_2_arsize),
-		       .v_from_masters_2_arvalid(fabric$v_from_masters_2_arvalid),
-		       .v_from_masters_2_awaddr(fabric$v_from_masters_2_awaddr),
-		       .v_from_masters_2_awburst(fabric$v_from_masters_2_awburst),
-		       .v_from_masters_2_awcache(fabric$v_from_masters_2_awcache),
-		       .v_from_masters_2_awid(fabric$v_from_masters_2_awid),
-		       .v_from_masters_2_awlen(fabric$v_from_masters_2_awlen),
-		       .v_from_masters_2_awlock(fabric$v_from_masters_2_awlock),
-		       .v_from_masters_2_awprot(fabric$v_from_masters_2_awprot),
-		       .v_from_masters_2_awqos(fabric$v_from_masters_2_awqos),
-		       .v_from_masters_2_awregion(fabric$v_from_masters_2_awregion),
-		       .v_from_masters_2_awsize(fabric$v_from_masters_2_awsize),
-		       .v_from_masters_2_awvalid(fabric$v_from_masters_2_awvalid),
-		       .v_from_masters_2_bready(fabric$v_from_masters_2_bready),
-		       .v_from_masters_2_rready(fabric$v_from_masters_2_rready),
-		       .v_from_masters_2_wdata(fabric$v_from_masters_2_wdata),
-		       .v_from_masters_2_wlast(fabric$v_from_masters_2_wlast),
-		       .v_from_masters_2_wstrb(fabric$v_from_masters_2_wstrb),
-		       .v_from_masters_2_wvalid(fabric$v_from_masters_2_wvalid),
 		       .v_to_slaves_0_arready(fabric$v_to_slaves_0_arready),
 		       .v_to_slaves_0_awready(fabric$v_to_slaves_0_awready),
 		       .v_to_slaves_0_bid(fabric$v_to_slaves_0_bid),
@@ -1540,17 +1238,6 @@ module mkSoC_Top(CLK,
 		       .v_to_slaves_2_rresp(fabric$v_to_slaves_2_rresp),
 		       .v_to_slaves_2_rvalid(fabric$v_to_slaves_2_rvalid),
 		       .v_to_slaves_2_wready(fabric$v_to_slaves_2_wready),
-		       .v_to_slaves_3_arready(fabric$v_to_slaves_3_arready),
-		       .v_to_slaves_3_awready(fabric$v_to_slaves_3_awready),
-		       .v_to_slaves_3_bid(fabric$v_to_slaves_3_bid),
-		       .v_to_slaves_3_bresp(fabric$v_to_slaves_3_bresp),
-		       .v_to_slaves_3_bvalid(fabric$v_to_slaves_3_bvalid),
-		       .v_to_slaves_3_rdata(fabric$v_to_slaves_3_rdata),
-		       .v_to_slaves_3_rid(fabric$v_to_slaves_3_rid),
-		       .v_to_slaves_3_rlast(fabric$v_to_slaves_3_rlast),
-		       .v_to_slaves_3_rresp(fabric$v_to_slaves_3_rresp),
-		       .v_to_slaves_3_rvalid(fabric$v_to_slaves_3_rvalid),
-		       .v_to_slaves_3_wready(fabric$v_to_slaves_3_wready),
 		       .EN_reset(fabric$EN_reset),
 		       .EN_set_verbosity(fabric$EN_set_verbosity),
 		       .RDY_reset(fabric$RDY_reset),
@@ -1577,17 +1264,6 @@ module mkSoC_Top(CLK,
 		       .v_from_masters_1_rdata(fabric$v_from_masters_1_rdata),
 		       .v_from_masters_1_rresp(fabric$v_from_masters_1_rresp),
 		       .v_from_masters_1_rlast(fabric$v_from_masters_1_rlast),
-		       .v_from_masters_2_awready(fabric$v_from_masters_2_awready),
-		       .v_from_masters_2_wready(fabric$v_from_masters_2_wready),
-		       .v_from_masters_2_bvalid(fabric$v_from_masters_2_bvalid),
-		       .v_from_masters_2_bid(fabric$v_from_masters_2_bid),
-		       .v_from_masters_2_bresp(fabric$v_from_masters_2_bresp),
-		       .v_from_masters_2_arready(fabric$v_from_masters_2_arready),
-		       .v_from_masters_2_rvalid(fabric$v_from_masters_2_rvalid),
-		       .v_from_masters_2_rid(fabric$v_from_masters_2_rid),
-		       .v_from_masters_2_rdata(fabric$v_from_masters_2_rdata),
-		       .v_from_masters_2_rresp(fabric$v_from_masters_2_rresp),
-		       .v_from_masters_2_rlast(fabric$v_from_masters_2_rlast),
 		       .v_to_slaves_0_awvalid(fabric$v_to_slaves_0_awvalid),
 		       .v_to_slaves_0_awid(fabric$v_to_slaves_0_awid),
 		       .v_to_slaves_0_awaddr(fabric$v_to_slaves_0_awaddr),
@@ -1671,35 +1347,7 @@ module mkSoC_Top(CLK,
 		       .v_to_slaves_2_arprot(fabric$v_to_slaves_2_arprot),
 		       .v_to_slaves_2_arqos(fabric$v_to_slaves_2_arqos),
 		       .v_to_slaves_2_arregion(fabric$v_to_slaves_2_arregion),
-		       .v_to_slaves_2_rready(fabric$v_to_slaves_2_rready),
-		       .v_to_slaves_3_awvalid(fabric$v_to_slaves_3_awvalid),
-		       .v_to_slaves_3_awid(fabric$v_to_slaves_3_awid),
-		       .v_to_slaves_3_awaddr(fabric$v_to_slaves_3_awaddr),
-		       .v_to_slaves_3_awlen(fabric$v_to_slaves_3_awlen),
-		       .v_to_slaves_3_awsize(fabric$v_to_slaves_3_awsize),
-		       .v_to_slaves_3_awburst(fabric$v_to_slaves_3_awburst),
-		       .v_to_slaves_3_awlock(fabric$v_to_slaves_3_awlock),
-		       .v_to_slaves_3_awcache(fabric$v_to_slaves_3_awcache),
-		       .v_to_slaves_3_awprot(fabric$v_to_slaves_3_awprot),
-		       .v_to_slaves_3_awqos(fabric$v_to_slaves_3_awqos),
-		       .v_to_slaves_3_awregion(fabric$v_to_slaves_3_awregion),
-		       .v_to_slaves_3_wvalid(fabric$v_to_slaves_3_wvalid),
-		       .v_to_slaves_3_wdata(fabric$v_to_slaves_3_wdata),
-		       .v_to_slaves_3_wstrb(fabric$v_to_slaves_3_wstrb),
-		       .v_to_slaves_3_wlast(fabric$v_to_slaves_3_wlast),
-		       .v_to_slaves_3_bready(fabric$v_to_slaves_3_bready),
-		       .v_to_slaves_3_arvalid(fabric$v_to_slaves_3_arvalid),
-		       .v_to_slaves_3_arid(fabric$v_to_slaves_3_arid),
-		       .v_to_slaves_3_araddr(fabric$v_to_slaves_3_araddr),
-		       .v_to_slaves_3_arlen(fabric$v_to_slaves_3_arlen),
-		       .v_to_slaves_3_arsize(fabric$v_to_slaves_3_arsize),
-		       .v_to_slaves_3_arburst(fabric$v_to_slaves_3_arburst),
-		       .v_to_slaves_3_arlock(fabric$v_to_slaves_3_arlock),
-		       .v_to_slaves_3_arcache(fabric$v_to_slaves_3_arcache),
-		       .v_to_slaves_3_arprot(fabric$v_to_slaves_3_arprot),
-		       .v_to_slaves_3_arqos(fabric$v_to_slaves_3_arqos),
-		       .v_to_slaves_3_arregion(fabric$v_to_slaves_3_arregion),
-		       .v_to_slaves_3_rready(fabric$v_to_slaves_3_rready));
+		       .v_to_slaves_2_rready(fabric$v_to_slaves_2_rready));
 
   // submodule mem0_controller
   mkMem_Controller mem0_controller(.CLK(CLK),
@@ -1862,9 +1510,6 @@ module mkSoC_Top(CLK,
 		    .m_uart0_addr_base(soc_map$m_uart0_addr_base),
 		    .m_uart0_addr_size(),
 		    .m_uart0_addr_lim(soc_map$m_uart0_addr_lim),
-		    .m_accel0_addr_base(soc_map$m_accel0_addr_base),
-		    .m_accel0_addr_size(),
-		    .m_accel0_addr_lim(soc_map$m_accel0_addr_lim),
 		    .m_boot_rom_addr_base(soc_map$m_boot_rom_addr_base),
 		    .m_boot_rom_addr_size(),
 		    .m_boot_rom_addr_lim(soc_map$m_boot_rom_addr_lim),
@@ -2079,46 +1724,6 @@ module mkSoC_Top(CLK,
   assign CAN_FIRE_RL_rl_rd_data_channel_6 = 1'd1 ;
   assign WILL_FIRE_RL_rl_rd_data_channel_6 = 1'd1 ;
 
-  // rule RL_rl_wr_addr_channel_7
-  assign CAN_FIRE_RL_rl_wr_addr_channel_7 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_wr_addr_channel_7 = 1'd1 ;
-
-  // rule RL_rl_wr_data_channel_7
-  assign CAN_FIRE_RL_rl_wr_data_channel_7 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_wr_data_channel_7 = 1'd1 ;
-
-  // rule RL_rl_wr_response_channel_7
-  assign CAN_FIRE_RL_rl_wr_response_channel_7 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_wr_response_channel_7 = 1'd1 ;
-
-  // rule RL_rl_rd_addr_channel_7
-  assign CAN_FIRE_RL_rl_rd_addr_channel_7 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_rd_addr_channel_7 = 1'd1 ;
-
-  // rule RL_rl_rd_data_channel_7
-  assign CAN_FIRE_RL_rl_rd_data_channel_7 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_rd_data_channel_7 = 1'd1 ;
-
-  // rule RL_rl_wr_addr_channel_8
-  assign CAN_FIRE_RL_rl_wr_addr_channel_8 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_wr_addr_channel_8 = 1'd1 ;
-
-  // rule RL_rl_wr_data_channel_8
-  assign CAN_FIRE_RL_rl_wr_data_channel_8 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_wr_data_channel_8 = 1'd1 ;
-
-  // rule RL_rl_wr_response_channel_8
-  assign CAN_FIRE_RL_rl_wr_response_channel_8 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_wr_response_channel_8 = 1'd1 ;
-
-  // rule RL_rl_rd_addr_channel_8
-  assign CAN_FIRE_RL_rl_rd_addr_channel_8 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_rd_addr_channel_8 = 1'd1 ;
-
-  // rule RL_rl_rd_data_channel_8
-  assign CAN_FIRE_RL_rl_rd_data_channel_8 = 1'd1 ;
-  assign WILL_FIRE_RL_rl_rd_data_channel_8 = 1'd1 ;
-
   // rule RL_rl_connect_external_interrupt_requests
   assign CAN_FIRE_RL_rl_connect_external_interrupt_requests = 1'd1 ;
   assign WILL_FIRE_RL_rl_connect_external_interrupt_requests = 1'd1 ;
@@ -2151,51 +1756,6 @@ module mkSoC_Top(CLK,
   assign rg_state$EN =
 	     WILL_FIRE_RL_rl_reset_start_initial ||
 	     WILL_FIRE_RL_rl_reset_complete_initial ;
-
-  // submodule accel0
-  assign accel0$init_addr_base = soc_map$m_accel0_addr_base ;
-  assign accel0$init_addr_lim = soc_map$m_accel0_addr_lim ;
-  assign accel0$init_axi4_id = 4'd0 ;
-  assign accel0$master_arready = fabric$v_from_masters_2_arready ;
-  assign accel0$master_awready = fabric$v_from_masters_2_awready ;
-  assign accel0$master_bid = fabric$v_from_masters_2_bid ;
-  assign accel0$master_bresp = fabric$v_from_masters_2_bresp ;
-  assign accel0$master_bvalid = fabric$v_from_masters_2_bvalid ;
-  assign accel0$master_rdata = fabric$v_from_masters_2_rdata ;
-  assign accel0$master_rid = fabric$v_from_masters_2_rid ;
-  assign accel0$master_rlast = fabric$v_from_masters_2_rlast ;
-  assign accel0$master_rresp = fabric$v_from_masters_2_rresp ;
-  assign accel0$master_rvalid = fabric$v_from_masters_2_rvalid ;
-  assign accel0$master_wready = fabric$v_from_masters_2_wready ;
-  assign accel0$slave_araddr = fabric$v_to_slaves_3_araddr ;
-  assign accel0$slave_arburst = fabric$v_to_slaves_3_arburst ;
-  assign accel0$slave_arcache = fabric$v_to_slaves_3_arcache ;
-  assign accel0$slave_arid = fabric$v_to_slaves_3_arid ;
-  assign accel0$slave_arlen = fabric$v_to_slaves_3_arlen ;
-  assign accel0$slave_arlock = fabric$v_to_slaves_3_arlock ;
-  assign accel0$slave_arprot = fabric$v_to_slaves_3_arprot ;
-  assign accel0$slave_arqos = fabric$v_to_slaves_3_arqos ;
-  assign accel0$slave_arregion = fabric$v_to_slaves_3_arregion ;
-  assign accel0$slave_arsize = fabric$v_to_slaves_3_arsize ;
-  assign accel0$slave_arvalid = fabric$v_to_slaves_3_arvalid ;
-  assign accel0$slave_awaddr = fabric$v_to_slaves_3_awaddr ;
-  assign accel0$slave_awburst = fabric$v_to_slaves_3_awburst ;
-  assign accel0$slave_awcache = fabric$v_to_slaves_3_awcache ;
-  assign accel0$slave_awid = fabric$v_to_slaves_3_awid ;
-  assign accel0$slave_awlen = fabric$v_to_slaves_3_awlen ;
-  assign accel0$slave_awlock = fabric$v_to_slaves_3_awlock ;
-  assign accel0$slave_awprot = fabric$v_to_slaves_3_awprot ;
-  assign accel0$slave_awqos = fabric$v_to_slaves_3_awqos ;
-  assign accel0$slave_awregion = fabric$v_to_slaves_3_awregion ;
-  assign accel0$slave_awsize = fabric$v_to_slaves_3_awsize ;
-  assign accel0$slave_awvalid = fabric$v_to_slaves_3_awvalid ;
-  assign accel0$slave_bready = fabric$v_to_slaves_3_bready ;
-  assign accel0$slave_rready = fabric$v_to_slaves_3_rready ;
-  assign accel0$slave_wdata = fabric$v_to_slaves_3_wdata ;
-  assign accel0$slave_wlast = fabric$v_to_slaves_3_wlast ;
-  assign accel0$slave_wstrb = fabric$v_to_slaves_3_wstrb ;
-  assign accel0$slave_wvalid = fabric$v_to_slaves_3_wvalid ;
-  assign accel0$EN_init = MUX_rg_state$write_1__SEL_2 ;
 
   // submodule boot_rom
   assign boot_rom$set_addr_map_addr_base = soc_map$m_boot_rom_addr_base ;
@@ -2316,7 +1876,7 @@ module mkSoC_Top(CLK,
   assign core$core_external_interrupt_sources_15_m_interrupt_req_set_not_clear =
 	     1'd0 ;
   assign core$core_external_interrupt_sources_1_m_interrupt_req_set_not_clear =
-	     accel0$interrupt_req ;
+	     1'd0 ;
   assign core$core_external_interrupt_sources_2_m_interrupt_req_set_not_clear =
 	     1'd0 ;
   assign core$core_external_interrupt_sources_3_m_interrupt_req_set_not_clear =
@@ -2421,34 +1981,6 @@ module mkSoC_Top(CLK,
   assign fabric$v_from_masters_1_wlast = core$cpu_dmem_master_wlast ;
   assign fabric$v_from_masters_1_wstrb = core$cpu_dmem_master_wstrb ;
   assign fabric$v_from_masters_1_wvalid = core$cpu_dmem_master_wvalid ;
-  assign fabric$v_from_masters_2_araddr = accel0$master_araddr ;
-  assign fabric$v_from_masters_2_arburst = accel0$master_arburst ;
-  assign fabric$v_from_masters_2_arcache = accel0$master_arcache ;
-  assign fabric$v_from_masters_2_arid = accel0$master_arid ;
-  assign fabric$v_from_masters_2_arlen = accel0$master_arlen ;
-  assign fabric$v_from_masters_2_arlock = accel0$master_arlock ;
-  assign fabric$v_from_masters_2_arprot = accel0$master_arprot ;
-  assign fabric$v_from_masters_2_arqos = accel0$master_arqos ;
-  assign fabric$v_from_masters_2_arregion = accel0$master_arregion ;
-  assign fabric$v_from_masters_2_arsize = accel0$master_arsize ;
-  assign fabric$v_from_masters_2_arvalid = accel0$master_arvalid ;
-  assign fabric$v_from_masters_2_awaddr = accel0$master_awaddr ;
-  assign fabric$v_from_masters_2_awburst = accel0$master_awburst ;
-  assign fabric$v_from_masters_2_awcache = accel0$master_awcache ;
-  assign fabric$v_from_masters_2_awid = accel0$master_awid ;
-  assign fabric$v_from_masters_2_awlen = accel0$master_awlen ;
-  assign fabric$v_from_masters_2_awlock = accel0$master_awlock ;
-  assign fabric$v_from_masters_2_awprot = accel0$master_awprot ;
-  assign fabric$v_from_masters_2_awqos = accel0$master_awqos ;
-  assign fabric$v_from_masters_2_awregion = accel0$master_awregion ;
-  assign fabric$v_from_masters_2_awsize = accel0$master_awsize ;
-  assign fabric$v_from_masters_2_awvalid = accel0$master_awvalid ;
-  assign fabric$v_from_masters_2_bready = accel0$master_bready ;
-  assign fabric$v_from_masters_2_rready = accel0$master_rready ;
-  assign fabric$v_from_masters_2_wdata = accel0$master_wdata ;
-  assign fabric$v_from_masters_2_wlast = accel0$master_wlast ;
-  assign fabric$v_from_masters_2_wstrb = accel0$master_wstrb ;
-  assign fabric$v_from_masters_2_wvalid = accel0$master_wvalid ;
   assign fabric$v_to_slaves_0_arready =
 	     boot_rom_axi4_deburster$from_master_arready ;
   assign fabric$v_to_slaves_0_awready =
@@ -2502,17 +2034,6 @@ module mkSoC_Top(CLK,
   assign fabric$v_to_slaves_2_rresp = uart0$slave_rresp ;
   assign fabric$v_to_slaves_2_rvalid = uart0$slave_rvalid ;
   assign fabric$v_to_slaves_2_wready = uart0$slave_wready ;
-  assign fabric$v_to_slaves_3_arready = accel0$slave_arready ;
-  assign fabric$v_to_slaves_3_awready = accel0$slave_awready ;
-  assign fabric$v_to_slaves_3_bid = accel0$slave_bid ;
-  assign fabric$v_to_slaves_3_bresp = accel0$slave_bresp ;
-  assign fabric$v_to_slaves_3_bvalid = accel0$slave_bvalid ;
-  assign fabric$v_to_slaves_3_rdata = accel0$slave_rdata ;
-  assign fabric$v_to_slaves_3_rid = accel0$slave_rid ;
-  assign fabric$v_to_slaves_3_rlast = accel0$slave_rlast ;
-  assign fabric$v_to_slaves_3_rresp = accel0$slave_rresp ;
-  assign fabric$v_to_slaves_3_rvalid = accel0$slave_rvalid ;
-  assign fabric$v_to_slaves_3_wready = accel0$slave_wready ;
   assign fabric$EN_reset = MUX_rg_state$write_1__SEL_1 ;
   assign fabric$EN_set_verbosity = 1'b0 ;
 
@@ -2750,23 +2271,23 @@ module mkSoC_Top(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_start_initial)
 	begin
-	  v__h13222 = $stime;
+	  v__h10678 = $stime;
 	  #0;
 	end
-    v__h13216 = v__h13222 / 32'd10;
+    v__h10672 = v__h10678 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_start_initial)
-	$display("%0d:%m.rl_reset_start_initial ...", v__h13216);
+	$display("%0d:%m.rl_reset_start_initial ...", v__h10672);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_complete_initial)
 	begin
-	  v__h13512 = $stime;
+	  v__h10932 = $stime;
 	  #0;
 	end
-    v__h13506 = v__h13512 / 32'd10;
+    v__h10926 = v__h10932 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_complete_initial)
-	$display("%0d:%m.rl_reset_complete_initial", v__h13506);
+	$display("%0d:%m.rl_reset_complete_initial", v__h10926);
   end
   // synopsys translate_on
 endmodule  // mkSoC_Top

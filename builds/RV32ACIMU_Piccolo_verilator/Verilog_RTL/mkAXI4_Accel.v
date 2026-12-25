@@ -1202,7 +1202,7 @@ module mkAXI4_Accel(CLK,
   assign mx$configure_bx = 4'd0 ;
   assign mx$configure_i = 4'd2 ;
   assign mx$configure_m = 8'd3 ;
-  assign mx$configure_wx = 16'd16 ;
+  assign mx$configure_wx = 16'd128 ;
   assign mx$put_datas = px$get ;
   assign mx$EN_put = WILL_FIRE_RL_rl_line_to_merge ;
   assign mx$EN_get_beat = WILL_FIRE_RL_rl_drain_merge ;
@@ -1218,7 +1218,7 @@ module mkAXI4_Accel(CLK,
   assign px$configure__s2 = 10'd6 ;
   assign px$configure__s3 = 10'd8 ;
   assign px$configure__s4 = 10'd2 ;
-  assign px$configure_ix = 10'd16 ;
+  assign px$configure_ix = 10'd128 ;
   assign px$configure_tx = 2'd0 ;
   assign px$put_datas = { 16'd0, x__h2957 } ;
   assign px$EN_put = MUX_rg_put_count$write_1__SEL_1 ;
@@ -1436,7 +1436,7 @@ module mkAXI4_Accel(CLK,
       64'd4: y_avValue_fst__h3720 = rdata___1__h3778;
       64'd8: y_avValue_fst__h3720 = 32'd3;
       64'd12: y_avValue_fst__h3720 = 32'd8;
-      64'd16: y_avValue_fst__h3720 = 32'd16;
+      64'd16: y_avValue_fst__h3720 = 32'd128;
       64'd36: y_avValue_fst__h3720 = v__h3238;
       64'd40: y_avValue_fst__h3720 = rg_put_count;
       64'd44: y_avValue_fst__h3720 = rg_checksum;
@@ -1540,7 +1540,7 @@ module mkAXI4_Accel(CLK,
 	$display("Window_Accel (mkLine+mkMerge): map 0x%0h .. 0x%0h  IMG=%0d K=%0d P=%0d MEMIN=%0d",
 		 init_addr_base,
 		 init_addr_lim,
-		 $signed(32'd16),
+		 $signed(32'd128),
 		 $signed(32'd3),
 		 $signed(32'd8),
 		 $signed(32'd80));

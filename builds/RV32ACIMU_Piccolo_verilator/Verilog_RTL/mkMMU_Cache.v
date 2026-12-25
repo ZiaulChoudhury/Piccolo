@@ -707,73 +707,67 @@ module mkMMU_Cache(CLK,
        MUX_rg_state$write_1__SEL_12,
        MUX_rg_state$write_1__SEL_13,
        MUX_rg_state$write_1__SEL_2,
-       MUX_rg_state$write_1__SEL_3,
-       MUX_rg_state$write_1__SEL_4,
-       MUX_rg_state$write_1__SEL_5,
-       MUX_rg_state$write_1__SEL_6,
-       MUX_rg_state$write_1__SEL_7,
-       MUX_rg_state$write_1__SEL_8,
-       MUX_rg_state$write_1__SEL_9;
+       MUX_rg_state$write_1__SEL_3;
 
   // declarations used by system tasks
   // synopsys translate_off
-  reg [31 : 0] v__h3883;
-  reg [31 : 0] v__h3978;
-  reg [31 : 0] v__h4103;
-  reg [31 : 0] v__h12639;
-  reg [31 : 0] v__h16214;
-  reg [31 : 0] v__h19408;
-  reg [31 : 0] v__h20121;
-  reg [31 : 0] v__h20378;
-  reg [31 : 0] v__h22340;
-  reg [31 : 0] v__h22673;
-  reg [31 : 0] v__h23768;
-  reg [31 : 0] v__h23896;
-  reg [31 : 0] v__h23989;
-  reg [31 : 0] v__h24069;
-  reg [31 : 0] v__h24296;
-  reg [31 : 0] v__h24432;
-  reg [31 : 0] v__h24713;
-  reg [31 : 0] v__h24895;
-  reg [31 : 0] v__h27141;
-  reg [31 : 0] v__h24996;
-  reg [31 : 0] v__h27771;
-  reg [31 : 0] v__h27723;
-  reg [31 : 0] v__h3515;
-  reg [31 : 0] v__h28094;
-  reg [31 : 0] v__h3509;
-  reg [31 : 0] v__h3877;
-  reg [31 : 0] v__h3972;
-  reg [31 : 0] v__h4097;
-  reg [31 : 0] v__h12633;
-  reg [31 : 0] v__h16208;
-  reg [31 : 0] v__h19402;
-  reg [31 : 0] v__h20115;
-  reg [31 : 0] v__h20372;
-  reg [31 : 0] v__h22334;
-  reg [31 : 0] v__h22667;
-  reg [31 : 0] v__h23762;
-  reg [31 : 0] v__h23890;
-  reg [31 : 0] v__h23983;
-  reg [31 : 0] v__h24063;
-  reg [31 : 0] v__h24290;
-  reg [31 : 0] v__h24426;
-  reg [31 : 0] v__h24707;
-  reg [31 : 0] v__h24889;
-  reg [31 : 0] v__h24990;
-  reg [31 : 0] v__h27135;
-  reg [31 : 0] v__h27717;
-  reg [31 : 0] v__h27765;
-  reg [31 : 0] v__h28088;
+  reg [31 : 0] v__h3856;
+  reg [31 : 0] v__h3951;
+  reg [31 : 0] v__h4076;
+  reg [31 : 0] v__h12612;
+  reg [31 : 0] v__h16187;
+  reg [31 : 0] v__h19381;
+  reg [31 : 0] v__h20094;
+  reg [31 : 0] v__h20351;
+  reg [31 : 0] v__h22313;
+  reg [31 : 0] v__h22646;
+  reg [31 : 0] v__h23741;
+  reg [31 : 0] v__h23869;
+  reg [31 : 0] v__h23962;
+  reg [31 : 0] v__h24042;
+  reg [31 : 0] v__h24269;
+  reg [31 : 0] v__h24405;
+  reg [31 : 0] v__h24686;
+  reg [31 : 0] v__h24868;
+  reg [31 : 0] v__h27114;
+  reg [31 : 0] v__h24969;
+  reg [31 : 0] v__h27744;
+  reg [31 : 0] v__h27696;
+  reg [31 : 0] v__h3488;
+  reg [31 : 0] v__h28067;
+  reg [31 : 0] v__h3850;
+  reg [31 : 0] v__h3482;
+  reg [31 : 0] v__h3945;
+  reg [31 : 0] v__h4070;
+  reg [31 : 0] v__h12606;
+  reg [31 : 0] v__h16181;
+  reg [31 : 0] v__h19375;
+  reg [31 : 0] v__h20088;
+  reg [31 : 0] v__h20345;
+  reg [31 : 0] v__h22307;
+  reg [31 : 0] v__h22640;
+  reg [31 : 0] v__h23735;
+  reg [31 : 0] v__h23863;
+  reg [31 : 0] v__h23956;
+  reg [31 : 0] v__h24036;
+  reg [31 : 0] v__h24263;
+  reg [31 : 0] v__h24399;
+  reg [31 : 0] v__h24680;
+  reg [31 : 0] v__h24862;
+  reg [31 : 0] v__h24963;
+  reg [31 : 0] v__h27108;
+  reg [31 : 0] v__h27690;
+  reg [31 : 0] v__h27738;
+  reg [31 : 0] v__h28061;
   // synopsys translate_on
 
   // remaining internal signals
   reg [63 : 0] CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q32,
 	       CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q52,
-	       CASE_rg_addr_BITS_2_TO_0_0x0_result2465_0x4_re_ETC__q29,
-	       CASE_rg_addr_BITS_2_TO_0_0x0_result3560_0x4_re_ETC__q33,
-	       CASE_rg_addr_BITS_2_TO_0_0x0_result3625_0x4_re_ETC__q34,
-	       CASE_rg_addr_BITS_2_TO_0_0x0_result6861_0x4_re_ETC__q49,
+	       CASE_rg_addr_BITS_2_TO_0_0x0_result2438_0x4_re_ETC__q29,
+	       CASE_rg_addr_BITS_2_TO_0_0x0_result3533_0x4_re_ETC__q33,
+	       CASE_rg_addr_BITS_2_TO_0_0x0_result3598_0x4_re_ETC__q34,
+	       CASE_rg_addr_BITS_2_TO_0_0x0_result6834_0x4_re_ETC__q49,
 	       CASE_rg_f3_0b0_IF_rg_addr_9_BITS_2_TO_0_24_EQ__ETC__q51,
 	       IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254,
 	       IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276,
@@ -797,82 +791,83 @@ module mkMMU_Cache(CLK,
 	       IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d395,
 	       IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d469,
 	       IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337,
-	       _theResult_____2__h16710,
-	       _theResult_____2__h25066,
-	       ld_val__h22780,
-	       mem_req_wr_data_wdata__h2715,
-	       new_ld_val__h25026,
-	       w1__h16702,
-	       w1__h25054,
-	       w1__h25058;
-  reg [7 : 0] mem_req_wr_data_wstrb__h2716;
-  reg [2 : 0] value__h24606, x__h2542;
+	       _theResult_____2__h16683,
+	       _theResult_____2__h25039,
+	       ld_val__h22753,
+	       mem_req_wr_data_wdata__h2688,
+	       new_ld_val__h24999,
+	       w1__h16675,
+	       w1__h25027,
+	       w1__h25031;
+  reg [7 : 0] mem_req_wr_data_wstrb__h2689;
+  reg [2 : 0] value__h24579, x__h2515;
   wire [63 : 0] IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_1_E_ETC___d305,
 		IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779,
 		IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290,
 		IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401,
 		IF_rg_op_4_EQ_1_2_OR_rg_op_4_EQ_2_6_AND_rg_amo_ETC___d475,
-		_theResult___snd_fst__h2723,
-		cline_fabric_addr__h19457,
-		fabric_addr__h24480,
-		mem_req_wr_addr_awaddr__h2495,
-		new_st_val__h16438,
-		new_st_val__h16714,
-		new_st_val__h16805,
-		new_st_val__h17785,
-		new_st_val__h17789,
-		new_st_val__h17793,
-		new_st_val__h17797,
-		new_st_val__h17802,
-		new_st_val__h17808,
-		new_st_val__h17813,
-		new_st_val__h25070,
-		new_st_val__h25161,
-		new_st_val__h27021,
-		new_st_val__h27025,
-		new_st_val__h27029,
-		new_st_val__h27033,
-		new_st_val__h27038,
-		new_st_val__h27044,
-		new_st_val__h27049,
-		new_value__h15316,
-		new_value__h5356,
-		result__h11733,
-		result__h11761,
-		result__h11789,
-		result__h11817,
-		result__h11845,
-		result__h11873,
-		result__h11901,
-		result__h11929,
-		result__h11974,
-		result__h12002,
-		result__h12030,
-		result__h12058,
-		result__h12086,
-		result__h12114,
-		result__h12142,
-		result__h12170,
-		result__h12215,
-		result__h12243,
-		result__h12271,
-		result__h12299,
-		result__h12340,
-		result__h12368,
-		result__h12396,
-		result__h12424,
-		result__h12465,
-		result__h12493,
-		result__h12532,
-		result__h12560,
-		result__h22849,
+		_theResult___snd_fst__h2696,
+		cline_fabric_addr__h19430,
+		fabric_addr__h24453,
+		mem_req_wr_addr_awaddr__h2468,
+		new_st_val__h16411,
+		new_st_val__h16687,
+		new_st_val__h16778,
+		new_st_val__h17758,
+		new_st_val__h17762,
+		new_st_val__h17766,
+		new_st_val__h17770,
+		new_st_val__h17775,
+		new_st_val__h17781,
+		new_st_val__h17786,
+		new_st_val__h25043,
+		new_st_val__h25134,
+		new_st_val__h26994,
+		new_st_val__h26998,
+		new_st_val__h27002,
+		new_st_val__h27006,
+		new_st_val__h27011,
+		new_st_val__h27017,
+		new_st_val__h27022,
+		new_value__h15289,
+		new_value__h5329,
+		result__h11706,
+		result__h11734,
+		result__h11762,
+		result__h11790,
+		result__h11818,
+		result__h11846,
+		result__h11874,
+		result__h11902,
+		result__h11947,
+		result__h11975,
+		result__h12003,
+		result__h12031,
+		result__h12059,
+		result__h12087,
+		result__h12115,
+		result__h12143,
+		result__h12188,
+		result__h12216,
+		result__h12244,
+		result__h12272,
+		result__h12313,
+		result__h12341,
+		result__h12369,
+		result__h12397,
+		result__h12438,
+		result__h12466,
+		result__h12505,
+		result__h12533,
+		result__h22822,
+		result__h22852,
 		result__h22879,
 		result__h22906,
 		result__h22933,
 		result__h22960,
 		result__h22987,
 		result__h23014,
-		result__h23041,
+		result__h23058,
 		result__h23085,
 		result__h23112,
 		result__h23139,
@@ -880,110 +875,109 @@ module mkMMU_Cache(CLK,
 		result__h23193,
 		result__h23220,
 		result__h23247,
-		result__h23274,
+		result__h23291,
 		result__h23318,
 		result__h23345,
 		result__h23372,
-		result__h23399,
+		result__h23412,
 		result__h23439,
 		result__h23466,
 		result__h23493,
-		result__h23520,
+		result__h23533,
 		result__h23560,
-		result__h23587,
+		result__h23598,
 		result__h23625,
-		result__h23652,
-		result__h25249,
-		result__h26157,
-		result__h26185,
-		result__h26213,
-		result__h26241,
-		result__h26269,
-		result__h26297,
-		result__h26325,
-		result__h26370,
-		result__h26398,
-		result__h26426,
-		result__h26454,
-		result__h26482,
-		result__h26510,
-		result__h26538,
-		result__h26566,
-		result__h26611,
-		result__h26639,
-		result__h26667,
-		result__h26695,
-		result__h26736,
-		result__h26764,
-		result__h26792,
-		result__h26820,
-		result__h26861,
-		result__h26889,
-		result__h26928,
-		result__h26956,
-		w1___1__h16773,
-		w1___1__h25129,
-		w2___1__h25130,
-		w2__h25060,
-		word64__h5142,
-		x__h13028,
-		x__h25049,
-		y__h5377;
+		result__h25222,
+		result__h26130,
+		result__h26158,
+		result__h26186,
+		result__h26214,
+		result__h26242,
+		result__h26270,
+		result__h26298,
+		result__h26343,
+		result__h26371,
+		result__h26399,
+		result__h26427,
+		result__h26455,
+		result__h26483,
+		result__h26511,
+		result__h26539,
+		result__h26584,
+		result__h26612,
+		result__h26640,
+		result__h26668,
+		result__h26709,
+		result__h26737,
+		result__h26765,
+		result__h26793,
+		result__h26834,
+		result__h26862,
+		result__h26901,
+		result__h26929,
+		w1___1__h16746,
+		w1___1__h25102,
+		w2___1__h25103,
+		w2__h25033,
+		word64__h5115,
+		x__h13001,
+		x__h25022,
+		y__h5350;
   wire [31 : 0] IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30,
-		cline_addr__h19456,
-		ld_val2780_BITS_31_TO_0__q37,
-		ld_val2780_BITS_63_TO_32__q44,
+		cline_addr__h19429,
+		ld_val2753_BITS_31_TO_0__q37,
+		ld_val2753_BITS_63_TO_32__q44,
 		master_xactor_f_rd_dataD_OUT_BITS_34_TO_3__q3,
 		master_xactor_f_rd_dataD_OUT_BITS_66_TO_35__q10,
 		rg_st_amo_val_BITS_31_TO_0__q31,
-		w15054_BITS_31_TO_0__q50,
-		word64142_BITS_31_TO_0__q17,
-		word64142_BITS_63_TO_32__q24;
-  wire [21 : 0] pa_ctag__h4999;
-  wire [15 : 0] ld_val2780_BITS_15_TO_0__q36,
-		ld_val2780_BITS_31_TO_16__q40,
-		ld_val2780_BITS_47_TO_32__q43,
-		ld_val2780_BITS_63_TO_48__q47,
+		w15027_BITS_31_TO_0__q50,
+		word64115_BITS_31_TO_0__q17,
+		word64115_BITS_63_TO_32__q24;
+  wire [21 : 0] pa_ctag__h4972;
+  wire [15 : 0] ld_val2753_BITS_15_TO_0__q36,
+		ld_val2753_BITS_31_TO_16__q40,
+		ld_val2753_BITS_47_TO_32__q43,
+		ld_val2753_BITS_63_TO_48__q47,
 		master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2,
-		master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6,
+		master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7,
 		master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9,
 		master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13,
-		word64142_BITS_15_TO_0__q16,
-		word64142_BITS_31_TO_16__q20,
-		word64142_BITS_47_TO_32__q23,
-		word64142_BITS_63_TO_48__q27;
-  wire [7 : 0] ld_val2780_BITS_15_TO_8__q38,
-	       ld_val2780_BITS_23_TO_16__q39,
-	       ld_val2780_BITS_31_TO_24__q41,
-	       ld_val2780_BITS_39_TO_32__q42,
-	       ld_val2780_BITS_47_TO_40__q45,
-	       ld_val2780_BITS_55_TO_48__q46,
-	       ld_val2780_BITS_63_TO_56__q48,
-	       ld_val2780_BITS_7_TO_0__q35,
+		word64115_BITS_15_TO_0__q16,
+		word64115_BITS_31_TO_16__q20,
+		word64115_BITS_47_TO_32__q23,
+		word64115_BITS_63_TO_48__q27;
+  wire [7 : 0] ld_val2753_BITS_15_TO_8__q38,
+	       ld_val2753_BITS_23_TO_16__q39,
+	       ld_val2753_BITS_31_TO_24__q41,
+	       ld_val2753_BITS_39_TO_32__q42,
+	       ld_val2753_BITS_47_TO_40__q45,
+	       ld_val2753_BITS_55_TO_48__q46,
+	       ld_val2753_BITS_63_TO_56__q48,
+	       ld_val2753_BITS_7_TO_0__q35,
 	       master_xactor_f_rd_dataD_OUT_BITS_10_TO_3__q1,
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4,
-	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5,
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7,
-	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8,
+	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6,
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8,
+	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5,
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11,
 	       master_xactor_f_rd_dataD_OUT_BITS_58_TO_51__q12,
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_59__q14,
-	       strobe64__h2659,
-	       strobe64__h2661,
-	       strobe64__h2663,
-	       word64142_BITS_15_TO_8__q18,
-	       word64142_BITS_23_TO_16__q19,
-	       word64142_BITS_31_TO_24__q21,
-	       word64142_BITS_39_TO_32__q22,
-	       word64142_BITS_47_TO_40__q25,
-	       word64142_BITS_55_TO_48__q26,
-	       word64142_BITS_63_TO_56__q28,
-	       word64142_BITS_7_TO_0__q15;
-  wire [5 : 0] shift_bits__h2509;
+	       strobe64__h2632,
+	       strobe64__h2634,
+	       strobe64__h2636,
+	       word64115_BITS_15_TO_8__q18,
+	       word64115_BITS_23_TO_16__q19,
+	       word64115_BITS_31_TO_24__q21,
+	       word64115_BITS_39_TO_32__q22,
+	       word64115_BITS_47_TO_40__q25,
+	       word64115_BITS_55_TO_48__q26,
+	       word64115_BITS_63_TO_56__q28,
+	       word64115_BITS_7_TO_0__q15;
+  wire [5 : 0] shift_bits__h2482;
   wire [3 : 0] IF_rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_ETC___d143,
 	       IF_rg_op_4_EQ_1_2_OR_rg_op_4_EQ_2_6_AND_rg_amo_ETC___d142,
-	       access_exc_code__h2287,
-	       b__h19362;
+	       access_exc_code__h2260,
+	       b__h19335;
   wire IF_rg_op_4_EQ_1_2_OR_rg_op_4_EQ_2_6_AND_rg_amo_ETC___d115,
        NOT_cfg_verbosity_read__0_ULE_1_1___d42,
        NOT_cfg_verbosity_read__0_ULE_2_38___d539,
@@ -1010,9 +1004,8 @@ module mkMMU_Cache(CLK,
        NOT_rg_op_4_EQ_2_6_30_OR_NOT_rg_amo_funct7_7_B_ETC___d491,
        NOT_rg_op_4_EQ_2_6_30_OR_NOT_rg_amo_funct7_7_B_ETC___d495,
        NOT_rg_op_4_EQ_2_6_30_OR_NOT_rg_amo_funct7_7_B_ETC___d499,
-       _dand3rg_state$EN_write,
        dmem_not_imem_AND_NOT_soc_map_m_is_mem_addr_0__ETC___d117,
-       lrsc_result__h13018,
+       lrsc_result__h12991,
        ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111,
        ram_state_and_ctag_cset_b_read__05_BIT_22_06_A_ETC___d153,
        req_f3_BITS_1_TO_0_64_EQ_0b0_65_OR_req_f3_BITS_ETC___d894,
@@ -1060,16 +1053,16 @@ module mkMMU_Cache(CLK,
 
   // value method word64
   always@(MUX_dw_output_ld_val$wset_1__SEL_1 or
-	  ld_val__h22780 or
+	  ld_val__h22753 or
 	  MUX_dw_output_ld_val$wset_1__SEL_2 or
-	  new_ld_val__h25026 or
+	  new_ld_val__h24999 or
 	  MUX_dw_output_ld_val$wset_1__SEL_3 or
 	  MUX_dw_output_ld_val$wset_1__VAL_3 or
 	  MUX_dw_output_ld_val$wset_1__SEL_4 or rg_ld_val)
   begin
     case (1'b1) // synopsys parallel_case
-      MUX_dw_output_ld_val$wset_1__SEL_1: word64 = ld_val__h22780;
-      MUX_dw_output_ld_val$wset_1__SEL_2: word64 = new_ld_val__h25026;
+      MUX_dw_output_ld_val$wset_1__SEL_1: word64 = ld_val__h22753;
+      MUX_dw_output_ld_val$wset_1__SEL_2: word64 = new_ld_val__h24999;
       MUX_dw_output_ld_val$wset_1__SEL_3:
 	  word64 = MUX_dw_output_ld_val$wset_1__VAL_3;
       MUX_dw_output_ld_val$wset_1__SEL_4: word64 = rg_ld_val;
@@ -1345,9 +1338,6 @@ module mkMMU_Cache(CLK,
 		    .m_uart0_addr_base(),
 		    .m_uart0_addr_size(),
 		    .m_uart0_addr_lim(),
-		    .m_accel0_addr_base(),
-		    .m_accel0_addr_size(),
-		    .m_accel0_addr_lim(),
 		    .m_boot_rom_addr_base(),
 		    .m_boot_rom_addr_size(),
 		    .m_boot_rom_addr_lim(),
@@ -1391,7 +1381,7 @@ module mkMMU_Cache(CLK,
   // rule RL_rl_start_cache_refill
   assign CAN_FIRE_RL_rl_start_cache_refill =
 	     master_xactor_f_rd_addr$FULL_N && rg_state == 4'd8 &&
-	     b__h19362 == 4'd0 ;
+	     b__h19335 == 4'd0 ;
   assign WILL_FIRE_RL_rl_start_cache_refill =
 	     CAN_FIRE_RL_rl_start_cache_refill &&
 	     !WILL_FIRE_RL_rl_start_reset &&
@@ -1407,7 +1397,8 @@ module mkMMU_Cache(CLK,
 
   // rule RL_rl_rereq
   assign CAN_FIRE_RL_rl_rereq = rg_state == 4'd10 ;
-  assign WILL_FIRE_RL_rl_rereq = MUX_rg_state$write_1__SEL_9 ;
+  assign WILL_FIRE_RL_rl_rereq =
+	     CAN_FIRE_RL_rl_rereq && !WILL_FIRE_RL_rl_start_reset && !EN_req ;
 
   // rule RL_rl_ST_AMO_response
   assign CAN_FIRE_RL_rl_ST_AMO_response = rg_state == 4'd11 ;
@@ -1417,12 +1408,14 @@ module mkMMU_Cache(CLK,
   assign CAN_FIRE_RL_rl_io_read_req =
 	     master_xactor_f_rd_addr$FULL_N &&
 	     rg_state_5_EQ_12_78_AND_rg_op_4_EQ_0_5_OR_rg_o_ETC___d580 ;
-  assign WILL_FIRE_RL_rl_io_read_req = MUX_rg_state$write_1__SEL_8 ;
+  assign WILL_FIRE_RL_rl_io_read_req =
+	     CAN_FIRE_RL_rl_io_read_req && !WILL_FIRE_RL_rl_start_reset ;
 
   // rule RL_rl_io_read_rsp
   assign CAN_FIRE_RL_rl_io_read_rsp =
 	     master_xactor_f_rd_data$EMPTY_N && rg_state == 4'd13 ;
-  assign WILL_FIRE_RL_rl_io_read_rsp = MUX_rg_state$write_1__SEL_7 ;
+  assign WILL_FIRE_RL_rl_io_read_rsp =
+	     CAN_FIRE_RL_rl_io_read_rsp && !WILL_FIRE_RL_rl_start_reset ;
 
   // rule RL_rl_maintain_io_read_rsp
   assign CAN_FIRE_RL_rl_maintain_io_read_rsp = rg_state == 4'd14 ;
@@ -1433,13 +1426,15 @@ module mkMMU_Cache(CLK,
   assign CAN_FIRE_RL_rl_io_write_req =
 	     f_fabric_write_reqs$FULL_N && rg_state == 4'd12 &&
 	     rg_op == 2'd1 ;
-  assign WILL_FIRE_RL_rl_io_write_req = MUX_rg_state$write_1__SEL_6 ;
+  assign WILL_FIRE_RL_rl_io_write_req =
+	     CAN_FIRE_RL_rl_io_write_req && !WILL_FIRE_RL_rl_start_reset ;
 
   // rule RL_rl_io_AMO_SC_req
   assign CAN_FIRE_RL_rl_io_AMO_SC_req =
 	     rg_state == 4'd12 && rg_op == 2'd2 &&
 	     rg_amo_funct7[6:2] == 5'b00011 ;
-  assign WILL_FIRE_RL_rl_io_AMO_SC_req = MUX_rg_state$write_1__SEL_5 ;
+  assign WILL_FIRE_RL_rl_io_AMO_SC_req =
+	     CAN_FIRE_RL_rl_io_AMO_SC_req && !WILL_FIRE_RL_rl_start_reset ;
 
   // rule RL_rl_io_AMO_op_req
   assign CAN_FIRE_RL_rl_io_AMO_op_req =
@@ -1447,7 +1442,8 @@ module mkMMU_Cache(CLK,
 	     rg_op == 2'd2 &&
 	     rg_amo_funct7[6:2] != 5'b00010 &&
 	     rg_amo_funct7[6:2] != 5'b00011 ;
-  assign WILL_FIRE_RL_rl_io_AMO_op_req = MUX_rg_state$write_1__SEL_4 ;
+  assign WILL_FIRE_RL_rl_io_AMO_op_req =
+	     CAN_FIRE_RL_rl_io_AMO_op_req && !WILL_FIRE_RL_rl_start_reset ;
 
   // rule RL_rl_io_AMO_read_rsp
   assign CAN_FIRE_RL_rl_io_AMO_read_rsp =
@@ -1459,7 +1455,7 @@ module mkMMU_Cache(CLK,
 
   // rule RL_rl_discard_write_rsp
   assign CAN_FIRE_RL_rl_discard_write_rsp =
-	     b__h19362 != 4'd0 && master_xactor_f_wr_resp$EMPTY_N ;
+	     b__h19335 != 4'd0 && master_xactor_f_wr_resp$EMPTY_N ;
   assign WILL_FIRE_RL_rl_discard_write_rsp =
 	     CAN_FIRE_RL_rl_discard_write_rsp ;
 
@@ -1527,18 +1523,6 @@ module mkMMU_Cache(CLK,
 	     f_reset_reqs$EMPTY_N && rg_state != 4'd1 ;
   assign MUX_rg_state$write_1__SEL_3 =
 	     CAN_FIRE_RL_rl_io_AMO_read_rsp && !WILL_FIRE_RL_rl_start_reset ;
-  assign MUX_rg_state$write_1__SEL_4 =
-	     CAN_FIRE_RL_rl_io_AMO_op_req && !WILL_FIRE_RL_rl_start_reset ;
-  assign MUX_rg_state$write_1__SEL_5 =
-	     CAN_FIRE_RL_rl_io_AMO_SC_req && !WILL_FIRE_RL_rl_start_reset ;
-  assign MUX_rg_state$write_1__SEL_6 =
-	     CAN_FIRE_RL_rl_io_write_req && !WILL_FIRE_RL_rl_start_reset ;
-  assign MUX_rg_state$write_1__SEL_7 =
-	     CAN_FIRE_RL_rl_io_read_rsp && !WILL_FIRE_RL_rl_start_reset ;
-  assign MUX_rg_state$write_1__SEL_8 =
-	     CAN_FIRE_RL_rl_io_read_req && !WILL_FIRE_RL_rl_start_reset ;
-  assign MUX_rg_state$write_1__SEL_9 =
-	     CAN_FIRE_RL_rl_rereq && !WILL_FIRE_RL_rl_start_reset && !EN_req ;
   assign MUX_rg_state$write_1__SEL_10 =
 	     WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	     rg_word64_set_in_cache[1:0] == 2'd3 ;
@@ -1552,9 +1536,9 @@ module mkMMU_Cache(CLK,
   assign MUX_dw_output_ld_val$wset_1__VAL_3 =
 	     (rg_op == 2'd0 ||
 	      rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00010) ?
-	       new_value__h5356 :
-	       new_value__h15316 ;
-  assign MUX_f_fabric_write_reqs$enq_1__VAL_1 = { rg_f3, rg_pa, x__h25049 } ;
+	       new_value__h5329 :
+	       new_value__h15289 ;
+  assign MUX_f_fabric_write_reqs$enq_1__VAL_1 = { rg_f3, rg_pa, x__h25022 } ;
   assign MUX_f_fabric_write_reqs$enq_1__VAL_2 =
 	     { rg_f3,
 	       rg_addr,
@@ -1562,9 +1546,9 @@ module mkMMU_Cache(CLK,
   assign MUX_f_fabric_write_reqs$enq_1__VAL_3 =
 	     { rg_f3, rg_pa, rg_st_amo_val } ;
   assign MUX_master_xactor_f_rd_addr$enq_1__VAL_1 =
-	     { 4'd0, fabric_addr__h24480, 8'd0, value__h24606, 18'd65536 } ;
+	     { 4'd0, fabric_addr__h24453, 8'd0, value__h24579, 18'd65536 } ;
   assign MUX_master_xactor_f_rd_addr$enq_1__VAL_2 =
-	     { 4'd0, cline_fabric_addr__h19457, 29'd7143424 } ;
+	     { 4'd0, cline_fabric_addr__h19430, 29'd7143424 } ;
   assign MUX_ram_state_and_ctag_cset$a_put_3__VAL_1 = { 3'd4, rg_pa[31:12] } ;
   assign MUX_ram_word64_set$a_put_3__VAL_2 =
 	     (rg_op == 2'd1 ||
@@ -1578,7 +1562,7 @@ module mkMMU_Cache(CLK,
   assign MUX_rg_ld_val$write_1__VAL_2 =
 	     (rg_op == 2'd1 ||
 	      rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011) ?
-	       x__h13028 :
+	       x__h13001 :
 	       IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 ;
   assign MUX_rg_state$write_1__VAL_1 =
 	     NOT_req_f3_BITS_1_TO_0_64_EQ_0b0_65_66_AND_NOT_ETC___d885 ?
@@ -1609,11 +1593,11 @@ module mkMMU_Cache(CLK,
 	     WILL_FIRE_RL_rl_ST_AMO_response ;
   assign ctr_wr_rsps_pending_crg$port0__write_1 =
 	     ctr_wr_rsps_pending_crg + 4'd1 ;
-  assign ctr_wr_rsps_pending_crg$port1__write_1 = b__h19362 - 4'd1 ;
+  assign ctr_wr_rsps_pending_crg$port1__write_1 = b__h19335 - 4'd1 ;
   assign ctr_wr_rsps_pending_crg$port2__read =
 	     CAN_FIRE_RL_rl_discard_write_rsp ?
 	       ctr_wr_rsps_pending_crg$port1__write_1 :
-	       b__h19362 ;
+	       b__h19335 ;
   assign ctr_wr_rsps_pending_crg$EN_port2__write =
 	     WILL_FIRE_RL_rl_start_reset && !f_reset_reqs$D_OUT ;
   assign ctr_wr_rsps_pending_crg$port3__read =
@@ -1658,14 +1642,14 @@ module mkMMU_Cache(CLK,
 	  MUX_rg_exc_code$write_1__VAL_1 or
 	  MUX_rg_exc_code$write_1__SEL_2 or
 	  MUX_rg_exc_code$write_1__SEL_3 or
-	  MUX_rg_error_during_refill$write_1__SEL_1 or access_exc_code__h2287)
+	  MUX_rg_error_during_refill$write_1__SEL_1 or access_exc_code__h2260)
   case (1'b1)
     MUX_rg_exc_code$write_1__SEL_1:
 	rg_exc_code$D_IN = MUX_rg_exc_code$write_1__VAL_1;
     MUX_rg_exc_code$write_1__SEL_2: rg_exc_code$D_IN = 4'd7;
     MUX_rg_exc_code$write_1__SEL_3: rg_exc_code$D_IN = 4'd5;
     MUX_rg_error_during_refill$write_1__SEL_1:
-	rg_exc_code$D_IN = access_exc_code__h2287;
+	rg_exc_code$D_IN = access_exc_code__h2260;
     default: rg_exc_code$D_IN = 4'b1010 /* unspecified value */ ;
   endcase
   assign rg_exc_code$EN =
@@ -1684,17 +1668,17 @@ module mkMMU_Cache(CLK,
 
   // register rg_ld_val
   always@(MUX_dw_output_ld_val$wset_1__SEL_2 or
-	  new_ld_val__h25026 or
+	  new_ld_val__h24999 or
 	  MUX_rg_ld_val$write_1__SEL_2 or
 	  MUX_rg_ld_val$write_1__VAL_2 or
 	  WILL_FIRE_RL_rl_io_read_rsp or
-	  ld_val__h22780 or WILL_FIRE_RL_rl_io_AMO_SC_req)
+	  ld_val__h22753 or WILL_FIRE_RL_rl_io_AMO_SC_req)
   begin
     case (1'b1) // synopsys parallel_case
-      MUX_dw_output_ld_val$wset_1__SEL_2: rg_ld_val$D_IN = new_ld_val__h25026;
+      MUX_dw_output_ld_val$wset_1__SEL_2: rg_ld_val$D_IN = new_ld_val__h24999;
       MUX_rg_ld_val$write_1__SEL_2:
 	  rg_ld_val$D_IN = MUX_rg_ld_val$write_1__VAL_2;
-      WILL_FIRE_RL_rl_io_read_rsp: rg_ld_val$D_IN = ld_val__h22780;
+      WILL_FIRE_RL_rl_io_read_rsp: rg_ld_val$D_IN = ld_val__h22753;
       WILL_FIRE_RL_rl_io_AMO_SC_req: rg_ld_val$D_IN = 64'd1;
       default: rg_ld_val$D_IN = 64'hAAAAAAAAAAAAAAAA /* unspecified value */ ;
     endcase
@@ -1752,7 +1736,7 @@ module mkMMU_Cache(CLK,
   assign rg_pte_pa$EN = 1'b0 ;
 
   // register rg_st_amo_val
-  assign rg_st_amo_val$D_IN = EN_req ? req_st_value : new_st_val__h16438 ;
+  assign rg_st_amo_val$D_IN = EN_req ? req_st_value : new_st_val__h16411 ;
   assign rg_st_amo_val$EN =
 	     WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	     NOT_dmem_not_imem_46_OR_soc_map_m_is_mem_addr__ETC___d520 ||
@@ -1798,7 +1782,7 @@ module mkMMU_Cache(CLK,
 	     WILL_FIRE_RL_rl_reset && rg_cset_in_cache == 7'd127 ||
 	     WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	     rg_word64_set_in_cache[1:0] == 2'd3 ||
-	     _dand3rg_state$EN_write ||
+	     MUX_rg_state$write_1__SEL_12 ||
 	     WILL_FIRE_RL_rl_io_AMO_read_rsp ||
 	     WILL_FIRE_RL_rl_io_read_rsp ||
 	     EN_req ||
@@ -1895,9 +1879,9 @@ module mkMMU_Cache(CLK,
   // submodule master_xactor_f_wr_addr
   assign master_xactor_f_wr_addr$D_IN =
 	     { 4'd0,
-	       mem_req_wr_addr_awaddr__h2495,
+	       mem_req_wr_addr_awaddr__h2468,
 	       8'd0,
-	       x__h2542,
+	       x__h2515,
 	       18'd65536 } ;
   assign master_xactor_f_wr_addr$ENQ = CAN_FIRE_RL_rl_fabric_send_write_req ;
   assign master_xactor_f_wr_addr$DEQ =
@@ -1907,8 +1891,8 @@ module mkMMU_Cache(CLK,
 
   // submodule master_xactor_f_wr_data
   assign master_xactor_f_wr_data$D_IN =
-	     { mem_req_wr_data_wdata__h2715,
-	       mem_req_wr_data_wstrb__h2716,
+	     { mem_req_wr_data_wdata__h2688,
+	       mem_req_wr_data_wstrb__h2689,
 	       1'd1 } ;
   assign master_xactor_f_wr_data$ENQ = CAN_FIRE_RL_rl_fabric_send_write_req ;
   assign master_xactor_f_wr_data$DEQ =
@@ -2023,9 +2007,9 @@ module mkMMU_Cache(CLK,
   assign IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_1_E_ETC___d305 =
 	     (rg_addr[2:0] == 3'h0) ? 64'd1 : 64'd0 ;
   assign IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779 =
-	     (rg_addr[2:0] == 3'h0) ? ld_val__h22780 : 64'd0 ;
+	     (rg_addr[2:0] == 3'h0) ? ld_val__h22753 : 64'd0 ;
   assign IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290 =
-	     (rg_addr[2:0] == 3'h0) ? word64__h5142 : 64'd0 ;
+	     (rg_addr[2:0] == 3'h0) ? word64__h5115 : 64'd0 ;
   assign IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC__q30 =
 	     IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d297[31:0] ;
   assign IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 =
@@ -2042,7 +2026,7 @@ module mkMMU_Cache(CLK,
 	     (rg_op == 2'd1 ||
 	      rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011) ?
 	       rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011 &&
-	       lrsc_result__h13018 ||
+	       lrsc_result__h12991 ||
 	       f_fabric_write_reqs$FULL_N :
 	       !ram_state_and_ctag_cset$DOB[22] ||
 	       !ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111 ||
@@ -2059,7 +2043,7 @@ module mkMMU_Cache(CLK,
 	     (rg_op == 2'd1 ||
 	      rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011) ?
 	       rg_st_amo_val :
-	       new_st_val__h16438 ;
+	       new_st_val__h16411 ;
   assign NOT_cfg_verbosity_read__0_ULE_1_1___d42 = cfg_verbosity > 4'd1 ;
   assign NOT_cfg_verbosity_read__0_ULE_2_38___d539 = cfg_verbosity > 4'd2 ;
   assign NOT_dmem_not_imem_46_OR_soc_map_m_is_mem_addr__ETC___d333 =
@@ -2175,46 +2159,41 @@ module mkMMU_Cache(CLK,
 	     (rg_op != 2'd2 || rg_amo_funct7[6:2] != 5'b00011 ||
 	      rg_lrsc_valid && rg_lrsc_pa_8_EQ_rg_addr_9___d99) &&
 	     NOT_cfg_verbosity_read__0_ULE_1_1___d42 ;
-  assign _dand3rg_state$EN_write =
-	     WILL_FIRE_RL_rl_probe_and_immed_rsp &&
-	     (dmem_not_imem && !soc_map$m_is_mem_addr ||
-	      rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d128 ||
-	      NOT_rg_op_4_EQ_0_5_29_AND_NOT_rg_op_4_EQ_2_6_3_ETC___d138) ;
-  assign _theResult___snd_fst__h2723 =
-	     f_fabric_write_reqs$D_OUT[63:0] << shift_bits__h2509 ;
-  assign access_exc_code__h2287 =
+  assign _theResult___snd_fst__h2696 =
+	     f_fabric_write_reqs$D_OUT[63:0] << shift_bits__h2482 ;
+  assign access_exc_code__h2260 =
 	     dmem_not_imem ?
 	       ((rg_op == 2'd0 ||
 		 rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00010) ?
 		  4'd5 :
 		  4'd7) :
 	       4'd1 ;
-  assign b__h19362 =
+  assign b__h19335 =
 	     CAN_FIRE_RL_rl_fabric_send_write_req ?
 	       ctr_wr_rsps_pending_crg$port0__write_1 :
 	       ctr_wr_rsps_pending_crg ;
-  assign cline_addr__h19456 = { rg_pa[31:5], 5'd0 } ;
-  assign cline_fabric_addr__h19457 = { 32'd0, cline_addr__h19456 } ;
+  assign cline_addr__h19429 = { rg_pa[31:5], 5'd0 } ;
+  assign cline_fabric_addr__h19430 = { 32'd0, cline_addr__h19429 } ;
   assign dmem_not_imem_AND_NOT_soc_map_m_is_mem_addr_0__ETC___d117 =
 	     dmem_not_imem && !soc_map$m_is_mem_addr || rg_op == 2'd0 ||
 	     rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00010 ||
 	     IF_rg_op_4_EQ_1_2_OR_rg_op_4_EQ_2_6_AND_rg_amo_ETC___d115 ;
-  assign fabric_addr__h24480 = { 32'd0, rg_pa } ;
-  assign ld_val2780_BITS_15_TO_0__q36 = ld_val__h22780[15:0] ;
-  assign ld_val2780_BITS_15_TO_8__q38 = ld_val__h22780[15:8] ;
-  assign ld_val2780_BITS_23_TO_16__q39 = ld_val__h22780[23:16] ;
-  assign ld_val2780_BITS_31_TO_0__q37 = ld_val__h22780[31:0] ;
-  assign ld_val2780_BITS_31_TO_16__q40 = ld_val__h22780[31:16] ;
-  assign ld_val2780_BITS_31_TO_24__q41 = ld_val__h22780[31:24] ;
-  assign ld_val2780_BITS_39_TO_32__q42 = ld_val__h22780[39:32] ;
-  assign ld_val2780_BITS_47_TO_32__q43 = ld_val__h22780[47:32] ;
-  assign ld_val2780_BITS_47_TO_40__q45 = ld_val__h22780[47:40] ;
-  assign ld_val2780_BITS_55_TO_48__q46 = ld_val__h22780[55:48] ;
-  assign ld_val2780_BITS_63_TO_32__q44 = ld_val__h22780[63:32] ;
-  assign ld_val2780_BITS_63_TO_48__q47 = ld_val__h22780[63:48] ;
-  assign ld_val2780_BITS_63_TO_56__q48 = ld_val__h22780[63:56] ;
-  assign ld_val2780_BITS_7_TO_0__q35 = ld_val__h22780[7:0] ;
-  assign lrsc_result__h13018 =
+  assign fabric_addr__h24453 = { 32'd0, rg_pa } ;
+  assign ld_val2753_BITS_15_TO_0__q36 = ld_val__h22753[15:0] ;
+  assign ld_val2753_BITS_15_TO_8__q38 = ld_val__h22753[15:8] ;
+  assign ld_val2753_BITS_23_TO_16__q39 = ld_val__h22753[23:16] ;
+  assign ld_val2753_BITS_31_TO_0__q37 = ld_val__h22753[31:0] ;
+  assign ld_val2753_BITS_31_TO_16__q40 = ld_val__h22753[31:16] ;
+  assign ld_val2753_BITS_31_TO_24__q41 = ld_val__h22753[31:24] ;
+  assign ld_val2753_BITS_39_TO_32__q42 = ld_val__h22753[39:32] ;
+  assign ld_val2753_BITS_47_TO_32__q43 = ld_val__h22753[47:32] ;
+  assign ld_val2753_BITS_47_TO_40__q45 = ld_val__h22753[47:40] ;
+  assign ld_val2753_BITS_55_TO_48__q46 = ld_val__h22753[55:48] ;
+  assign ld_val2753_BITS_63_TO_32__q44 = ld_val__h22753[63:32] ;
+  assign ld_val2753_BITS_63_TO_48__q47 = ld_val__h22753[63:48] ;
+  assign ld_val2753_BITS_63_TO_56__q48 = ld_val__h22753[63:56] ;
+  assign ld_val2753_BITS_7_TO_0__q35 = ld_val__h22753[7:0] ;
+  assign lrsc_result__h12991 =
 	     !rg_lrsc_valid || !rg_lrsc_pa_8_EQ_rg_addr_9___d99 ;
   assign master_xactor_f_rd_dataD_OUT_BITS_10_TO_3__q1 =
 	     master_xactor_f_rd_data$D_OUT[10:3] ;
@@ -2222,15 +2201,15 @@ module mkMMU_Cache(CLK,
 	     master_xactor_f_rd_data$D_OUT[18:11] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2 =
 	     master_xactor_f_rd_data$D_OUT[18:3] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6 =
 	     master_xactor_f_rd_data$D_OUT[26:19] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7 =
 	     master_xactor_f_rd_data$D_OUT[34:19] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8 =
 	     master_xactor_f_rd_data$D_OUT[34:27] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_34_TO_3__q3 =
 	     master_xactor_f_rd_data$D_OUT[34:3] ;
-  assign master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8 =
+  assign master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5 =
 	     master_xactor_f_rd_data$D_OUT[42:35] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9 =
 	     master_xactor_f_rd_data$D_OUT[50:35] ;
@@ -2244,71 +2223,71 @@ module mkMMU_Cache(CLK,
 	     master_xactor_f_rd_data$D_OUT[66:51] ;
   assign master_xactor_f_rd_dataD_OUT_BITS_66_TO_59__q14 =
 	     master_xactor_f_rd_data$D_OUT[66:59] ;
-  assign mem_req_wr_addr_awaddr__h2495 =
+  assign mem_req_wr_addr_awaddr__h2468 =
 	     { 32'd0, f_fabric_write_reqs$D_OUT[95:64] } ;
-  assign new_st_val__h16438 =
+  assign new_st_val__h16411 =
 	     (rg_f3 == 3'b010) ?
-	       new_st_val__h16714 :
-	       _theResult_____2__h16710 ;
-  assign new_st_val__h16714 = { 32'd0, _theResult_____2__h16710[31:0] } ;
-  assign new_st_val__h16805 =
+	       new_st_val__h16687 :
+	       _theResult_____2__h16683 ;
+  assign new_st_val__h16687 = { 32'd0, _theResult_____2__h16683[31:0] } ;
+  assign new_st_val__h16778 =
 	     IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 +
 	     IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 ;
-  assign new_st_val__h17785 = w1__h16702 ^ w2__h25060 ;
-  assign new_st_val__h17789 = w1__h16702 & w2__h25060 ;
-  assign new_st_val__h17793 = w1__h16702 | w2__h25060 ;
-  assign new_st_val__h17797 =
-	     (w1__h16702 < w2__h25060) ? w1__h16702 : w2__h25060 ;
-  assign new_st_val__h17802 =
-	     (w1__h16702 <= w2__h25060) ? w2__h25060 : w1__h16702 ;
-  assign new_st_val__h17808 =
+  assign new_st_val__h17758 = w1__h16675 ^ w2__h25033 ;
+  assign new_st_val__h17762 = w1__h16675 & w2__h25033 ;
+  assign new_st_val__h17766 = w1__h16675 | w2__h25033 ;
+  assign new_st_val__h17770 =
+	     (w1__h16675 < w2__h25033) ? w1__h16675 : w2__h25033 ;
+  assign new_st_val__h17775 =
+	     (w1__h16675 <= w2__h25033) ? w2__h25033 : w1__h16675 ;
+  assign new_st_val__h17781 =
 	     ((IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 ^
 	       64'h8000000000000000) <
 	      (IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 ^
 	       64'h8000000000000000)) ?
-	       w1__h16702 :
-	       w2__h25060 ;
-  assign new_st_val__h17813 =
+	       w1__h16675 :
+	       w2__h25033 ;
+  assign new_st_val__h17786 =
 	     ((IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_IF_rg_f3_04_E_ETC___d337 ^
 	       64'h8000000000000000) <=
 	      (IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 ^
 	       64'h8000000000000000)) ?
-	       w2__h25060 :
-	       w1__h16702 ;
-  assign new_st_val__h25070 = { 32'd0, _theResult_____2__h25066[31:0] } ;
-  assign new_st_val__h25161 =
-	     new_ld_val__h25026 +
+	       w2__h25033 :
+	       w1__h16675 ;
+  assign new_st_val__h25043 = { 32'd0, _theResult_____2__h25039[31:0] } ;
+  assign new_st_val__h25134 =
+	     new_ld_val__h24999 +
 	     IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 ;
-  assign new_st_val__h27021 = w1__h25058 ^ w2__h25060 ;
-  assign new_st_val__h27025 = w1__h25058 & w2__h25060 ;
-  assign new_st_val__h27029 = w1__h25058 | w2__h25060 ;
-  assign new_st_val__h27033 =
-	     (w1__h25058 < w2__h25060) ? w1__h25058 : w2__h25060 ;
-  assign new_st_val__h27038 =
-	     (w1__h25058 <= w2__h25060) ? w2__h25060 : w1__h25058 ;
-  assign new_st_val__h27044 =
-	     ((new_ld_val__h25026 ^ 64'h8000000000000000) <
+  assign new_st_val__h26994 = w1__h25031 ^ w2__h25033 ;
+  assign new_st_val__h26998 = w1__h25031 & w2__h25033 ;
+  assign new_st_val__h27002 = w1__h25031 | w2__h25033 ;
+  assign new_st_val__h27006 =
+	     (w1__h25031 < w2__h25033) ? w1__h25031 : w2__h25033 ;
+  assign new_st_val__h27011 =
+	     (w1__h25031 <= w2__h25033) ? w2__h25033 : w1__h25031 ;
+  assign new_st_val__h27017 =
+	     ((new_ld_val__h24999 ^ 64'h8000000000000000) <
 	      (IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 ^
 	       64'h8000000000000000)) ?
-	       w1__h25058 :
-	       w2__h25060 ;
-  assign new_st_val__h27049 =
-	     ((new_ld_val__h25026 ^ 64'h8000000000000000) <=
+	       w1__h25031 :
+	       w2__h25033 ;
+  assign new_st_val__h27022 =
+	     ((new_ld_val__h24999 ^ 64'h8000000000000000) <=
 	      (IF_rg_f3_04_EQ_0b10_77_THEN_SEXT_rg_st_amo_val_ETC___d401 ^
 	       64'h8000000000000000)) ?
-	       w2__h25060 :
-	       w1__h25058 ;
-  assign new_value__h15316 =
+	       w2__h25033 :
+	       w1__h25031 ;
+  assign new_value__h15289 =
 	     (rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011) ?
 	       64'd1 :
 	       CASE_rg_f3_0b0_IF_rg_addr_9_BITS_2_TO_0_24_EQ__ETC__q51 ;
-  assign new_value__h5356 =
+  assign new_value__h5329 =
 	     (rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011) ?
-	       word64__h5142 :
+	       word64__h5115 :
 	       IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d297 ;
-  assign pa_ctag__h4999 = { 2'd0, rg_addr[31:12] } ;
+  assign pa_ctag__h4972 = { 2'd0, rg_addr[31:12] } ;
   assign ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111 =
-	     ram_state_and_ctag_cset$DOB[21:0] == pa_ctag__h4999 ;
+	     ram_state_and_ctag_cset$DOB[21:0] == pa_ctag__h4972 ;
   assign ram_state_and_ctag_cset_b_read__05_BIT_22_06_A_ETC___d153 =
 	     ram_state_and_ctag_cset$DOB[22] &&
 	     ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111 &&
@@ -2319,174 +2298,174 @@ module mkMMU_Cache(CLK,
 	     req_f3[1:0] == 2'b0 || req_f3[1:0] == 2'b01 && !req_addr[0] ||
 	     req_f3[1:0] == 2'b10 && req_addr[1:0] == 2'b0 ||
 	     req_f3[1:0] == 2'b11 && req_addr[2:0] == 3'b0 ;
-  assign result__h11733 =
-	     { {56{word64142_BITS_7_TO_0__q15[7]}},
-	       word64142_BITS_7_TO_0__q15 } ;
-  assign result__h11761 =
-	     { {56{word64142_BITS_15_TO_8__q18[7]}},
-	       word64142_BITS_15_TO_8__q18 } ;
-  assign result__h11789 =
-	     { {56{word64142_BITS_23_TO_16__q19[7]}},
-	       word64142_BITS_23_TO_16__q19 } ;
-  assign result__h11817 =
-	     { {56{word64142_BITS_31_TO_24__q21[7]}},
-	       word64142_BITS_31_TO_24__q21 } ;
-  assign result__h11845 =
-	     { {56{word64142_BITS_39_TO_32__q22[7]}},
-	       word64142_BITS_39_TO_32__q22 } ;
-  assign result__h11873 =
-	     { {56{word64142_BITS_47_TO_40__q25[7]}},
-	       word64142_BITS_47_TO_40__q25 } ;
-  assign result__h11901 =
-	     { {56{word64142_BITS_55_TO_48__q26[7]}},
-	       word64142_BITS_55_TO_48__q26 } ;
-  assign result__h11929 =
-	     { {56{word64142_BITS_63_TO_56__q28[7]}},
-	       word64142_BITS_63_TO_56__q28 } ;
-  assign result__h11974 = { 56'd0, word64__h5142[7:0] } ;
-  assign result__h12002 = { 56'd0, word64__h5142[15:8] } ;
-  assign result__h12030 = { 56'd0, word64__h5142[23:16] } ;
-  assign result__h12058 = { 56'd0, word64__h5142[31:24] } ;
-  assign result__h12086 = { 56'd0, word64__h5142[39:32] } ;
-  assign result__h12114 = { 56'd0, word64__h5142[47:40] } ;
-  assign result__h12142 = { 56'd0, word64__h5142[55:48] } ;
-  assign result__h12170 = { 56'd0, word64__h5142[63:56] } ;
-  assign result__h12215 =
-	     { {48{word64142_BITS_15_TO_0__q16[15]}},
-	       word64142_BITS_15_TO_0__q16 } ;
-  assign result__h12243 =
-	     { {48{word64142_BITS_31_TO_16__q20[15]}},
-	       word64142_BITS_31_TO_16__q20 } ;
-  assign result__h12271 =
-	     { {48{word64142_BITS_47_TO_32__q23[15]}},
-	       word64142_BITS_47_TO_32__q23 } ;
-  assign result__h12299 =
-	     { {48{word64142_BITS_63_TO_48__q27[15]}},
-	       word64142_BITS_63_TO_48__q27 } ;
-  assign result__h12340 = { 48'd0, word64__h5142[15:0] } ;
-  assign result__h12368 = { 48'd0, word64__h5142[31:16] } ;
-  assign result__h12396 = { 48'd0, word64__h5142[47:32] } ;
-  assign result__h12424 = { 48'd0, word64__h5142[63:48] } ;
-  assign result__h12465 =
-	     { {32{word64142_BITS_31_TO_0__q17[31]}},
-	       word64142_BITS_31_TO_0__q17 } ;
-  assign result__h12493 =
-	     { {32{word64142_BITS_63_TO_32__q24[31]}},
-	       word64142_BITS_63_TO_32__q24 } ;
-  assign result__h12532 = { 32'd0, word64__h5142[31:0] } ;
-  assign result__h12560 = { 32'd0, word64__h5142[63:32] } ;
-  assign result__h22849 =
+  assign result__h11706 =
+	     { {56{word64115_BITS_7_TO_0__q15[7]}},
+	       word64115_BITS_7_TO_0__q15 } ;
+  assign result__h11734 =
+	     { {56{word64115_BITS_15_TO_8__q18[7]}},
+	       word64115_BITS_15_TO_8__q18 } ;
+  assign result__h11762 =
+	     { {56{word64115_BITS_23_TO_16__q19[7]}},
+	       word64115_BITS_23_TO_16__q19 } ;
+  assign result__h11790 =
+	     { {56{word64115_BITS_31_TO_24__q21[7]}},
+	       word64115_BITS_31_TO_24__q21 } ;
+  assign result__h11818 =
+	     { {56{word64115_BITS_39_TO_32__q22[7]}},
+	       word64115_BITS_39_TO_32__q22 } ;
+  assign result__h11846 =
+	     { {56{word64115_BITS_47_TO_40__q25[7]}},
+	       word64115_BITS_47_TO_40__q25 } ;
+  assign result__h11874 =
+	     { {56{word64115_BITS_55_TO_48__q26[7]}},
+	       word64115_BITS_55_TO_48__q26 } ;
+  assign result__h11902 =
+	     { {56{word64115_BITS_63_TO_56__q28[7]}},
+	       word64115_BITS_63_TO_56__q28 } ;
+  assign result__h11947 = { 56'd0, word64__h5115[7:0] } ;
+  assign result__h11975 = { 56'd0, word64__h5115[15:8] } ;
+  assign result__h12003 = { 56'd0, word64__h5115[23:16] } ;
+  assign result__h12031 = { 56'd0, word64__h5115[31:24] } ;
+  assign result__h12059 = { 56'd0, word64__h5115[39:32] } ;
+  assign result__h12087 = { 56'd0, word64__h5115[47:40] } ;
+  assign result__h12115 = { 56'd0, word64__h5115[55:48] } ;
+  assign result__h12143 = { 56'd0, word64__h5115[63:56] } ;
+  assign result__h12188 =
+	     { {48{word64115_BITS_15_TO_0__q16[15]}},
+	       word64115_BITS_15_TO_0__q16 } ;
+  assign result__h12216 =
+	     { {48{word64115_BITS_31_TO_16__q20[15]}},
+	       word64115_BITS_31_TO_16__q20 } ;
+  assign result__h12244 =
+	     { {48{word64115_BITS_47_TO_32__q23[15]}},
+	       word64115_BITS_47_TO_32__q23 } ;
+  assign result__h12272 =
+	     { {48{word64115_BITS_63_TO_48__q27[15]}},
+	       word64115_BITS_63_TO_48__q27 } ;
+  assign result__h12313 = { 48'd0, word64__h5115[15:0] } ;
+  assign result__h12341 = { 48'd0, word64__h5115[31:16] } ;
+  assign result__h12369 = { 48'd0, word64__h5115[47:32] } ;
+  assign result__h12397 = { 48'd0, word64__h5115[63:48] } ;
+  assign result__h12438 =
+	     { {32{word64115_BITS_31_TO_0__q17[31]}},
+	       word64115_BITS_31_TO_0__q17 } ;
+  assign result__h12466 =
+	     { {32{word64115_BITS_63_TO_32__q24[31]}},
+	       word64115_BITS_63_TO_32__q24 } ;
+  assign result__h12505 = { 32'd0, word64__h5115[31:0] } ;
+  assign result__h12533 = { 32'd0, word64__h5115[63:32] } ;
+  assign result__h22822 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_10_TO_3__q1[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_10_TO_3__q1 } ;
-  assign result__h22879 =
+  assign result__h22852 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_11__q4 } ;
+  assign result__h22879 =
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q6 } ;
   assign result__h22906 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_26_TO_19__q5 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q8 } ;
   assign result__h22933 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_27__q7 } ;
+	     { {56{master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5[7]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q5 } ;
   assign result__h22960 =
-	     { {56{master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8[7]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_42_TO_35__q8 } ;
-  assign result__h22987 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_43__q11 } ;
-  assign result__h23014 =
+  assign result__h22987 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_58_TO_51__q12[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_58_TO_51__q12 } ;
-  assign result__h23041 =
+  assign result__h23014 =
 	     { {56{master_xactor_f_rd_dataD_OUT_BITS_66_TO_59__q14[7]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_59__q14 } ;
-  assign result__h23085 = { 56'd0, master_xactor_f_rd_data$D_OUT[10:3] } ;
-  assign result__h23112 = { 56'd0, master_xactor_f_rd_data$D_OUT[18:11] } ;
-  assign result__h23139 = { 56'd0, master_xactor_f_rd_data$D_OUT[26:19] } ;
-  assign result__h23166 = { 56'd0, master_xactor_f_rd_data$D_OUT[34:27] } ;
-  assign result__h23193 = { 56'd0, master_xactor_f_rd_data$D_OUT[42:35] } ;
-  assign result__h23220 = { 56'd0, master_xactor_f_rd_data$D_OUT[50:43] } ;
-  assign result__h23247 = { 56'd0, master_xactor_f_rd_data$D_OUT[58:51] } ;
-  assign result__h23274 = { 56'd0, master_xactor_f_rd_data$D_OUT[66:59] } ;
-  assign result__h23318 =
+  assign result__h23058 = { 56'd0, master_xactor_f_rd_data$D_OUT[10:3] } ;
+  assign result__h23085 = { 56'd0, master_xactor_f_rd_data$D_OUT[18:11] } ;
+  assign result__h23112 = { 56'd0, master_xactor_f_rd_data$D_OUT[26:19] } ;
+  assign result__h23139 = { 56'd0, master_xactor_f_rd_data$D_OUT[34:27] } ;
+  assign result__h23166 = { 56'd0, master_xactor_f_rd_data$D_OUT[42:35] } ;
+  assign result__h23193 = { 56'd0, master_xactor_f_rd_data$D_OUT[50:43] } ;
+  assign result__h23220 = { 56'd0, master_xactor_f_rd_data$D_OUT[58:51] } ;
+  assign result__h23247 = { 56'd0, master_xactor_f_rd_data$D_OUT[66:59] } ;
+  assign result__h23291 =
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_18_TO_3__q2 } ;
+  assign result__h23318 =
+	     { {48{master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7[15]}},
+	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q7 } ;
   assign result__h23345 =
-	     { {48{master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6[15]}},
-	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_19__q6 } ;
-  assign result__h23372 =
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_50_TO_35__q9 } ;
-  assign result__h23399 =
+  assign result__h23372 =
 	     { {48{master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13[15]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_51__q13 } ;
-  assign result__h23439 = { 48'd0, master_xactor_f_rd_data$D_OUT[18:3] } ;
-  assign result__h23466 = { 48'd0, master_xactor_f_rd_data$D_OUT[34:19] } ;
-  assign result__h23493 = { 48'd0, master_xactor_f_rd_data$D_OUT[50:35] } ;
-  assign result__h23520 = { 48'd0, master_xactor_f_rd_data$D_OUT[66:51] } ;
-  assign result__h23560 =
+  assign result__h23412 = { 48'd0, master_xactor_f_rd_data$D_OUT[18:3] } ;
+  assign result__h23439 = { 48'd0, master_xactor_f_rd_data$D_OUT[34:19] } ;
+  assign result__h23466 = { 48'd0, master_xactor_f_rd_data$D_OUT[50:35] } ;
+  assign result__h23493 = { 48'd0, master_xactor_f_rd_data$D_OUT[66:51] } ;
+  assign result__h23533 =
 	     { {32{master_xactor_f_rd_dataD_OUT_BITS_34_TO_3__q3[31]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_34_TO_3__q3 } ;
-  assign result__h23587 =
+  assign result__h23560 =
 	     { {32{master_xactor_f_rd_dataD_OUT_BITS_66_TO_35__q10[31]}},
 	       master_xactor_f_rd_dataD_OUT_BITS_66_TO_35__q10 } ;
-  assign result__h23625 = { 32'd0, master_xactor_f_rd_data$D_OUT[34:3] } ;
-  assign result__h23652 = { 32'd0, master_xactor_f_rd_data$D_OUT[66:35] } ;
-  assign result__h25249 =
-	     { {56{ld_val2780_BITS_7_TO_0__q35[7]}},
-	       ld_val2780_BITS_7_TO_0__q35 } ;
-  assign result__h26157 =
-	     { {56{ld_val2780_BITS_15_TO_8__q38[7]}},
-	       ld_val2780_BITS_15_TO_8__q38 } ;
-  assign result__h26185 =
-	     { {56{ld_val2780_BITS_23_TO_16__q39[7]}},
-	       ld_val2780_BITS_23_TO_16__q39 } ;
-  assign result__h26213 =
-	     { {56{ld_val2780_BITS_31_TO_24__q41[7]}},
-	       ld_val2780_BITS_31_TO_24__q41 } ;
-  assign result__h26241 =
-	     { {56{ld_val2780_BITS_39_TO_32__q42[7]}},
-	       ld_val2780_BITS_39_TO_32__q42 } ;
-  assign result__h26269 =
-	     { {56{ld_val2780_BITS_47_TO_40__q45[7]}},
-	       ld_val2780_BITS_47_TO_40__q45 } ;
-  assign result__h26297 =
-	     { {56{ld_val2780_BITS_55_TO_48__q46[7]}},
-	       ld_val2780_BITS_55_TO_48__q46 } ;
-  assign result__h26325 =
-	     { {56{ld_val2780_BITS_63_TO_56__q48[7]}},
-	       ld_val2780_BITS_63_TO_56__q48 } ;
-  assign result__h26370 = { 56'd0, ld_val__h22780[7:0] } ;
-  assign result__h26398 = { 56'd0, ld_val__h22780[15:8] } ;
-  assign result__h26426 = { 56'd0, ld_val__h22780[23:16] } ;
-  assign result__h26454 = { 56'd0, ld_val__h22780[31:24] } ;
-  assign result__h26482 = { 56'd0, ld_val__h22780[39:32] } ;
-  assign result__h26510 = { 56'd0, ld_val__h22780[47:40] } ;
-  assign result__h26538 = { 56'd0, ld_val__h22780[55:48] } ;
-  assign result__h26566 = { 56'd0, ld_val__h22780[63:56] } ;
-  assign result__h26611 =
-	     { {48{ld_val2780_BITS_15_TO_0__q36[15]}},
-	       ld_val2780_BITS_15_TO_0__q36 } ;
-  assign result__h26639 =
-	     { {48{ld_val2780_BITS_31_TO_16__q40[15]}},
-	       ld_val2780_BITS_31_TO_16__q40 } ;
-  assign result__h26667 =
-	     { {48{ld_val2780_BITS_47_TO_32__q43[15]}},
-	       ld_val2780_BITS_47_TO_32__q43 } ;
-  assign result__h26695 =
-	     { {48{ld_val2780_BITS_63_TO_48__q47[15]}},
-	       ld_val2780_BITS_63_TO_48__q47 } ;
-  assign result__h26736 = { 48'd0, ld_val__h22780[15:0] } ;
-  assign result__h26764 = { 48'd0, ld_val__h22780[31:16] } ;
-  assign result__h26792 = { 48'd0, ld_val__h22780[47:32] } ;
-  assign result__h26820 = { 48'd0, ld_val__h22780[63:48] } ;
-  assign result__h26861 =
-	     { {32{ld_val2780_BITS_31_TO_0__q37[31]}},
-	       ld_val2780_BITS_31_TO_0__q37 } ;
-  assign result__h26889 =
-	     { {32{ld_val2780_BITS_63_TO_32__q44[31]}},
-	       ld_val2780_BITS_63_TO_32__q44 } ;
-  assign result__h26928 = { 32'd0, ld_val__h22780[31:0] } ;
-  assign result__h26956 = { 32'd0, ld_val__h22780[63:32] } ;
+  assign result__h23598 = { 32'd0, master_xactor_f_rd_data$D_OUT[34:3] } ;
+  assign result__h23625 = { 32'd0, master_xactor_f_rd_data$D_OUT[66:35] } ;
+  assign result__h25222 =
+	     { {56{ld_val2753_BITS_7_TO_0__q35[7]}},
+	       ld_val2753_BITS_7_TO_0__q35 } ;
+  assign result__h26130 =
+	     { {56{ld_val2753_BITS_15_TO_8__q38[7]}},
+	       ld_val2753_BITS_15_TO_8__q38 } ;
+  assign result__h26158 =
+	     { {56{ld_val2753_BITS_23_TO_16__q39[7]}},
+	       ld_val2753_BITS_23_TO_16__q39 } ;
+  assign result__h26186 =
+	     { {56{ld_val2753_BITS_31_TO_24__q41[7]}},
+	       ld_val2753_BITS_31_TO_24__q41 } ;
+  assign result__h26214 =
+	     { {56{ld_val2753_BITS_39_TO_32__q42[7]}},
+	       ld_val2753_BITS_39_TO_32__q42 } ;
+  assign result__h26242 =
+	     { {56{ld_val2753_BITS_47_TO_40__q45[7]}},
+	       ld_val2753_BITS_47_TO_40__q45 } ;
+  assign result__h26270 =
+	     { {56{ld_val2753_BITS_55_TO_48__q46[7]}},
+	       ld_val2753_BITS_55_TO_48__q46 } ;
+  assign result__h26298 =
+	     { {56{ld_val2753_BITS_63_TO_56__q48[7]}},
+	       ld_val2753_BITS_63_TO_56__q48 } ;
+  assign result__h26343 = { 56'd0, ld_val__h22753[7:0] } ;
+  assign result__h26371 = { 56'd0, ld_val__h22753[15:8] } ;
+  assign result__h26399 = { 56'd0, ld_val__h22753[23:16] } ;
+  assign result__h26427 = { 56'd0, ld_val__h22753[31:24] } ;
+  assign result__h26455 = { 56'd0, ld_val__h22753[39:32] } ;
+  assign result__h26483 = { 56'd0, ld_val__h22753[47:40] } ;
+  assign result__h26511 = { 56'd0, ld_val__h22753[55:48] } ;
+  assign result__h26539 = { 56'd0, ld_val__h22753[63:56] } ;
+  assign result__h26584 =
+	     { {48{ld_val2753_BITS_15_TO_0__q36[15]}},
+	       ld_val2753_BITS_15_TO_0__q36 } ;
+  assign result__h26612 =
+	     { {48{ld_val2753_BITS_31_TO_16__q40[15]}},
+	       ld_val2753_BITS_31_TO_16__q40 } ;
+  assign result__h26640 =
+	     { {48{ld_val2753_BITS_47_TO_32__q43[15]}},
+	       ld_val2753_BITS_47_TO_32__q43 } ;
+  assign result__h26668 =
+	     { {48{ld_val2753_BITS_63_TO_48__q47[15]}},
+	       ld_val2753_BITS_63_TO_48__q47 } ;
+  assign result__h26709 = { 48'd0, ld_val__h22753[15:0] } ;
+  assign result__h26737 = { 48'd0, ld_val__h22753[31:16] } ;
+  assign result__h26765 = { 48'd0, ld_val__h22753[47:32] } ;
+  assign result__h26793 = { 48'd0, ld_val__h22753[63:48] } ;
+  assign result__h26834 =
+	     { {32{ld_val2753_BITS_31_TO_0__q37[31]}},
+	       ld_val2753_BITS_31_TO_0__q37 } ;
+  assign result__h26862 =
+	     { {32{ld_val2753_BITS_63_TO_32__q44[31]}},
+	       ld_val2753_BITS_63_TO_32__q44 } ;
+  assign result__h26901 = { 32'd0, ld_val__h22753[31:0] } ;
+  assign result__h26929 = { 32'd0, ld_val__h22753[63:32] } ;
   assign rg_addr_9_EQ_rg_lrsc_pa_8___d150 = rg_addr == rg_lrsc_pa ;
   assign rg_amo_funct7_7_BITS_6_TO_2_8_EQ_0b10_9_AND_NO_ETC___d327 =
 	     rg_amo_funct7[6:2] == 5'b00010 &&
@@ -2515,7 +2494,7 @@ module mkMMU_Cache(CLK,
   assign rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d169 =
 	     rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d166 ||
 	     rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011 &&
-	     lrsc_result__h13018 ;
+	     lrsc_result__h12991 ;
   assign rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d310 =
 	     (rg_op == 2'd0 ||
 	      rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00010) &&
@@ -2544,226 +2523,226 @@ module mkMMU_Cache(CLK,
 	      rg_lrsc_valid && rg_lrsc_pa_8_EQ_rg_addr_9___d99) ;
   assign rg_op_4_EQ_2_6_AND_rg_amo_funct7_7_BITS_6_TO_2_ETC___d505 =
 	     rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00011 &&
-	     lrsc_result__h13018 &&
+	     lrsc_result__h12991 &&
 	     NOT_cfg_verbosity_read__0_ULE_1_1___d42 ;
   assign rg_st_amo_val_BITS_31_TO_0__q31 = rg_st_amo_val[31:0] ;
   assign rg_state_5_EQ_12_78_AND_rg_op_4_EQ_0_5_OR_rg_o_ETC___d580 =
 	     rg_state == 4'd12 &&
 	     (rg_op == 2'd0 ||
 	      rg_op == 2'd2 && rg_amo_funct7[6:2] == 5'b00010) &&
-	     b__h19362 == 4'd0 ;
-  assign shift_bits__h2509 = { f_fabric_write_reqs$D_OUT[66:64], 3'b0 } ;
-  assign strobe64__h2659 = 8'b00000001 << f_fabric_write_reqs$D_OUT[66:64] ;
-  assign strobe64__h2661 = 8'b00000011 << f_fabric_write_reqs$D_OUT[66:64] ;
-  assign strobe64__h2663 = 8'b00001111 << f_fabric_write_reqs$D_OUT[66:64] ;
-  assign w15054_BITS_31_TO_0__q50 = w1__h25054[31:0] ;
-  assign w1___1__h16773 =
+	     b__h19335 == 4'd0 ;
+  assign shift_bits__h2482 = { f_fabric_write_reqs$D_OUT[66:64], 3'b0 } ;
+  assign strobe64__h2632 = 8'b00000001 << f_fabric_write_reqs$D_OUT[66:64] ;
+  assign strobe64__h2634 = 8'b00000011 << f_fabric_write_reqs$D_OUT[66:64] ;
+  assign strobe64__h2636 = 8'b00001111 << f_fabric_write_reqs$D_OUT[66:64] ;
+  assign w15027_BITS_31_TO_0__q50 = w1__h25027[31:0] ;
+  assign w1___1__h16746 =
 	     { 32'd0,
 	       IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d297[31:0] } ;
-  assign w1___1__h25129 = { 32'd0, w1__h25054[31:0] } ;
-  assign w2___1__h25130 = { 32'd0, rg_st_amo_val[31:0] } ;
-  assign w2__h25060 = (rg_f3 == 3'b010) ? w2___1__h25130 : rg_st_amo_val ;
-  assign word64142_BITS_15_TO_0__q16 = word64__h5142[15:0] ;
-  assign word64142_BITS_15_TO_8__q18 = word64__h5142[15:8] ;
-  assign word64142_BITS_23_TO_16__q19 = word64__h5142[23:16] ;
-  assign word64142_BITS_31_TO_0__q17 = word64__h5142[31:0] ;
-  assign word64142_BITS_31_TO_16__q20 = word64__h5142[31:16] ;
-  assign word64142_BITS_31_TO_24__q21 = word64__h5142[31:24] ;
-  assign word64142_BITS_39_TO_32__q22 = word64__h5142[39:32] ;
-  assign word64142_BITS_47_TO_32__q23 = word64__h5142[47:32] ;
-  assign word64142_BITS_47_TO_40__q25 = word64__h5142[47:40] ;
-  assign word64142_BITS_55_TO_48__q26 = word64__h5142[55:48] ;
-  assign word64142_BITS_63_TO_32__q24 = word64__h5142[63:32] ;
-  assign word64142_BITS_63_TO_48__q27 = word64__h5142[63:48] ;
-  assign word64142_BITS_63_TO_56__q28 = word64__h5142[63:56] ;
-  assign word64142_BITS_7_TO_0__q15 = word64__h5142[7:0] ;
-  assign word64__h5142 = ram_word64_set$DOB & y__h5377 ;
-  assign x__h13028 = { 63'd0, lrsc_result__h13018 } ;
-  assign x__h25049 =
+  assign w1___1__h25102 = { 32'd0, w1__h25027[31:0] } ;
+  assign w2___1__h25103 = { 32'd0, rg_st_amo_val[31:0] } ;
+  assign w2__h25033 = (rg_f3 == 3'b010) ? w2___1__h25103 : rg_st_amo_val ;
+  assign word64115_BITS_15_TO_0__q16 = word64__h5115[15:0] ;
+  assign word64115_BITS_15_TO_8__q18 = word64__h5115[15:8] ;
+  assign word64115_BITS_23_TO_16__q19 = word64__h5115[23:16] ;
+  assign word64115_BITS_31_TO_0__q17 = word64__h5115[31:0] ;
+  assign word64115_BITS_31_TO_16__q20 = word64__h5115[31:16] ;
+  assign word64115_BITS_31_TO_24__q21 = word64__h5115[31:24] ;
+  assign word64115_BITS_39_TO_32__q22 = word64__h5115[39:32] ;
+  assign word64115_BITS_47_TO_32__q23 = word64__h5115[47:32] ;
+  assign word64115_BITS_47_TO_40__q25 = word64__h5115[47:40] ;
+  assign word64115_BITS_55_TO_48__q26 = word64__h5115[55:48] ;
+  assign word64115_BITS_63_TO_32__q24 = word64__h5115[63:32] ;
+  assign word64115_BITS_63_TO_48__q27 = word64__h5115[63:48] ;
+  assign word64115_BITS_63_TO_56__q28 = word64__h5115[63:56] ;
+  assign word64115_BITS_7_TO_0__q15 = word64__h5115[7:0] ;
+  assign word64__h5115 = ram_word64_set$DOB & y__h5350 ;
+  assign x__h13001 = { 63'd0, lrsc_result__h12991 } ;
+  assign x__h25022 =
 	     (rg_f3 == 3'b010) ?
-	       new_st_val__h25070 :
-	       _theResult_____2__h25066 ;
-  assign y__h5377 =
+	       new_st_val__h25043 :
+	       _theResult_____2__h25039 ;
+  assign y__h5350 =
 	     {64{ram_state_and_ctag_cset$DOB[22] &&
 		 ram_state_and_ctag_cset_b_read__05_BITS_21_TO__ETC___d111}} ;
-  always@(rg_f3)
-  begin
-    case (rg_f3[1:0])
-      2'b0: value__h24606 = 3'b0;
-      2'b01: value__h24606 = 3'b001;
-      2'b10: value__h24606 = 3'b010;
-      2'd3: value__h24606 = 3'b011;
-    endcase
-  end
   always@(f_fabric_write_reqs$D_OUT)
   begin
     case (f_fabric_write_reqs$D_OUT[97:96])
-      2'b0: x__h2542 = 3'b0;
-      2'b01: x__h2542 = 3'b001;
-      2'b10: x__h2542 = 3'b010;
-      2'b11: x__h2542 = 3'b011;
+      2'b0: x__h2515 = 3'b0;
+      2'b01: x__h2515 = 3'b001;
+      2'b10: x__h2515 = 3'b010;
+      2'b11: x__h2515 = 3'b011;
+    endcase
+  end
+  always@(rg_f3)
+  begin
+    case (rg_f3[1:0])
+      2'b0: value__h24579 = 3'b0;
+      2'b01: value__h24579 = 3'b001;
+      2'b10: value__h24579 = 3'b010;
+      2'd3: value__h24579 = 3'b011;
     endcase
   end
   always@(f_fabric_write_reqs$D_OUT or
-	  strobe64__h2659 or strobe64__h2661 or strobe64__h2663)
+	  strobe64__h2632 or strobe64__h2634 or strobe64__h2636)
   begin
     case (f_fabric_write_reqs$D_OUT[97:96])
-      2'b0: mem_req_wr_data_wstrb__h2716 = strobe64__h2659;
-      2'b01: mem_req_wr_data_wstrb__h2716 = strobe64__h2661;
-      2'b10: mem_req_wr_data_wstrb__h2716 = strobe64__h2663;
-      2'b11: mem_req_wr_data_wstrb__h2716 = 8'b11111111;
+      2'b0: mem_req_wr_data_wstrb__h2689 = strobe64__h2632;
+      2'b01: mem_req_wr_data_wstrb__h2689 = strobe64__h2634;
+      2'b10: mem_req_wr_data_wstrb__h2689 = strobe64__h2636;
+      2'b11: mem_req_wr_data_wstrb__h2689 = 8'b11111111;
     endcase
   end
-  always@(f_fabric_write_reqs$D_OUT or _theResult___snd_fst__h2723)
+  always@(f_fabric_write_reqs$D_OUT or _theResult___snd_fst__h2696)
   begin
     case (f_fabric_write_reqs$D_OUT[97:96])
       2'b0, 2'b01, 2'b10:
-	  mem_req_wr_data_wdata__h2715 = _theResult___snd_fst__h2723;
-      2'd3: mem_req_wr_data_wdata__h2715 = f_fabric_write_reqs$D_OUT[63:0];
+	  mem_req_wr_data_wdata__h2688 = _theResult___snd_fst__h2696;
+      2'd3: mem_req_wr_data_wdata__h2688 = f_fabric_write_reqs$D_OUT[63:0];
     endcase
   end
   always@(rg_addr or
-	  result__h11733 or
-	  result__h11761 or
-	  result__h11789 or
-	  result__h11817 or
-	  result__h11845 or
-	  result__h11873 or result__h11901 or result__h11929)
+	  result__h11706 or
+	  result__h11734 or
+	  result__h11762 or
+	  result__h11790 or
+	  result__h11818 or
+	  result__h11846 or result__h11874 or result__h11902)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11733;
+	      result__h11706;
       3'h1:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11761;
+	      result__h11734;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11789;
+	      result__h11762;
       3'h3:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11817;
+	      result__h11790;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11845;
+	      result__h11818;
       3'h5:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11873;
+	      result__h11846;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11901;
+	      result__h11874;
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 =
-	      result__h11929;
+	      result__h11902;
     endcase
   end
   always@(rg_addr or
-	  result__h11974 or
-	  result__h12002 or
-	  result__h12030 or
-	  result__h12058 or
-	  result__h12086 or
-	  result__h12114 or result__h12142 or result__h12170)
+	  result__h11947 or
+	  result__h11975 or
+	  result__h12003 or
+	  result__h12031 or
+	  result__h12059 or
+	  result__h12087 or result__h12115 or result__h12143)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h11974;
+	      result__h11947;
       3'h1:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12002;
+	      result__h11975;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12030;
+	      result__h12003;
       3'h3:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12058;
+	      result__h12031;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12086;
+	      result__h12059;
       3'h5:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12114;
+	      result__h12087;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12142;
+	      result__h12115;
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 =
-	      result__h12170;
+	      result__h12143;
     endcase
   end
   always@(rg_addr or
-	  result__h12215 or
-	  result__h12243 or result__h12271 or result__h12299)
+	  result__h12188 or
+	  result__h12216 or result__h12244 or result__h12272)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 =
-	      result__h12215;
+	      result__h12188;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 =
-	      result__h12243;
+	      result__h12216;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 =
-	      result__h12271;
+	      result__h12244;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 =
-	      result__h12299;
+	      result__h12272;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 =
 		   64'd0;
     endcase
   end
   always@(rg_addr or
-	  result__h12340 or
-	  result__h12368 or result__h12396 or result__h12424)
+	  result__h12313 or
+	  result__h12341 or result__h12369 or result__h12397)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
-	      result__h12340;
+	      result__h12313;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
-	      result__h12368;
+	      result__h12341;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
-	      result__h12396;
+	      result__h12369;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
-	      result__h12424;
+	      result__h12397;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 =
 		   64'd0;
     endcase
   end
-  always@(rg_addr or result__h12532 or result__h12560)
+  always@(rg_addr or result__h12505 or result__h12533)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
-	      result__h12532;
+	      result__h12505;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
-	      result__h12560;
+	      result__h12533;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288 =
 		   64'd0;
     endcase
   end
-  always@(rg_addr or result__h12465 or result__h12493)
+  always@(rg_addr or result__h12438 or result__h12466)
   begin
     case (rg_addr[2:0])
       3'h0:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result2465_0x4_re_ETC__q29 =
-	      result__h12465;
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result2438_0x4_re_ETC__q29 =
+	      result__h12438;
       3'h4:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result2465_0x4_re_ETC__q29 =
-	      result__h12493;
-      default: CASE_rg_addr_BITS_2_TO_0_0x0_result2465_0x4_re_ETC__q29 =
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result2438_0x4_re_ETC__q29 =
+	      result__h12466;
+      default: CASE_rg_addr_BITS_2_TO_0_0x0_result2438_0x4_re_ETC__q29 =
 		   64'd0;
     endcase
   end
   always@(rg_f3 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 or
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result2465_0x4_re_ETC__q29 or
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result2438_0x4_re_ETC__q29 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 or
@@ -2778,7 +2757,7 @@ module mkMMU_Cache(CLK,
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267;
       3'b010:
 	  IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d297 =
-	      CASE_rg_addr_BITS_2_TO_0_0x0_result2465_0x4_re_ETC__q29;
+	      CASE_rg_addr_BITS_2_TO_0_0x0_result2438_0x4_re_ETC__q29;
       3'b011:
 	  IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d297 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290;
@@ -2797,7 +2776,7 @@ module mkMMU_Cache(CLK,
   always@(rg_f3 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267 or
-	  w1___1__h16773 or
+	  w1___1__h16746 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276 or
@@ -2805,25 +2784,25 @@ module mkMMU_Cache(CLK,
   begin
     case (rg_f3)
       3'b0:
-	  w1__h16702 =
+	  w1__h16675 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d237;
       3'b001:
-	  w1__h16702 =
+	  w1__h16675 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d267;
-      3'b010: w1__h16702 = w1___1__h16773;
+      3'b010: w1__h16675 = w1___1__h16746;
       3'b011:
-	  w1__h16702 =
+	  w1__h16675 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d290;
       3'b100:
-	  w1__h16702 =
+	  w1__h16675 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d254;
       3'b101:
-	  w1__h16702 =
+	  w1__h16675 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d276;
       3'b110:
-	  w1__h16702 =
+	  w1__h16675 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d288;
-      3'd7: w1__h16702 = 64'd0;
+      3'd7: w1__h16675 = 64'd0;
     endcase
   end
   always@(rg_addr or ram_word64_set$DOB or rg_st_amo_val)
@@ -2926,88 +2905,88 @@ module mkMMU_Cache(CLK,
     endcase
   end
   always@(rg_amo_funct7 or
-	  new_st_val__h17813 or
-	  new_st_val__h16805 or
-	  w2__h25060 or
-	  new_st_val__h17785 or
-	  new_st_val__h17793 or
-	  new_st_val__h17789 or
-	  new_st_val__h17808 or new_st_val__h17797 or new_st_val__h17802)
+	  new_st_val__h17786 or
+	  new_st_val__h16778 or
+	  w2__h25033 or
+	  new_st_val__h17758 or
+	  new_st_val__h17766 or
+	  new_st_val__h17762 or
+	  new_st_val__h17781 or new_st_val__h17770 or new_st_val__h17775)
   begin
     case (rg_amo_funct7[6:2])
-      5'b0: _theResult_____2__h16710 = new_st_val__h16805;
-      5'b00001: _theResult_____2__h16710 = w2__h25060;
-      5'b00100: _theResult_____2__h16710 = new_st_val__h17785;
-      5'b01000: _theResult_____2__h16710 = new_st_val__h17793;
-      5'b01100: _theResult_____2__h16710 = new_st_val__h17789;
-      5'b10000: _theResult_____2__h16710 = new_st_val__h17808;
-      5'b11000: _theResult_____2__h16710 = new_st_val__h17797;
-      5'b11100: _theResult_____2__h16710 = new_st_val__h17802;
-      default: _theResult_____2__h16710 = new_st_val__h17813;
+      5'b0: _theResult_____2__h16683 = new_st_val__h16778;
+      5'b00001: _theResult_____2__h16683 = w2__h25033;
+      5'b00100: _theResult_____2__h16683 = new_st_val__h17758;
+      5'b01000: _theResult_____2__h16683 = new_st_val__h17766;
+      5'b01100: _theResult_____2__h16683 = new_st_val__h17762;
+      5'b10000: _theResult_____2__h16683 = new_st_val__h17781;
+      5'b11000: _theResult_____2__h16683 = new_st_val__h17770;
+      5'b11100: _theResult_____2__h16683 = new_st_val__h17775;
+      default: _theResult_____2__h16683 = new_st_val__h17786;
     endcase
   end
-  always@(rg_addr or ram_word64_set$DOB or new_st_val__h16438)
+  always@(rg_addr or ram_word64_set$DOB or new_st_val__h16411)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d460 =
-	      { ram_word64_set$DOB[63:16], new_st_val__h16438[15:0] };
+	      { ram_word64_set$DOB[63:16], new_st_val__h16411[15:0] };
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d460 =
 	      { ram_word64_set$DOB[63:32],
-		new_st_val__h16438[15:0],
+		new_st_val__h16411[15:0],
 		ram_word64_set$DOB[15:0] };
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d460 =
 	      { ram_word64_set$DOB[63:48],
-		new_st_val__h16438[15:0],
+		new_st_val__h16411[15:0],
 		ram_word64_set$DOB[31:0] };
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d460 =
-	      { new_st_val__h16438[15:0], ram_word64_set$DOB[47:0] };
+	      { new_st_val__h16411[15:0], ram_word64_set$DOB[47:0] };
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d460 =
 		   ram_word64_set$DOB;
     endcase
   end
-  always@(rg_addr or ram_word64_set$DOB or new_st_val__h16438)
+  always@(rg_addr or ram_word64_set$DOB or new_st_val__h16411)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
-	      { ram_word64_set$DOB[63:8], new_st_val__h16438[7:0] };
+	      { ram_word64_set$DOB[63:8], new_st_val__h16411[7:0] };
       3'h1:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
 	      { ram_word64_set$DOB[63:16],
-		new_st_val__h16438[7:0],
+		new_st_val__h16411[7:0],
 		ram_word64_set$DOB[7:0] };
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
 	      { ram_word64_set$DOB[63:24],
-		new_st_val__h16438[7:0],
+		new_st_val__h16411[7:0],
 		ram_word64_set$DOB[15:0] };
       3'h3:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
 	      { ram_word64_set$DOB[63:32],
-		new_st_val__h16438[7:0],
+		new_st_val__h16411[7:0],
 		ram_word64_set$DOB[23:0] };
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
 	      { ram_word64_set$DOB[63:40],
-		new_st_val__h16438[7:0],
+		new_st_val__h16411[7:0],
 		ram_word64_set$DOB[31:0] };
       3'h5:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
 	      { ram_word64_set$DOB[63:48],
-		new_st_val__h16438[7:0],
+		new_st_val__h16411[7:0],
 		ram_word64_set$DOB[39:0] };
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
 	      { ram_word64_set$DOB[63:56],
-		new_st_val__h16438[7:0],
+		new_st_val__h16411[7:0],
 		ram_word64_set$DOB[47:0] };
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 =
-	      { new_st_val__h16438[7:0], ram_word64_set$DOB[55:0] };
+	      { new_st_val__h16411[7:0], ram_word64_set$DOB[55:0] };
     endcase
   end
   always@(rg_addr or ram_word64_set$DOB or rg_st_amo_val)
@@ -3048,322 +3027,322 @@ module mkMMU_Cache(CLK,
     endcase
   end
   always@(rg_addr or
-	  result__h23439 or
-	  result__h23466 or result__h23493 or result__h23520)
+	  result__h23412 or
+	  result__h23439 or result__h23466 or result__h23493)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23439;
+	      result__h23412;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23466;
+	      result__h23439;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23493;
+	      result__h23466;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
-	      result__h23520;
+	      result__h23493;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 =
 		   64'd0;
     endcase
   end
   always@(rg_addr or
-	  result__h23318 or
-	  result__h23345 or result__h23372 or result__h23399)
+	  result__h23291 or
+	  result__h23318 or result__h23345 or result__h23372)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
-	      result__h23318;
+	      result__h23291;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
-	      result__h23345;
+	      result__h23318;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
-	      result__h23372;
+	      result__h23345;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
-	      result__h23399;
+	      result__h23372;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 =
 		   64'd0;
     endcase
   end
   always@(rg_addr or
+	  result__h23058 or
 	  result__h23085 or
 	  result__h23112 or
 	  result__h23139 or
 	  result__h23166 or
-	  result__h23193 or
-	  result__h23220 or result__h23247 or result__h23274)
+	  result__h23193 or result__h23220 or result__h23247)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23085;
+	      result__h23058;
       3'h1:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23112;
+	      result__h23085;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23139;
+	      result__h23112;
       3'h3:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23166;
+	      result__h23139;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23193;
+	      result__h23166;
       3'h5:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23220;
+	      result__h23193;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23247;
+	      result__h23220;
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 =
-	      result__h23274;
+	      result__h23247;
     endcase
   end
   always@(rg_addr or
-	  result__h22849 or
+	  result__h22822 or
+	  result__h22852 or
 	  result__h22879 or
 	  result__h22906 or
 	  result__h22933 or
-	  result__h22960 or
-	  result__h22987 or result__h23014 or result__h23041)
+	  result__h22960 or result__h22987 or result__h23014)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h22849;
+	      result__h22822;
       3'h1:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h22879;
+	      result__h22852;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h22906;
+	      result__h22879;
       3'h3:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h22933;
+	      result__h22906;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h22960;
+	      result__h22933;
       3'h5:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h22987;
+	      result__h22960;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h23014;
+	      result__h22987;
       3'h7:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 =
-	      result__h23041;
+	      result__h23014;
     endcase
   end
-  always@(rg_addr or result__h23560 or result__h23587)
+  always@(rg_addr or result__h23533 or result__h23560)
   begin
     case (rg_addr[2:0])
       3'h0:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result3560_0x4_re_ETC__q33 =
-	      result__h23560;
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result3533_0x4_re_ETC__q33 =
+	      result__h23533;
       3'h4:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result3560_0x4_re_ETC__q33 =
-	      result__h23587;
-      default: CASE_rg_addr_BITS_2_TO_0_0x0_result3560_0x4_re_ETC__q33 =
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result3533_0x4_re_ETC__q33 =
+	      result__h23560;
+      default: CASE_rg_addr_BITS_2_TO_0_0x0_result3533_0x4_re_ETC__q33 =
 		   64'd0;
     endcase
   end
-  always@(rg_addr or result__h23625 or result__h23652)
+  always@(rg_addr or result__h23598 or result__h23625)
   begin
     case (rg_addr[2:0])
       3'h0:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result3625_0x4_re_ETC__q34 =
-	      result__h23625;
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result3598_0x4_re_ETC__q34 =
+	      result__h23598;
       3'h4:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result3625_0x4_re_ETC__q34 =
-	      result__h23652;
-      default: CASE_rg_addr_BITS_2_TO_0_0x0_result3625_0x4_re_ETC__q34 =
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result3598_0x4_re_ETC__q34 =
+	      result__h23625;
+      default: CASE_rg_addr_BITS_2_TO_0_0x0_result3598_0x4_re_ETC__q34 =
 		   64'd0;
     endcase
   end
   always@(rg_f3 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651 or
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result3560_0x4_re_ETC__q33 or
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result3533_0x4_re_ETC__q33 or
 	  rg_addr or
 	  master_xactor_f_rd_data$D_OUT or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659 or
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result3625_0x4_re_ETC__q34)
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result3598_0x4_re_ETC__q34)
   begin
     case (rg_f3)
       3'b0:
-	  ld_val__h22780 =
+	  ld_val__h22753 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d623;
       3'b001:
-	  ld_val__h22780 =
+	  ld_val__h22753 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d651;
       3'b010:
-	  ld_val__h22780 =
-	      CASE_rg_addr_BITS_2_TO_0_0x0_result3560_0x4_re_ETC__q33;
+	  ld_val__h22753 =
+	      CASE_rg_addr_BITS_2_TO_0_0x0_result3533_0x4_re_ETC__q33;
       3'b011:
-	  ld_val__h22780 =
+	  ld_val__h22753 =
 	      (rg_addr[2:0] == 3'h0) ?
 		master_xactor_f_rd_data$D_OUT[66:3] :
 		64'd0;
       3'b100:
-	  ld_val__h22780 =
+	  ld_val__h22753 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d639;
       3'b101:
-	  ld_val__h22780 =
+	  ld_val__h22753 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d659;
       3'b110:
-	  ld_val__h22780 =
-	      CASE_rg_addr_BITS_2_TO_0_0x0_result3625_0x4_re_ETC__q34;
-      3'd7: ld_val__h22780 = 64'd0;
+	  ld_val__h22753 =
+	      CASE_rg_addr_BITS_2_TO_0_0x0_result3598_0x4_re_ETC__q34;
+      3'd7: ld_val__h22753 = 64'd0;
     endcase
   end
-  always@(rg_addr or result__h26928 or result__h26956)
+  always@(rg_addr or result__h26901 or result__h26929)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d778 =
-	      result__h26928;
+	      result__h26901;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d778 =
-	      result__h26956;
+	      result__h26929;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d778 =
 		   64'd0;
     endcase
   end
   always@(rg_addr or
-	  result__h26611 or
-	  result__h26639 or result__h26667 or result__h26695)
-  begin
-    case (rg_addr[2:0])
-      3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26611;
-      3'h2:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26639;
-      3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26667;
-      3'h6:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-	      result__h26695;
-      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
-		   64'd0;
-    endcase
-  end
-  always@(rg_addr or
-	  result__h26736 or
-	  result__h26764 or result__h26792 or result__h26820)
+	  result__h26709 or
+	  result__h26737 or result__h26765 or result__h26793)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
-	      result__h26736;
+	      result__h26709;
       3'h2:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
-	      result__h26764;
+	      result__h26737;
       3'h4:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
-	      result__h26792;
+	      result__h26765;
       3'h6:
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
-	      result__h26820;
+	      result__h26793;
       default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 =
 		   64'd0;
     endcase
   end
   always@(rg_addr or
-	  result__h26370 or
-	  result__h26398 or
-	  result__h26426 or
-	  result__h26454 or
-	  result__h26482 or
-	  result__h26510 or result__h26538 or result__h26566)
+	  result__h26584 or
+	  result__h26612 or result__h26640 or result__h26668)
   begin
     case (rg_addr[2:0])
       3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26370;
-      3'h1:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26398;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26584;
       3'h2:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26426;
-      3'h3:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26454;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26612;
       3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26482;
-      3'h5:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26510;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26640;
       3'h6:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26538;
-      3'h7:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
-	      result__h26566;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+	      result__h26668;
+      default: IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 =
+		   64'd0;
     endcase
   end
   always@(rg_addr or
-	  result__h25249 or
-	  result__h26157 or
-	  result__h26185 or
-	  result__h26213 or
-	  result__h26241 or
-	  result__h26269 or result__h26297 or result__h26325)
+	  result__h26343 or
+	  result__h26371 or
+	  result__h26399 or
+	  result__h26427 or
+	  result__h26455 or
+	  result__h26483 or result__h26511 or result__h26539)
   begin
     case (rg_addr[2:0])
       3'h0:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h25249;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26343;
       3'h1:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26157;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26371;
       3'h2:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26185;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26399;
       3'h3:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26213;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26427;
       3'h4:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26241;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26455;
       3'h5:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26269;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26483;
       3'h6:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26297;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26511;
       3'h7:
-	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
-	      result__h26325;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 =
+	      result__h26539;
     endcase
   end
-  always@(rg_addr or result__h26861 or result__h26889)
+  always@(rg_addr or
+	  result__h25222 or
+	  result__h26130 or
+	  result__h26158 or
+	  result__h26186 or
+	  result__h26214 or
+	  result__h26242 or result__h26270 or result__h26298)
   begin
     case (rg_addr[2:0])
       3'h0:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result6861_0x4_re_ETC__q49 =
-	      result__h26861;
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h25222;
+      3'h1:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26130;
+      3'h2:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26158;
+      3'h3:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26186;
       3'h4:
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result6861_0x4_re_ETC__q49 =
-	      result__h26889;
-      default: CASE_rg_addr_BITS_2_TO_0_0x0_result6861_0x4_re_ETC__q49 =
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26214;
+      3'h5:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26242;
+      3'h6:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26270;
+      3'h7:
+	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 =
+	      result__h26298;
+    endcase
+  end
+  always@(rg_addr or result__h26834 or result__h26862)
+  begin
+    case (rg_addr[2:0])
+      3'h0:
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result6834_0x4_re_ETC__q49 =
+	      result__h26834;
+      3'h4:
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result6834_0x4_re_ETC__q49 =
+	      result__h26862;
+      default: CASE_rg_addr_BITS_2_TO_0_0x0_result6834_0x4_re_ETC__q49 =
 		   64'd0;
     endcase
   end
   always@(rg_f3 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 or
-	  CASE_rg_addr_BITS_2_TO_0_0x0_result6861_0x4_re_ETC__q49 or
+	  CASE_rg_addr_BITS_2_TO_0_0x0_result6834_0x4_re_ETC__q49 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 or
@@ -3371,33 +3350,33 @@ module mkMMU_Cache(CLK,
   begin
     case (rg_f3)
       3'b0:
-	  w1__h25054 =
+	  w1__h25027 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732;
       3'b001:
-	  w1__h25054 =
+	  w1__h25027 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760;
       3'b010:
-	  w1__h25054 =
-	      CASE_rg_addr_BITS_2_TO_0_0x0_result6861_0x4_re_ETC__q49;
+	  w1__h25027 =
+	      CASE_rg_addr_BITS_2_TO_0_0x0_result6834_0x4_re_ETC__q49;
       3'b011:
-	  w1__h25054 =
+	  w1__h25027 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779;
       3'b100:
-	  w1__h25054 =
+	  w1__h25027 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748;
       3'b101:
-	  w1__h25054 =
+	  w1__h25027 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768;
       3'b110:
-	  w1__h25054 =
+	  w1__h25027 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d778;
-      3'd7: w1__h25054 = 64'd0;
+      3'd7: w1__h25027 = 64'd0;
     endcase
   end
   always@(rg_f3 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 or
-	  w1___1__h25129 or
+	  w1___1__h25102 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 or
@@ -3405,31 +3384,31 @@ module mkMMU_Cache(CLK,
   begin
     case (rg_f3)
       3'b0:
-	  w1__h25058 =
+	  w1__h25031 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732;
       3'b001:
-	  w1__h25058 =
+	  w1__h25031 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760;
-      3'b010: w1__h25058 = w1___1__h25129;
+      3'b010: w1__h25031 = w1___1__h25102;
       3'b011:
-	  w1__h25058 =
+	  w1__h25031 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779;
       3'b100:
-	  w1__h25058 =
+	  w1__h25031 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748;
       3'b101:
-	  w1__h25058 =
+	  w1__h25031 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768;
       3'b110:
-	  w1__h25058 =
+	  w1__h25031 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d778;
-      3'd7: w1__h25058 = 64'd0;
+      3'd7: w1__h25031 = 64'd0;
     endcase
   end
   always@(rg_f3 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760 or
-	  w15054_BITS_31_TO_0__q50 or
+	  w15027_BITS_31_TO_0__q50 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768 or
@@ -3437,49 +3416,49 @@ module mkMMU_Cache(CLK,
   begin
     case (rg_f3)
       3'b0:
-	  new_ld_val__h25026 =
+	  new_ld_val__h24999 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d732;
       3'b001:
-	  new_ld_val__h25026 =
+	  new_ld_val__h24999 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_SEX_ETC___d760;
       3'b010:
-	  new_ld_val__h25026 =
-	      { {32{w15054_BITS_31_TO_0__q50[31]}},
-		w15054_BITS_31_TO_0__q50 };
+	  new_ld_val__h24999 =
+	      { {32{w15027_BITS_31_TO_0__q50[31]}},
+		w15027_BITS_31_TO_0__q50 };
       3'b011:
-	  new_ld_val__h25026 =
+	  new_ld_val__h24999 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_IF__ETC___d779;
       3'b100:
-	  new_ld_val__h25026 =
+	  new_ld_val__h24999 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d748;
       3'b101:
-	  new_ld_val__h25026 =
+	  new_ld_val__h24999 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d768;
       3'b110:
-	  new_ld_val__h25026 =
+	  new_ld_val__h24999 =
 	      IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_0_C_ETC___d778;
-      3'd7: new_ld_val__h25026 = 64'd0;
+      3'd7: new_ld_val__h24999 = 64'd0;
     endcase
   end
   always@(rg_amo_funct7 or
-	  new_st_val__h27049 or
-	  new_st_val__h25161 or
-	  w2__h25060 or
-	  new_st_val__h27021 or
-	  new_st_val__h27029 or
-	  new_st_val__h27025 or
-	  new_st_val__h27044 or new_st_val__h27033 or new_st_val__h27038)
+	  new_st_val__h27022 or
+	  new_st_val__h25134 or
+	  w2__h25033 or
+	  new_st_val__h26994 or
+	  new_st_val__h27002 or
+	  new_st_val__h26998 or
+	  new_st_val__h27017 or new_st_val__h27006 or new_st_val__h27011)
   begin
     case (rg_amo_funct7[6:2])
-      5'b0: _theResult_____2__h25066 = new_st_val__h25161;
-      5'b00001: _theResult_____2__h25066 = w2__h25060;
-      5'b00100: _theResult_____2__h25066 = new_st_val__h27021;
-      5'b01000: _theResult_____2__h25066 = new_st_val__h27029;
-      5'b01100: _theResult_____2__h25066 = new_st_val__h27025;
-      5'b10000: _theResult_____2__h25066 = new_st_val__h27044;
-      5'b11000: _theResult_____2__h25066 = new_st_val__h27033;
-      5'b11100: _theResult_____2__h25066 = new_st_val__h27038;
-      default: _theResult_____2__h25066 = new_st_val__h27049;
+      5'b0: _theResult_____2__h25039 = new_st_val__h25134;
+      5'b00001: _theResult_____2__h25039 = w2__h25033;
+      5'b00100: _theResult_____2__h25039 = new_st_val__h26994;
+      5'b01000: _theResult_____2__h25039 = new_st_val__h27002;
+      5'b01100: _theResult_____2__h25039 = new_st_val__h26998;
+      5'b10000: _theResult_____2__h25039 = new_st_val__h27017;
+      5'b11000: _theResult_____2__h25039 = new_st_val__h27006;
+      5'b11100: _theResult_____2__h25039 = new_st_val__h27011;
+      default: _theResult_____2__h25039 = new_st_val__h27022;
     endcase
   end
   always@(rg_f3 or IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_1_E_ETC___d305)
@@ -3491,15 +3470,15 @@ module mkMMU_Cache(CLK,
       3'd7: CASE_rg_f3_0b0_IF_rg_addr_9_BITS_2_TO_0_24_EQ__ETC__q51 = 64'd0;
     endcase
   end
-  always@(rg_addr or ram_word64_set$DOB or new_st_val__h16438)
+  always@(rg_addr or ram_word64_set$DOB or new_st_val__h16411)
   begin
     case (rg_addr[2:0])
       3'h0:
 	  CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q52 =
-	      { ram_word64_set$DOB[63:32], new_st_val__h16438[31:0] };
+	      { ram_word64_set$DOB[63:32], new_st_val__h16411[31:0] };
       3'h4:
 	  CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q52 =
-	      { new_st_val__h16438[31:0], ram_word64_set$DOB[31:0] };
+	      { new_st_val__h16411[31:0], ram_word64_set$DOB[31:0] };
       default: CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q52 =
 		   ram_word64_set$DOB;
     endcase
@@ -3509,7 +3488,7 @@ module mkMMU_Cache(CLK,
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d451 or
 	  IF_rg_addr_9_BITS_2_TO_0_24_EQ_0x0_06_THEN_ram_ETC___d460 or
 	  CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q52 or
-	  new_st_val__h16438)
+	  new_st_val__h16411)
   begin
     case (rg_f3)
       3'b0:
@@ -3523,7 +3502,7 @@ module mkMMU_Cache(CLK,
 	      CASE_rg_addr_BITS_2_TO_0_0x0_ram_word64_setDO_ETC__q52;
       3'b011:
 	  IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d469 =
-	      new_st_val__h16438;
+	      new_st_val__h16411;
       default: IF_rg_f3_04_EQ_0b0_05_THEN_IF_rg_addr_9_BITS_2_ETC___d469 =
 		   ram_word64_set$DOB;
     endcase
@@ -3633,7 +3612,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", mem_req_wr_addr_awaddr__h2495);
+	$write("'h%h", mem_req_wr_addr_awaddr__h2468);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -3649,7 +3628,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", x__h2542);
+	$write("'h%h", x__h2515);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -3721,7 +3700,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", mem_req_wr_data_wdata__h2715);
+	$write("'h%h", mem_req_wr_data_wdata__h2688);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -3729,7 +3708,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", mem_req_wr_data_wstrb__h2716);
+	$write("'h%h", mem_req_wr_data_wstrb__h2689);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_fabric_send_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -3755,23 +3734,23 @@ module mkMMU_Cache(CLK,
 	  cfg_verbosity != 4'd0 &&
 	  !f_reset_reqs$D_OUT)
 	begin
-	  v__h3883 = $stime;
+	  v__h3856 = $stime;
 	  #0;
 	end
-    v__h3877 = v__h3883 / 32'd10;
+    v__h3850 = v__h3856 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset && rg_cset_in_cache == 7'd127 &&
 	  cfg_verbosity != 4'd0 &&
 	  !f_reset_reqs$D_OUT)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_reset: %0d sets x %0d ways: all tag states reset to CTAG_EMPTY",
-		   v__h3877,
+		   v__h3850,
 		   "D_MMU_Cache",
 		   $signed(32'd128),
 		   $signed(32'd1));
 	else
 	  $display("%0d: %s.rl_reset: %0d sets x %0d ways: all tag states reset to CTAG_EMPTY",
-		   v__h3877,
+		   v__h3850,
 		   "I_MMU_Cache",
 		   $signed(32'd128),
 		   $signed(32'd1));
@@ -3780,44 +3759,44 @@ module mkMMU_Cache(CLK,
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42 &&
 	  f_reset_reqs$D_OUT)
 	begin
-	  v__h3978 = $stime;
+	  v__h3951 = $stime;
 	  #0;
 	end
-    v__h3972 = v__h3978 / 32'd10;
+    v__h3945 = v__h3951 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset && rg_cset_in_cache == 7'd127 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42 &&
 	  f_reset_reqs$D_OUT)
 	if (dmem_not_imem)
-	  $display("%0d: %s.rl_reset: Flushed", v__h3972, "D_MMU_Cache");
+	  $display("%0d: %s.rl_reset: Flushed", v__h3945, "D_MMU_Cache");
 	else
-	  $display("%0d: %s.rl_reset: Flushed", v__h3972, "I_MMU_Cache");
+	  $display("%0d: %s.rl_reset: Flushed", v__h3945, "I_MMU_Cache");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h4103 = $stime;
+	  v__h4076 = $stime;
 	  #0;
 	end
-    v__h4097 = v__h4103 / 32'd10;
+    v__h4070 = v__h4076 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s: rl_probe_and_immed_rsp; eaddr %0h",
-		   v__h4097,
+		   v__h4070,
 		   "D_MMU_Cache",
 		   rg_addr);
 	else
 	  $display("%0d: %s: rl_probe_and_immed_rsp; eaddr %0h",
-		   v__h4097,
+		   v__h4070,
 		   "I_MMU_Cache",
 		   rg_addr);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	$display("        eaddr = {CTag 0x%0h  CSet 0x%0h  Word64 0x%0h  Byte 0x%0h}",
-		 pa_ctag__h4999,
+		 pa_ctag__h4972,
 		 rg_addr[11:5],
 		 rg_addr[4:3],
 		 rg_addr[2:0]);
@@ -3913,27 +3892,27 @@ module mkMMU_Cache(CLK,
 	  (!dmem_not_imem || soc_map$m_is_mem_addr) &&
 	  rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d310)
 	begin
-	  v__h12639 = $stime;
+	  v__h12612 = $stime;
 	  #0;
 	end
-    v__h12633 = v__h12639 / 32'd10;
+    v__h12606 = v__h12612 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  (!dmem_not_imem || soc_map$m_is_mem_addr) &&
 	  rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d310)
 	if (dmem_not_imem)
 	  $display("%0d: %s.drive_mem_rsp: addr 0x%0h ld_val 0x%0h st_amo_val 0x%0h",
-		   v__h12633,
+		   v__h12606,
 		   "D_MMU_Cache",
 		   rg_addr,
-		   word64__h5142,
+		   word64__h5115,
 		   64'd0);
 	else
 	  $display("%0d: %s.drive_mem_rsp: addr 0x%0h ld_val 0x%0h st_amo_val 0x%0h",
-		   v__h12633,
+		   v__h12606,
 		   "I_MMU_Cache",
 		   rg_addr,
-		   word64__h5142,
+		   word64__h5115,
 		   64'd0);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
@@ -3950,7 +3929,7 @@ module mkMMU_Cache(CLK,
 	  rg_op_4_EQ_0_5_OR_rg_op_4_EQ_2_6_AND_rg_amo_fu_ETC___d310)
 	$display("        Read-hit: addr 0x%0h word64 0x%0h",
 		 rg_addr,
-		 word64__h5142);
+		 word64__h5115);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  (!dmem_not_imem || soc_map$m_is_mem_addr) &&
@@ -3989,7 +3968,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_dmem_not_imem_46_OR_soc_map_m_is_mem_addr__ETC___d490)
-	$display("        AMO SC result = %0d", lrsc_result__h13018);
+	$display("        AMO SC result = %0d", lrsc_result__h12991);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  (!dmem_not_imem || soc_map$m_is_mem_addr) &&
@@ -4048,24 +4027,24 @@ module mkMMU_Cache(CLK,
 	  (!dmem_not_imem || soc_map$m_is_mem_addr) &&
 	  rg_op_4_EQ_2_6_AND_rg_amo_funct7_7_BITS_6_TO_2_ETC___d505)
 	begin
-	  v__h16214 = $stime;
+	  v__h16187 = $stime;
 	  #0;
 	end
-    v__h16208 = v__h16214 / 32'd10;
+    v__h16181 = v__h16187 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  (!dmem_not_imem || soc_map$m_is_mem_addr) &&
 	  rg_op_4_EQ_2_6_AND_rg_amo_funct7_7_BITS_6_TO_2_ETC___d505)
 	if (dmem_not_imem)
 	  $display("%0d: %s.drive_mem_rsp: addr 0x%0h ld_val 0x%0h st_amo_val 0x%0h",
-		   v__h16208,
+		   v__h16181,
 		   "D_MMU_Cache",
 		   rg_addr,
 		   64'd1,
 		   64'd0);
 	else
 	  $display("%0d: %s.drive_mem_rsp: addr 0x%0h ld_val 0x%0h st_amo_val 0x%0h",
-		   v__h16208,
+		   v__h16181,
 		   "I_MMU_Cache",
 		   rg_addr,
 		   64'd1,
@@ -4095,15 +4074,15 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_dmem_not_imem_46_OR_soc_map_m_is_mem_addr__ETC___d514)
 	$display("          Cache word64 0x%0h, load-result 0x%0h",
-		 word64__h5142,
-		 word64__h5142);
+		 word64__h5115,
+		 word64__h5115);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_dmem_not_imem_46_OR_soc_map_m_is_mem_addr__ETC___d514)
 	$display("          0x%0h  op  0x%0h -> 0x%0h",
-		 word64__h5142,
-		 word64__h5142,
-		 new_st_val__h16438);
+		 word64__h5115,
+		 word64__h5115,
+		 new_st_val__h16411);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_probe_and_immed_rsp &&
 	  NOT_dmem_not_imem_46_OR_soc_map_m_is_mem_addr__ETC___d514)
@@ -4132,20 +4111,20 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_start_cache_refill &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h19408 = $stime;
+	  v__h19381 = $stime;
 	  #0;
 	end
-    v__h19402 = v__h19408 / 32'd10;
+    v__h19375 = v__h19381 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_start_cache_refill &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_start_cache_refill: ",
-		   v__h19402,
+		   v__h19375,
 		   "D_MMU_Cache");
 	else
 	  $display("%0d: %s.rl_start_cache_refill: ",
-		   v__h19402,
+		   v__h19375,
 		   "I_MMU_Cache");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_start_cache_refill &&
@@ -4166,7 +4145,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_start_cache_refill &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", cline_fabric_addr__h19457);
+	$write("'h%h", cline_fabric_addr__h19430);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_start_cache_refill &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -4251,20 +4230,20 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	  NOT_cfg_verbosity_read__0_ULE_2_38___d539)
 	begin
-	  v__h20121 = $stime;
+	  v__h20094 = $stime;
 	  #0;
 	end
-    v__h20115 = v__h20121 / 32'd10;
+    v__h20088 = v__h20094 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	  NOT_cfg_verbosity_read__0_ULE_2_38___d539)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_cache_refill_rsps_loop:",
-		   v__h20115,
+		   v__h20088,
 		   "D_MMU_Cache");
 	else
 	  $display("%0d: %s.rl_cache_refill_rsps_loop:",
-		   v__h20115,
+		   v__h20088,
 		   "I_MMU_Cache");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
@@ -4325,24 +4304,24 @@ module mkMMU_Cache(CLK,
 	  master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h20378 = $stime;
+	  v__h20351 = $stime;
 	  #0;
 	end
-    v__h20372 = v__h20378 / 32'd10;
+    v__h20345 = v__h20351 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	  master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_cache_refill_rsps_loop: FABRIC_RSP_ERR: raising access exception %0d",
-		   v__h20372,
+		   v__h20345,
 		   "D_MMU_Cache",
-		   access_exc_code__h2287);
+		   access_exc_code__h2260);
 	else
 	  $display("%0d: %s.rl_cache_refill_rsps_loop: FABRIC_RSP_ERR: raising access exception %0d",
-		   v__h20372,
+		   v__h20345,
 		   "I_MMU_Cache",
-		   access_exc_code__h2287);
+		   access_exc_code__h2260);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cache_refill_rsps_loop &&
 	  rg_word64_set_in_cache[1:0] == 2'd3 &&
@@ -4400,23 +4379,23 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_io_read_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h22340 = $stime;
+	  v__h22313 = $stime;
 	  #0;
 	end
-    v__h22334 = v__h22340 / 32'd10;
+    v__h22307 = v__h22313 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_io_read_req; f3 0x%0h vaddr %0h  paddr %0h",
-		   v__h22334,
+		   v__h22307,
 		   "D_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
 		   rg_pa);
 	else
 	  $display("%0d: %s.rl_io_read_req; f3 0x%0h vaddr %0h  paddr %0h",
-		   v__h22334,
+		   v__h22307,
 		   "I_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4440,7 +4419,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", fabric_addr__h24480);
+	$write("'h%h", fabric_addr__h24453);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -4456,7 +4435,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", value__h24606);
+	$write("'h%h", value__h24579);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -4521,22 +4500,22 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_io_read_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h22673 = $stime;
+	  v__h22646 = $stime;
 	  #0;
 	end
-    v__h22667 = v__h22673 / 32'd10;
+    v__h22640 = v__h22646 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_io_read_rsp: vaddr 0x%0h  paddr 0x%0h",
-		   v__h22667,
+		   v__h22640,
 		   "D_MMU_Cache",
 		   rg_addr,
 		   rg_pa);
 	else
 	  $display("%0d: %s.rl_io_read_rsp: vaddr 0x%0h  paddr 0x%0h",
-		   v__h22667,
+		   v__h22640,
 		   "I_MMU_Cache",
 		   rg_addr,
 		   rg_pa);
@@ -4599,67 +4578,67 @@ module mkMMU_Cache(CLK,
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h23768 = $stime;
+	  v__h23741 = $stime;
 	  #0;
 	end
-    v__h23762 = v__h23768 / 32'd10;
+    v__h23735 = v__h23741 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.drive_IO_read_rsp: addr 0x%0h ld_val 0x%0h",
-		   v__h23762,
+		   v__h23735,
 		   "D_MMU_Cache",
 		   rg_addr,
-		   ld_val__h22780);
+		   ld_val__h22753);
 	else
 	  $display("%0d: %s.drive_IO_read_rsp: addr 0x%0h ld_val 0x%0h",
-		   v__h23762,
+		   v__h23735,
 		   "I_MMU_Cache",
 		   rg_addr,
-		   ld_val__h22780);
+		   ld_val__h22753);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h23896 = $stime;
+	  v__h23869 = $stime;
 	  #0;
 	end
-    v__h23890 = v__h23896 / 32'd10;
+    v__h23863 = v__h23869 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_io_read_rsp: FABRIC_RSP_ERR: raising trap LOAD_ACCESS_FAULT",
-		   v__h23890,
+		   v__h23863,
 		   "D_MMU_Cache");
 	else
 	  $display("%0d: %s.rl_io_read_rsp: FABRIC_RSP_ERR: raising trap LOAD_ACCESS_FAULT",
-		   v__h23890,
+		   v__h23863,
 		   "I_MMU_Cache");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_maintain_io_read_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h23989 = $stime;
+	  v__h23962 = $stime;
 	  #0;
 	end
-    v__h23983 = v__h23989 / 32'd10;
+    v__h23956 = v__h23962 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_maintain_io_read_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.drive_IO_read_rsp: addr 0x%0h ld_val 0x%0h",
-		   v__h23983,
+		   v__h23956,
 		   "D_MMU_Cache",
 		   rg_addr,
 		   rg_ld_val);
 	else
 	  $display("%0d: %s.drive_IO_read_rsp: addr 0x%0h ld_val 0x%0h",
-		   v__h23983,
+		   v__h23956,
 		   "I_MMU_Cache",
 		   rg_addr,
 		   rg_ld_val);
@@ -4667,16 +4646,16 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_io_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h24069 = $stime;
+	  v__h24042 = $stime;
 	  #0;
 	end
-    v__h24063 = v__h24069 / 32'd10;
+    v__h24036 = v__h24042 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_write_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s: rl_io_write_req; f3 0x%0h  vaddr %0h  paddr %0h  word64 0x%0h",
-		   v__h24063,
+		   v__h24036,
 		   "D_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4684,7 +4663,7 @@ module mkMMU_Cache(CLK,
 		   rg_st_amo_val);
 	else
 	  $display("%0d: %s: rl_io_write_req; f3 0x%0h  vaddr %0h  paddr %0h  word64 0x%0h",
-		   v__h24063,
+		   v__h24036,
 		   "I_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4698,16 +4677,16 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_io_AMO_SC_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h24296 = $stime;
+	  v__h24269 = $stime;
 	  #0;
 	end
-    v__h24290 = v__h24296 / 32'd10;
+    v__h24263 = v__h24269 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_SC_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s: rl_io_AMO_SC_req; f3 0x%0h  vaddr %0h  paddr %0h  word64 0x%0h",
-		   v__h24290,
+		   v__h24263,
 		   "D_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4715,7 +4694,7 @@ module mkMMU_Cache(CLK,
 		   rg_st_amo_val);
 	else
 	  $display("%0d: %s: rl_io_AMO_SC_req; f3 0x%0h  vaddr %0h  paddr %0h  word64 0x%0h",
-		   v__h24290,
+		   v__h24263,
 		   "I_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4733,23 +4712,23 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_io_AMO_op_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h24432 = $stime;
+	  v__h24405 = $stime;
 	  #0;
 	end
-    v__h24426 = v__h24432 / 32'd10;
+    v__h24399 = v__h24405 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_op_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_io_AMO_op_req; f3 0x%0h vaddr %0h  paddr %0h",
-		   v__h24426,
+		   v__h24399,
 		   "D_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
 		   rg_pa);
 	else
 	  $display("%0d: %s.rl_io_AMO_op_req; f3 0x%0h vaddr %0h  paddr %0h",
-		   v__h24426,
+		   v__h24399,
 		   "I_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4773,7 +4752,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_op_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", fabric_addr__h24480);
+	$write("'h%h", fabric_addr__h24453);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_op_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -4789,7 +4768,7 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_op_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("'h%h", value__h24606);
+	$write("'h%h", value__h24579);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_op_req &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
@@ -4854,22 +4833,22 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_io_AMO_read_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h24713 = $stime;
+	  v__h24686 = $stime;
 	  #0;
 	end
-    v__h24707 = v__h24713 / 32'd10;
+    v__h24680 = v__h24686 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_read_rsp &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_io_AMO_read_rsp: vaddr 0x%0h  paddr 0x%0h",
-		   v__h24707,
+		   v__h24680,
 		   "D_MMU_Cache",
 		   rg_addr,
 		   rg_pa);
 	else
 	  $display("%0d: %s.rl_io_AMO_read_rsp: vaddr 0x%0h  paddr 0x%0h",
-		   v__h24707,
+		   v__h24680,
 		   "I_MMU_Cache",
 		   rg_addr,
 		   rg_pa);
@@ -4932,17 +4911,17 @@ module mkMMU_Cache(CLK,
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h24895 = $stime;
+	  v__h24868 = $stime;
 	  #0;
 	end
-    v__h24889 = v__h24895 / 32'd10;
+    v__h24862 = v__h24868 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s: rl_io_AMO_read_rsp; f3 0x%0h  vaddr %0h  paddr %0h  word64 0x%0h",
-		   v__h24889,
+		   v__h24862,
 		   "D_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4950,7 +4929,7 @@ module mkMMU_Cache(CLK,
 		   rg_st_amo_val);
 	else
 	  $display("%0d: %s: rl_io_AMO_read_rsp; f3 0x%0h  vaddr %0h  paddr %0h  word64 0x%0h",
-		   v__h24889,
+		   v__h24862,
 		   "I_MMU_Cache",
 		   rg_f3,
 		   rg_addr,
@@ -4961,26 +4940,26 @@ module mkMMU_Cache(CLK,
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h27141 = $stime;
+	  v__h27114 = $stime;
 	  #0;
 	end
-    v__h27135 = v__h27141 / 32'd10;
+    v__h27108 = v__h27114 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.drive_IO_read_rsp: addr 0x%0h ld_val 0x%0h",
-		   v__h27135,
+		   v__h27108,
 		   "D_MMU_Cache",
 		   rg_addr,
-		   new_ld_val__h25026);
+		   new_ld_val__h24999);
 	else
 	  $display("%0d: %s.drive_IO_read_rsp: addr 0x%0h ld_val 0x%0h",
-		   v__h27135,
+		   v__h27108,
 		   "I_MMU_Cache",
 		   rg_addr,
-		   new_ld_val__h25026);
+		   new_ld_val__h24999);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] == 2'b0 &&
@@ -4991,45 +4970,45 @@ module mkMMU_Cache(CLK,
 	  master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h24996 = $stime;
+	  v__h24969 = $stime;
 	  #0;
 	end
-    v__h24990 = v__h24996 / 32'd10;
+    v__h24963 = v__h24969 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_io_AMO_read_rsp &&
 	  master_xactor_f_rd_data$D_OUT[2:1] != 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_io_AMO_read_rsp: FABRIC_RSP_ERR: raising trap STORE_AMO_ACCESS_FAULT",
-		   v__h24990,
+		   v__h24963,
 		   "D_MMU_Cache");
 	else
 	  $display("%0d: %s.rl_io_AMO_read_rsp: FABRIC_RSP_ERR: raising trap STORE_AMO_ACCESS_FAULT",
-		   v__h24990,
+		   v__h24963,
 		   "I_MMU_Cache");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_discard_write_rsp &&
 	  master_xactor_f_wr_resp$D_OUT[1:0] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h27771 = $stime;
+	  v__h27744 = $stime;
 	  #0;
 	end
-    v__h27765 = v__h27771 / 32'd10;
+    v__h27738 = v__h27744 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_discard_write_rsp &&
 	  master_xactor_f_wr_resp$D_OUT[1:0] == 2'b0 &&
 	  NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	if (dmem_not_imem)
 	  $write("%0d: %s.rl_discard_write_rsp: pending %0d ",
-		 v__h27765,
+		 v__h27738,
 		 "D_MMU_Cache",
-		 $unsigned(b__h19362));
+		 $unsigned(b__h19335));
 	else
 	  $write("%0d: %s.rl_discard_write_rsp: pending %0d ",
-		 v__h27765,
+		 v__h27738,
 		 "I_MMU_Cache",
-		 $unsigned(b__h19362));
+		 $unsigned(b__h19335));
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_discard_write_rsp &&
 	  master_xactor_f_wr_resp$D_OUT[1:0] == 2'b0 &&
@@ -5069,20 +5048,20 @@ module mkMMU_Cache(CLK,
       if (WILL_FIRE_RL_rl_discard_write_rsp &&
 	  master_xactor_f_wr_resp$D_OUT[1:0] != 2'b0)
 	begin
-	  v__h27723 = $stime;
+	  v__h27696 = $stime;
 	  #0;
 	end
-    v__h27717 = v__h27723 / 32'd10;
+    v__h27690 = v__h27696 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_discard_write_rsp &&
 	  master_xactor_f_wr_resp$D_OUT[1:0] != 2'b0)
 	if (dmem_not_imem)
 	  $display("%0d: %s.rl_discard_write_rsp: fabric response error: exit",
-		   v__h27717,
+		   v__h27690,
 		   "D_MMU_Cache");
 	else
 	  $display("%0d: %s.rl_discard_write_rsp: fabric response error: exit",
-		   v__h27717,
+		   v__h27690,
 		   "I_MMU_Cache");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_discard_write_rsp &&
@@ -5119,15 +5098,15 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_start_reset && cfg_verbosity != 4'd0)
 	begin
-	  v__h3515 = $stime;
+	  v__h3488 = $stime;
 	  #0;
 	end
-    v__h3509 = v__h3515 / 32'd10;
+    v__h3482 = v__h3488 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_start_reset && cfg_verbosity != 4'd0)
 	if (dmem_not_imem)
 	  $display("%0d: %s: cache size %0d KB, associativity %0d, line size %0d bytes (= %0d XLEN words)",
-		   v__h3509,
+		   v__h3482,
 		   "D_MMU_Cache",
 		   $signed(32'd4),
 		   $signed(32'd1),
@@ -5135,7 +5114,7 @@ module mkMMU_Cache(CLK,
 		   $signed(32'd8));
 	else
 	  $display("%0d: %s: cache size %0d KB, associativity %0d, line size %0d bytes (= %0d XLEN words)",
-		   v__h3509,
+		   v__h3482,
 		   "I_MMU_Cache",
 		   $signed(32'd4),
 		   $signed(32'd1),
@@ -5144,13 +5123,13 @@ module mkMMU_Cache(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_req && NOT_cfg_verbosity_read__0_ULE_1_1___d42)
 	begin
-	  v__h28094 = $stime;
+	  v__h28067 = $stime;
 	  #0;
 	end
-    v__h28088 = v__h28094 / 32'd10;
+    v__h28061 = v__h28067 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_req && NOT_cfg_verbosity_read__0_ULE_1_1___d42)
-	$write("%0d: %m.req: op:", v__h28088);
+	$write("%0d: %m.req: op:", v__h28061);
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_req && NOT_cfg_verbosity_read__0_ULE_1_1___d42 && req_op == 2'd0)
 	$write("CACHE_LD");

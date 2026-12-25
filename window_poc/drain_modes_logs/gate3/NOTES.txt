@@ -1,0 +1,17 @@
+Gate 3 — trust rewritten pixel checks
+
+Injected failures (drain-modes 16x16 P=8 scalar sim; each must FAIL):
+  INJECT_BAD_PIXEL  -> win[0] pixel FAIL; GOLDEN FAIL   (gate3/INJECT_BAD_PIXEL.log)
+  INJECT_DROP_WIN   -> COUNT_FAIL got=195 nwin=196       (gate3/INJECT_DROP_WIN.log)
+  INJECT_SWAP_WIN   -> win[1] pixel FAIL                 (gate3/INJECT_SWAP_WIN.log)
+
+Rewritten win.start+win.get 16x16 P=8 on main RTL (26b8400), IMG<=32 so f_win is filled:
+  GOLDEN PASS 196/196 windows
+  FEED puts=32 wins=196 fu_xor=cpu_xor=1611165732
+  log: gate3/main_16x16_drain_during.log
+Same program on drain-modes scalar (try_scalar_16_during.log): GOLDEN PASS 196/196, same XOR and counts.
+
+128x128 pixel win.get cannot run on main: WindowBuffer only enqueues f_win when IMG<=32.
+That check is not a pass.
+
+sel9 on main at end of drain.c is 36 (popping a leftover sum); on drain-modes sel9 is 0 (unused).

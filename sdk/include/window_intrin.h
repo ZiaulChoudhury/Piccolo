@@ -2,15 +2,15 @@
  *
  * Encoding (R-type, opcode custom-0 = 0x0B):
  *   funct3 0 = win.cfg
- *   funct3 1 = win.put     rs1=lo rs2=hi
- *   funct3 2 = win.get     rd=chunk
+ *   funct3 2 = win.get     rd=chunk (32-bit; 3× per 9-byte window)
  *   funct3 3 = win.stat    rs1=sel, rd=value
- *   funct3 4 = win.putptr  rs1=&{lo,hi}  (FU loads strip via D$)
- *   funct3 5 = win.start   rs1=base rs2=count (autonomous D$ strip stream)
- *   funct3 6 = win.preload rs1=base rs2=count (D$ → local strip SRAM)
- *   funct3 7 = win.lstart  rs2=count (local SRAM → mkLine, no D$)
+ *   funct3 5 = win.start   rs1=base rs2=count (non-blocking D$ beat stream)
+ *   funct3 1,4,6,7 = illegal instruction trap
  *     sel 0 ready, 1 lbusy, 2 lidle, 3 lfull, 4 mbusy, 5 midle,
- *         6 lputs, 7 mwins, 8 clear_perf, 9 pop window-sum, 10 sum-status,
+ *         6 lputs, 7 mwins, 8 clear_perf,
+ *         9 unused (returns 0; summation is not in the window buffer),
+ *         10 drain-status: bit0 = window ready to drain, bit1 = win.get ready,
+ *            bits[31:8] = rg_win_count
  *         11 perf-frozen (1 once line+merge drained after the last feed)
  *         12 stream-complete: win.start D$ stream finished AND freeze fired
  *         13 beat XOR: running XOR of every mem_rsp beat (lo^hi), cleared at launch
@@ -77,52 +77,11 @@ static inline unsigned __win_beat_xor(void)
     return __win_stat_sel(13);
 }
 
-/* Already-packed strip words — for preprocessed strip lists (tight feed). */
-static inline void __win_put_words(uint32_t lo, uint32_t hi)
-{
-    __asm__ volatile (".insn r 0x0B, 1, 0, x0, %0, %1"
-                      : : "r"(lo), "r"(hi) : "memory");
-}
-
-/* Mode 1: FU loads one packed strip {lo,hi} from D$ at addr. */
-static inline void __win_putptr(const void *strip8)
-{
-    __asm__ volatile (".insn r 0x0B, 4, 0, x0, %0, x0"
-                      : : "r"(strip8) : "memory");
-}
-
-/* Mode 2: FU streams count packed strips from base via D$. */
+/* Mode 2: FU streams count packed 64-bit beats from base via D$. */
 static inline void __win_start(const void *base, unsigned count)
 {
     __asm__ volatile (".insn r 0x0B, 5, 0, x0, %0, %1"
                       : : "r"(base), "r"(count) : "memory");
-}
-
-/* Fill FU-local strip SRAM from DRAM via D$ (untimed / before clear_perf). */
-static inline void __win_preload(const void *base, unsigned count)
-{
-    __asm__ volatile (".insn r 0x0B, 6, 0, x0, %0, %1"
-                      : : "r"(base), "r"(count) : "memory");
-}
-
-/* Stream count strips from local SRAM into mkLine (no D$). */
-static inline void __win_lstart(unsigned count)
-{
-    __asm__ volatile (".insn r 0x0B, 7, 0, x0, x0, %0"
-                      : : "r"(count) : "memory");
-}
-
-static inline void __win_put(const void *strip, int h)
-{
-    const uint8_t *s = (const uint8_t *)strip;
-    uint32_t lo = 0, hi = 0;
-    int n = h < 6 ? h : 6;
-    int i;
-    for (i = 0; i < n && i < 4; i++)
-        lo |= ((uint32_t)s[i]) << (8 * i);
-    for (; i < n; i++)
-        hi |= ((uint32_t)s[i]) << (8 * (i - 4));
-    __win_put_words(lo, hi);
 }
 
 static inline void __win_get(void *dst, int p)
