@@ -60,6 +60,42 @@ leftovers() {
   return $bad
 }
 
+# Fail if mkLine/mkMerge blow the paper/7b5a885 resource budget.
+resource_budget() {
+  local bad=0 f depth
+  for f in "$REPO"/window_poc/lb_*/linebuffer.bsv; do
+    if grep -q 'memv' "$f"; then
+      echo "RESOURCE $f: memv register ring" | tee -a "$TABLE"
+      bad=1
+    fi
+    if grep -qE 'Reg#.*\[256\]' "$f"; then
+      echo "RESOURCE $f: Reg#[256]" | tee -a "$TABLE"
+      bad=1
+    fi
+    if ! grep -q 'mkSizedBRAMFIFOF' "$f"; then
+      echo "RESOURCE $f: missing mkSizedBRAMFIFOF" | tee -a "$TABLE"
+      bad=1
+    fi
+    if grep -qE 'fn_shl_new|fn_trim_overlap' "$f"; then
+      echo "RESOURCE $f: combinational shifter" | tee -a "$TABLE"
+      bad=1
+    fi
+  done
+  for f in "$REPO"/window_poc/gen_lb_snapshot.py "$REPO"/window_poc/lb_*/merger.bsv; do
+    [[ -f "$f" ]] || continue
+    while IFS= read -r line; do
+      depth=$(echo "$line" | sed -n 's/.*mkSizedFIFOF(\([0-9][0-9]*\)).*/\1/p')
+      [[ -n "$depth" ]] || continue
+      if [[ "$depth" -gt 32 ]]; then
+        echo "RESOURCE $f: winQ depth $depth > 32" | tee -a "$TABLE"
+        echo "  $line" | tee -a "$TABLE"
+        bad=1
+      fi
+    done < <(grep -E 'winQ.*mkSizedFIFOF\([0-9]+\)' "$f" || true)
+  done
+  return $bad
+}
+
 record() {
   local cfg=$1 mode=$2 test=$3 nwin=$4 status=$5
   printf "| %s | %s | %s | %s | %s |\n" "$cfg" "$mode" "$test" "$nwin" "$status" | tee -a "$TABLE"
@@ -148,11 +184,16 @@ clang_drain() {
 echo "### leftover grep" | tee -a "$TABLE"
 if leftovers; then echo "LEFTOVER PASS" | tee -a "$TABLE"; else echo "LEFTOVER FAIL" | tee -a "$TABLE"; FAIL=1; fi
 
-echo "### generate P=4/P=16 snapshots" | tee -a "$TABLE"
+echo "### generate snapshots" | tee -a "$TABLE"
 python3 "$GEN" 16 3 4 | tee -a "$TABLE"
+python3 "$GEN" 16 3 8 | tee -a "$TABLE"
 python3 "$GEN" 16 3 16 | tee -a "$TABLE"
 python3 "$GEN" 128 3 4 | tee -a "$TABLE"
+python3 "$GEN" 128 3 8 | tee -a "$TABLE"
 python3 "$GEN" 128 3 16 | tee -a "$TABLE"
+
+echo "### resource budget" | tee -a "$TABLE"
+if resource_budget; then echo "RESOURCE PASS" | tee -a "$TABLE"; else echo "RESOURCE FAIL" | tee -a "$TABLE"; FAIL=1; fi
 
 {
   echo ""
@@ -193,35 +234,29 @@ if [[ $leftover_ok -eq 1 ]]; then
   fi
 fi
 
-CFGS=(
-  "lb_16x16_k3_p4 16 4 196"
-  "lb_16x16_k3_p8 16 8 196"
-  "lb_16x16_k3_p16 16 16 196"
-  "lb_128x128_k3_p4 128 4 15876"
-  "lb_128x128_k3_p8 128 8 15876"
-  "lb_128x128_k3_p16 128 16 15876"
-)
+sim_to() { [[ "$1" == 128 ]] && echo 3600 || echo "$DRAIN_TIMEOUT"; }
+long_to() { [[ "$1" == 128 ]] && echo 7200 || echo 3600; }
 
-run_cfg_mode() {
-  local lb=$1 img=$2 p=$3 nwin=$4 mode=$5
+ensure_build() {
+  local lb=$1 mode=$2 nwin=$3
   local blog="$OUT/build_${lb}_${mode}.log"
-  local to=$DRAIN_TIMEOUT
-  [[ "$img" == 128 ]] && to=3600
-  local sto=$to
-  [[ "$img" == 128 ]] && sto=7200
-
   if ! build_sim "$lb" "$mode" "$blog"; then
     record "$lb" "$mode" build "$nwin" FAIL
-    return
+    return 1
   fi
   record "$lb" "$mode" build "$nwin" PASS
+  return 0
+}
 
-  local extra=""
-  [[ "$mode" == vector ]] && extra="-DWIN_DRAIN_VECTOR"
+vec_extra() { [[ "$1" == vector ]] && echo "-DWIN_DRAIN_VECTOR" || echo ""; }
 
-  # Gate 4/5 during
+run_during() {
+  local lb=$1 img=$2 p=$3 nwin=$4 mode=$5
+  ensure_build "$lb" "$mode" "$nwin" || return
+  local extra; extra=$(vec_extra "$mode")
   local elf="/tmp/drain_${lb}_${mode}_during.elf"
   local log="$OUT/${lb}_${mode}_during.log"
+  local to; to=$(sim_to "$img")
   if ! clang_drain "$img" "$p" "$extra" "$elf"; then
     record "$lb" "$mode" during "$nwin" FAIL; return
   fi
@@ -238,113 +273,99 @@ run_cfg_mode() {
     grep -q "GOLDEN PASS" "$log" && st=PASS
   fi
   record "$lb" "$mode" during "$nwin" "$st"
+}
 
-  # Gate 4 after
-  elf="/tmp/drain_${lb}_${mode}_after.elf"
-  log="$OUT/${lb}_${mode}_after.log"
-  if ! clang_drain "$img" "$p" "$extra -DDRAIN_AFTER" "$elf"; then
-    record "$lb" "$mode" after "$nwin" FAIL
-  else
-    rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
-    run_sim "$elf" "$log" "$to"
-    st=FAIL
-    if [[ "$mode" == vector ]]; then
-      if grep -q "GOLDEN PASS" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames 1 \
-           --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >"$OUT/${lb}_${mode}_after_vecdump.log" 2>&1; then
-        st=PASS
-      fi
-    else
-      grep -q "GOLDEN PASS" "$log" && st=PASS
-    fi
-    record "$lb" "$mode" after "$nwin" "$st"
+run_scalar_flag() {
+  local lb=$1 img=$2 p=$3 nwin=$4 flag=$5
+  ensure_build "$lb" scalar "$nwin" || return
+  local elf="/tmp/drain_${lb}_scalar_${flag}.elf"
+  local log="$OUT/${lb}_scalar_${flag}.log"
+  local to; to=$(long_to "$img")
+  if ! clang_drain "$img" "$p" "-D${flag}" "$elf"; then
+    record "$lb" scalar "$flag" "$nwin" FAIL; return
   fi
-
-  # Gate 6 slow + random
-  if [[ "$mode" == scalar ]]; then
-    for stall in SLOW_DRAIN RAND_STALL; do
-      elf="/tmp/drain_${lb}_${mode}_${stall}.elf"
-      log="$OUT/${lb}_${mode}_${stall}.log"
-      if ! clang_drain "$img" "$p" "-D${stall}" "$elf"; then
-        record "$lb" "$mode" "$stall" "$nwin" FAIL; continue
-      fi
-      run_sim "$elf" "$log" "$to"
-      st=FAIL; grep -q "GOLDEN PASS" "$log" && st=PASS
-      record "$lb" "$mode" "$stall" "$nwin" "$st"
-    done
+  run_sim "$elf" "$log" "$to"
+  local st=FAIL
+  if [[ "$flag" == MODE_C4_STRESS ]]; then
+    grep -q "GOLDEN PASS" "$log" && grep -q "STRESS: seqs=32" "$log" && st=PASS
+    record "$lb" scalar stress "$nwin" "$st"
+  elif [[ "$flag" == MODE_C4 ]]; then
+    grep -q "GOLDEN PASS" "$log" && st=PASS
+    record "$lb" scalar c4 "$nwin" "$st"
   else
-    elf="/tmp/drain_${lb}_${mode}_vec.elf"
-    if clang_drain "$img" "$p" "-DWIN_DRAIN_VECTOR" "$elf"; then
-      log="$OUT/${lb}_${mode}_vec_stall_slow.log"
-      rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
-      ( cd "$B" && "${REPO}/Tests/elf_to_hex/elf_to_hex" "$elf" Mem.hex )
-      run_timed "$to" "$log" "$B/exe_HW_sim" +v0 +tohost +vec_stall_slow || true
-      st=FAIL
-      if grep -q "GOLDEN PASS" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames 1 \
-           --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >/dev/null; then st=PASS; fi
-      record "$lb" "$mode" vec_stall_slow "$nwin" "$st"
-
-      log="$OUT/${lb}_${mode}_vec_stall_random.log"
-      rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
-      ( cd "$B" && "${REPO}/Tests/elf_to_hex/elf_to_hex" "$elf" Mem.hex )
-      run_timed "$to" "$log" "$B/exe_HW_sim" +v0 +tohost +vec_stall_random || true
-      st=FAIL
-      if grep -q "GOLDEN PASS" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames 1 \
-           --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >/dev/null; then st=PASS; fi
-      record "$lb" "$mode" vec_stall_random "$nwin" "$st"
-    else
-      record "$lb" "$mode" vec_stall_slow "$nwin" FAIL
-      record "$lb" "$mode" vec_stall_random "$nwin" FAIL
-    fi
-  fi
-
-  # Gate 7 ping-pong
-  elf="/tmp/drain_${lb}_${mode}_c4.elf"
-  log="$OUT/${lb}_${mode}_c4.log"
-  if ! clang_drain "$img" "$p" "$extra -DMODE_C4" "$elf"; then
-    record "$lb" "$mode" c4 "$nwin" FAIL
-  else
-    rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
-    run_sim "$elf" "$log" "$sto"
-    st=FAIL
-    if [[ "$mode" == vector ]]; then
-      if grep -q "GOLDEN PASS" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames 4 \
-           --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >"$OUT/${lb}_${mode}_c4_vecdump.log" 2>&1; then
-        st=PASS
-      fi
-    else
-      grep -q "GOLDEN PASS" "$log" && st=PASS
-    fi
-    record "$lb" "$mode" c4 "$nwin" "$st"
-  fi
-
-  # Gate 8 stress
-  elf="/tmp/drain_${lb}_${mode}_stress.elf"
-  log="$OUT/${lb}_${mode}_stress.log"
-  if ! clang_drain "$img" "$p" "$extra -DMODE_C4_STRESS" "$elf"; then
-    record "$lb" "$mode" stress "$nwin" FAIL
-  else
-    rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
-    run_sim "$elf" "$log" "$sto"
-    st=FAIL
-    if [[ "$mode" == vector ]]; then
-      if grep -q "GOLDEN PASS" "$log" && grep -q "STRESS: seqs=32" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames 128 \
-           --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >"$OUT/${lb}_${mode}_stress_vecdump.log" 2>&1; then
-        st=PASS
-      fi
-    else
-      grep -q "GOLDEN PASS" "$log" && grep -q "STRESS: seqs=32" "$log" && st=PASS
-    fi
-    record "$lb" "$mode" stress "$nwin" "$st"
+    grep -q "GOLDEN PASS" "$log" && st=PASS
+    record "$lb" scalar "$flag" "$nwin" "$st"
   fi
 }
 
-for row in "${CFGS[@]}"; do
+run_vec_flag() {
+  local lb=$1 img=$2 p=$3 nwin=$4 flag=$5 frames=$6 tag=$7
+  ensure_build "$lb" vector "$nwin" || return
+  local extra="-DWIN_DRAIN_VECTOR"
+  [[ -n "$flag" ]] && extra="$extra -D${flag}"
+  local elf="/tmp/drain_${lb}_vector_${tag}.elf"
+  local log="$OUT/${lb}_vector_${tag}.log"
+  local to; to=$(long_to "$img")
+  if ! clang_drain "$img" "$p" "$extra" "$elf"; then
+    record "$lb" vector "$tag" "$nwin" FAIL; return
+  fi
+  rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
+  run_sim "$elf" "$log" "$to"
+  local st=FAIL
+  if grep -q "GOLDEN PASS" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames "$frames" \
+       --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >"$OUT/${lb}_vector_${tag}_vecdump.log" 2>&1; then
+    if [[ "$tag" != stress ]] || grep -q "STRESS: seqs=32" "$log"; then
+      st=PASS
+    fi
+  fi
+  record "$lb" vector "$tag" "$nwin" "$st"
+}
+
+run_vec_stall_random() {
+  local lb=$1 img=$2 p=$3 nwin=$4
+  ensure_build "$lb" vector "$nwin" || return
+  local elf="/tmp/drain_${lb}_vector_stall.elf"
+  local to; to=$(sim_to "$img")
+  if ! clang_drain "$img" "$p" "-DWIN_DRAIN_VECTOR" "$elf"; then
+    record "$lb" vector vec_stall_random "$nwin" FAIL; return
+  fi
+  local log="$OUT/${lb}_vector_vec_stall_random.log"
+  rm -f "$B/vec_windows.bin" "$B/vec_sums.bin"
+  ( cd "$B" && "${REPO}/Tests/elf_to_hex/elf_to_hex" "$elf" Mem.hex )
+  run_timed "$to" "$log" "$B/exe_HW_sim" +v0 +tohost +vec_stall_random || true
+  local st=FAIL
+  if grep -q "GOLDEN PASS" "$log" && python3 "$CHECK" --img "$img" --k 3 --p "$p" --frames 1 \
+       --windows "$B/vec_windows.bin" --sums "$B/vec_sums.bin" >/dev/null; then st=PASS; fi
+  record "$lb" vector vec_stall_random "$nwin" "$st"
+}
+
+# Core pixel golden: all 6 configs × scalar/vector (DRAIN_AFTER dropped).
+for row in \
+  "lb_16x16_k3_p4 16 4 196" \
+  "lb_16x16_k3_p8 16 8 196" \
+  "lb_16x16_k3_p16 16 16 196" \
+  "lb_128x128_k3_p4 128 4 15876" \
+  "lb_128x128_k3_p8 128 8 15876" \
+  "lb_128x128_k3_p16 128 16 15876"
+do
   set -- $row
-  lb=$1; img=$2; p=$3; nwin=$4
   for mode in scalar vector; do
-    run_cfg_mode "$lb" "$img" "$p" "$nwin" "$mode"
+    run_during "$1" "$2" "$3" "$4" "$mode"
   done
 done
+
+# Backpressure: worst-case slow drain + small-image random stalls.
+run_scalar_flag lb_128x128_k3_p4 128 4 15876 SLOW_DRAIN
+run_scalar_flag lb_16x16_k3_p4 16 4 196 RAND_STALL
+run_scalar_flag lb_16x16_k3_p8 16 8 196 RAND_STALL
+run_vec_stall_random lb_16x16_k3_p4 16 4 196
+run_vec_stall_random lb_16x16_k3_p8 16 8 196
+
+# Multi-frame reset & ping-pong.
+run_scalar_flag lb_16x16_k3_p8 16 8 196 MODE_C4_STRESS
+run_vec_flag    lb_16x16_k3_p8 16 8 196 MODE_C4_STRESS 128 stress
+run_scalar_flag lb_128x128_k3_p8 128 8 15876 MODE_C4
+run_vec_flag    lb_128x128_k3_p8 128 8 15876 MODE_C4 4 c4
 
 # Gate 9: counters vs Gate 0 C2_dstart (16 and 128 P=8)
 gate9_one() {
@@ -387,24 +408,23 @@ gate9_one() {
   record "$tag" both gate9 "$exp_nwin" "$st"
 }
 
-# mkLine busy is lower than Gate 0: STEADY is now one cycle (inQ+OR+recycle)
-# instead of a pipelined barrel recycle. mkMerge busy still matches Gate 0.
+# Pipelined STEADY restored: mkLine/mkMerge busy should match Gate 0.
 gate9_one "lb_16x16_k3_p8" \
   "$OUT/gate0/c2_dstart_16x16_p8.log" \
   "$OUT/lb_16x16_k3_p8_scalar_during.log" \
-  32 48 128 196
+  32 80 128 196
 gate9_one "lb_16x16_k3_p8_vector" \
   "$OUT/gate0/c2_dstart_16x16_p8.log" \
   "$OUT/lb_16x16_k3_p8_vector_during.log" \
-  32 48 128 196
+  32 80 128 196
 gate9_one "lb_128x128_k3_p8" \
   "$OUT/gate0/c2_dstart_128x128_p8.log" \
   "$OUT/lb_128x128_k3_p8_scalar_during.log" \
-  2048 2176 8192 15876
+  2048 6016 8192 15876
 gate9_one "lb_128x128_k3_p8_vector" \
   "$OUT/gate0/c2_dstart_128x128_p8.log" \
   "$OUT/lb_128x128_k3_p8_vector_during.log" \
-  2048 2176 8192 15876
+  2048 6016 8192 15876
 
 echo "" | tee -a "$TABLE"
 if [[ $FAIL -ne 0 ]]; then

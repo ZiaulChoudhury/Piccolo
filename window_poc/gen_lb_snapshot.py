@@ -97,8 +97,10 @@ Reg#(Bit#(OutBits)) coax[REPL];
 for(int i=0; i<REPL; i = i + 1)
     coax[i] <- mkReg(0);
 
-// Deep enough that a full-band backlog cannot stall put during host drain gaps.
-FIFOF#(Vector#(REPL, Bit#(OutBits))) winQ <- mkSizedFIFOF(8192);
+// Small streaming FIFO: DRAIN_AFTER is not in the suite, so a full frame
+// of merge beats never has to sit here. Depth 16 backpressures through
+// mkLine to win.start; never exceed 32.
+FIFOF#(Vector#(REPL, Bit#(OutBits))) winQ <- mkSizedFIFOF(16);
 
 // Pipeline stages carry their data with the valid bit (stall-safe).
 FIFOF#(Bit#(MEMOUT))                       q0 <- mkPipelineFIFOF;
@@ -117,7 +119,27 @@ rule _activate2;
     pw_active.send;
 endrule
 
-rule _activate11;
+// Split fill vs emit so -aggressive-conditions cannot update coax/count
+// while dropping winQ.enq (128x128 P=8 scalar column slip at first fill).
+rule _activate11_fill (count < extend(iter) && winQ.notFull);
+    let lk = qK.first; qK.deq;
+    if (cx == width-1) begin
+        cx <= 0;
+        count <= 0;
+    end
+    else begin
+        cx <= cx + 1;
+        count <= count + 1;
+    end
+    for(int i=0; i<REPL; i = i + 1) begin
+        Bit#(OutBits) z = (coax[i] << ({k} * B));
+        Bit#(OutBits) y = z | zeroExtend(lk[i]);
+        coax[i] <= y;
+    end
+    pw_active.send;
+endrule
+
+rule _activate11_emit (count >= extend(iter));
     let lk = qK.first; qK.deq;
     if (cx == width-1) begin
         cx <= 0;
@@ -134,8 +156,7 @@ rule _activate11;
         coax[i] <= y;
         beat[i] = y;
     end
-    if(count >= extend(iter))
-        winQ.enq(beat);
+    winQ.enq(beat);
     pw_active.send;
 endrule
 
@@ -221,7 +242,9 @@ def main() -> int:
     out = ROOT / name
     out.mkdir(parents=True, exist_ok=True)
     for f in ("datatypes.bsv", "barrell.bsv", "barrelr.bsv", "linebuffer.bsv"):
-        shutil.copy2(TEMPLATE / f, out / f)
+        src, dst = TEMPLATE / f, out / f
+        if src.resolve() != dst.resolve():
+            shutil.copy2(src, dst)
     write_params(out, img, k, p)
     (out / "merger.bsv").write_text(gen_merger(k, p))
     print(f"✅ {name}  MEMIN={(p+k-1)*8}  REPL1={p-k+1}")

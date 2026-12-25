@@ -32,16 +32,9 @@ endinterface
 
 (*synthesize*)
 module mkLine(Line);
-// Register ring (not BRAM FIFO): STEADY must read+write the delay line
-// in one cycle. BRAMFIFO first() is registered and slips a column when
-// the output stalls mid-row (128-wide P=4 slow drain).
-Reg#(Bit#(WORDSIZE))   memv[256];
-for (Integer i = 0; i < 256; i = i + 1)
-	memv[i] <- mkReg(0);
-Reg#(UInt#(8))         mem_r        <- mkReg(0);
-Reg#(UInt#(8))         mem_w        <- mkReg(0);
-Reg#(UInt#(9))         mem_n        <- mkReg(0);
+FIFOF#(Bit#(WORDSIZE)) mem 		<- mkSizedBRAMFIFOF(4096);
 FIFOF#(Bit#(MEMOUT))   shorOut0 	<- mkSizedBypassFIFOF(64);
+// Bypass FIFOF: enq+deq same cycle (mkSizedFIFOF conflicts → ~0.5 strip/cy).
 FIFOF#(Bit#(MEMIN))    inQ		<- mkSizedBypassFIFOF(32);
 BARRELL		       shift_left 	<- mkBarrelL;
 BARRELR		       shift_right 	<- mkBarrelR;
@@ -53,8 +46,6 @@ Reg#(UInt#(2))	       th		<- mkReg(0);
 Reg#(UInt#(2))	       loop_over	<- mkReg(0);
 Reg#(UInt#(10))	       image_width	<- mkReg(0);
 Reg#(Bit#(SHIFT))      s1		<- mkReg(0);
-Reg#(Bit#(SHIFT))      s3		<- mkReg(0);
-Reg#(Bit#(SHIFT))      s4		<- mkReg(0);
 Reg#(Bit#(4))	       tag		<- mkReg(0);
 
 Reg#(Bool)             rg_configured <- mkReg(False);
@@ -83,50 +74,29 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 		This rule works togther with the steady state rule. 
 		The overlap elements are retreived and written back to the memory. 
         */
-	function Bit#(MEMOUT) fn_trim_overlap(Bit#(MEMOUT) x);
-			Bit#(16) amt = {6'b0, s3} << 3; // s3 lanes * 8 bits
-			return x >> amt;
-	endfunction
-
-	function Bit#(MEMOUT) fn_shl_new(Bit#(MEMOUT) x);
-			Bit#(16) amt = {6'b0, s4} << 3; // s4 lanes * 8 bits
-			return x << amt;
-	endfunction
+	rule load_steady_state_overlap_enq (tag == 1 && cx0 >= image_width);	
+                        let d <- shift_right2.get;
+			mem.enq(unpack(truncate(d)));
+			pw_active.send;
+			fl_sr2_out <= fl_sr2_out + 1;
+	endrule	
 
         /*
-		STEADY for P>=K: take inQ, OR with the delay line, emit, and
-		recycle overlap in one rule. A pipelined shift_left lets new
-		columns run ahead of memv under backpressure (newest row slips
-		one column at r0=66 on 128x128 P=4 slow drain).
+		This rule is active in the lateral streaming phase which is the steady state. 
+		The memory is serially read. 
+		The input vector is left shifted. 
+		Both these values are OR-ed and then sent to the SHOR tree for column generation. 
+		The resultant vector is also rigth shifter so as to remoev the un-necessary elements from the vector and only keep the overlap elements. 
         */
-        rule load_steady_state (tag == 1 && loop_over == 0
-				&& cx0 >= image_width && mem_n != 0);
-			let d = inQ.first; inQ.deq;
-			Bit#(MEMOUT) d1 = fn_shl_new(unpack(zeroExtend(d)));
-			let d2 = memv[mem_r];
-                        Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);
-			shorOut0.enq(d3);
-			memv[mem_w] <= unpack(truncate(fn_trim_overlap(d3)));
-			mem_r <= mem_r + 1;
-			mem_w <= mem_w + 1;
-			pw_active.send;
-			fl_take <= fl_take + 1; fl_so_in <= fl_so_in + 1;
-	endrule
-
-#if (REPL < KERNL)
-        rule load_steady_state_p_lt_k (tag == 1 && loop_over != 0
-				       && cx0 >= image_width && mem_n != 0);
+        rule load_steady_state (tag == 1 && cx0 >= image_width);
 			let d1 <- shift_left.get;
-			let d2 = memv[mem_r];
+			let d2 = mem.first; mem.deq;
                         Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);
 			shorOut0.enq(d3);
-			memv[mem_w] <= unpack(truncate(fn_trim_overlap(d3)));
-			mem_r <= mem_r + 1;
-			mem_w <= mem_w + 1;
+			shift_right2.put(d3);
 			pw_active.send;
-			fl_sl_out <= fl_sl_out + 1; fl_so_in <= fl_so_in + 1;
+			fl_sl_out <= fl_sl_out + 1; fl_sr2_in <= fl_sr2_in + 1; fl_so_in <= fl_so_in + 1;
 	endrule
-#endif
 	
 	/*
 		In this rule the input is received and left-shifted.
@@ -136,7 +106,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 		We will need one more P=2 but now this needs to be left shifted by 4 to get Ored with the existing 4 in memory from looping over. 
 		The resultant vector of size 6 is then sent away to the SHOR unit for column construction. 
 	*/	
-        rule load_when_P_less_K_loop_over_is_1 (tag == 1 && loop_over == 1);
+        rule load_when_P_less_K_loop_over_is_1 (tag == 1);
 			let d = inQ.first; inQ.deq;
 			shift_left.put(unpack(zeroExtend(d)));
 			pw_active.send;
@@ -152,9 +122,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 	*/
 	rule load_when_P_more_K_store_overlap ((tag == 0 || cx0 < image_width) && loop_over == 0);
 			let d1 <- shift_right.get;
-			memv[mem_w] <= unpack(truncate(d1));
-			mem_w <= mem_w + 1;
-			mem_n <= mem_n + 1;
+			mem.enq(unpack(truncate(d1)));
                         cx0 <= cx0 + 1;
 			pw_active.send;
 			fl_sr_out <= fl_sr_out + 1;
@@ -197,16 +165,14 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 		The shift value also increases by s1++ to make this concatenation happen.
 		Finally when the loop_over count is achieved this rule end and tag is set to 1.
 	*/
-       rule load_when_P_less_K_loop_over_more_1 (tag == 4 && loop_over > 0 && mem_n != 0);
-                        let d0 = memv[mem_r];
+       rule load_when_P_less_K_loop_over_more_1 (tag == 4 && loop_over > 0);
+                        let d0 = mem.first; mem.deq;
                         let _d2 = inQ.first; inQ.deq;
                         UInt#(MEMIN) shift = zeroExtend(unpack(s1));
                         _d2 = _d2 << (shift * B);
                         Bit#(WORDSIZE) d1 = truncate(_d2);
                         Bit#(WORDSIZE) d2 = d0 | d1;
-			memv[mem_w] <= d2;
-			mem_r <= mem_r + 1;
-			mem_w <= mem_w + 1;
+                        mem.enq(d2);
 
                         if(cx1 == image_width-1) begin
                                 th <= th + 1;
@@ -235,9 +201,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
         rule load_when_P_less_K (tag == 0 && loop_over > 0);
                         
                         let d = inQ.first; inQ.deq;
-			memv[mem_w] <= truncate(d);
-			mem_w <= mem_w + 1;
-			mem_n <= mem_n + 1;
+                        mem.enq(truncate(d));
                         
                         if(cx0 == image_width - 1) 
 			begin
@@ -281,8 +245,6 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 			image_width <= ix;
 			loop_over <= tx;
 			s1  <= _s1;
-			s3  <= _s3;
-			s4  <= _s4;
 			shift_right. configure(_s2);
 			shift_right2. configure(_s3);
 			shift_left.configure(_s4);
@@ -295,9 +257,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                         cx0 <= 0;
                         cx1 <= 0;
                         cx2 <= 0;
-			mem_r <= 0;
-			mem_w <= 0;
-			mem_n <= 0;
+                        mem.clear;
                         shift_left.clean;
                         shift_right.clean;
                         shift_right2.clean;
