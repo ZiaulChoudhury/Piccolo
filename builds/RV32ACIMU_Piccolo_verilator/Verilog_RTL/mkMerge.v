@@ -5,7 +5,7 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1
-// get_beat                       O  1024 reg
+// get_beat                       O  4096 reg
 // RDY_get_beat                   O     1 reg
 // RDY_configure                  O     1 const
 // busy_cycles                    O    32 reg
@@ -23,7 +23,7 @@
 // RDY_drained                    O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    48
+// put_datas                      I   144
 // configure_a                    I     6 reg
 // configure_i                    I     4 reg
 // configure_m                    I     8 reg
@@ -101,13 +101,13 @@ module mkMerge(CLK,
   input  RST_N;
 
   // action method put
-  input  [47 : 0] put_datas;
+  input  [143 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get_beat
   input  EN_get_beat;
-  output [1023 : 0] get_beat;
+  output [4095 : 0] get_beat;
   output RDY_get_beat;
 
   // action method configure
@@ -153,7 +153,7 @@ module mkMerge(CLK,
   output RDY_drained;
 
   // signals for module outputs
-  wire [1023 : 0] get_beat;
+  wire [4095 : 0] get_beat;
   wire [31 : 0] busy_cycles, idle_cycles, put_count, win_count;
   wire RDY_busy_cycles,
        RDY_clear_perf,
@@ -169,18 +169,18 @@ module mkMerge(CLK,
        drained;
 
   // inlined wires
-  wire [96 : 0] qK_rv$port1__read,
-		qK_rv$port1__write_1,
-		qK_rv$port2__read,
-		qK_rv$port3__read;
-  wire [48 : 0] q0_rv$port1__read,
-		q0_rv$port1__write_1,
-		q0_rv$port2__read,
-		q0_rv$port3__read,
-		q1_rv$port1__read,
-		q1_rv$port1__write_1,
-		q1_rv$port2__read,
-		q1_rv$port3__read;
+  wire [384 : 0] qK_rv$port1__read,
+		 qK_rv$port1__write_1,
+		 qK_rv$port2__read,
+		 qK_rv$port3__read;
+  wire [144 : 0] q0_rv$port1__read,
+		 q0_rv$port1__write_1,
+		 q0_rv$port2__read,
+		 q0_rv$port3__read,
+		 q1_rv$port1__read,
+		 q1_rv$port1__write_1,
+		 q1_rv$port2__read,
+		 q1_rv$port3__read;
   wire pw_active$whas;
 
   // register coax_0
@@ -193,6 +193,36 @@ module mkMerge(CLK,
   wire [255 : 0] coax_1$D_IN;
   wire coax_1$EN;
 
+  // register coax_10
+  reg [255 : 0] coax_10;
+  wire [255 : 0] coax_10$D_IN;
+  wire coax_10$EN;
+
+  // register coax_11
+  reg [255 : 0] coax_11;
+  wire [255 : 0] coax_11$D_IN;
+  wire coax_11$EN;
+
+  // register coax_12
+  reg [255 : 0] coax_12;
+  wire [255 : 0] coax_12$D_IN;
+  wire coax_12$EN;
+
+  // register coax_13
+  reg [255 : 0] coax_13;
+  wire [255 : 0] coax_13$D_IN;
+  wire coax_13$EN;
+
+  // register coax_14
+  reg [255 : 0] coax_14;
+  wire [255 : 0] coax_14$D_IN;
+  wire coax_14$EN;
+
+  // register coax_15
+  reg [255 : 0] coax_15;
+  wire [255 : 0] coax_15$D_IN;
+  wire coax_15$EN;
+
   // register coax_2
   reg [255 : 0] coax_2;
   wire [255 : 0] coax_2$D_IN;
@@ -202,6 +232,36 @@ module mkMerge(CLK,
   reg [255 : 0] coax_3;
   wire [255 : 0] coax_3$D_IN;
   wire coax_3$EN;
+
+  // register coax_4
+  reg [255 : 0] coax_4;
+  wire [255 : 0] coax_4$D_IN;
+  wire coax_4$EN;
+
+  // register coax_5
+  reg [255 : 0] coax_5;
+  wire [255 : 0] coax_5$D_IN;
+  wire coax_5$EN;
+
+  // register coax_6
+  reg [255 : 0] coax_6;
+  wire [255 : 0] coax_6$D_IN;
+  wire coax_6$EN;
+
+  // register coax_7
+  reg [255 : 0] coax_7;
+  wire [255 : 0] coax_7$D_IN;
+  wire coax_7$EN;
+
+  // register coax_8
+  reg [255 : 0] coax_8;
+  wire [255 : 0] coax_8$D_IN;
+  wire coax_8$EN;
+
+  // register coax_9
+  reg [255 : 0] coax_9;
+  wire [255 : 0] coax_9$D_IN;
+  wire coax_9$EN;
 
   // register count
   reg [15 : 0] count;
@@ -229,18 +289,18 @@ module mkMerge(CLK,
   wire mx$EN;
 
   // register q0_rv
-  reg [48 : 0] q0_rv;
-  wire [48 : 0] q0_rv$D_IN;
+  reg [144 : 0] q0_rv;
+  wire [144 : 0] q0_rv$D_IN;
   wire q0_rv$EN;
 
   // register q1_rv
-  reg [48 : 0] q1_rv;
-  wire [48 : 0] q1_rv$D_IN;
+  reg [144 : 0] q1_rv;
+  wire [144 : 0] q1_rv$D_IN;
   wire q1_rv$EN;
 
   // register qK_rv
-  reg [96 : 0] qK_rv;
-  wire [96 : 0] qK_rv$D_IN;
+  reg [384 : 0] qK_rv;
+  wire [384 : 0] qK_rv$D_IN;
   wire qK_rv$EN;
 
   // register rg_busy
@@ -277,7 +337,7 @@ module mkMerge(CLK,
   wire width$EN;
 
   // ports of submodule barrel_shift
-  wire [47 : 0] barrel_shift$get, barrel_shift$put_datas;
+  wire [143 : 0] barrel_shift$get, barrel_shift$put_datas;
   wire [9 : 0] barrel_shift$configure_mx;
   wire barrel_shift$EN_clean,
        barrel_shift$EN_configure,
@@ -288,7 +348,7 @@ module mkMerge(CLK,
        barrel_shift$empty;
 
   // ports of submodule winQ
-  wire [1023 : 0] winQ$D_IN, winQ$D_OUT;
+  wire [4095 : 0] winQ$D_IN, winQ$D_OUT;
   wire winQ$CLR, winQ$DEQ, winQ$EMPTY_N, winQ$ENQ, winQ$FULL_N;
 
   // rule scheduling signals
@@ -323,8 +383,23 @@ module mkMerge(CLK,
   wire [15 : 0] MUX_count$write_1__VAL_2, MUX_cx$write_1__VAL_2;
 
   // remaining internal signals
-  wire [255 : 0] y__h6147, y__h6416, y__h6668, y__h6920;
-  wire count_6_ULT_0_CONCAT_iter_7_8___d19, cx_4_EQ_width_5_MINUS_1_6___d27;
+  wire [255 : 0] y__h31179,
+		 y__h31700,
+		 y__h32204,
+		 y__h32708,
+		 y__h33212,
+		 y__h33716,
+		 y__h34220,
+		 y__h34724,
+		 y__h35228,
+		 y__h35732,
+		 y__h36236,
+		 y__h36740,
+		 y__h37244,
+		 y__h37748,
+		 y__h38252,
+		 y__h38756;
+  wire count_4_ULT_0_CONCAT_iter_5_6___d37, cx_2_EQ_width_3_MINUS_1_4___d45;
 
   // action method put
   assign RDY_put = barrel_shift$RDY_put ;
@@ -375,7 +450,8 @@ module mkMerge(CLK,
 
   // value method drained
   assign drained =
-	     barrel_shift$empty && !q0_rv[48] && !q1_rv[48] && !qK_rv[96] &&
+	     barrel_shift$empty && !q0_rv[144] && !q1_rv[144] &&
+	     !qK_rv[384] &&
 	     !winQ$EMPTY_N ;
   assign RDY_drained = 1'd1 ;
 
@@ -397,9 +473,9 @@ module mkMerge(CLK,
 			 .RDY_empty());
 
   // submodule winQ
-  SizedFIFO #(.p1width(32'd1024),
-	      .p2depth(32'd2048),
-	      .p3cntr_width(32'd11),
+  SizedFIFO #(.p1width(32'd4096),
+	      .p2depth(32'd8192),
+	      .p3cntr_width(32'd13),
 	      .guarded(1'd1)) winQ(.RST(RST_N),
 				   .CLK(CLK),
 				   .D_IN(winQ$D_IN),
@@ -412,23 +488,23 @@ module mkMerge(CLK,
 
   // rule RL__activate11
   assign CAN_FIRE_RL__activate11 =
-	     qK_rv[96] &&
-	     (count_6_ULT_0_CONCAT_iter_7_8___d19 || winQ$FULL_N) ;
+	     qK_rv[384] &&
+	     (count_4_ULT_0_CONCAT_iter_5_6___d37 || winQ$FULL_N) ;
   assign WILL_FIRE_RL__activate11 = CAN_FIRE_RL__activate11 ;
 
   // rule RL__activate2
-  assign CAN_FIRE_RL__activate2 = q1_rv[48] && !qK_rv$port1__read[96] ;
+  assign CAN_FIRE_RL__activate2 = q1_rv[144] && !qK_rv$port1__read[384] ;
   assign WILL_FIRE_RL__activate2 =
 	     CAN_FIRE_RL__activate2 && !WILL_FIRE_RL__activate11 ;
 
   // rule RL__Load2
-  assign CAN_FIRE_RL__Load2 = q0_rv[48] && !q1_rv$port1__read[48] ;
+  assign CAN_FIRE_RL__Load2 = q0_rv[144] && !q1_rv$port1__read[144] ;
   assign WILL_FIRE_RL__Load2 =
 	     CAN_FIRE_RL__Load2 && !WILL_FIRE_RL__activate2 &&
 	     !WILL_FIRE_RL__activate11 ;
 
   // rule RL__Load
-  assign CAN_FIRE_RL__Load = barrel_shift$RDY_get && !q0_rv$port1__read[48] ;
+  assign CAN_FIRE_RL__Load = barrel_shift$RDY_get && !q0_rv$port1__read[144] ;
   assign WILL_FIRE_RL__Load =
 	     CAN_FIRE_RL__Load && !WILL_FIRE_RL__Load2 &&
 	     !WILL_FIRE_RL__activate2 &&
@@ -440,9 +516,9 @@ module mkMerge(CLK,
 
   // inputs to muxes for submodule ports
   assign MUX_count$write_1__VAL_2 =
-	     cx_4_EQ_width_5_MINUS_1_6___d27 ? 16'd0 : count + 16'd1 ;
+	     cx_2_EQ_width_3_MINUS_1_4___d45 ? 16'd0 : count + 16'd1 ;
   assign MUX_cx$write_1__VAL_2 =
-	     cx_4_EQ_width_5_MINUS_1_6___d27 ? 16'd0 : cx + 16'd1 ;
+	     cx_2_EQ_width_3_MINUS_1_4___d45 ? 16'd0 : cx + 16'd1 ;
   assign MUX_rg_busy$write_1__VAL_2 = rg_busy + 32'd1 ;
   assign MUX_rg_idle$write_1__VAL_2 = rg_idle + 32'd1 ;
   assign MUX_rg_puts$write_1__VAL_2 = rg_puts + 32'd1 ;
@@ -453,47 +529,122 @@ module mkMerge(CLK,
 	     WILL_FIRE_RL__Load || WILL_FIRE_RL__Load2 ||
 	     WILL_FIRE_RL__activate11 ||
 	     WILL_FIRE_RL__activate2 ;
-  assign q0_rv$port1__read = WILL_FIRE_RL__Load2 ? 49'h0AAAAAAAAAAAA : q0_rv ;
+  assign q0_rv$port1__read =
+	     WILL_FIRE_RL__Load2 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q0_rv ;
   assign q0_rv$port1__write_1 = { 1'd1, barrel_shift$get } ;
   assign q0_rv$port2__read =
 	     WILL_FIRE_RL__Load ? q0_rv$port1__write_1 : q0_rv$port1__read ;
   assign q0_rv$port3__read =
-	     EN_clear_state ? 49'h0AAAAAAAAAAAA : q0_rv$port2__read ;
+	     EN_clear_state ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q0_rv$port2__read ;
   assign q1_rv$port1__read =
-	     WILL_FIRE_RL__activate2 ? 49'h0AAAAAAAAAAAA : q1_rv ;
-  assign q1_rv$port1__write_1 = { 1'd1, q0_rv[47:0] } ;
+	     WILL_FIRE_RL__activate2 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q1_rv ;
+  assign q1_rv$port1__write_1 = { 1'd1, q0_rv[143:0] } ;
   assign q1_rv$port2__read =
 	     WILL_FIRE_RL__Load2 ? q1_rv$port1__write_1 : q1_rv$port1__read ;
   assign q1_rv$port3__read =
-	     EN_clear_state ? 49'h0AAAAAAAAAAAA : q1_rv$port2__read ;
+	     EN_clear_state ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q1_rv$port2__read ;
   assign qK_rv$port1__read =
-	     CAN_FIRE_RL__activate11 ? 97'h0AAAAAAAAAAAAAAAAAAAAAAAA : qK_rv ;
+	     CAN_FIRE_RL__activate11 ?
+	       385'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       qK_rv ;
   assign qK_rv$port1__write_1 =
-	     { 1'd1, q1_rv[47:24], q1_rv[39:16], q1_rv[31:8], q1_rv[23:0] } ;
+	     { 1'd1,
+	       q1_rv[143:120],
+	       q1_rv[135:112],
+	       q1_rv[127:104],
+	       q1_rv[119:96],
+	       q1_rv[111:88],
+	       q1_rv[103:80],
+	       q1_rv[95:72],
+	       q1_rv[87:64],
+	       q1_rv[79:56],
+	       q1_rv[71:48],
+	       q1_rv[63:40],
+	       q1_rv[55:32],
+	       q1_rv[47:24],
+	       q1_rv[39:16],
+	       q1_rv[31:8],
+	       q1_rv[23:0] } ;
   assign qK_rv$port2__read =
 	     WILL_FIRE_RL__activate2 ?
 	       qK_rv$port1__write_1 :
 	       qK_rv$port1__read ;
   assign qK_rv$port3__read =
 	     EN_clear_state ?
-	       97'h0AAAAAAAAAAAAAAAAAAAAAAAA :
+	       385'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
 	       qK_rv$port2__read ;
 
   // register coax_0
-  assign coax_0$D_IN = EN_clear_state ? 256'd0 : y__h6147 ;
+  assign coax_0$D_IN = EN_clear_state ? 256'd0 : y__h31179 ;
   assign coax_0$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
 
   // register coax_1
-  assign coax_1$D_IN = EN_clear_state ? 256'd0 : y__h6416 ;
+  assign coax_1$D_IN = EN_clear_state ? 256'd0 : y__h31700 ;
   assign coax_1$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
 
+  // register coax_10
+  assign coax_10$D_IN = EN_clear_state ? 256'd0 : y__h36236 ;
+  assign coax_10$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_11
+  assign coax_11$D_IN = EN_clear_state ? 256'd0 : y__h36740 ;
+  assign coax_11$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_12
+  assign coax_12$D_IN = EN_clear_state ? 256'd0 : y__h37244 ;
+  assign coax_12$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_13
+  assign coax_13$D_IN = EN_clear_state ? 256'd0 : y__h37748 ;
+  assign coax_13$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_14
+  assign coax_14$D_IN = EN_clear_state ? 256'd0 : y__h38252 ;
+  assign coax_14$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_15
+  assign coax_15$D_IN = EN_clear_state ? 256'd0 : y__h38756 ;
+  assign coax_15$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
   // register coax_2
-  assign coax_2$D_IN = EN_clear_state ? 256'd0 : y__h6668 ;
+  assign coax_2$D_IN = EN_clear_state ? 256'd0 : y__h32204 ;
   assign coax_2$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
 
   // register coax_3
-  assign coax_3$D_IN = EN_clear_state ? 256'd0 : y__h6920 ;
+  assign coax_3$D_IN = EN_clear_state ? 256'd0 : y__h32708 ;
   assign coax_3$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_4
+  assign coax_4$D_IN = EN_clear_state ? 256'd0 : y__h33212 ;
+  assign coax_4$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_5
+  assign coax_5$D_IN = EN_clear_state ? 256'd0 : y__h33716 ;
+  assign coax_5$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_6
+  assign coax_6$D_IN = EN_clear_state ? 256'd0 : y__h34220 ;
+  assign coax_6$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_7
+  assign coax_7$D_IN = EN_clear_state ? 256'd0 : y__h34724 ;
+  assign coax_7$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_8
+  assign coax_8$D_IN = EN_clear_state ? 256'd0 : y__h35228 ;
+  assign coax_8$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
+
+  // register coax_9
+  assign coax_9$D_IN = EN_clear_state ? 256'd0 : y__h35732 ;
+  assign coax_9$EN = WILL_FIRE_RL__activate11 || EN_clear_state ;
 
   // register count
   assign count$D_IN = EN_clear_state ? 16'd0 : MUX_count$write_1__VAL_2 ;
@@ -566,20 +717,48 @@ module mkMerge(CLK,
   assign barrel_shift$EN_clean = EN_clear_state ;
 
   // submodule winQ
-  assign winQ$D_IN = { y__h6920, y__h6668, y__h6416, y__h6147 } ;
+  assign winQ$D_IN =
+	     { y__h38756,
+	       y__h38252,
+	       y__h37748,
+	       y__h37244,
+	       y__h36740,
+	       y__h36236,
+	       y__h35732,
+	       y__h35228,
+	       y__h34724,
+	       y__h34220,
+	       y__h33716,
+	       y__h33212,
+	       y__h32708,
+	       y__h32204,
+	       y__h31700,
+	       y__h31179 } ;
   assign winQ$ENQ =
 	     WILL_FIRE_RL__activate11 &&
-	     !count_6_ULT_0_CONCAT_iter_7_8___d19 ;
+	     !count_4_ULT_0_CONCAT_iter_5_6___d37 ;
   assign winQ$DEQ = EN_get_beat ;
   assign winQ$CLR = EN_clear_state ;
 
   // remaining internal signals
-  assign count_6_ULT_0_CONCAT_iter_7_8___d19 = count < { 12'd0, iter } ;
-  assign cx_4_EQ_width_5_MINUS_1_6___d27 = cx == width - 16'd1 ;
-  assign y__h6147 = { coax_0[231:0], qK_rv[23:0] } ;
-  assign y__h6416 = { coax_1[231:0], qK_rv[47:24] } ;
-  assign y__h6668 = { coax_2[231:0], qK_rv[71:48] } ;
-  assign y__h6920 = { coax_3[231:0], qK_rv[95:72] } ;
+  assign count_4_ULT_0_CONCAT_iter_5_6___d37 = count < { 12'd0, iter } ;
+  assign cx_2_EQ_width_3_MINUS_1_4___d45 = cx == width - 16'd1 ;
+  assign y__h31179 = { coax_0[231:0], qK_rv[23:0] } ;
+  assign y__h31700 = { coax_1[231:0], qK_rv[47:24] } ;
+  assign y__h32204 = { coax_2[231:0], qK_rv[71:48] } ;
+  assign y__h32708 = { coax_3[231:0], qK_rv[95:72] } ;
+  assign y__h33212 = { coax_4[231:0], qK_rv[119:96] } ;
+  assign y__h33716 = { coax_5[231:0], qK_rv[143:120] } ;
+  assign y__h34220 = { coax_6[231:0], qK_rv[167:144] } ;
+  assign y__h34724 = { coax_7[231:0], qK_rv[191:168] } ;
+  assign y__h35228 = { coax_8[231:0], qK_rv[215:192] } ;
+  assign y__h35732 = { coax_9[231:0], qK_rv[239:216] } ;
+  assign y__h36236 = { coax_10[231:0], qK_rv[263:240] } ;
+  assign y__h36740 = { coax_11[231:0], qK_rv[287:264] } ;
+  assign y__h37244 = { coax_12[231:0], qK_rv[311:288] } ;
+  assign y__h37748 = { coax_13[231:0], qK_rv[335:312] } ;
+  assign y__h38252 = { coax_14[231:0], qK_rv[359:336] } ;
+  assign y__h38756 = { coax_15[231:0], qK_rv[383:360] } ;
 
   // handling of inlined registers
 
@@ -589,16 +768,31 @@ module mkMerge(CLK,
       begin
         coax_0 <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	coax_1 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_10 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_11 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_12 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_13 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_14 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_15 <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	coax_2 <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	coax_3 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_4 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_5 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_6 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_7 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_8 <= `BSV_ASSIGNMENT_DELAY 256'd0;
+	coax_9 <= `BSV_ASSIGNMENT_DELAY 256'd0;
 	count <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	cx <= `BSV_ASSIGNMENT_DELAY 16'd0;
 	iter <= `BSV_ASSIGNMENT_DELAY 4'd0;
 	kernel <= `BSV_ASSIGNMENT_DELAY 6'd0;
 	mx <= `BSV_ASSIGNMENT_DELAY 8'd0;
-	q0_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q1_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	qK_rv <= `BSV_ASSIGNMENT_DELAY 97'h0AAAAAAAAAAAAAAAAAAAAAAAA;
+	q0_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q1_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	qK_rv <= `BSV_ASSIGNMENT_DELAY
+	    385'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
 	rg_busy <= `BSV_ASSIGNMENT_DELAY 32'd0;
 	rg_configured <= `BSV_ASSIGNMENT_DELAY 1'd0;
 	rg_idle <= `BSV_ASSIGNMENT_DELAY 32'd0;
@@ -611,8 +805,20 @@ module mkMerge(CLK,
       begin
         if (coax_0$EN) coax_0 <= `BSV_ASSIGNMENT_DELAY coax_0$D_IN;
 	if (coax_1$EN) coax_1 <= `BSV_ASSIGNMENT_DELAY coax_1$D_IN;
+	if (coax_10$EN) coax_10 <= `BSV_ASSIGNMENT_DELAY coax_10$D_IN;
+	if (coax_11$EN) coax_11 <= `BSV_ASSIGNMENT_DELAY coax_11$D_IN;
+	if (coax_12$EN) coax_12 <= `BSV_ASSIGNMENT_DELAY coax_12$D_IN;
+	if (coax_13$EN) coax_13 <= `BSV_ASSIGNMENT_DELAY coax_13$D_IN;
+	if (coax_14$EN) coax_14 <= `BSV_ASSIGNMENT_DELAY coax_14$D_IN;
+	if (coax_15$EN) coax_15 <= `BSV_ASSIGNMENT_DELAY coax_15$D_IN;
 	if (coax_2$EN) coax_2 <= `BSV_ASSIGNMENT_DELAY coax_2$D_IN;
 	if (coax_3$EN) coax_3 <= `BSV_ASSIGNMENT_DELAY coax_3$D_IN;
+	if (coax_4$EN) coax_4 <= `BSV_ASSIGNMENT_DELAY coax_4$D_IN;
+	if (coax_5$EN) coax_5 <= `BSV_ASSIGNMENT_DELAY coax_5$D_IN;
+	if (coax_6$EN) coax_6 <= `BSV_ASSIGNMENT_DELAY coax_6$D_IN;
+	if (coax_7$EN) coax_7 <= `BSV_ASSIGNMENT_DELAY coax_7$D_IN;
+	if (coax_8$EN) coax_8 <= `BSV_ASSIGNMENT_DELAY coax_8$D_IN;
+	if (coax_9$EN) coax_9 <= `BSV_ASSIGNMENT_DELAY coax_9$D_IN;
 	if (count$EN) count <= `BSV_ASSIGNMENT_DELAY count$D_IN;
 	if (cx$EN) cx <= `BSV_ASSIGNMENT_DELAY cx$D_IN;
 	if (iter$EN) iter <= `BSV_ASSIGNMENT_DELAY iter$D_IN;
@@ -642,18 +848,43 @@ module mkMerge(CLK,
 	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     coax_1 =
 	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_10 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_11 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_12 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_13 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_14 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_15 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     coax_2 =
 	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     coax_3 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_4 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_5 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_6 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_7 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_8 =
+	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    coax_9 =
 	256'hAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     count = 16'hAAAA;
     cx = 16'hAAAA;
     iter = 4'hA;
     kernel = 6'h2A;
     mx = 8'hAA;
-    q0_rv = 49'h0AAAAAAAAAAAA;
-    q1_rv = 49'h0AAAAAAAAAAAA;
-    qK_rv = 97'h0AAAAAAAAAAAAAAAAAAAAAAAA;
+    q0_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q1_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    qK_rv =
+	385'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
     rg_busy = 32'hAAAAAAAA;
     rg_configured = 1'h0;
     rg_idle = 32'hAAAAAAAA;

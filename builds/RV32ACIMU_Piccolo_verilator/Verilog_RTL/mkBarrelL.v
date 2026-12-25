@@ -5,7 +5,7 @@
 // Ports:
 // Name                         I/O  size props
 // RDY_put                        O     1
-// get                            O    48
+// get                            O   144
 // RDY_get                        O     1
 // RDY_configure                  O     1 const
 // RDY_clean                      O     1 const
@@ -13,7 +13,7 @@
 // RDY_empty                      O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
-// put_datas                      I    48
+// put_datas                      I   144
 // configure_mx                   I    10 reg
 // EN_put                         I     1
 // EN_configure                   I     1
@@ -62,13 +62,13 @@ module mkBarrelL(CLK,
   input  RST_N;
 
   // action method put
-  input  [47 : 0] put_datas;
+  input  [143 : 0] put_datas;
   input  EN_put;
   output RDY_put;
 
   // actionvalue method get
   input  EN_get;
-  output [47 : 0] get;
+  output [143 : 0] get;
   output RDY_get;
 
   // action method configure
@@ -85,54 +85,54 @@ module mkBarrelL(CLK,
   output RDY_empty;
 
   // signals for module outputs
-  wire [47 : 0] get;
+  wire [143 : 0] get;
   wire RDY_clean, RDY_configure, RDY_empty, RDY_get, RDY_put, empty;
 
   // inlined wires
-  wire [48 : 0] q_0_rv$port1__read,
-		q_0_rv$port1__write_1,
-		q_0_rv$port2__read,
-		q_0_rv$port3__read,
-		q_10_rv$port1__read,
-		q_10_rv$port1__write_1,
-		q_10_rv$port2__read,
-		q_10_rv$port3__read,
-		q_1_rv$port1__read,
-		q_1_rv$port1__write_1,
-		q_1_rv$port2__read,
-		q_1_rv$port3__read,
-		q_2_rv$port1__read,
-		q_2_rv$port1__write_1,
-		q_2_rv$port2__read,
-		q_2_rv$port3__read,
-		q_3_rv$port1__read,
-		q_3_rv$port1__write_1,
-		q_3_rv$port2__read,
-		q_3_rv$port3__read,
-		q_4_rv$port1__read,
-		q_4_rv$port1__write_1,
-		q_4_rv$port2__read,
-		q_4_rv$port3__read,
-		q_5_rv$port1__read,
-		q_5_rv$port1__write_1,
-		q_5_rv$port2__read,
-		q_5_rv$port3__read,
-		q_6_rv$port1__read,
-		q_6_rv$port1__write_1,
-		q_6_rv$port2__read,
-		q_6_rv$port3__read,
-		q_7_rv$port1__read,
-		q_7_rv$port1__write_1,
-		q_7_rv$port2__read,
-		q_7_rv$port3__read,
-		q_8_rv$port1__read,
-		q_8_rv$port1__write_1,
-		q_8_rv$port2__read,
-		q_8_rv$port3__read,
-		q_9_rv$port1__read,
-		q_9_rv$port1__write_1,
-		q_9_rv$port2__read,
-		q_9_rv$port3__read;
+  wire [144 : 0] q_0_rv$port1__read,
+		 q_0_rv$port1__write_1,
+		 q_0_rv$port2__read,
+		 q_0_rv$port3__read,
+		 q_10_rv$port1__read,
+		 q_10_rv$port1__write_1,
+		 q_10_rv$port2__read,
+		 q_10_rv$port3__read,
+		 q_1_rv$port1__read,
+		 q_1_rv$port1__write_1,
+		 q_1_rv$port2__read,
+		 q_1_rv$port3__read,
+		 q_2_rv$port1__read,
+		 q_2_rv$port1__write_1,
+		 q_2_rv$port2__read,
+		 q_2_rv$port3__read,
+		 q_3_rv$port1__read,
+		 q_3_rv$port1__write_1,
+		 q_3_rv$port2__read,
+		 q_3_rv$port3__read,
+		 q_4_rv$port1__read,
+		 q_4_rv$port1__write_1,
+		 q_4_rv$port2__read,
+		 q_4_rv$port3__read,
+		 q_5_rv$port1__read,
+		 q_5_rv$port1__write_1,
+		 q_5_rv$port2__read,
+		 q_5_rv$port3__read,
+		 q_6_rv$port1__read,
+		 q_6_rv$port1__write_1,
+		 q_6_rv$port2__read,
+		 q_6_rv$port3__read,
+		 q_7_rv$port1__read,
+		 q_7_rv$port1__write_1,
+		 q_7_rv$port2__read,
+		 q_7_rv$port3__read,
+		 q_8_rv$port1__read,
+		 q_8_rv$port1__write_1,
+		 q_8_rv$port2__read,
+		 q_8_rv$port3__read,
+		 q_9_rv$port1__read,
+		 q_9_rv$port1__write_1,
+		 q_9_rv$port2__read,
+		 q_9_rv$port3__read;
 
   // register m
   reg [9 : 0] m;
@@ -140,58 +140,58 @@ module mkBarrelL(CLK,
   wire m$EN;
 
   // register q_0_rv
-  reg [48 : 0] q_0_rv;
-  wire [48 : 0] q_0_rv$D_IN;
+  reg [144 : 0] q_0_rv;
+  wire [144 : 0] q_0_rv$D_IN;
   wire q_0_rv$EN;
 
   // register q_10_rv
-  reg [48 : 0] q_10_rv;
-  wire [48 : 0] q_10_rv$D_IN;
+  reg [144 : 0] q_10_rv;
+  wire [144 : 0] q_10_rv$D_IN;
   wire q_10_rv$EN;
 
   // register q_1_rv
-  reg [48 : 0] q_1_rv;
-  wire [48 : 0] q_1_rv$D_IN;
+  reg [144 : 0] q_1_rv;
+  wire [144 : 0] q_1_rv$D_IN;
   wire q_1_rv$EN;
 
   // register q_2_rv
-  reg [48 : 0] q_2_rv;
-  wire [48 : 0] q_2_rv$D_IN;
+  reg [144 : 0] q_2_rv;
+  wire [144 : 0] q_2_rv$D_IN;
   wire q_2_rv$EN;
 
   // register q_3_rv
-  reg [48 : 0] q_3_rv;
-  wire [48 : 0] q_3_rv$D_IN;
+  reg [144 : 0] q_3_rv;
+  wire [144 : 0] q_3_rv$D_IN;
   wire q_3_rv$EN;
 
   // register q_4_rv
-  reg [48 : 0] q_4_rv;
-  wire [48 : 0] q_4_rv$D_IN;
+  reg [144 : 0] q_4_rv;
+  wire [144 : 0] q_4_rv$D_IN;
   wire q_4_rv$EN;
 
   // register q_5_rv
-  reg [48 : 0] q_5_rv;
-  wire [48 : 0] q_5_rv$D_IN;
+  reg [144 : 0] q_5_rv;
+  wire [144 : 0] q_5_rv$D_IN;
   wire q_5_rv$EN;
 
   // register q_6_rv
-  reg [48 : 0] q_6_rv;
-  wire [48 : 0] q_6_rv$D_IN;
+  reg [144 : 0] q_6_rv;
+  wire [144 : 0] q_6_rv$D_IN;
   wire q_6_rv$EN;
 
   // register q_7_rv
-  reg [48 : 0] q_7_rv;
-  wire [48 : 0] q_7_rv$D_IN;
+  reg [144 : 0] q_7_rv;
+  wire [144 : 0] q_7_rv$D_IN;
   wire q_7_rv$EN;
 
   // register q_8_rv
-  reg [48 : 0] q_8_rv;
-  wire [48 : 0] q_8_rv$D_IN;
+  reg [144 : 0] q_8_rv;
+  wire [144 : 0] q_8_rv$D_IN;
   wire q_8_rv$EN;
 
   // register q_9_rv
-  reg [48 : 0] q_9_rv;
-  wire [48 : 0] q_9_rv$D_IN;
+  reg [144 : 0] q_9_rv;
+  wire [144 : 0] q_9_rv$D_IN;
   wire q_9_rv$EN;
 
   // rule scheduling signals
@@ -225,17 +225,17 @@ module mkBarrelL(CLK,
        WILL_FIRE_put;
 
   // remaining internal signals
-  wire NOT_q_0_rv_port0__read_BIT_48_15_AND_NOT_q_1_r_ETC___d127;
+  wire NOT_q_0_rv_port0__read_BIT_144_29_AND_NOT_q_1__ETC___d141;
 
   // action method put
-  assign RDY_put = !q_0_rv$port1__read[48] ;
-  assign CAN_FIRE_put = !q_0_rv$port1__read[48] ;
+  assign RDY_put = !q_0_rv$port1__read[144] ;
+  assign CAN_FIRE_put = !q_0_rv$port1__read[144] ;
   assign WILL_FIRE_put = EN_put ;
 
   // actionvalue method get
-  assign get = q_10_rv[47:0] ;
-  assign RDY_get = q_10_rv[48] ;
-  assign CAN_FIRE_get = q_10_rv[48] ;
+  assign get = q_10_rv[143:0] ;
+  assign RDY_get = q_10_rv[144] ;
+  assign CAN_FIRE_get = q_10_rv[144] ;
   assign WILL_FIRE_get = EN_get ;
 
   // action method configure
@@ -250,150 +250,196 @@ module mkBarrelL(CLK,
 
   // value method empty
   assign empty =
-	     NOT_q_0_rv_port0__read_BIT_48_15_AND_NOT_q_1_r_ETC___d127 &&
-	     !q_7_rv[48] &&
-	     !q_8_rv[48] &&
-	     !q_9_rv[48] &&
-	     !q_10_rv[48] ;
+	     NOT_q_0_rv_port0__read_BIT_144_29_AND_NOT_q_1__ETC___d141 &&
+	     !q_7_rv[144] &&
+	     !q_8_rv[144] &&
+	     !q_9_rv[144] &&
+	     !q_10_rv[144] ;
   assign RDY_empty = 1'd1 ;
 
   // rule RL_stage_9
-  assign CAN_FIRE_RL_stage_9 = q_9_rv[48] && !q_10_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_9 = q_9_rv[144] && !q_10_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_9 = CAN_FIRE_RL_stage_9 ;
 
   // rule RL_stage_8
-  assign CAN_FIRE_RL_stage_8 = q_8_rv[48] && !q_9_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_8 = q_8_rv[144] && !q_9_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_8 = CAN_FIRE_RL_stage_8 ;
 
   // rule RL_stage_7
-  assign CAN_FIRE_RL_stage_7 = q_7_rv[48] && !q_8_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_7 = q_7_rv[144] && !q_8_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_7 = CAN_FIRE_RL_stage_7 ;
 
   // rule RL_stage_6
-  assign CAN_FIRE_RL_stage_6 = q_6_rv[48] && !q_7_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_6 = q_6_rv[144] && !q_7_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_6 = CAN_FIRE_RL_stage_6 ;
 
   // rule RL_stage_5
-  assign CAN_FIRE_RL_stage_5 = q_5_rv[48] && !q_6_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_5 = q_5_rv[144] && !q_6_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_5 = CAN_FIRE_RL_stage_5 ;
 
   // rule RL_stage_4
-  assign CAN_FIRE_RL_stage_4 = q_4_rv[48] && !q_5_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_4 = q_4_rv[144] && !q_5_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_4 = CAN_FIRE_RL_stage_4 ;
 
   // rule RL_stage_3
-  assign CAN_FIRE_RL_stage_3 = q_3_rv[48] && !q_4_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_3 = q_3_rv[144] && !q_4_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_3 = CAN_FIRE_RL_stage_3 ;
 
   // rule RL_stage_2
-  assign CAN_FIRE_RL_stage_2 = q_2_rv[48] && !q_3_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_2 = q_2_rv[144] && !q_3_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_2 = CAN_FIRE_RL_stage_2 ;
 
   // rule RL_stage_1
-  assign CAN_FIRE_RL_stage_1 = q_1_rv[48] && !q_2_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage_1 = q_1_rv[144] && !q_2_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage_1 = CAN_FIRE_RL_stage_1 ;
 
   // rule RL_stage
-  assign CAN_FIRE_RL_stage = q_0_rv[48] && !q_1_rv$port1__read[48] ;
+  assign CAN_FIRE_RL_stage = q_0_rv[144] && !q_1_rv$port1__read[144] ;
   assign WILL_FIRE_RL_stage = CAN_FIRE_RL_stage ;
 
   // inlined wires
-  assign q_0_rv$port1__read = CAN_FIRE_RL_stage ? 49'h0AAAAAAAAAAAA : q_0_rv ;
+  assign q_0_rv$port1__read =
+	     CAN_FIRE_RL_stage ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_0_rv ;
   assign q_0_rv$port1__write_1 = { 1'd1, put_datas } ;
   assign q_0_rv$port2__read =
 	     EN_put ? q_0_rv$port1__write_1 : q_0_rv$port1__read ;
   assign q_0_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_0_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_0_rv$port2__read ;
   assign q_1_rv$port1__read =
-	     CAN_FIRE_RL_stage_1 ? 49'h0AAAAAAAAAAAA : q_1_rv ;
+	     CAN_FIRE_RL_stage_1 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_1_rv ;
   assign q_1_rv$port1__write_1 =
-	     { 1'd1, m[0] ? { q_0_rv[39:0], 8'd0 } : q_0_rv[47:0] } ;
+	     { 1'd1, m[0] ? { q_0_rv[135:0], 8'd0 } : q_0_rv[143:0] } ;
   assign q_1_rv$port2__read =
 	     CAN_FIRE_RL_stage ? q_1_rv$port1__write_1 : q_1_rv$port1__read ;
   assign q_1_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_1_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_1_rv$port2__read ;
   assign q_2_rv$port1__read =
-	     CAN_FIRE_RL_stage_2 ? 49'h0AAAAAAAAAAAA : q_2_rv ;
+	     CAN_FIRE_RL_stage_2 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_2_rv ;
   assign q_2_rv$port1__write_1 =
-	     { 1'd1, m[1] ? { q_1_rv[31:0], 16'd0 } : q_1_rv[47:0] } ;
+	     { 1'd1, m[1] ? { q_1_rv[127:0], 16'd0 } : q_1_rv[143:0] } ;
   assign q_2_rv$port2__read =
 	     CAN_FIRE_RL_stage_1 ?
 	       q_2_rv$port1__write_1 :
 	       q_2_rv$port1__read ;
   assign q_2_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_2_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_2_rv$port2__read ;
   assign q_3_rv$port1__read =
-	     CAN_FIRE_RL_stage_3 ? 49'h0AAAAAAAAAAAA : q_3_rv ;
+	     CAN_FIRE_RL_stage_3 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_3_rv ;
   assign q_3_rv$port1__write_1 =
-	     { 1'd1, m[2] ? { q_2_rv[15:0], 32'd0 } : q_2_rv[47:0] } ;
+	     { 1'd1, m[2] ? { q_2_rv[111:0], 32'd0 } : q_2_rv[143:0] } ;
   assign q_3_rv$port2__read =
 	     CAN_FIRE_RL_stage_2 ?
 	       q_3_rv$port1__write_1 :
 	       q_3_rv$port1__read ;
   assign q_3_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_3_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_3_rv$port2__read ;
   assign q_4_rv$port1__read =
-	     CAN_FIRE_RL_stage_4 ? 49'h0AAAAAAAAAAAA : q_4_rv ;
-  assign q_4_rv$port1__write_1 = { 1'd1, m[3] ? 48'd0 : q_3_rv[47:0] } ;
+	     CAN_FIRE_RL_stage_4 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_4_rv ;
+  assign q_4_rv$port1__write_1 =
+	     { 1'd1, m[3] ? { q_3_rv[79:0], 64'd0 } : q_3_rv[143:0] } ;
   assign q_4_rv$port2__read =
 	     CAN_FIRE_RL_stage_3 ?
 	       q_4_rv$port1__write_1 :
 	       q_4_rv$port1__read ;
   assign q_4_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_4_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_4_rv$port2__read ;
   assign q_5_rv$port1__read =
-	     CAN_FIRE_RL_stage_5 ? 49'h0AAAAAAAAAAAA : q_5_rv ;
-  assign q_5_rv$port1__write_1 = { 1'd1, m[4] ? 48'd0 : q_4_rv[47:0] } ;
+	     CAN_FIRE_RL_stage_5 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_5_rv ;
+  assign q_5_rv$port1__write_1 =
+	     { 1'd1, m[4] ? { q_4_rv[15:0], 128'd0 } : q_4_rv[143:0] } ;
   assign q_5_rv$port2__read =
 	     CAN_FIRE_RL_stage_4 ?
 	       q_5_rv$port1__write_1 :
 	       q_5_rv$port1__read ;
   assign q_5_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_5_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_5_rv$port2__read ;
   assign q_6_rv$port1__read =
-	     CAN_FIRE_RL_stage_6 ? 49'h0AAAAAAAAAAAA : q_6_rv ;
-  assign q_6_rv$port1__write_1 = { 1'd1, m[5] ? 48'd0 : q_5_rv[47:0] } ;
+	     CAN_FIRE_RL_stage_6 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_6_rv ;
+  assign q_6_rv$port1__write_1 = { 1'd1, m[5] ? 144'd0 : q_5_rv[143:0] } ;
   assign q_6_rv$port2__read =
 	     CAN_FIRE_RL_stage_5 ?
 	       q_6_rv$port1__write_1 :
 	       q_6_rv$port1__read ;
   assign q_6_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_6_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_6_rv$port2__read ;
   assign q_7_rv$port1__read =
-	     CAN_FIRE_RL_stage_7 ? 49'h0AAAAAAAAAAAA : q_7_rv ;
-  assign q_7_rv$port1__write_1 = { 1'd1, m[6] ? 48'd0 : q_6_rv[47:0] } ;
+	     CAN_FIRE_RL_stage_7 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_7_rv ;
+  assign q_7_rv$port1__write_1 = { 1'd1, m[6] ? 144'd0 : q_6_rv[143:0] } ;
   assign q_7_rv$port2__read =
 	     CAN_FIRE_RL_stage_6 ?
 	       q_7_rv$port1__write_1 :
 	       q_7_rv$port1__read ;
   assign q_7_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_7_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_7_rv$port2__read ;
   assign q_8_rv$port1__read =
-	     CAN_FIRE_RL_stage_8 ? 49'h0AAAAAAAAAAAA : q_8_rv ;
-  assign q_8_rv$port1__write_1 = { 1'd1, m[7] ? 48'd0 : q_7_rv[47:0] } ;
+	     CAN_FIRE_RL_stage_8 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_8_rv ;
+  assign q_8_rv$port1__write_1 = { 1'd1, m[7] ? 144'd0 : q_7_rv[143:0] } ;
   assign q_8_rv$port2__read =
 	     CAN_FIRE_RL_stage_7 ?
 	       q_8_rv$port1__write_1 :
 	       q_8_rv$port1__read ;
   assign q_8_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_8_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_8_rv$port2__read ;
   assign q_9_rv$port1__read =
-	     CAN_FIRE_RL_stage_9 ? 49'h0AAAAAAAAAAAA : q_9_rv ;
-  assign q_9_rv$port1__write_1 = { 1'd1, m[8] ? 48'd0 : q_8_rv[47:0] } ;
+	     CAN_FIRE_RL_stage_9 ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_9_rv ;
+  assign q_9_rv$port1__write_1 = { 1'd1, m[8] ? 144'd0 : q_8_rv[143:0] } ;
   assign q_9_rv$port2__read =
 	     CAN_FIRE_RL_stage_8 ?
 	       q_9_rv$port1__write_1 :
 	       q_9_rv$port1__read ;
   assign q_9_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_9_rv$port2__read ;
-  assign q_10_rv$port1__read = EN_get ? 49'h0AAAAAAAAAAAA : q_10_rv ;
-  assign q_10_rv$port1__write_1 = { 1'd1, m[9] ? 48'd0 : q_9_rv[47:0] } ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_9_rv$port2__read ;
+  assign q_10_rv$port1__read =
+	     EN_get ? 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA : q_10_rv ;
+  assign q_10_rv$port1__write_1 = { 1'd1, m[9] ? 144'd0 : q_9_rv[143:0] } ;
   assign q_10_rv$port2__read =
 	     CAN_FIRE_RL_stage_9 ?
 	       q_10_rv$port1__write_1 :
 	       q_10_rv$port1__read ;
   assign q_10_rv$port3__read =
-	     EN_clean ? 49'h0AAAAAAAAAAAA : q_10_rv$port2__read ;
+	     EN_clean ?
+	       145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA :
+	       q_10_rv$port2__read ;
 
   // register m
   assign m$D_IN = configure_mx ;
@@ -444,11 +490,11 @@ module mkBarrelL(CLK,
   assign q_9_rv$EN = 1'b1 ;
 
   // remaining internal signals
-  assign NOT_q_0_rv_port0__read_BIT_48_15_AND_NOT_q_1_r_ETC___d127 =
-	     !q_0_rv[48] && !q_1_rv[48] && !q_2_rv[48] && !q_3_rv[48] &&
-	     !q_4_rv[48] &&
-	     !q_5_rv[48] &&
-	     !q_6_rv[48] ;
+  assign NOT_q_0_rv_port0__read_BIT_144_29_AND_NOT_q_1__ETC___d141 =
+	     !q_0_rv[144] && !q_1_rv[144] && !q_2_rv[144] && !q_3_rv[144] &&
+	     !q_4_rv[144] &&
+	     !q_5_rv[144] &&
+	     !q_6_rv[144] ;
 
   // handling of inlined registers
 
@@ -457,17 +503,28 @@ module mkBarrelL(CLK,
     if (RST_N == `BSV_RESET_VALUE)
       begin
         m <= `BSV_ASSIGNMENT_DELAY 10'd0;
-	q_0_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_10_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_1_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_2_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_3_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_4_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_5_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_6_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_7_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_8_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
-	q_9_rv <= `BSV_ASSIGNMENT_DELAY 49'h0AAAAAAAAAAAA;
+	q_0_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_10_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_1_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_2_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_3_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_4_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_5_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_6_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_7_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_8_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+	q_9_rv <= `BSV_ASSIGNMENT_DELAY
+	    145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
       end
     else
       begin
@@ -492,17 +549,17 @@ module mkBarrelL(CLK,
   initial
   begin
     m = 10'h2AA;
-    q_0_rv = 49'h0AAAAAAAAAAAA;
-    q_10_rv = 49'h0AAAAAAAAAAAA;
-    q_1_rv = 49'h0AAAAAAAAAAAA;
-    q_2_rv = 49'h0AAAAAAAAAAAA;
-    q_3_rv = 49'h0AAAAAAAAAAAA;
-    q_4_rv = 49'h0AAAAAAAAAAAA;
-    q_5_rv = 49'h0AAAAAAAAAAAA;
-    q_6_rv = 49'h0AAAAAAAAAAAA;
-    q_7_rv = 49'h0AAAAAAAAAAAA;
-    q_8_rv = 49'h0AAAAAAAAAAAA;
-    q_9_rv = 49'h0AAAAAAAAAAAA;
+    q_0_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_10_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_1_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_2_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_3_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_4_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_5_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_6_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_7_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_8_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
+    q_9_rv = 145'h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on

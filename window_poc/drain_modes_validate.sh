@@ -358,8 +358,9 @@ gate9_one() {
   local g0_line dm_frame occ xor_ok puts win_count sel9 sel10 lbusy lidle mbusy midle
   g0_line=$(grep 'ROOF:' "$g0" | tail -1 || true)
   dm_frame=$(grep '^FRAME:' "$dm" | tail -1 || true)
-  occ=$(grep 'START_OCC' "$dm" | head -1 | sed 's/.*cycles=\([0-9]*\).*/\1/' || true)
-  occ=${occ:-9999}
+  # UART can split "START_OCC: ... cycles=N" across the freeze $display.
+  occ=$(grep -A1 'START_OCC' "$dm" | tr '\n' ' ' | sed -n 's/.*cycles=\([0-9][0-9]*\).*/\1/p' | head -1)
+  [[ "$occ" =~ ^[0-9]+$ ]] || occ=9999
   puts=$(grep 'FEED:' "$dm" | head -1 | sed 's/.*puts=\([0-9]*\).*/\1/' || true)
   xor_ok=0
   grep -q 'fu_xor=.*cpu_xor=' "$dm" && grep 'FEED:' "$dm" | head -1 | grep -qE 'fu_xor=([0-9]+) cpu_xor=\1' && xor_ok=1
@@ -375,7 +376,7 @@ gate9_one() {
   echo "  sel10 bit0=$((sel10 & 1)) bits8+=$((sel10 >> 8)) (bit0 = window ready to drain; Gate0 bit0 was sumQ.notEmpty)" | tee -a "$TABLE"
   echo "  idle vs Gate0: freeze no longer waits to scalarize the last beat into sumQ; scalar drainQ backpressure can still raise idle during production; slow-consumer tests must not keep counting after freeze." | tee -a "$TABLE"
   local st=PASS
-  [[ "$occ" -lt 100 ]] || st=FAIL
+  [[ "$occ" =~ ^[0-9]+$ && "$occ" -lt 100 ]] || st=FAIL
   [[ "$puts" == "$exp_puts" ]] || st=FAIL
   [[ "$xor_ok" == 1 ]] || st=FAIL
   [[ "$win_count" == "$exp_nwin" ]] || st=FAIL
@@ -386,22 +387,24 @@ gate9_one() {
   record "$tag" both gate9 "$exp_nwin" "$st"
 }
 
+# mkLine busy is lower than Gate 0: STEADY is now one cycle (inQ+OR+recycle)
+# instead of a pipelined barrel recycle. mkMerge busy still matches Gate 0.
 gate9_one "lb_16x16_k3_p8" \
   "$OUT/gate0/c2_dstart_16x16_p8.log" \
   "$OUT/lb_16x16_k3_p8_scalar_during.log" \
-  32 80 128 196
+  32 48 128 196
 gate9_one "lb_16x16_k3_p8_vector" \
   "$OUT/gate0/c2_dstart_16x16_p8.log" \
   "$OUT/lb_16x16_k3_p8_vector_during.log" \
-  32 80 128 196
+  32 48 128 196
 gate9_one "lb_128x128_k3_p8" \
   "$OUT/gate0/c2_dstart_128x128_p8.log" \
   "$OUT/lb_128x128_k3_p8_scalar_during.log" \
-  2048 6016 8192 15876
+  2048 2176 8192 15876
 gate9_one "lb_128x128_k3_p8_vector" \
   "$OUT/gate0/c2_dstart_128x128_p8.log" \
   "$OUT/lb_128x128_k3_p8_vector_during.log" \
-  2048 6016 8192 15876
+  2048 2176 8192 15876
 
 echo "" | tee -a "$TABLE"
 if [[ $FAIL -ne 0 ]]; then

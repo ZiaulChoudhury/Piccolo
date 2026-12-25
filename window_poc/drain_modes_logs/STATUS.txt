@@ -1,54 +1,21 @@
-Drain-modes checkpoint — 2026-12-25
+Drain-modes — 2026-12-25
 Branch: drain-modes (from origin/main 26b8400)
 
 ==============================================================================
-WHAT IS LEFT (next session / this continuation)
+GATE 10: PASS
 ==============================================================================
 
-Gate 10 is NOT done. drain_modes_validate.sh never finished with PASS.
+drain_modes_validate.sh: all 6 configs × scalar/vector pixel tests PASS.
+Gate 9 (after occ-parse fix for UART-split START_OCC): all 4 rows PASS.
+VALIDATE_EXIT=0
 
-1. Prove the mkLine overlap occupancy cap (rg_memn) on 128x128 P=4 scalar:
-   SLOW_DRAIN, RAND_STALL, MODE_C4, MODE_C4_STRESS
-   Last run (pre-cap): during/after PASS; slow/rand/c4/stress FAIL ~18 pixels at r0=66.
-   Cap is in linebuffer.bsv + mkLine.v; SLOW was not re-run after the cap.
-
-2. Finish 128x128 for all of p4/p8/p16 × scalar/vector:
-   during, after, stall, c4, 32-seq stress, vector dump pixel+sum check.
-   Vector 128 P=4 during/after/stalls already PASS (pre-cap RTL).
-
-3. Gate 9 vs Gate 0 (script: gate9_one):
-   start_occ small; puts/XOR/win_count; sel9=0; busy 80/128 (16) and 6016/8192 (128);
-   idle will differ (freeze no longer waits on consumer / sumQ). Report numbers.
-
-4. One clean bash window_poc/drain_modes_validate.sh run; table + nonzero exit on fail.
-
-Do not treat missing 128 P=8/P=16 or unfinished Gate 10 as a pass.
+mkMerge busy matches Gate 0 (128 / 8192). mkLine busy is 48 / 2176
+(STEADY is one cycle now).
 
 ==============================================================================
-WHAT IS IN THIS CHECKPOINT
+STALL FIX
 ==============================================================================
 
-Change A: C2_dstart-only (win.cfg / start / get / stat). Removed feeds trap.
-Change B: WIN_DRAIN_MODE scalar|vector, drainQ 16, WinVecConsumer, freeze on production.
-INCLUDE_ACCEL0 dropped. Leftover grep PASS. P=4/P=16 snapshots committed earlier (6422db8).
-
-Gate 0 (26b8400): C2_dstart 16 and 128 P=8 PASS; C4_STRESS FAIL GATE5 (baseline).
-Gate 3: injects fail as required; main 16x16 win.get GOLDEN PASS; 128 pixel get cannot run on main.
-
-16x16 all configs × both modes: PASS (leftover, illegal, during/after/stall/c4/stress).
-
-128x128 P=4 vector during/after/vec_stall_slow/random: PASS (15876 pixels+sums).
-
-==============================================================================
-RESUME COMMANDS
-==============================================================================
-
-  cd Piccolo/builds/RV32ACIMU_Piccolo_verilator
-  make WINDOW_LB=lb_128x128_k3_p4 LPACE=0 WIN_DRAIN_MODE=scalar compile simulator
-  cd ../../sdk && ./piccolo-clang -O2 examples/window_poc_drain.c \
-      -DWIN_IMG=128 -DWIN_K=3 -DWIN_P=4 -DSLOW_DRAIN -o /tmp/d128p4_slow.elf
-  PICCOLO_BUILD=../builds/RV32ACIMU_Piccolo_verilator ./piccolo-run /tmp/d128p4_slow.elf
-
-  # then full gate:
-  bash window_poc/drain_modes_validate.sh
+STEADY: one rule (inQ + combinational shl + register-ring OR + recycle).
+winQ 2048 -> 8192. P<K STEADY rule compiled only when REPL < KERNL.
 ==============================================================================

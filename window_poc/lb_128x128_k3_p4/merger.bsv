@@ -48,7 +48,7 @@ for(int i=0; i<REPL; i = i + 1)
     coax[i] <- mkReg(0);
 
 // Deep enough that a full-band backlog cannot stall put during host drain gaps.
-FIFOF#(Vector#(REPL, Bit#(OutBits))) winQ <- mkSizedFIFOF(2048);
+FIFOF#(Vector#(REPL, Bit#(OutBits))) winQ <- mkSizedFIFOF(8192);
 
 // Pipeline stages carry their data with the valid bit (stall-safe).
 FIFOF#(Bit#(MEMOUT))                       q0 <- mkPipelineFIFOF;
