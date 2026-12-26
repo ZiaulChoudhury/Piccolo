@@ -1,0 +1,156 @@
+drain_modes_validate Fri Dec 25 14:29:04 IST 2026 commit=c0f05be
+
+### leftover grep
+LEFTOVER PASS
+### generate P=4/P=16 snapshots
+WARN: (IMG-(K-1))%P = 2 (paper still runs)
+✅ lb_16x16_k3_p4  MEMIN=48  REPL1=2
+WARN: (IMG-(K-1))%P = 14 (paper still runs)
+✅ lb_16x16_k3_p16  MEMIN=144  REPL1=14
+WARN: (IMG-(K-1))%P = 2 (paper still runs)
+✅ lb_128x128_k3_p4  MEMIN=48  REPL1=2
+WARN: (IMG-(K-1))%P = 14 (paper still runs)
+✅ lb_128x128_k3_p16  MEMIN=144  REPL1=14
+
+| config | mode | test | nwin | status |
+|--------|------|------|-----:|--------|
+=== BUILD lb_16x16_k3_p8 scalar ===
+| lb_16x16_k3_p8 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | g3_INJECT_BAD_PIXEL | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | g3_INJECT_DROP_WIN | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | g3_INJECT_SWAP_WIN | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | illegal | 0 | PASS |
+=== BUILD lb_16x16_k3_p4 scalar ===
+| lb_16x16_k3_p4 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | during | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | after | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | SLOW_DRAIN | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | RAND_STALL | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | c4 | 196 | PASS |
+| lb_16x16_k3_p4 | scalar | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p4 vector ===
+| lb_16x16_k3_p4 | vector | build | 196 | PASS |
+VEC_DUMP GOLDEN PASS 196/196 windows frames=1 (pixels+sums)
+| lb_16x16_k3_p4 | vector | during | 196 | PASS |
+| lb_16x16_k3_p4 | vector | after | 196 | PASS |
+| lb_16x16_k3_p4 | vector | vec_stall_slow | 196 | PASS |
+| lb_16x16_k3_p4 | vector | vec_stall_random | 196 | PASS |
+| lb_16x16_k3_p4 | vector | c4 | 196 | PASS |
+| lb_16x16_k3_p4 | vector | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p8 scalar ===
+| lb_16x16_k3_p8 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | during | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | after | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | SLOW_DRAIN | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | RAND_STALL | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | c4 | 196 | PASS |
+| lb_16x16_k3_p8 | scalar | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p8 vector ===
+| lb_16x16_k3_p8 | vector | build | 196 | PASS |
+VEC_DUMP GOLDEN PASS 196/196 windows frames=1 (pixels+sums)
+| lb_16x16_k3_p8 | vector | during | 196 | PASS |
+| lb_16x16_k3_p8 | vector | after | 196 | PASS |
+| lb_16x16_k3_p8 | vector | vec_stall_slow | 196 | PASS |
+| lb_16x16_k3_p8 | vector | vec_stall_random | 196 | PASS |
+| lb_16x16_k3_p8 | vector | c4 | 196 | PASS |
+| lb_16x16_k3_p8 | vector | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p16 scalar ===
+| lb_16x16_k3_p16 | scalar | build | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | during | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | after | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | SLOW_DRAIN | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | RAND_STALL | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | c4 | 196 | PASS |
+| lb_16x16_k3_p16 | scalar | stress | 196 | PASS |
+=== BUILD lb_16x16_k3_p16 vector ===
+| lb_16x16_k3_p16 | vector | build | 196 | PASS |
+VEC_DUMP GOLDEN PASS 196/196 windows frames=1 (pixels+sums)
+| lb_16x16_k3_p16 | vector | during | 196 | PASS |
+| lb_16x16_k3_p16 | vector | after | 196 | PASS |
+| lb_16x16_k3_p16 | vector | vec_stall_slow | 196 | PASS |
+| lb_16x16_k3_p16 | vector | vec_stall_random | 196 | PASS |
+| lb_16x16_k3_p16 | vector | c4 | 196 | PASS |
+| lb_16x16_k3_p16 | vector | stress | 196 | PASS |
+=== BUILD lb_128x128_k3_p4 scalar ===
+| lb_128x128_k3_p4 | scalar | build | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | during | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | after | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | SLOW_DRAIN | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | RAND_STALL | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | c4 | 15876 | PASS |
+| lb_128x128_k3_p4 | scalar | stress | 15876 | PASS |
+=== BUILD lb_128x128_k3_p4 vector ===
+| lb_128x128_k3_p4 | vector | build | 15876 | PASS |
+VEC_DUMP GOLDEN PASS 15876/15876 windows frames=1 (pixels+sums)
+| lb_128x128_k3_p4 | vector | during | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | after | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | vec_stall_slow | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | vec_stall_random | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | c4 | 15876 | PASS |
+| lb_128x128_k3_p4 | vector | stress | 15876 | PASS |
+=== BUILD lb_128x128_k3_p8 scalar ===
+| lb_128x128_k3_p8 | scalar | build | 15876 | PASS |
+| lb_128x128_k3_p8 | scalar | during | 15876 | PASS |
+| lb_128x128_k3_p8 | scalar | after | 15876 | PASS |
+| lb_128x128_k3_p8 | scalar | SLOW_DRAIN | 15876 | PASS |
+| lb_128x128_k3_p8 | scalar | RAND_STALL | 15876 | PASS |
+| lb_128x128_k3_p8 | scalar | c4 | 15876 | PASS |
+| lb_128x128_k3_p8 | scalar | stress | 15876 | PASS |
+=== BUILD lb_128x128_k3_p8 vector ===
+| lb_128x128_k3_p8 | vector | build | 15876 | PASS |
+VEC_DUMP GOLDEN PASS 15876/15876 windows frames=1 (pixels+sums)
+| lb_128x128_k3_p8 | vector | during | 15876 | PASS |
+| lb_128x128_k3_p8 | vector | after | 15876 | PASS |
+| lb_128x128_k3_p8 | vector | vec_stall_slow | 15876 | PASS |
+| lb_128x128_k3_p8 | vector | vec_stall_random | 15876 | PASS |
+| lb_128x128_k3_p8 | vector | c4 | 15876 | PASS |
+| lb_128x128_k3_p8 | vector | stress | 15876 | PASS |
+=== BUILD lb_128x128_k3_p16 scalar ===
+| lb_128x128_k3_p16 | scalar | build | 15876 | PASS |
+| lb_128x128_k3_p16 | scalar | during | 15876 | PASS |
+| lb_128x128_k3_p16 | scalar | after | 15876 | PASS |
+| lb_128x128_k3_p16 | scalar | SLOW_DRAIN | 15876 | PASS |
+| lb_128x128_k3_p16 | scalar | RAND_STALL | 15876 | PASS |
+| lb_128x128_k3_p16 | scalar | c4 | 15876 | PASS |
+| lb_128x128_k3_p16 | scalar | stress | 15876 | PASS |
+=== BUILD lb_128x128_k3_p16 vector ===
+| lb_128x128_k3_p16 | vector | build | 15876 | PASS |
+VEC_DUMP GOLDEN PASS 15876/15876 windows frames=1 (pixels+sums)
+| lb_128x128_k3_p16 | vector | during | 15876 | PASS |
+| lb_128x128_k3_p16 | vector | after | 15876 | PASS |
+| lb_128x128_k3_p16 | vector | vec_stall_slow | 15876 | PASS |
+| lb_128x128_k3_p16 | vector | vec_stall_random | 15876 | PASS |
+| lb_128x128_k3_p16 | vector | c4 | 15876 | PASS |
+| lb_128x128_k3_p16 | vector | stress | 15876 | PASS |
+### Gate 9 lb_16x16_k3_p8
+  Gate0: ROOF: mode=C2_dstart img=16 warm=0 cycles=470 golden=PASS mkLine=80/58132 mkMerge=128/58084
+  drain: occ=8 puts=32 win_count=196 sel9=0 sel10=50176 mkLine=48/19082 mkMerge=128/19002 xor_ok=1
+  sel10 bit0=0 bits8+=196 (bit0 = window ready to drain; Gate0 bit0 was sumQ.notEmpty)
+  idle vs Gate0: freeze no longer waits to scalarize the last beat into sumQ; scalar drainQ backpressure can still raise idle during production; slow-consumer tests must not keep counting after freeze.
+| lb_16x16_k3_p8 | both | gate9 | 196 | PASS |
+### Gate 9 lb_16x16_k3_p8_vector
+  Gate0: ROOF: mode=C2_dstart img=16 warm=0 cycles=470 golden=PASS mkLine=80/58132 mkMerge=128/58084
+  drain: occ=START_OCC: frame=1 65132: WindowBuffer: freeze puts=32 nb=0 puts=32 win_count=196 sel9=0 sel10=50176 mkLine=48/543 mkMerge=128/463 xor_ok=1
+  sel10 bit0=0 bits8+=196 (bit0 = window ready to drain; Gate0 bit0 was sumQ.notEmpty)
+  idle vs Gate0: freeze no longer waits to scalarize the last beat into sumQ; scalar drainQ backpressure can still raise idle during production; slow-consumer tests must not keep counting after freeze.
+### Gate 9 lb_16x16_k3_p8_vector
+  Gate0: ROOF: mode=C2_dstart img=16 warm=0 cycles=470 golden=PASS mkLine=80/58132 mkMerge=128/58084
+  drain: occ=29 puts=32 win_count=196 sel9=0 sel10=50176 mkLine=48/543 mkMerge=128/463 xor_ok=1
+  sel10 bit0=0 bits8+=196
+### Gate 9 lb_16x16_k3_p8_vector
+  Gate0: ROOF: mode=C2_dstart img=16 warm=0 cycles=470 golden=PASS mkLine=80/58132 mkMerge=128/58084
+  drain: occ=29 puts=32 win_count=196 sel9=0 sel10=50176 mkLine=48/543 mkMerge=128/463 xor_ok=1
+  sel10 bit0=0 bits8+=196
+| lb_16x16_k3_p8_vector | both | gate9 | 196 | PASS |
+### Gate 9 lb_128x128_k3_p8
+  Gate0: ROOF: mode=C2_dstart img=128 warm=0 cycles=23652 golden=PASS mkLine=6016/75383 mkMerge=8192/73207
+  drain: occ=10 puts=2048 win_count=15876 sel9=0 sel10=4064256 mkLine=2176/1655754 mkMerge=8192/1649738 xor_ok=1
+  sel10 bit0=0 bits8+=15876
+| lb_128x128_k3_p8 | both | gate9 | 15876 | PASS |
+### Gate 9 lb_128x128_k3_p8_vector
+  Gate0: ROOF: mode=C2_dstart img=128 warm=0 cycles=23652 golden=PASS mkLine=6016/75383 mkMerge=8192/73207
+  drain: occ=10 puts=2048 win_count=15876 sel9=0 sel10=4064256 mkLine=2176/20282 mkMerge=8192/14266 xor_ok=1
+  sel10 bit0=0 bits8+=15876
+| lb_128x128_k3_p8_vector | both | gate9 | 15876 | PASS |
+
+drain_modes_validate: PASS

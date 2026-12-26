@@ -569,13 +569,9 @@ Opcode op_OP = 7'b01_100_11;
 Opcode op_CUSTOM_0 = 7'b00_010_11;    // 7'b0001011
 
 Bit #(3) f3_WIN_CFG     = 3'b000;
-Bit #(3) f3_WIN_PUT     = 3'b001;
 Bit #(3) f3_WIN_GET     = 3'b010;
 Bit #(3) f3_WIN_STAT    = 3'b011;
-Bit #(3) f3_WIN_PUTPTR  = 3'b100;    // rs1 = &packed_strip {lo,hi}
-Bit #(3) f3_WIN_START   = 3'b101;    // rs1 = base, rs2 = strip count (D$ stream)
-Bit #(3) f3_WIN_PRELOAD = 3'b110;    // rs1 = base, rs2 = count → local SRAM via D$
-Bit #(3) f3_WIN_LSTART  = 3'b111;    // rs2 = count; put from local SRAM (no D$)
+Bit #(3) f3_WIN_START   = 3'b101;    // rs1 = base, rs2 = packed 64b beat count (D$ stream)
 
 Bit #(10) f10_ADD    = 10'b000_0000_000;
 Bit #(10) f10_SUB    = 10'b010_0000_000;

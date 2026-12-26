@@ -1,0 +1,33 @@
+Gate 0 baseline — commit 26b8400 (origin/main, merge of E8)
+Date: 2026-12-25
+
+C2_dstart golden (MODE_C2_DSTART, drain via win.stat sel 9 after freeze):
+  16x16 P=8: PASS  cycles=470  mkLine=80/58132  mkMerge=128/58084  freeze puts=32
+    log: c2_dstart_16x16_p8.log
+  128x128 P=8: PASS  cycles=23652  mkLine=6016/75383  mkMerge=8192/73207  freeze puts=2048
+    log: c2_dstart_128x128_p8.log
+
+MODE_C4_STRESS (32 seq x 4 frames) on committed main:
+  16x16 P=8: FAIL  GATE5_FAIL frame=1 fu_host=1470 line=80+605 merge=128+557 slack=128
+    log: c4_stress_16x16_p8.log
+  128x128 P=8: FAIL  GATE5_FAIL frame=1 fu_host=91058 line=6016+29158 merge=8192+26982 slack=128
+    log: c4_stress_128x128_p8.log
+  Reason: committed C4_STRESS treats |fu_host - (busy+idle)| > 128 as hard fail.
+  Overlapped pack makes fu_host (clear→observed-complete) much larger than FU busy+idle.
+  Beat XOR / pixel golden were not reached. This is the committed-main baseline, not a pass.
+
+Tests that drain through win.stat selector 9 (cannot run unchanged after this update):
+  sdk/examples/window_poc_e8.c          pop_sum() sel 10/9
+  sdk/examples/window_poc_matrix.c      sel 9
+  sdk/examples/window_poc_roofline.c    pop_sum_*, drain_frame, verify_fu_golden_after_run
+                                        MODE_C2_DSTART, MODE_C2_DSTART_DRAIN,
+                                        MODE_C2_ORACLE_DRAIN, MODE_C4_* drain
+
+Tests that feed through win.preload / win.lstart (cannot run unchanged):
+  sdk/examples/window_poc_e8.c          preload then lstart
+  sdk/examples/window_poc_roofline.c    MODE_C2_ORACLE, MODE_C2_ORACLE_DRAIN, MODE_C2_SRAM
+  sdk/examples/window_poc_16_p8.c       optional preload/lstart path
+  sdk/examples/window_poc_trace.c       preload/lstart path
+
+C2_dstart on main does not print sel 13 beat XOR (MODE_C2_DSTART never reads it).
+Counter values captured above from the ROOF: line.

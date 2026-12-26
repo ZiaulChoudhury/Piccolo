@@ -1,0 +1,21 @@
+Drain-modes — 2026-12-25
+Branch: drain-modes (from origin/main 26b8400)
+
+==============================================================================
+GATE 10: PASS
+==============================================================================
+
+drain_modes_validate.sh: all 6 configs × scalar/vector pixel tests PASS.
+Gate 9 (after occ-parse fix for UART-split START_OCC): all 4 rows PASS.
+VALIDATE_EXIT=0
+
+mkMerge busy matches Gate 0 (128 / 8192). mkLine busy is 48 / 2176
+(STEADY is one cycle now).
+
+==============================================================================
+STALL FIX
+==============================================================================
+
+STEADY: one rule (inQ + combinational shl + register-ring OR + recycle).
+winQ 2048 -> 8192. P<K STEADY rule compiled only when REPL < KERNL.
+==============================================================================

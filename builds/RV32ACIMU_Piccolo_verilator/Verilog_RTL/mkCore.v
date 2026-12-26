@@ -1224,10 +1224,10 @@ module mkCore(CLK,
 
   // declarations used by system tasks
   // synopsys translate_off
-  reg [31 : 0] v__h4239;
-  reg [31 : 0] v__h4455;
-  reg [31 : 0] v__h4233;
-  reg [31 : 0] v__h4449;
+  reg [31 : 0] v__h4212;
+  reg [31 : 0] v__h4428;
+  reg [31 : 0] v__h4206;
+  reg [31 : 0] v__h4422;
   // synopsys translate_on
 
   // remaining internal signals
@@ -1996,9 +1996,6 @@ module mkCore(CLK,
 		    .m_uart0_addr_base(),
 		    .m_uart0_addr_size(),
 		    .m_uart0_addr_lim(),
-		    .m_accel0_addr_base(),
-		    .m_accel0_addr_size(),
-		    .m_accel0_addr_lim(),
 		    .m_boot_rom_addr_base(),
 		    .m_boot_rom_addr_size(),
 		    .m_boot_rom_addr_lim(),
@@ -2431,23 +2428,23 @@ module mkCore(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cpu_hart0_reset_from_soc_start)
 	begin
-	  v__h4239 = $stime;
+	  v__h4212 = $stime;
 	  #0;
 	end
-    v__h4233 = v__h4239 / 32'd10;
+    v__h4206 = v__h4212 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cpu_hart0_reset_from_soc_start)
-	$display("%0d: Core.rl_cpu_hart0_reset_from_soc_start", v__h4233);
+	$display("%0d: Core.rl_cpu_hart0_reset_from_soc_start", v__h4206);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cpu_hart0_reset_complete)
 	begin
-	  v__h4455 = $stime;
+	  v__h4428 = $stime;
 	  #0;
 	end
-    v__h4449 = v__h4455 / 32'd10;
+    v__h4422 = v__h4428 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_cpu_hart0_reset_complete)
-	$display("%0d: Core.rl_cpu_hart0_reset_complete", v__h4449);
+	$display("%0d: Core.rl_cpu_hart0_reset_complete", v__h4422);
   end
   // synopsys translate_on
 endmodule  // mkCore

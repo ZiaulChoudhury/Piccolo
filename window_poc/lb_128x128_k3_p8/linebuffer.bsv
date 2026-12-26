@@ -88,7 +88,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 		Both these values are OR-ed and then sent to the SHOR tree for column generation. 
 		The resultant vector is also rigth shifter so as to remoev the un-necessary elements from the vector and only keep the overlap elements. 
         */
-        rule load_steady_state (tag == 1 );
+        rule load_steady_state (tag == 1 && cx0 >= image_width);
 			let d1 <- shift_left.get;
 			let d2 = mem.first; mem.deq;
                         Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);

@@ -503,8 +503,8 @@ module mkLine(CLK,
 
   // remaining internal signals
   reg [31 : 0] x_wget__h465;
-  wire [79 : 0] _d2__h3838, datas__h3116, x__h1272, x__h3911;
-  wire [31 : 0] d2__h2837, x3__h683, x_wget__h566;
+  wire [79 : 0] _d2__h3845, datas__h3123, x__h1272, x__h3918;
+  wire [31 : 0] d2__h2844, x3__h683, x_wget__h566;
   wire [13 : 0] x__h766, x__h855;
   wire [9 : 0] image_width_7_MINUS_1___d118;
   wire NOT_mem_rRdPtr_read__7_EQ_mem_rWrPtr_read_6___d67,
@@ -763,10 +763,10 @@ module mkLine(CLK,
 	     shift_left$RDY_get &&
 	     shift_right2$RDY_put &&
 	     shorOut0_ff$FULL_N &&
-	     tag == 4'd1 ;
+	     tag == 4'd1 &&
+	     !cx0_6_ULT_image_width_7___d58 ;
   assign WILL_FIRE_RL_load_steady_state =
 	     CAN_FIRE_RL_load_steady_state &&
-	     !WILL_FIRE_RL_load_when_P_more_K_store_overlap &&
 	     !WILL_FIRE_RL_load_steady_state_overlap_enq ;
 
   // rule RL_load_when_P_less_K_loop_over_is_1
@@ -850,7 +850,7 @@ module mkLine(CLK,
   assign MUX_fl_sr_in$write_1__VAL_2 = fl_sr_in + 16'd1 ;
   assign MUX_fl_sr_out$write_1__VAL_2 = fl_sr_out + 16'd1 ;
   assign MUX_fl_take$write_1__VAL_2 = fl_take + 16'd1 ;
-  assign MUX_mem_wDataIn$wset_1__VAL_4 = d2__h2837 | _d2__h3838[31:0] ;
+  assign MUX_mem_wDataIn$wset_1__VAL_4 = d2__h2844 | _d2__h3845[31:0] ;
   assign MUX_rg_busy$write_1__VAL_2 = rg_busy + 32'd1 ;
   assign MUX_rg_full_stall$write_1__VAL_2 = rg_full_stall + 32'd1 ;
   assign MUX_rg_gets$write_1__VAL_2 = rg_gets + 32'd1 ;
@@ -1128,7 +1128,7 @@ module mkLine(CLK,
 
   // submodule shift_left
   assign shift_left$configure_mx = configure__s4 ;
-  assign shift_left$put_datas = datas__h3116 ;
+  assign shift_left$put_datas = datas__h3123 ;
   assign shift_left$EN_put = WILL_FIRE_RL_load_when_P_less_K_loop_over_is_1 ;
   assign shift_left$EN_get = WILL_FIRE_RL_load_steady_state ;
   assign shift_left$EN_configure = EN_configure ;
@@ -1136,7 +1136,7 @@ module mkLine(CLK,
 
   // submodule shift_right
   assign shift_right$configure_mx = configure__s2 ;
-  assign shift_right$put_datas = datas__h3116 ;
+  assign shift_right$put_datas = datas__h3123 ;
   assign shift_right$EN_put = WILL_FIRE_RL_load_when_P_more_K ;
   assign shift_right$EN_get = CAN_FIRE_RL_load_when_P_more_K_store_overlap ;
   assign shift_right$EN_configure = EN_configure ;
@@ -1169,7 +1169,7 @@ module mkLine(CLK,
 	     mem_rRdPtr != mem_rWrPtr ;
   assign NOT_mem_rRdPtr_read__7_PLUS_4096_9_EQ_mem_rWrP_ETC___d51 =
 	     mem_rRdPtr + 14'd4096 != mem_rWrPtr ;
-  assign _d2__h3838 = datas__h3116 << x__h3911 ;
+  assign _d2__h3845 = datas__h3123 << x__h3918 ;
   assign cx0_6_EQ_image_width_7_MINUS_1_18___d151 =
 	     cx0 == image_width_7_MINUS_1___d118 ;
   assign cx0_6_ULT_image_width_7___d58 = cx0 < image_width ;
@@ -1177,8 +1177,8 @@ module mkLine(CLK,
 	     cx1 == image_width_7_MINUS_1___d118 ;
   assign cx2_17_EQ_image_width_7_MINUS_1_18___d119 =
 	     cx2 == image_width_7_MINUS_1___d118 ;
-  assign d2__h2837 = x_wget__h566 ;
-  assign datas__h3116 = inQ_ff$EMPTY_N ? inQ_ff$D_OUT : put_datas ;
+  assign d2__h2844 = x_wget__h566 ;
+  assign datas__h3123 = inQ_ff$EMPTY_N ? inQ_ff$D_OUT : put_datas ;
   assign fl_in_72_EQ_fl_take_5_85_AND_fl_sl_in_7_EQ_fl__ETC___d189 =
 	     fl_in == fl_take && fl_sl_in == fl_sl_out &&
 	     fl_sr_in == fl_sr_out ;
@@ -1191,9 +1191,9 @@ module mkLine(CLK,
   assign x3__h683 = mem_wDataIn$whas ? x_wget__h465 : 32'd0 ;
   assign x__h1272 =
 	     WILL_FIRE_RL_load_when_P_more_K ?
-	       datas__h3116 :
+	       datas__h3123 :
 	       MUX_shorOut0_enqw$wset_1__VAL_2 ;
-  assign x__h3911 = { 67'd0, s1, 3'd0 } ;
+  assign x__h3918 = { 67'd0, s1, 3'd0 } ;
   assign x__h766 = mem_rWrPtr + 14'd1 ;
   assign x__h855 = mem_rRdPtr + 14'd1 ;
   assign x_wget__h566 =
@@ -1205,7 +1205,7 @@ module mkLine(CLK,
 	  WILL_FIRE_RL_load_when_P_more_K_store_overlap or
 	  shift_right$get or
 	  WILL_FIRE_RL_load_when_P_less_K or
-	  datas__h3116 or
+	  datas__h3123 or
 	  WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1 or
 	  MUX_mem_wDataIn$wset_1__VAL_4)
   begin
@@ -1214,7 +1214,7 @@ module mkLine(CLK,
 	  x_wget__h465 = shift_right2$get[31:0];
       WILL_FIRE_RL_load_when_P_more_K_store_overlap:
 	  x_wget__h465 = shift_right$get[31:0];
-      WILL_FIRE_RL_load_when_P_less_K: x_wget__h465 = datas__h3116[31:0];
+      WILL_FIRE_RL_load_when_P_less_K: x_wget__h465 = datas__h3123[31:0];
       WILL_FIRE_RL_load_when_P_less_K_loop_over_more_1:
 	  x_wget__h465 = MUX_mem_wDataIn$wset_1__VAL_4;
       default: x_wget__h465 = 32'hAAAAAAAA /* unspecified value */ ;

@@ -945,10 +945,10 @@ module mkNear_Mem(CLK,
 
   // declarations used by system tasks
   // synopsys translate_off
-  reg [31 : 0] v__h1685;
-  reg [31 : 0] v__h1839;
-  reg [31 : 0] v__h1679;
-  reg [31 : 0] v__h1833;
+  reg [31 : 0] v__h1658;
+  reg [31 : 0] v__h1812;
+  reg [31 : 0] v__h1652;
+  reg [31 : 0] v__h1806;
   // synopsys translate_on
 
   // remaining internal signals
@@ -1422,9 +1422,6 @@ module mkNear_Mem(CLK,
 		    .m_uart0_addr_base(),
 		    .m_uart0_addr_size(),
 		    .m_uart0_addr_lim(),
-		    .m_accel0_addr_base(),
-		    .m_accel0_addr_size(),
-		    .m_accel0_addr_lim(),
 		    .m_boot_rom_addr_base(),
 		    .m_boot_rom_addr_size(),
 		    .m_boot_rom_addr_lim(),
@@ -1594,23 +1591,23 @@ module mkNear_Mem(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset && NOT_cfg_verbosity_read_ULE_1___d9)
 	begin
-	  v__h1685 = $stime;
+	  v__h1658 = $stime;
 	  #0;
 	end
-    v__h1679 = v__h1685 / 32'd10;
+    v__h1652 = v__h1658 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset && NOT_cfg_verbosity_read_ULE_1___d9)
-	$display("%0d: Near_Mem.rl_reset", v__h1679);
+	$display("%0d: Near_Mem.rl_reset", v__h1652);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_complete && NOT_cfg_verbosity_read_ULE_1___d9)
 	begin
-	  v__h1839 = $stime;
+	  v__h1812 = $stime;
 	  #0;
 	end
-    v__h1833 = v__h1839 / 32'd10;
+    v__h1806 = v__h1812 / 32'd10;
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_complete && NOT_cfg_verbosity_read_ULE_1___d9)
-	$display("%0d: Near_Mem.rl_reset_complete", v__h1833);
+	$display("%0d: Near_Mem.rl_reset_complete", v__h1806);
   end
   // synopsys translate_on
 endmodule  // mkNear_Mem

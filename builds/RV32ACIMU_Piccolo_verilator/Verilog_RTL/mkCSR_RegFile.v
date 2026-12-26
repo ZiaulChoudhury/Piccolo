@@ -523,38 +523,38 @@ module mkCSR_RegFile(CLK,
 	       IF_mav_read_csr_csr_addr_EQ_0xC00_86_THEN_rg_m_ETC___d375,
 	       IF_read_csr_csr_addr_EQ_0xC00_0_THEN_rg_mcycle_ETC___d153,
 	       IF_read_csr_port2_csr_addr_EQ_0xC00_75_THEN_rg_ETC___d264;
-  wire [63 : 0] x__h5244, x__h5340;
+  wire [63 : 0] x__h5217, x__h5313;
   wire [33 : 0] IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d870;
   wire [31 : 0] IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d852,
-		_theResult___fst__h8510,
-		_theResult___fst__h8711,
+		_theResult___fst__h8483,
+		_theResult___fst__h8684,
 		csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845,
-		exc_pc___1__h7570,
-		exc_pc__h7257,
-		exc_pc__h7508,
-		mask__h8531,
-		mask__h8548,
-		new_csr_value__h4750,
-		new_csr_value__h5418,
-		v__h4531,
-		v__h4602,
-		v__h4800,
-		val__h8549,
-		vector_offset__h7509,
-		wordxl1__h4051,
-		x__h3845,
-		x__h5944,
-		x__h8357,
-		x__h8358,
-		x__h8530,
-		x__h8543,
-		x__h8560,
-		y__h8544,
-		y__h8561;
-  wire [22 : 0] fixed_up_val_23__h4101,
-		fixed_up_val_23__h6696,
-		fixed_up_val_23__h8429;
-  wire [5 : 0] ie_from_x__h8494, pie_from_x__h8495;
+		exc_pc___1__h7543,
+		exc_pc__h7230,
+		exc_pc__h7481,
+		mask__h8504,
+		mask__h8521,
+		new_csr_value__h4723,
+		new_csr_value__h5391,
+		v__h4504,
+		v__h4575,
+		v__h4773,
+		val__h8522,
+		vector_offset__h7482,
+		wordxl1__h4024,
+		x__h3818,
+		x__h5917,
+		x__h8330,
+		x__h8331,
+		x__h8503,
+		x__h8516,
+		x__h8533,
+		y__h8517,
+		y__h8534;
+  wire [22 : 0] fixed_up_val_23__h4074,
+		fixed_up_val_23__h6669,
+		fixed_up_val_23__h8402;
+  wire [5 : 0] ie_from_x__h8467, pie_from_x__h8468;
   wire [4 : 0] IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1166,
 	       IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1167,
 	       IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1168,
@@ -562,8 +562,8 @@ module mkCSR_RegFile(CLK,
 	       IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1170,
 	       IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1171,
 	       IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1172;
-  wire [3 : 0] exc_code__h8201;
-  wire [1 : 0] mpp__h7620, to_y__h8710;
+  wire [3 : 0] exc_code__h8174;
+  wire [1 : 0] mpp__h7593, to_y__h8683;
   wire NOT_access_permitted_1_csr_addr_ULT_0xC03_71_7_ETC___d957,
        NOT_access_permitted_2_csr_addr_ULT_0xC03_62_6_ETC___d1047,
        NOT_cfg_verbosity_read__32_ULE_1_33___d534,
@@ -576,7 +576,7 @@ module mkCSR_RegFile(CLK,
        NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_NOT__ETC___d1136,
        NOT_csr_trap_actions_nmi_99_AND_csr_trap_actio_ETC___d776,
        NOT_mav_csr_write_csr_addr_ULT_0xB03_77_36_AND_ETC___d547,
-       b__h8547,
+       b__h8520,
        csr_trap_actions_nmi_OR_NOT_csr_trap_actions_i_ETC___d827,
        mav_csr_write_csr_addr_ULE_0x33F___d386,
        mav_csr_write_csr_addr_ULE_0xB1F___d378,
@@ -751,7 +751,7 @@ module mkCSR_RegFile(CLK,
   assign WILL_FIRE_mav_read_csr = EN_mav_read_csr ;
 
   // actionvalue method mav_csr_write
-  assign mav_csr_write = { x__h3845, 33'h0AAAAAAAA } ;
+  assign mav_csr_write = { x__h3818, 33'h0AAAAAAAA } ;
   assign CAN_FIRE_mav_csr_write = 1'd1 ;
   assign WILL_FIRE_mav_csr_write = EN_mav_csr_write ;
 
@@ -772,7 +772,7 @@ module mkCSR_RegFile(CLK,
   assign read_satp = 32'hAAAAAAAA ;
 
   // actionvalue method csr_trap_actions
-  assign csr_trap_actions = { x__h5944, x__h8357, x__h8358, 2'b11 } ;
+  assign csr_trap_actions = { x__h5917, x__h8330, x__h8331, 2'b11 } ;
   assign RDY_csr_trap_actions = 1'd1 ;
   assign CAN_FIRE_csr_trap_actions = 1'd1 ;
   assign WILL_FIRE_csr_trap_actions = EN_csr_trap_actions ;
@@ -916,9 +916,6 @@ module mkCSR_RegFile(CLK,
 		    .m_uart0_addr_base(),
 		    .m_uart0_addr_size(),
 		    .m_uart0_addr_lim(),
-		    .m_accel0_addr_base(),
-		    .m_accel0_addr_size(),
-		    .m_accel0_addr_lim(),
 		    .m_boot_rom_addr_base(),
 		    .m_boot_rom_addr_size(),
 		    .m_boot_rom_addr_lim(),
@@ -992,12 +989,12 @@ module mkCSR_RegFile(CLK,
 	     (mav_csr_write_csr_addr == 12'hB02 ||
 	      mav_csr_write_csr_addr == 12'hB82) ;
   assign MUX_csr_mstatus_rg_mstatus$write_1__VAL_3 =
-	     { 9'd0, fixed_up_val_23__h8429 } ;
+	     { 9'd0, fixed_up_val_23__h8402 } ;
   assign MUX_rg_mcause$write_1__VAL_2 =
 	     { mav_csr_write_word[31], mav_csr_write_word[3:0] } ;
   assign MUX_rg_mcause$write_1__VAL_3 =
 	     { !csr_trap_actions_nmi && csr_trap_actions_interrupt,
-	       exc_code__h8201 } ;
+	       exc_code__h8174 } ;
   assign MUX_rg_minstret$write_1__VAL_1 =
 	     MUX_rw_minstret$wset_1__SEL_1 ?
 	       MUX_rw_minstret$wset_1__VAL_1 :
@@ -1009,7 +1006,7 @@ module mkCSR_RegFile(CLK,
 	     { soc_map$m_mtvec_reset_value[31:2],
 	       soc_map$m_mtvec_reset_value[0] } ;
   assign MUX_rw_minstret$wset_1__VAL_1 =
-	     (mav_csr_write_csr_addr == 12'hB02) ? x__h5244 : x__h5340 ;
+	     (mav_csr_write_csr_addr == 12'hB02) ? x__h5217 : x__h5313 ;
 
   // register cfg_verbosity
   assign cfg_verbosity$D_IN = 4'h0 ;
@@ -1018,18 +1015,18 @@ module mkCSR_RegFile(CLK,
   // register csr_mstatus_rg_mstatus
   always@(WILL_FIRE_RL_rl_reset_start or
 	  MUX_csr_mstatus_rg_mstatus$write_1__SEL_2 or
-	  wordxl1__h4051 or
+	  wordxl1__h4024 or
 	  EN_csr_ret_actions or
 	  MUX_csr_mstatus_rg_mstatus$write_1__VAL_3 or
-	  EN_csr_trap_actions or x__h8357)
+	  EN_csr_trap_actions or x__h8330)
   case (1'b1)
     WILL_FIRE_RL_rl_reset_start: csr_mstatus_rg_mstatus$D_IN = 32'd0;
     MUX_csr_mstatus_rg_mstatus$write_1__SEL_2:
-	csr_mstatus_rg_mstatus$D_IN = wordxl1__h4051;
+	csr_mstatus_rg_mstatus$D_IN = wordxl1__h4024;
     EN_csr_ret_actions:
 	csr_mstatus_rg_mstatus$D_IN =
 	    MUX_csr_mstatus_rg_mstatus$write_1__VAL_3;
-    EN_csr_trap_actions: csr_mstatus_rg_mstatus$D_IN = x__h8357;
+    EN_csr_trap_actions: csr_mstatus_rg_mstatus$D_IN = x__h8330;
     default: csr_mstatus_rg_mstatus$D_IN =
 		 32'hAAAAAAAA /* unspecified value */ ;
   endcase
@@ -1094,7 +1091,7 @@ module mkCSR_RegFile(CLK,
   // register rg_mepc
   assign rg_mepc$D_IN =
 	     MUX_rg_mepc$write_1__SEL_1 ?
-	       new_csr_value__h4750 :
+	       new_csr_value__h4723 :
 	       csr_trap_actions_pc ;
   assign rg_mepc$EN =
 	     EN_mav_csr_write &&
@@ -1155,7 +1152,7 @@ module mkCSR_RegFile(CLK,
 
   // register rg_tdata1
   assign rg_tdata1$D_IN =
-	     MUX_rg_tdata1$write_1__SEL_1 ? new_csr_value__h5418 : 32'd0 ;
+	     MUX_rg_tdata1$write_1__SEL_1 ? new_csr_value__h5391 : 32'd0 ;
   assign rg_tdata1$EN =
 	     EN_mav_csr_write &&
 	     mav_csr_write_csr_addr_ULT_0xB03_77_OR_NOT_mav_ETC___d390 &&
@@ -1273,13 +1270,13 @@ module mkCSR_RegFile(CLK,
 	       IF_NOT_csr_mip_mv_read__25_BIT_11_079_080_OR_N_ETC___d1171 ;
   assign IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d852 =
 	     (csr_ret_actions_from_priv == 2'b11) ?
-	       _theResult___fst__h8510 :
-	       _theResult___fst__h8711 ;
+	       _theResult___fst__h8483 :
+	       _theResult___fst__h8684 ;
   assign IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d870 =
 	     (csr_ret_actions_from_priv == 2'b11) ?
 	       { csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845[12:11],
-		 _theResult___fst__h8510 } :
-	       { to_y__h8710, _theResult___fst__h8711 } ;
+		 _theResult___fst__h8483 } :
+	       { to_y__h8683, _theResult___fst__h8684 } ;
   assign NOT_access_permitted_1_csr_addr_ULT_0xC03_71_7_ETC___d957 =
 	     (access_permitted_1_csr_addr >= 12'hC03 &&
 	      access_permitted_1_csr_addr <= 12'hC1F ||
@@ -1402,18 +1399,18 @@ module mkCSR_RegFile(CLK,
 	      !csr_mstatus_rg_mstatus[3]) ;
   assign NOT_csr_trap_actions_nmi_99_AND_csr_trap_actio_ETC___d776 =
 	     !csr_trap_actions_nmi && csr_trap_actions_interrupt &&
-	     exc_code__h8201 != 4'd0 &&
-	     exc_code__h8201 != 4'd1 &&
-	     exc_code__h8201 != 4'd2 &&
-	     exc_code__h8201 != 4'd3 &&
-	     exc_code__h8201 != 4'd4 &&
-	     exc_code__h8201 != 4'd5 &&
-	     exc_code__h8201 != 4'd6 &&
-	     exc_code__h8201 != 4'd7 &&
-	     exc_code__h8201 != 4'd8 &&
-	     exc_code__h8201 != 4'd9 &&
-	     exc_code__h8201 != 4'd10 &&
-	     exc_code__h8201 != 4'd11 ;
+	     exc_code__h8174 != 4'd0 &&
+	     exc_code__h8174 != 4'd1 &&
+	     exc_code__h8174 != 4'd2 &&
+	     exc_code__h8174 != 4'd3 &&
+	     exc_code__h8174 != 4'd4 &&
+	     exc_code__h8174 != 4'd5 &&
+	     exc_code__h8174 != 4'd6 &&
+	     exc_code__h8174 != 4'd7 &&
+	     exc_code__h8174 != 4'd8 &&
+	     exc_code__h8174 != 4'd9 &&
+	     exc_code__h8174 != 4'd10 &&
+	     exc_code__h8174 != 4'd11 ;
   assign NOT_mav_csr_write_csr_addr_ULT_0xB03_77_36_AND_ETC___d547 =
 	     !mav_csr_write_csr_addr_ULT_0xB03___d377 &&
 	     mav_csr_write_csr_addr_ULE_0xB1F___d378 ||
@@ -1425,41 +1422,41 @@ module mkCSR_RegFile(CLK,
 	     mav_csr_write_csr_addr == 12'hF12 ||
 	     mav_csr_write_csr_addr == 12'hF13 ||
 	     mav_csr_write_csr_addr == 12'hF14 ;
-  assign _theResult___fst__h8510 =
+  assign _theResult___fst__h8483 =
 	     { csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845[31:13],
 	       2'd0,
 	       csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845[10:0] } ;
-  assign _theResult___fst__h8711 =
+  assign _theResult___fst__h8684 =
 	     { csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845[31:9],
 	       1'd0,
 	       csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845[7:0] } ;
-  assign b__h8547 =
+  assign b__h8520 =
 	     csr_mstatus_rg_mstatus[{ 3'd1, csr_ret_actions_from_priv }] ;
   assign csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845 =
-	     x__h8543 | mask__h8531 ;
+	     x__h8516 | mask__h8504 ;
   assign csr_trap_actions_nmi_OR_NOT_csr_trap_actions_i_ETC___d827 =
 	     (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	     exc_code__h8201 != 4'd0 &&
-	     exc_code__h8201 != 4'd1 &&
-	     exc_code__h8201 != 4'd2 &&
-	     exc_code__h8201 != 4'd3 &&
-	     exc_code__h8201 != 4'd4 &&
-	     exc_code__h8201 != 4'd5 &&
-	     exc_code__h8201 != 4'd6 &&
-	     exc_code__h8201 != 4'd7 &&
-	     exc_code__h8201 != 4'd8 &&
-	     exc_code__h8201 != 4'd9 &&
-	     exc_code__h8201 != 4'd11 &&
-	     exc_code__h8201 != 4'd12 &&
-	     exc_code__h8201 != 4'd13 &&
-	     exc_code__h8201 != 4'd15 ;
-  assign exc_code__h8201 =
+	     exc_code__h8174 != 4'd0 &&
+	     exc_code__h8174 != 4'd1 &&
+	     exc_code__h8174 != 4'd2 &&
+	     exc_code__h8174 != 4'd3 &&
+	     exc_code__h8174 != 4'd4 &&
+	     exc_code__h8174 != 4'd5 &&
+	     exc_code__h8174 != 4'd6 &&
+	     exc_code__h8174 != 4'd7 &&
+	     exc_code__h8174 != 4'd8 &&
+	     exc_code__h8174 != 4'd9 &&
+	     exc_code__h8174 != 4'd11 &&
+	     exc_code__h8174 != 4'd12 &&
+	     exc_code__h8174 != 4'd13 &&
+	     exc_code__h8174 != 4'd15 ;
+  assign exc_code__h8174 =
 	     csr_trap_actions_nmi ? 4'd0 : csr_trap_actions_exc_code ;
-  assign exc_pc___1__h7570 = exc_pc__h7508 + vector_offset__h7509 ;
-  assign exc_pc__h7257 = { rg_mtvec[30:1], 2'd0 } ;
-  assign exc_pc__h7508 =
-	     csr_trap_actions_nmi ? rg_nmi_vector : exc_pc__h7257 ;
-  assign fixed_up_val_23__h4101 =
+  assign exc_pc___1__h7543 = exc_pc__h7481 + vector_offset__h7482 ;
+  assign exc_pc__h7230 = { rg_mtvec[30:1], 2'd0 } ;
+  assign exc_pc__h7481 =
+	     csr_trap_actions_nmi ? rg_nmi_vector : exc_pc__h7230 ;
+  assign fixed_up_val_23__h4074 =
 	     { mav_csr_write_word[22:17],
 	       4'd0,
 	       (mav_csr_write_word[12:11] == 2'b11) ?
@@ -1471,10 +1468,10 @@ module mkCSR_RegFile(CLK,
 	       2'd0,
 	       mav_csr_write_word[3:2],
 	       2'd0 } ;
-  assign fixed_up_val_23__h6696 =
+  assign fixed_up_val_23__h6669 =
 	     { csr_mstatus_rg_mstatus[22:17],
 	       4'd0,
-	       mpp__h7620,
+	       mpp__h7593,
 	       csr_mstatus_rg_mstatus[10:9],
 	       1'd0,
 	       csr_mstatus_rg_mstatus[3],
@@ -1482,7 +1479,7 @@ module mkCSR_RegFile(CLK,
 	       3'd0,
 	       csr_mstatus_rg_mstatus[2],
 	       2'd0 } ;
-  assign fixed_up_val_23__h8429 =
+  assign fixed_up_val_23__h8402 =
 	     { IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d852[22:17],
 	       4'd0,
 	       (IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d852[12:11] ==
@@ -1495,9 +1492,9 @@ module mkCSR_RegFile(CLK,
 	       2'd0,
 	       IF_csr_ret_actions_from_priv_EQ_0b11_31_THEN_c_ETC___d852[3:2],
 	       2'd0 } ;
-  assign ie_from_x__h8494 = { 4'd0, csr_ret_actions_from_priv } ;
-  assign mask__h8531 = 32'd1 << pie_from_x__h8495 ;
-  assign mask__h8548 = 32'd1 << ie_from_x__h8494 ;
+  assign ie_from_x__h8467 = { 4'd0, csr_ret_actions_from_priv } ;
+  assign mask__h8504 = 32'd1 << pie_from_x__h8468 ;
+  assign mask__h8521 = 32'd1 << ie_from_x__h8467 ;
   assign mav_csr_write_csr_addr_ULE_0x33F___d386 =
 	     mav_csr_write_csr_addr <= 12'h33F ;
   assign mav_csr_write_csr_addr_ULE_0xB1F___d378 =
@@ -1559,58 +1556,58 @@ module mkCSR_RegFile(CLK,
 	     mav_csr_write_csr_addr < 12'hB03 ;
   assign mav_csr_write_csr_addr_ULT_0xB83___d381 =
 	     mav_csr_write_csr_addr < 12'hB83 ;
-  assign mpp__h7620 =
+  assign mpp__h7593 =
 	     (csr_trap_actions_from_priv == 2'b11) ?
 	       csr_trap_actions_from_priv :
 	       2'b0 ;
-  assign new_csr_value__h4750 = { mav_csr_write_word[31:1], 1'd0 } ;
-  assign new_csr_value__h5418 = { 4'd0, mav_csr_write_word[27:0] } ;
-  assign pie_from_x__h8495 = { 4'd1, csr_ret_actions_from_priv } ;
-  assign to_y__h8710 =
+  assign new_csr_value__h4723 = { mav_csr_write_word[31:1], 1'd0 } ;
+  assign new_csr_value__h5391 = { 4'd0, mav_csr_write_word[27:0] } ;
+  assign pie_from_x__h8468 = { 4'd1, csr_ret_actions_from_priv } ;
+  assign to_y__h8683 =
 	     { 1'b0,
 	       csr_mstatus_rg_mstatus_10_AND_INV_1_SL_0_CONCA_ETC___d845[8] } ;
-  assign v__h4531 =
+  assign v__h4504 =
 	     { mav_csr_write_word[31:2], 1'b0, mav_csr_write_word[0] } ;
-  assign v__h4602 = { 29'd0, mav_csr_write_word[2:0] } ;
-  assign v__h4800 =
+  assign v__h4575 = { 29'd0, mav_csr_write_word[2:0] } ;
+  assign v__h4773 =
 	     { mav_csr_write_word[31], 27'd0, mav_csr_write_word[3:0] } ;
-  assign val__h8549 = { 31'd0, b__h8547 } << ie_from_x__h8494 ;
-  assign vector_offset__h7509 = { 26'd0, csr_trap_actions_exc_code, 2'd0 } ;
-  assign wordxl1__h4051 = { 9'd0, fixed_up_val_23__h4101 } ;
-  assign x__h3845 =
+  assign val__h8522 = { 31'd0, b__h8520 } << ie_from_x__h8467 ;
+  assign vector_offset__h7482 = { 26'd0, csr_trap_actions_exc_code, 2'd0 } ;
+  assign wordxl1__h4024 = { 9'd0, fixed_up_val_23__h4074 } ;
+  assign x__h3818 =
 	     NOT_mav_csr_write_csr_addr_ULT_0xB03_77_36_AND_ETC___d547 ?
 	       32'd0 :
 	       IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 ;
-  assign x__h5244 = { rg_minstret[63:32], mav_csr_write_word } ;
-  assign x__h5340 = { mav_csr_write_word, rg_minstret[31:0] } ;
-  assign x__h5944 =
+  assign x__h5217 = { rg_minstret[63:32], mav_csr_write_word } ;
+  assign x__h5313 = { mav_csr_write_word, rg_minstret[31:0] } ;
+  assign x__h5917 =
 	     (csr_trap_actions_interrupt && !csr_trap_actions_nmi &&
 	      rg_mtvec[0]) ?
-	       exc_pc___1__h7570 :
-	       exc_pc__h7508 ;
-  assign x__h8357 = { 9'd0, fixed_up_val_23__h6696 } ;
-  assign x__h8358 =
+	       exc_pc___1__h7543 :
+	       exc_pc__h7481 ;
+  assign x__h8330 = { 9'd0, fixed_up_val_23__h6669 } ;
+  assign x__h8331 =
 	     { !csr_trap_actions_nmi && csr_trap_actions_interrupt,
 	       27'd0,
-	       exc_code__h8201 } ;
-  assign x__h8530 = x__h8560 | val__h8549 ;
-  assign x__h8543 = x__h8530 & y__h8544 ;
-  assign x__h8560 = csr_mstatus_rg_mstatus & y__h8561 ;
-  assign y__h8544 = ~mask__h8531 ;
-  assign y__h8561 = ~mask__h8548 ;
+	       exc_code__h8174 } ;
+  assign x__h8503 = x__h8533 | val__h8522 ;
+  assign x__h8516 = x__h8503 & y__h8517 ;
+  assign x__h8533 = csr_mstatus_rg_mstatus & y__h8534 ;
+  assign y__h8517 = ~mask__h8504 ;
+  assign y__h8534 = ~mask__h8521 ;
   always@(mav_csr_write_csr_addr or
 	  mav_csr_write_word or
-	  wordxl1__h4051 or
+	  wordxl1__h4024 or
 	  csr_mie$mav_write or
-	  v__h4531 or
-	  v__h4602 or
-	  new_csr_value__h4750 or
-	  v__h4800 or csr_mip$mav_write or new_csr_value__h5418)
+	  v__h4504 or
+	  v__h4575 or
+	  new_csr_value__h4723 or
+	  v__h4773 or csr_mip$mav_write or new_csr_value__h5391)
   begin
     case (mav_csr_write_csr_addr)
       12'h300:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
-	      wordxl1__h4051;
+	      wordxl1__h4024;
       12'h301:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
 	      32'd1074794757;
@@ -1619,19 +1616,19 @@ module mkCSR_RegFile(CLK,
 	      csr_mie$mav_write;
       12'h305:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
-	      v__h4531;
+	      v__h4504;
       12'h306:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
-	      v__h4602;
+	      v__h4575;
       12'h340, 12'h343, 12'hB00, 12'hB02, 12'hB80, 12'hB82:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
 	      mav_csr_write_word;
       12'h341:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
-	      new_csr_value__h4750;
+	      new_csr_value__h4723;
       12'h342:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
-	      v__h4800;
+	      v__h4773;
       12'h344:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
 	      csr_mip$mav_write;
@@ -1639,7 +1636,7 @@ module mkCSR_RegFile(CLK,
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 = 32'd0;
       12'h7A1:
 	  IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
-	      new_csr_value__h5418;
+	      new_csr_value__h5391;
       default: IF_mav_csr_write_csr_addr_EQ_0x300_91_THEN_0_C_ETC___d570 =
 		   mav_csr_write_word;
     endcase
@@ -2160,7 +2157,7 @@ module mkCSR_RegFile(CLK,
 	$display("");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534)
-	$write("    Return: new pc 0x%0h  ", x__h5944);
+	$write("    Return: new pc 0x%0h  ", x__h5917);
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534)
 	$write(" new mstatus:");
@@ -2196,7 +2193,7 @@ module mkCSR_RegFile(CLK,
 	$write(" fs:%0d", 2'd0);
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534)
-	$write(" mpp:%0d", mpp__h7620);
+	$write(" mpp:%0d", mpp__h7593);
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534)
 	$write(" spp:%0d", 1'd0);
@@ -2216,152 +2213,152 @@ module mkCSR_RegFile(CLK,
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd0)
+	  exc_code__h8174 == 4'd0)
 	$write("USER_SW_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd1)
+	  exc_code__h8174 == 4'd1)
 	$write("SUPERVISOR_SW_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd2)
+	  exc_code__h8174 == 4'd2)
 	$write("HYPERVISOR_SW_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd3)
+	  exc_code__h8174 == 4'd3)
 	$write("MACHINE_SW_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd4)
+	  exc_code__h8174 == 4'd4)
 	$write("USER_TIMER_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd5)
+	  exc_code__h8174 == 4'd5)
 	$write("SUPERVISOR_TIMER_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd6)
+	  exc_code__h8174 == 4'd6)
 	$write("HYPERVISOR_TIMER_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd7)
+	  exc_code__h8174 == 4'd7)
 	$write("MACHINE_TIMER_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd8)
+	  exc_code__h8174 == 4'd8)
 	$write("USER_EXTERNAL_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd9)
+	  exc_code__h8174 == 4'd9)
 	$write("SUPERVISOR_EXTERNAL_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd10)
+	  exc_code__h8174 == 4'd10)
 	$write("HYPERVISOR_EXTERNAL_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  !csr_trap_actions_nmi &&
 	  csr_trap_actions_interrupt &&
-	  exc_code__h8201 == 4'd11)
+	  exc_code__h8174 == 4'd11)
 	$write("MACHINE_EXTERNAL_INTERRUPT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  NOT_csr_trap_actions_nmi_99_AND_csr_trap_actio_ETC___d776)
-	$write("unknown interrupt Exc_Code %d", exc_code__h8201);
+	$write("unknown interrupt Exc_Code %d", exc_code__h8174);
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd0)
+	  exc_code__h8174 == 4'd0)
 	$write("INSTRUCTION_ADDR_MISALIGNED");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd1)
+	  exc_code__h8174 == 4'd1)
 	$write("INSTRUCTION_ACCESS_FAULT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd2)
+	  exc_code__h8174 == 4'd2)
 	$write("ILLEGAL_INSTRUCTION");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd3)
+	  exc_code__h8174 == 4'd3)
 	$write("BREAKPOINT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd4)
+	  exc_code__h8174 == 4'd4)
 	$write("LOAD_ADDR_MISALIGNED");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd5)
+	  exc_code__h8174 == 4'd5)
 	$write("LOAD_ACCESS_FAULT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd6)
+	  exc_code__h8174 == 4'd6)
 	$write("STORE_AMO_ADDR_MISALIGNED");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd7)
+	  exc_code__h8174 == 4'd7)
 	$write("STORE_AMO_ACCESS_FAULT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd8)
+	  exc_code__h8174 == 4'd8)
 	$write("ECALL_FROM_U");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd9)
+	  exc_code__h8174 == 4'd9)
 	$write("ECALL_FROM_S");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd11)
+	  exc_code__h8174 == 4'd11)
 	$write("ECALL_FROM_M");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd12)
+	  exc_code__h8174 == 4'd12)
 	$write("INSTRUCTION_PAGE_FAULT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd13)
+	  exc_code__h8174 == 4'd13)
 	$write("LOAD_PAGE_FAULT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  (csr_trap_actions_nmi || !csr_trap_actions_interrupt) &&
-	  exc_code__h8201 == 4'd15)
+	  exc_code__h8174 == 4'd15)
 	$write("STORE_AMO_PAGE_FAULT");
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534 &&
 	  csr_trap_actions_nmi_OR_NOT_csr_trap_actions_i_ETC___d827)
-	$write("unknown trap Exc_Code %d", exc_code__h8201);
+	$write("unknown trap Exc_Code %d", exc_code__h8174);
     if (RST_N != `BSV_RESET_VALUE)
       if (EN_csr_trap_actions && NOT_cfg_verbosity_read__32_ULE_1_33___d534)
 	$write(" new priv %0d", 2'b11);

@@ -235,7 +235,6 @@ module mkRISCV_MBox(CLK,
 		x__h2830,
 		y__h2513;
   wire IF_intDiv_rg_numer_is_signed_THEN_rg_v1_BIT_31_ETC___d39,
-       _dand1rg_v1$EN_write,
        intDiv_rg_denom2_4_ULE_0_CONCAT_rg_v1_BITS_31__ETC___d47,
        rg_v1_ULT_intDiv_rg_denom2_4___d59,
        rg_v1_ULT_rg_v2___d55;
@@ -510,7 +509,7 @@ module mkRISCV_MBox(CLK,
     default: rg_v1$D_IN = 32'hAAAAAAAA /* unspecified value */ ;
   endcase
   assign rg_v1$EN =
-	     _dand1rg_v1$EN_write || EN_req ||
+	     MUX_rg_v1$write_1__SEL_2 || EN_req ||
 	     WILL_FIRE_RL_intDiv_rl_start_s ||
 	     WILL_FIRE_RL_intDiv_rl_start_overflow ;
 
@@ -530,10 +529,6 @@ module mkRISCV_MBox(CLK,
   assign SEXT_rg_v1____d103 = { {32{rg_v1[31]}}, rg_v1 } ;
   assign _0_CONCAT_rg_v1_08_MUL_0_CONCAT_rg_v2_09___d110 =
 	     v1__h3187 * { 32'd0, rg_v2 } ;
-  assign _dand1rg_v1$EN_write =
-	     WILL_FIRE_RL_intDiv_rl_loop2 &&
-	     (rg_v1_ULT_rg_v2___d55 && intDiv_rg_remIsNeg ||
-	      !rg_v1_ULT_rg_v2___d55 && !rg_v1_ULT_intDiv_rg_denom2_4___d59) ;
   assign _theResult___fst__h765 =
 	     intDiv_rg_denom_is_signed ? denom___1__h698 : rg_v2 ;
   assign _theResult___snd_fst__h760 =
