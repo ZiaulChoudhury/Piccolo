@@ -1253,14 +1253,15 @@ function ALU_Outputs fv_ALU (ALU_Inputs inputs);
       end
    end
 
-   // custom-1 window-vector FU: vwin.load / set / dot / red / cmp
+   // custom-1 window-vector FU: vwin.load / set / dot / red / cmp / getlane
    else if (inputs.decoded_instr.opcode == op_CUSTOM_1) begin
       let f3 = inputs.decoded_instr.funct3;
       if (   (f3 == f3_VWIN_LOAD)
 	  || (f3 == f3_VWIN_SET)
 	  || (f3 == f3_VWIN_DOT)
 	  || (f3 == f3_VWIN_RED)
-	  || (f3 == f3_VWIN_CMP)) begin
+	  || (f3 == f3_VWIN_CMP)
+	  || (f3 == f3_VWIN_GETLANE)) begin
 	 alu_outputs.op_stage2 = OP_Stage2_WIN;
 	 alu_outputs.rd        = inputs.decoded_instr.rd;
 	 alu_outputs.val1      = inputs.rs1_val;

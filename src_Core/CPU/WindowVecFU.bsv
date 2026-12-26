@@ -14,6 +14,7 @@ interface WindowVecFU_IFC;
    method Bit #(32)        dot (Bit #(2) vs1, Bit #(2) vs2);
    method Bit #(32)        red (Bit #(2) vs1, Bit #(3) op);
    method Bit #(32)        cmp (Bit #(2) vs1, Bit #(4) lane);
+   method Bit #(32)        get_lane (Bit #(2) vs1, Bit #(4) lane);
 endinterface
 
 typedef Vector #(9, Int #(16)) VWin;
@@ -40,6 +41,28 @@ module mkWindowVecFU (WindowVecFU_IFC);
       w[7] = fn_u8_i16 (raw[47:40]);  // p21
       w[8] = fn_u8_i16 (raw[23:16]);  // p22
       return w;
+   endfunction
+
+   // 19-node 9-input compare-swap median (Smith / Xilinx XCELL); median in p[4].
+   function VWin fn_csw (VWin p, Integer i, Integer j);
+      VWin q = p;
+      if (p[i] > p[j]) begin
+	 q[i] = p[j];
+	 q[j] = p[i];
+      end
+      return q;
+   endfunction
+
+   function Int #(16) fn_med9 (VWin a);
+      VWin p = a;
+      p = fn_csw (p, 1, 2); p = fn_csw (p, 4, 5); p = fn_csw (p, 7, 8);
+      p = fn_csw (p, 0, 1); p = fn_csw (p, 3, 4); p = fn_csw (p, 6, 7);
+      p = fn_csw (p, 1, 2); p = fn_csw (p, 4, 5); p = fn_csw (p, 7, 8);
+      p = fn_csw (p, 0, 3); p = fn_csw (p, 5, 8); p = fn_csw (p, 4, 7);
+      p = fn_csw (p, 3, 6); p = fn_csw (p, 1, 4); p = fn_csw (p, 2, 5);
+      p = fn_csw (p, 4, 7); p = fn_csw (p, 4, 2); p = fn_csw (p, 6, 4);
+      p = fn_csw (p, 4, 2);
+      return p[4];
    endfunction
 
    method Action load_raw (Bit #(2) vd, Bit #(256) raw);
@@ -80,6 +103,8 @@ module mkWindowVecFU (WindowVecFU_IFC);
 	 return pack (signExtend (mn));
       else if (op == 2)
 	 return pack (signExtend (mx));
+      else if (op == 3)
+	 return pack (signExtend (fn_med9 (a)));
       else
 	 return pack (sm);
    endmethod
@@ -98,6 +123,12 @@ module mkWindowVecFU (WindowVecFU_IFC);
       if (a[6] >= refv) mask[6] = 1'b1;
       if (a[3] >= refv) mask[7] = 1'b1;
       return zeroExtend (mask);
+   endmethod
+
+   method Bit #(32) get_lane (Bit #(2) vs1, Bit #(4) lane);
+      VWin a = vrf[vs1];
+      Int #(16) v = (lane < 9) ? a[lane] : 0;
+      return pack (signExtend (v));
    endmethod
 
 endmodule

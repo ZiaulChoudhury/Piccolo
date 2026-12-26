@@ -1,4 +1,4 @@
-/* Window-Vector FU 3x3 kernel pilot: SW-Naive vs SW-Opt vs WB-VecFU.
+/* Window-Vector FU 3x3 kernel suite (6 kernels): SW-Naive vs SW-Opt vs WB-VecFU.
  *
  *   piccolo-clang -O3 -DWIN_IMG=16|128 -DWIN_K=3 -DWIN_P=8 \
  *       examples/window_poc_vec_kernels.c -o /tmp/vec_kernels.elf
@@ -121,6 +121,16 @@ static int cmp_out(const uint8_t a[NROWS][NCOLS], const uint8_t b[NROWS][NCOLS],
     return 0;
 }
 
+static unsigned checksum_out(const uint8_t a[NROWS][NCOLS])
+{
+    unsigned s = 0;
+    int r, c;
+    for (r = 0; r < NROWS; r++)
+        for (c = 0; c < NCOLS; c++)
+            s += a[r][c];
+    return s;
+}
+
 static inline int iabs(int x) { return x < 0 ? -x : x; }
 
 static inline uint8_t k_sobel(uint8_t p00, uint8_t p01, uint8_t p02,
@@ -168,6 +178,84 @@ static inline uint8_t k_erode(uint8_t p00, uint8_t p01, uint8_t p02,
     if (p21 < m) m = p21;
     if (p22 < m) m = p22;
     return m;
+}
+
+static inline uint8_t k_gauss(uint8_t p00, uint8_t p01, uint8_t p02,
+                              uint8_t p10, uint8_t p11, uint8_t p12,
+                              uint8_t p20, uint8_t p21, uint8_t p22)
+{
+    int s = (int)p00 + 2 * (int)p01 + (int)p02
+          + 2 * (int)p10 + 4 * (int)p11 + 2 * (int)p12
+          + (int)p20 + 2 * (int)p21 + (int)p22;
+    return (uint8_t)(s >> 4);
+}
+
+/* Branchless 19-node compare-swap; median lands in p[4]. */
+#define CSWAP9(A, I, J)                                                        \
+    do {                                                                       \
+        int _a = (A)[I], _b = (A)[J];                                          \
+        int _lo = (_a < _b) ? _a : _b;                                         \
+        int _hi = (_a < _b) ? _b : _a;                                         \
+        (A)[I] = _lo;                                                          \
+        (A)[J] = _hi;                                                          \
+    } while (0)
+
+static inline int med9(int p0, int p1, int p2, int p3, int p4,
+                       int p5, int p6, int p7, int p8)
+{
+    int p[9];
+    p[0] = p0; p[1] = p1; p[2] = p2;
+    p[3] = p3; p[4] = p4; p[5] = p5;
+    p[6] = p6; p[7] = p7; p[8] = p8;
+    CSWAP9(p, 1, 2); CSWAP9(p, 4, 5); CSWAP9(p, 7, 8);
+    CSWAP9(p, 0, 1); CSWAP9(p, 3, 4); CSWAP9(p, 6, 7);
+    CSWAP9(p, 1, 2); CSWAP9(p, 4, 5); CSWAP9(p, 7, 8);
+    CSWAP9(p, 0, 3); CSWAP9(p, 5, 8); CSWAP9(p, 4, 7);
+    CSWAP9(p, 3, 6); CSWAP9(p, 1, 4); CSWAP9(p, 2, 5);
+    CSWAP9(p, 4, 7); CSWAP9(p, 4, 2); CSWAP9(p, 6, 4);
+    CSWAP9(p, 4, 2);
+    return p[4];
+}
+
+static inline uint8_t k_median(uint8_t p00, uint8_t p01, uint8_t p02,
+                               uint8_t p10, uint8_t p11, uint8_t p12,
+                               uint8_t p20, uint8_t p21, uint8_t p22)
+{
+    return (uint8_t)med9((int)p00, (int)p01, (int)p02,
+                         (int)p10, (int)p11, (int)p12,
+                         (int)p20, (int)p21, (int)p22);
+}
+
+/* Integer gradient-guided Canny NMS. Buckets: tan(22.5°) ≈ 5/12. */
+static inline uint8_t k_canny_nms(uint8_t p00, uint8_t p01, uint8_t p02,
+                                  uint8_t p10, uint8_t p11, uint8_t p12,
+                                  uint8_t p20, uint8_t p21, uint8_t p22)
+{
+    int gx = -(int)p00 + (int)p02 - 2 * (int)p10 + 2 * (int)p12
+             - (int)p20 + (int)p22;
+    int gy = -(int)p00 - 2 * (int)p01 - (int)p02
+             + (int)p20 + 2 * (int)p21 + (int)p22;
+    int ax = iabs(gx), ay = iabs(gy);
+    int mag = ax + ay;
+    uint8_t n1, n2;
+    if (mag > 255)
+        mag = 255;
+    if (12 * ay < 5 * ax) {
+        n1 = p10;
+        n2 = p12;
+    } else if (12 * ax < 5 * ay) {
+        n1 = p01;
+        n2 = p21;
+    } else if ((gx ^ gy) >= 0) {
+        n1 = p00;
+        n2 = p22;
+    } else {
+        n1 = p02;
+        n2 = p20;
+    }
+    if (p11 >= n1 && p11 >= n2)
+        return (uint8_t)mag;
+    return 0;
 }
 
 #define NAIVE_LOOP(OUT, FN)                                                      \
@@ -226,6 +314,14 @@ static void load_sobel_weights(void)
     __vwin_set(2, 6, 1);  __vwin_set(2, 7, 2);  __vwin_set(2, 8, 1);
 }
 
+static void load_gauss_weights(void)
+{
+    /* v3 = [1,2,1; 2,4,2; 1,2,1]; row-major lanes. */
+    __vwin_set(3, 0, 1); __vwin_set(3, 1, 2); __vwin_set(3, 2, 1);
+    __vwin_set(3, 3, 2); __vwin_set(3, 4, 4); __vwin_set(3, 5, 2);
+    __vwin_set(3, 6, 1); __vwin_set(3, 7, 2); __vwin_set(3, 8, 1);
+}
+
 static uint8_t vec_sobel(void)
 {
     int gx, gy, mag;
@@ -248,6 +344,50 @@ static uint8_t vec_erode(void)
 {
     __vwin_load(0);
     return (uint8_t)__vwin_red(0, VWIN_RED_MIN);
+}
+
+static uint8_t vec_gauss(void)
+{
+    int s;
+    __vwin_load(0);
+    s = __vwin_dot(0, 3);
+    return (uint8_t)(s >> 4);
+}
+
+static uint8_t vec_median(void)
+{
+    __vwin_load(0);
+    return (uint8_t)__vwin_red_med(0);
+}
+
+static uint8_t vec_canny_nms(void)
+{
+    int gx, gy, ax, ay, mag, p11, n1, n2;
+    __vwin_load(0);
+    gx = __vwin_dot(0, 1);
+    gy = __vwin_dot(0, 2);
+    p11 = __vwin_getlane(0, 4);
+    ax = iabs(gx);
+    ay = iabs(gy);
+    mag = ax + ay;
+    if (mag > 255)
+        mag = 255;
+    if (12 * ay < 5 * ax) {
+        n1 = __vwin_getlane(0, 3); /* p10 */
+        n2 = __vwin_getlane(0, 5); /* p12 */
+    } else if (12 * ax < 5 * ay) {
+        n1 = __vwin_getlane(0, 1); /* p01 */
+        n2 = __vwin_getlane(0, 7); /* p21 */
+    } else if ((gx ^ gy) >= 0) {
+        n1 = __vwin_getlane(0, 0); /* p00 */
+        n2 = __vwin_getlane(0, 8); /* p22 */
+    } else {
+        n1 = __vwin_getlane(0, 2); /* p02 */
+        n2 = __vwin_getlane(0, 6); /* p20 */
+    }
+    if (p11 >= n1 && p11 >= n2)
+        return (uint8_t)mag;
+    return 0;
 }
 
 static void report_timing(const char *kern, const char *impl,
@@ -273,17 +413,29 @@ static void report_stat(const char *kern)
                    kern, lbusy, lidle, lfull, mbusy, midle, mwins, wcnt);
 }
 
-static void naive_sobel(void) { NAIVE_LOOP(out_naive, k_sobel); }
-static void opt_sobel(void)   { OPT_LOOP(out_opt, k_sobel); }
-static void wb_sobel(void)    { VEC_STRIP_LOOP(out_wb, vec_sobel()); }
+static void naive_sobel(void)  { NAIVE_LOOP(out_naive, k_sobel); }
+static void opt_sobel(void)    { OPT_LOOP(out_opt, k_sobel); }
+static void wb_sobel(void)     { VEC_STRIP_LOOP(out_wb, vec_sobel()); }
 
 static void naive_census(void) { NAIVE_LOOP(out_naive, k_census); }
 static void opt_census(void)   { OPT_LOOP(out_opt, k_census); }
 static void wb_census(void)    { VEC_STRIP_LOOP(out_wb, vec_census()); }
 
-static void naive_erode(void) { NAIVE_LOOP(out_naive, k_erode); }
-static void opt_erode(void)   { OPT_LOOP(out_opt, k_erode); }
-static void wb_erode(void)    { VEC_STRIP_LOOP(out_wb, vec_erode()); }
+static void naive_erode(void)  { NAIVE_LOOP(out_naive, k_erode); }
+static void opt_erode(void)    { OPT_LOOP(out_opt, k_erode); }
+static void wb_erode(void)     { VEC_STRIP_LOOP(out_wb, vec_erode()); }
+
+static void naive_gauss(void)  { NAIVE_LOOP(out_naive, k_gauss); }
+static void opt_gauss(void)    { OPT_LOOP(out_opt, k_gauss); }
+static void wb_gauss(void)     { VEC_STRIP_LOOP(out_wb, vec_gauss()); }
+
+static void naive_median(void) { NAIVE_LOOP(out_naive, k_median); }
+static void opt_median(void)   { OPT_LOOP(out_opt, k_median); }
+static void wb_median(void)    { VEC_STRIP_LOOP(out_wb, vec_median()); }
+
+static void naive_canny(void)  { NAIVE_LOOP(out_naive, k_canny_nms); }
+static void opt_canny(void)    { OPT_LOOP(out_opt, k_canny_nms); }
+static void wb_canny(void)     { VEC_STRIP_LOOP(out_wb, vec_canny_nms()); }
 
 static int run_kernel(const char *kern,
                       void (*naive_fn)(void),
@@ -291,6 +443,7 @@ static int run_kernel(const char *kern,
                       void (*wb_fn)(void))
 {
     unsigned long t0, t1, i0, i1;
+    unsigned chk;
 
     flush_dcache_cold();
     t0 = rdcycle(); i0 = rdinstret();
@@ -351,6 +504,12 @@ static int run_kernel(const char *kern,
         return 1;
     }
 
+    chk = checksum_out(out_naive);
+    if (chk == 0) {
+        piccolo_printf("KERN %s GOLDEN FAIL checksum=0\n", kern);
+        return 1;
+    }
+    piccolo_printf("KERN %s GOLDEN PASS checksum=%u\n", kern, chk);
     piccolo_printf("KERN %s verify PASS\n", kern);
     return 0;
 }
@@ -361,12 +520,16 @@ int main(void)
 
     fill_image();
     load_sobel_weights();
+    load_gauss_weights();
     piccolo_printf("VECK_BEGIN img=%d k=%d p=%d nwin=%d nbeats=%d scalar -O3\n",
                    IMG, K, P, NWIN, NBEATS);
 
     fails += run_kernel("sobel",  naive_sobel,  opt_sobel,  wb_sobel);
     fails += run_kernel("census", naive_census, opt_census, wb_census);
     fails += run_kernel("erode",  naive_erode,  opt_erode,  wb_erode);
+    fails += run_kernel("gauss",  naive_gauss,  opt_gauss,  wb_gauss);
+    fails += run_kernel("median", naive_median, opt_median, wb_median);
+    fails += run_kernel("canny",  naive_canny,  opt_canny,  wb_canny);
 
     if (fails) {
         piccolo_printf("window_poc_vec_kernels: FAIL fails=%d\n", fails);

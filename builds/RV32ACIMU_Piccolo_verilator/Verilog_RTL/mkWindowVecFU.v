@@ -12,6 +12,8 @@
 // RDY_red                        O     1 const
 // cmp                            O    32
 // RDY_cmp                        O     1 const
+// get_lane                       O    32
+// RDY_get_lane                   O     1 const
 // CLK                            I     1 clock
 // RST_N                          I     1 reset
 // load_raw_vd                    I     2
@@ -25,6 +27,8 @@
 // red_op                         I     3
 // cmp_vs1                        I     2
 // cmp_lane                       I     4
+// get_lane_vs1                   I     2
+// get_lane_lane                  I     4
 // EN_load_raw                    I     1
 // EN_set_lane                    I     1
 //
@@ -32,6 +36,7 @@
 //   (dot_vs1, dot_vs2) -> dot
 //   (red_vs1, red_op) -> red
 //   (cmp_vs1, cmp_lane) -> cmp
+//   (get_lane_vs1, get_lane_lane) -> get_lane
 //
 //
 
@@ -75,7 +80,12 @@ module mkWindowVecFU(CLK,
 		     cmp_vs1,
 		     cmp_lane,
 		     cmp,
-		     RDY_cmp);
+		     RDY_cmp,
+
+		     get_lane_vs1,
+		     get_lane_lane,
+		     get_lane,
+		     RDY_get_lane);
   input  CLK;
   input  RST_N;
 
@@ -110,10 +120,16 @@ module mkWindowVecFU(CLK,
   output [31 : 0] cmp;
   output RDY_cmp;
 
+  // value method get_lane
+  input  [1 : 0] get_lane_vs1;
+  input  [3 : 0] get_lane_lane;
+  output [31 : 0] get_lane;
+  output RDY_get_lane;
+
   // signals for module outputs
   reg [31 : 0] red;
-  wire [31 : 0] cmp, dot;
-  wire RDY_cmp, RDY_dot, RDY_load_raw, RDY_red, RDY_set_lane;
+  wire [31 : 0] cmp, dot, get_lane;
+  wire RDY_cmp, RDY_dot, RDY_get_lane, RDY_load_raw, RDY_red, RDY_set_lane;
 
   // register vrf_0
   reg [143 : 0] vrf_0;
@@ -149,45 +165,50 @@ module mkWindowVecFU(CLK,
        MUX_vrf_3$write_1__SEL_1;
 
   // remaining internal signals
-  reg [15 : 0] CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3,
-	       CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4,
-	       CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5,
-	       CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6,
-	       SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d247,
+  reg [15 : 0] CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4,
+	       CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5,
+	       CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6,
+	       CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7,
+	       CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8,
+	       CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9,
+	       CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10,
+	       CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11,
+	       SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d299,
+	       SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d350,
 	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d153,
 	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d155,
 	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d176,
-	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d250,
+	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d302,
 	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d52,
 	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d160,
 	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d162,
 	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175,
-	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d252,
+	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d304,
 	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d44,
 	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d167,
 	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d169,
 	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174,
-	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d254,
+	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d306,
 	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d36,
 	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d103,
 	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d112,
 	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d114,
 	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182,
-	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d262,
+	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d314,
 	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118,
 	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d120,
 	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181,
-	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d260,
+	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d312,
 	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d95,
 	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d125,
 	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d127,
 	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d180,
-	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d258,
+	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d310,
 	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d86,
 	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132,
 	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d134,
 	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179,
-	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d236,
+	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d288,
 	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d78,
 	       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d139,
 	       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d141,
@@ -196,7 +217,7 @@ module mkWindowVecFU(CLK,
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146,
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148,
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177,
-	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d256,
+	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d308,
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d61;
   wire [111 : 0] IF_set_lane_lane_EQ_8_6_THEN_set_lane_val_ELSE_ETC___d88;
   wire [79 : 0] IF_set_lane_lane_EQ_8_6_THEN_set_lane_val_ELSE_ETC___d71;
@@ -212,41 +233,83 @@ module mkWindowVecFU(CLK,
   wire [47 : 0] IF_set_lane_lane_EQ_8_6_THEN_set_lane_val_ELSE_ETC___d54;
   wire [31 : 0] SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d138,
 		SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d159,
-		SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d224,
-		SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d230;
-  wire [15 : 0] IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d194,
+		SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d275,
+		SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d281;
+  wire [15 : 0] IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d262,
+		IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d265,
+		IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC__q3,
+		IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d253,
+		IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d264,
+		IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d234,
+		IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d250,
+		IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d260,
+		IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d248,
+		IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d251,
+		IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d258,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d246,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d256,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d228,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d238,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d254,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d242,
+		IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d255,
+		IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d194,
 		IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d212,
+		IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d232,
+		IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d243,
 		IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d196,
 		IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d214,
+		IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d230,
+		IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d244,
 		IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q1,
 		IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q2,
+		IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d222,
+		IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d235,
 		IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d184,
 		IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d202,
+		IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d220,
+		IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d236,
 		IF_SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BIT_ETC___d186,
 		IF_SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BIT_ETC___d204,
 		IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d188,
 		IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d206,
+		IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d226,
+		IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d239,
 		IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d190,
 		IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d208,
+		IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d224,
+		IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d240,
 		IF_SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BIT_ETC___d192,
 		IF_SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BIT_ETC___d210,
-		IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248;
-  wire [7 : 0] _theResult_____2__h12886,
-	       _theResult_____3__h12885,
-	       _theResult_____4__h12884,
-	       _theResult_____5__h12883,
-	       _theResult_____6__h12882,
-	       _theResult_____7__h12881,
-	       _theResult____h12880,
-	       result__h12981,
-	       result__h13009,
-	       result__h13037,
-	       result__h13065,
-	       result__h13093,
-	       result__h13121,
-	       result__h13149,
-	       x__h12889;
-  wire set_lane_lane_ULT_9___d24;
+		IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300,
+		IF_get_lane_lane_ULT_9_THEN_SEL_ARR_SEL_ARR_vr_ETC__q12;
+  wire [7 : 0] _theResult_____2__h188804647,
+	       _theResult_____3__h188804646,
+	       _theResult_____4__h188804645,
+	       _theResult_____5__h188804644,
+	       _theResult_____6__h188804643,
+	       _theResult_____7__h188804642,
+	       _theResult____h188804641,
+	       result__h188804742,
+	       result__h188804770,
+	       result__h188804798,
+	       result__h188804826,
+	       result__h188804854,
+	       result__h188804882,
+	       result__h188804910,
+	       x__h188804650;
+  wire IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d261,
+       IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d247,
+       IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d245,
+       IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d237,
+       IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d241,
+       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d231,
+       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d229,
+       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d221,
+       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d219,
+       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d225,
+       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d223,
+       set_lane_lane_ULT_9___d24;
 
   // action method load_raw
   assign RDY_load_raw = 1'd1 ;
@@ -267,11 +330,12 @@ module mkWindowVecFU(CLK,
 
   // value method red
   always@(red_op or
-	  SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d230 or
+	  SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d281 or
 	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 or
 	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174 or
 	  IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q1 or
-	  IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q2)
+	  IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q2 or
+	  IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC__q3)
   begin
     case (red_op)
       3'd1:
@@ -282,8 +346,12 @@ module mkWindowVecFU(CLK,
 	  red =
 	      { {16{IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q2[15]}},
 		IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q2 };
+      3'd3:
+	  red =
+	      { {16{IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC__q3[15]}},
+		IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC__q3 };
       default: red =
-		   SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d230 +
+		   SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d281 +
 		   { {16{SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175[15]}},
 		     SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 } +
 		   { {16{SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174[15]}},
@@ -293,8 +361,14 @@ module mkWindowVecFU(CLK,
   assign RDY_red = 1'd1 ;
 
   // value method cmp
-  assign cmp = { 24'd0, x__h12889 } ;
+  assign cmp = { 24'd0, x__h188804650 } ;
   assign RDY_cmp = 1'd1 ;
+
+  // value method get_lane
+  assign get_lane =
+	     { {16{IF_get_lane_lane_ULT_9_THEN_SEL_ARR_SEL_ARR_vr_ETC__q12[15]}},
+	       IF_get_lane_lane_ULT_9_THEN_SEL_ARR_SEL_ARR_vr_ETC__q12 } ;
+  assign RDY_get_lane = 1'd1 ;
 
   // inputs to muxes for submodule ports
   assign MUX_vrf_0$write_1__SEL_1 = EN_load_raw && load_raw_vd == 2'd0 ;
@@ -366,6 +440,112 @@ module mkWindowVecFU(CLK,
 	     EN_set_lane && set_lane_vd == 2'd3 && set_lane_lane_ULT_9___d24 ;
 
   // remaining internal signals
+  assign IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d262 =
+	     IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d261 ?
+	       IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d253 :
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d260 ;
+  assign IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d265 =
+	     IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d261 ?
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d260 :
+	       IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d253 ;
+  assign IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC__q3 =
+	     ((IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d264 ^
+	       16'h8000) <=
+	      (IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d265 ^
+	       16'h8000)) ?
+	       IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d264 :
+	       IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d265 ;
+  assign IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d253 =
+	     ((IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d250 ^
+	       16'h8000) <=
+	      (IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d251 ^
+	       16'h8000)) ?
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d250 :
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d251 ;
+  assign IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d261 =
+	     (IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d253 ^
+	      16'h8000) <=
+	     (IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d260 ^
+	      16'h8000) ;
+  assign IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_ETC___d264 =
+	     ((IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d234 ^
+	       16'h8000) <=
+	      (IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d262 ^
+	       16'h8000)) ?
+	       IF_IF_IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8__ETC___d262 :
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d234 ;
+  assign IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d234 =
+	     ((IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d228 ^
+	       16'h8000) <=
+	      (IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d232 ^
+	       16'h8000)) ?
+	       IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d232 :
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d228 ;
+  assign IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d250 =
+	     ((IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d238 ^
+	       16'h8000) <=
+	      (IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d248 ^
+	       16'h8000)) ?
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d248 :
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d238 ;
+  assign IF_IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1__ETC___d260 =
+	     ((IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d254 ^
+	       16'h8000) <=
+	      (IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d258 ^
+	       16'h8000)) ?
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d254 :
+	       IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d258 ;
+  assign IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d248 =
+	     IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d247 ?
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d242 :
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d246 ;
+  assign IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d251 =
+	     IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d247 ?
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d246 :
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d242 ;
+  assign IF_IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_ETC___d258 =
+	     ((IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d255 ^
+	       16'h8000) <=
+	      (IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d256 ^
+	       16'h8000)) ?
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d255 :
+	       IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d256 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d246 =
+	     IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d245 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d243 :
+	       IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d244 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d256 =
+	     IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d245 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d244 :
+	       IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d243 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d228 =
+	     ((IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d222 ^
+	       16'h8000) <=
+	      (IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d226 ^
+	       16'h8000)) ?
+	       IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d226 :
+	       IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d222 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d238 =
+	     IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d237 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d235 :
+	       IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d236 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_B_ETC___d254 =
+	     IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d237 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d236 :
+	       IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d235 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d242 =
+	     IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d241 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d239 :
+	       IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d240 ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d247 =
+	     (IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d242 ^
+	      16'h8000) <=
+	     (IF_IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_ETC___d246 ^
+	      16'h8000) ;
+  assign IF_IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9__ETC___d255 =
+	     IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d241 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d240 :
+	       IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d239 ;
   assign IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d194 =
 	     ((SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d176 ^
 	       16'h8000) <
@@ -380,6 +560,19 @@ module mkWindowVecFU(CLK,
 	       16'h8000)) ?
 	       IF_SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BIT_ETC___d210 :
 	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d176 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d232 =
+	     SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d231 ?
+	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d176 :
+	       IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d230 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d243 =
+	     SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d231 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d230 :
+	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d176 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d245 =
+	     (IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d243 ^
+	      16'h8000) <=
+	     (IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d244 ^
+	      16'h8000) ;
   assign IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d196 =
 	     ((SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 ^
 	       16'h8000) <
@@ -393,6 +586,14 @@ module mkWindowVecFU(CLK,
 	      (IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d212 ^
 	       16'h8000)) ?
 	       IF_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BI_ETC___d212 :
+	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d230 =
+	     SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d229 ?
+	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 :
+	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d244 =
+	     SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d229 ?
+	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174 :
 	       SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 ;
   assign IF_SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_B_ETC__q1 =
 	     ((SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174 ^
@@ -408,6 +609,19 @@ module mkWindowVecFU(CLK,
 	       16'h8000)) ?
 	       IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d214 :
 	       SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d222 =
+	     SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d221 ?
+	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182 :
+	       IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d220 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d235 =
+	     SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d221 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d220 :
+	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d237 =
+	     (IF_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_ETC___d235 ^
+	      16'h8000) <=
+	     (IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d236 ^
+	      16'h8000) ;
   assign IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d184 =
 	     ((SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181 ^
 	       16'h8000) <
@@ -421,6 +635,14 @@ module mkWindowVecFU(CLK,
 	      (SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182 ^
 	       16'h8000)) ?
 	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182 :
+	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d220 =
+	     SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d219 ?
+	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181 :
+	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d180 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d236 =
+	     SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d219 ?
+	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d180 :
 	       SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181 ;
   assign IF_SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BIT_ETC___d186 =
 	     ((SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d180 ^
@@ -450,6 +672,19 @@ module mkWindowVecFU(CLK,
 	       16'h8000)) ?
 	       IF_SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BIT_ETC___d204 :
 	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d226 =
+	     SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d225 ?
+	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179 :
+	       IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d224 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d239 =
+	     SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d225 ?
+	       IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d224 :
+	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d241 =
+	     (IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d239 ^
+	      16'h8000) <=
+	     (IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d240 ^
+	      16'h8000) ;
   assign IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d190 =
 	     ((SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178 ^
 	       16'h8000) <
@@ -463,6 +698,14 @@ module mkWindowVecFU(CLK,
 	      (IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d206 ^
 	       16'h8000)) ?
 	       IF_SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BIT_ETC___d206 :
+	       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d224 =
+	     SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d223 ?
+	       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178 :
+	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177 ;
+  assign IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d240 =
+	     SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d223 ?
+	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177 :
 	       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178 ;
   assign IF_SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BIT_ETC___d192 =
 	     ((SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177 ^
@@ -478,9 +721,13 @@ module mkWindowVecFU(CLK,
 	       16'h8000)) ?
 	       IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d208 :
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177 ;
-  assign IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 =
+  assign IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 =
 	     (cmp_lane < 4'd9) ?
-	       SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d247 :
+	       SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d299 :
+	       16'd0 ;
+  assign IF_get_lane_lane_ULT_9_THEN_SEL_ARR_SEL_ARR_vr_ETC__q12 =
+	     (get_lane_lane < 4'd9) ?
+	       SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d350 :
 	       16'd0 ;
   assign IF_set_lane_lane_EQ_8_6_THEN_set_lane_val_ELSE_ETC___d54 =
 	     { (set_lane_lane == 4'd8) ?
@@ -508,6 +755,36 @@ module mkWindowVecFU(CLK,
 	       (set_lane_lane == 4'd2) ?
 		 set_lane_val :
 		 SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d86 } ;
+  assign SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d231 =
+	     (SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d176 ^
+	      16'h8000) <=
+	     (IF_SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_B_ETC___d230 ^
+	      16'h8000) ;
+  assign SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d229 =
+	     (SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d175 ^
+	      16'h8000) <=
+	     (SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d174 ^
+	      16'h8000) ;
+  assign SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d221 =
+	     (SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182 ^
+	      16'h8000) <=
+	     (IF_SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BIT_ETC___d220 ^
+	      16'h8000) ;
+  assign SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d219 =
+	     (SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181 ^
+	      16'h8000) <=
+	     (SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d180 ^
+	      16'h8000) ;
+  assign SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d225 =
+	     (SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179 ^
+	      16'h8000) <=
+	     (IF_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BIT_ETC___d224 ^
+	      16'h8000) ;
+  assign SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d223 =
+	     (SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178 ^
+	      16'h8000) <=
+	     (SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177 ^
+	      16'h8000) ;
   assign SEXT_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9__ETC___d157 =
 	     { {16{SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d153[15]}},
 	       SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d153 } *
@@ -538,7 +815,7 @@ module mkWindowVecFU(CLK,
 	     SEXT_SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_B_ETC___d143[31:0] +
 	     SEXT_SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_B_ETC___d150[31:0] +
 	     SEXT_SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9__ETC___d157[31:0] ;
-  assign SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d224 =
+  assign SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d275 =
 	     { {16{SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182[15]}},
 	       SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d182 } +
 	     { {16{SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d181[15]}},
@@ -547,8 +824,8 @@ module mkWindowVecFU(CLK,
 	       SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d180 } +
 	     { {16{SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179[15]}},
 	       SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d179 } ;
-  assign SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d230 =
-	     SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d224 +
+  assign SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d281 =
+	     SEXT_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BI_ETC___d275 +
 	     { {16{SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178[15]}},
 	       SEL_ARR_vrf_0_7_BITS_79_TO_64_4_vrf_1_9_BITS_7_ETC___d178 } +
 	     { {16{SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d177[15]}},
@@ -580,86 +857,88 @@ module mkWindowVecFU(CLK,
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 } *
 	     { {16{SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148[15]}},
 	       SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 } ;
-  assign _theResult_____2__h12886 =
-	     ((SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d250 ^
+  assign _theResult_____2__h188804647 =
+	     ((SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d302 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult_____3__h12885 :
-	       result__h13009 ;
-  assign _theResult_____3__h12885 =
-	     ((SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d252 ^
+	       _theResult_____3__h188804646 :
+	       result__h188804770 ;
+  assign _theResult_____3__h188804646 =
+	     ((SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d304 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult_____4__h12884 :
-	       result__h13037 ;
-  assign _theResult_____4__h12884 =
-	     ((SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d254 ^
+	       _theResult_____4__h188804645 :
+	       result__h188804798 ;
+  assign _theResult_____4__h188804645 =
+	     ((SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d306 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult_____5__h12883 :
-	       result__h13065 ;
-  assign _theResult_____5__h12883 =
-	     ((SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d256 ^
+	       _theResult_____5__h188804644 :
+	       result__h188804826 ;
+  assign _theResult_____5__h188804644 =
+	     ((SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d308 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult_____6__h12882 :
-	       result__h13093 ;
-  assign _theResult_____6__h12882 =
-	     ((SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d258 ^
+	       _theResult_____6__h188804643 :
+	       result__h188804854 ;
+  assign _theResult_____6__h188804643 =
+	     ((SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d310 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult_____7__h12881 :
-	       result__h13121 ;
-  assign _theResult_____7__h12881 =
-	     ((SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d260 ^
+	       _theResult_____7__h188804642 :
+	       result__h188804882 ;
+  assign _theResult_____7__h188804642 =
+	     ((SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d312 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult____h12880 :
-	       result__h13149 ;
-  assign _theResult____h12880 =
-	     ((SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d262 ^
+	       _theResult____h188804641 :
+	       result__h188804910 ;
+  assign _theResult____h188804641 =
+	     ((SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d314 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
 	       8'd0 :
 	       8'd1 ;
-  assign result__h12981 = { 1'd1, _theResult_____2__h12886[6:0] } ;
-  assign result__h13009 =
-	     { _theResult_____3__h12885[7],
+  assign result__h188804742 = { 1'd1, _theResult_____2__h188804647[6:0] } ;
+  assign result__h188804770 =
+	     { _theResult_____3__h188804646[7],
 	       1'd1,
-	       _theResult_____3__h12885[5:0] } ;
-  assign result__h13037 =
-	     { _theResult_____4__h12884[7:6],
+	       _theResult_____3__h188804646[5:0] } ;
+  assign result__h188804798 =
+	     { _theResult_____4__h188804645[7:6],
 	       1'd1,
-	       _theResult_____4__h12884[4:0] } ;
-  assign result__h13065 =
-	     { _theResult_____5__h12883[7:5],
+	       _theResult_____4__h188804645[4:0] } ;
+  assign result__h188804826 =
+	     { _theResult_____5__h188804644[7:5],
 	       1'd1,
-	       _theResult_____5__h12883[3:0] } ;
-  assign result__h13093 =
-	     { _theResult_____6__h12882[7:4],
+	       _theResult_____5__h188804644[3:0] } ;
+  assign result__h188804854 =
+	     { _theResult_____6__h188804643[7:4],
 	       1'd1,
-	       _theResult_____6__h12882[2:0] } ;
-  assign result__h13121 =
-	     { _theResult_____7__h12881[7:3],
+	       _theResult_____6__h188804643[2:0] } ;
+  assign result__h188804882 =
+	     { _theResult_____7__h188804642[7:3],
 	       1'd1,
-	       _theResult_____7__h12881[1:0] } ;
-  assign result__h13149 =
-	     { _theResult____h12880[7:2], 1'd1, _theResult____h12880[0] } ;
+	       _theResult_____7__h188804642[1:0] } ;
+  assign result__h188804910 =
+	     { _theResult____h188804641[7:2],
+	       1'd1,
+	       _theResult____h188804641[0] } ;
   assign set_lane_lane_ULT_9___d24 = set_lane_lane < 4'd9 ;
-  assign x__h12889 =
-	     ((SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d236 ^
+  assign x__h188804650 =
+	     ((SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d288 ^
 	       16'h8000) <
-	      (IF_cmp_lane_ULT_9_37_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d248 ^
+	      (IF_cmp_lane_ULT_9_89_THEN_SEL_ARR_SEL_ARR_vrf__ETC___d300 ^
 	       16'h8000)) ?
-	       _theResult_____2__h12886 :
-	       result__h12981 ;
+	       _theResult_____2__h188804647 :
+	       result__h188804742 ;
   always@(set_lane_vd or vrf_0 or vrf_1 or vrf_2 or vrf_3)
   begin
     case (set_lane_vd)
@@ -813,23 +1092,6 @@ module mkWindowVecFU(CLK,
 	      vrf_3[15:0];
     endcase
   end
-  always@(dot_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
-  begin
-    case (dot_vs1)
-      2'd0:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
-	      vrf_0[31:16];
-      2'd1:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
-	      vrf_1[31:16];
-      2'd2:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
-	      vrf_2[31:16];
-      2'd3:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
-	      vrf_3[31:16];
-    endcase
-  end
   always@(dot_vs2 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
   begin
     case (dot_vs2)
@@ -844,6 +1106,23 @@ module mkWindowVecFU(CLK,
 	      vrf_2[31:16];
       2'd3:
 	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d120 =
+	      vrf_3[31:16];
+    endcase
+  end
+  always@(dot_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
+  begin
+    case (dot_vs1)
+      2'd0:
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
+	      vrf_0[31:16];
+      2'd1:
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
+	      vrf_1[31:16];
+      2'd2:
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
+	      vrf_2[31:16];
+      2'd3:
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d118 =
 	      vrf_3[31:16];
     endcase
   end
@@ -881,23 +1160,6 @@ module mkWindowVecFU(CLK,
 	      vrf_3[47:32];
     endcase
   end
-  always@(dot_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
-  begin
-    case (dot_vs1)
-      2'd0:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
-	      vrf_0[63:48];
-      2'd1:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
-	      vrf_1[63:48];
-      2'd2:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
-	      vrf_2[63:48];
-      2'd3:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
-	      vrf_3[63:48];
-    endcase
-  end
   always@(dot_vs2 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
   begin
     case (dot_vs2)
@@ -912,6 +1174,23 @@ module mkWindowVecFU(CLK,
 	      vrf_2[63:48];
       2'd3:
 	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d134 =
+	      vrf_3[63:48];
+    endcase
+  end
+  always@(dot_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
+  begin
+    case (dot_vs1)
+      2'd0:
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
+	      vrf_0[63:48];
+      2'd1:
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
+	      vrf_1[63:48];
+      2'd2:
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
+	      vrf_2[63:48];
+      2'd3:
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d132 =
 	      vrf_3[63:48];
     endcase
   end
@@ -949,37 +1228,37 @@ module mkWindowVecFU(CLK,
 	      vrf_3[79:64];
     endcase
   end
-  always@(dot_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
+  always@(dot_vs2 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
   begin
-    case (dot_vs1)
+    case (dot_vs2)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
 	      vrf_0[95:80];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
 	      vrf_1[95:80];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
 	      vrf_2[95:80];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
 	      vrf_3[95:80];
     endcase
   end
-  always@(dot_vs2 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
+  always@(dot_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
   begin
-    case (dot_vs2)
+    case (dot_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
 	      vrf_0[95:80];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
 	      vrf_1[95:80];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
 	      vrf_2[95:80];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d148 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d146 =
 	      vrf_3[95:80];
     endcase
   end
@@ -1242,16 +1521,16 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d236 =
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d288 =
 	      vrf_0[63:48];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d236 =
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d288 =
 	      vrf_1[63:48];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d236 =
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d288 =
 	      vrf_2[63:48];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d236 =
+	  SEL_ARR_vrf_0_7_BITS_63_TO_48_3_vrf_1_9_BITS_6_ETC___d288 =
 	      vrf_3[63:48];
     endcase
   end
@@ -1259,16 +1538,16 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d250 =
+	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d302 =
 	      vrf_0[111:96];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d250 =
+	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d302 =
 	      vrf_1[111:96];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d250 =
+	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d302 =
 	      vrf_2[111:96];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d250 =
+	  SEL_ARR_vrf_0_7_BITS_111_TO_96_7_vrf_1_9_BITS__ETC___d302 =
 	      vrf_3[111:96];
     endcase
   end
@@ -1276,33 +1555,16 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d252 =
-	      vrf_0[127:112];
-      2'd1:
-	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d252 =
-	      vrf_1[127:112];
-      2'd2:
-	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d252 =
-	      vrf_2[127:112];
-      2'd3:
-	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d252 =
-	      vrf_3[127:112];
-    endcase
-  end
-  always@(cmp_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
-  begin
-    case (cmp_vs1)
-      2'd0:
-	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d254 =
+	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d306 =
 	      vrf_0[143:128];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d254 =
+	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d306 =
 	      vrf_1[143:128];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d254 =
+	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d306 =
 	      vrf_2[143:128];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d254 =
+	  SEL_ARR_vrf_0_7_BITS_143_TO_128_8_vrf_1_9_BITS_ETC___d306 =
 	      vrf_3[143:128];
     endcase
   end
@@ -1310,16 +1572,33 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d256 =
+	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d304 =
+	      vrf_0[127:112];
+      2'd1:
+	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d304 =
+	      vrf_1[127:112];
+      2'd2:
+	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d304 =
+	      vrf_2[127:112];
+      2'd3:
+	  SEL_ARR_vrf_0_7_BITS_127_TO_112_9_vrf_1_9_BITS_ETC___d304 =
+	      vrf_3[127:112];
+    endcase
+  end
+  always@(cmp_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
+  begin
+    case (cmp_vs1)
+      2'd0:
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d308 =
 	      vrf_0[95:80];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d256 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d308 =
 	      vrf_1[95:80];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d256 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d308 =
 	      vrf_2[95:80];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d256 =
+	  SEL_ARR_vrf_0_7_BITS_95_TO_80_6_vrf_1_9_BITS_9_ETC___d308 =
 	      vrf_3[95:80];
     endcase
   end
@@ -1327,33 +1606,16 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d258 =
-	      vrf_0[47:32];
-      2'd1:
-	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d258 =
-	      vrf_1[47:32];
-      2'd2:
-	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d258 =
-	      vrf_2[47:32];
-      2'd3:
-	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d258 =
-	      vrf_3[47:32];
-    endcase
-  end
-  always@(cmp_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
-  begin
-    case (cmp_vs1)
-      2'd0:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d260 =
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d312 =
 	      vrf_0[31:16];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d260 =
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d312 =
 	      vrf_1[31:16];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d260 =
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d312 =
 	      vrf_2[31:16];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d260 =
+	  SEL_ARR_vrf_0_7_BITS_31_TO_16_0_vrf_1_9_BITS_3_ETC___d312 =
 	      vrf_3[31:16];
     endcase
   end
@@ -1361,16 +1623,33 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d262 =
+	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d310 =
+	      vrf_0[47:32];
+      2'd1:
+	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d310 =
+	      vrf_1[47:32];
+      2'd2:
+	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d310 =
+	      vrf_2[47:32];
+      2'd3:
+	  SEL_ARR_vrf_0_7_BITS_47_TO_32_1_vrf_1_9_BITS_4_ETC___d310 =
+	      vrf_3[47:32];
+    endcase
+  end
+  always@(cmp_vs1 or vrf_0 or vrf_1 or vrf_2 or vrf_3)
+  begin
+    case (cmp_vs1)
+      2'd0:
+	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d314 =
 	      vrf_0[15:0];
       2'd1:
-	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d262 =
+	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d314 =
 	      vrf_1[15:0];
       2'd2:
-	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d262 =
+	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d314 =
 	      vrf_2[15:0];
       2'd3:
-	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d262 =
+	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d314 =
 	      vrf_3[15:0];
     endcase
   end
@@ -1378,33 +1657,33 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_lane)
       4'd0:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[15:0];
       4'd1:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[31:16];
       4'd2:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[47:32];
       4'd3:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[63:48];
       4'd4:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[79:64];
       4'd5:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[95:80];
       4'd6:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[111:96];
       4'd7:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[127:112];
       4'd8:
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 	      vrf_0[143:128];
-      default: CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 =
+      default: CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 =
 		   16'b1010101010101010 /* unspecified value */ ;
     endcase
   end
@@ -1412,33 +1691,33 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_lane)
       4'd0:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[15:0];
       4'd1:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[31:16];
       4'd2:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[47:32];
       4'd3:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[63:48];
       4'd4:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[79:64];
       4'd5:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[95:80];
       4'd6:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[111:96];
       4'd7:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[127:112];
       4'd8:
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 	      vrf_1[143:128];
-      default: CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 =
+      default: CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 =
 		   16'b1010101010101010 /* unspecified value */ ;
     endcase
   end
@@ -1446,33 +1725,33 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_lane)
       4'd0:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[15:0];
       4'd1:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[31:16];
       4'd2:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[47:32];
       4'd3:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[63:48];
       4'd4:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[79:64];
       4'd5:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[95:80];
       4'd6:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[111:96];
       4'd7:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[127:112];
       4'd8:
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 	      vrf_2[143:128];
-      default: CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 =
+      default: CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 =
 		   16'b1010101010101010 /* unspecified value */ ;
     endcase
   end
@@ -1480,55 +1759,55 @@ module mkWindowVecFU(CLK,
   begin
     case (cmp_lane)
       4'd0:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[15:0];
       4'd1:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[31:16];
       4'd2:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[47:32];
       4'd3:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[63:48];
       4'd4:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[79:64];
       4'd5:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[95:80];
       4'd6:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[111:96];
       4'd7:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[127:112];
       4'd8:
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 	      vrf_3[143:128];
-      default: CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6 =
+      default: CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7 =
 		   16'b1010101010101010 /* unspecified value */ ;
     endcase
   end
   always@(cmp_vs1 or
-	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3 or
-	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4 or
-	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5 or
-	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6)
+	  CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4 or
+	  CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5 or
+	  CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6 or
+	  CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7)
   begin
     case (cmp_vs1)
       2'd0:
-	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d247 =
-	      CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q3;
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d299 =
+	      CASE_cmp_lane_0_vrf_0_BITS_15_TO_0_1_vrf_0_BIT_ETC__q4;
       2'd1:
-	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d247 =
-	      CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q4;
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d299 =
+	      CASE_cmp_lane_0_vrf_1_BITS_15_TO_0_1_vrf_1_BIT_ETC__q5;
       2'd2:
-	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d247 =
-	      CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q5;
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d299 =
+	      CASE_cmp_lane_0_vrf_2_BITS_15_TO_0_1_vrf_2_BIT_ETC__q6;
       2'd3:
-	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d247 =
-	      CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q6;
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d299 =
+	      CASE_cmp_lane_0_vrf_3_BITS_15_TO_0_1_vrf_3_BIT_ETC__q7;
     endcase
   end
   always@(set_lane_vd or vrf_0 or vrf_1 or vrf_2 or vrf_3)
@@ -1563,6 +1842,163 @@ module mkWindowVecFU(CLK,
       2'd3:
 	  SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_1_9_BITS_15_ETC___d103 =
 	      vrf_3[15:0];
+    endcase
+  end
+  always@(get_lane_lane or vrf_0)
+  begin
+    case (get_lane_lane)
+      4'd0:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[15:0];
+      4'd1:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[31:16];
+      4'd2:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[47:32];
+      4'd3:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[63:48];
+      4'd4:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[79:64];
+      4'd5:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[95:80];
+      4'd6:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[111:96];
+      4'd7:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[127:112];
+      4'd8:
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+	      vrf_0[143:128];
+      default: CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 =
+		   16'b1010101010101010 /* unspecified value */ ;
+    endcase
+  end
+  always@(get_lane_lane or vrf_1)
+  begin
+    case (get_lane_lane)
+      4'd0:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[15:0];
+      4'd1:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[31:16];
+      4'd2:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[47:32];
+      4'd3:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[63:48];
+      4'd4:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[79:64];
+      4'd5:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[95:80];
+      4'd6:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[111:96];
+      4'd7:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[127:112];
+      4'd8:
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+	      vrf_1[143:128];
+      default: CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 =
+		   16'b1010101010101010 /* unspecified value */ ;
+    endcase
+  end
+  always@(get_lane_lane or vrf_2)
+  begin
+    case (get_lane_lane)
+      4'd0:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[15:0];
+      4'd1:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[31:16];
+      4'd2:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[47:32];
+      4'd3:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[63:48];
+      4'd4:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[79:64];
+      4'd5:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[95:80];
+      4'd6:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[111:96];
+      4'd7:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[127:112];
+      4'd8:
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+	      vrf_2[143:128];
+      default: CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 =
+		   16'b1010101010101010 /* unspecified value */ ;
+    endcase
+  end
+  always@(get_lane_lane or vrf_3)
+  begin
+    case (get_lane_lane)
+      4'd0:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[15:0];
+      4'd1:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[31:16];
+      4'd2:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[47:32];
+      4'd3:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[63:48];
+      4'd4:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[79:64];
+      4'd5:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[95:80];
+      4'd6:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[111:96];
+      4'd7:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[127:112];
+      4'd8:
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+	      vrf_3[143:128];
+      default: CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11 =
+		   16'b1010101010101010 /* unspecified value */ ;
+    endcase
+  end
+  always@(get_lane_vs1 or
+	  CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8 or
+	  CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9 or
+	  CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10 or
+	  CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11)
+  begin
+    case (get_lane_vs1)
+      2'd0:
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d350 =
+	      CASE_get_lane_lane_0_vrf_0_BITS_15_TO_0_1_vrf__ETC__q8;
+      2'd1:
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d350 =
+	      CASE_get_lane_lane_0_vrf_1_BITS_15_TO_0_1_vrf__ETC__q9;
+      2'd2:
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d350 =
+	      CASE_get_lane_lane_0_vrf_2_BITS_15_TO_0_1_vrf__ETC__q10;
+      2'd3:
+	  SEL_ARR_SEL_ARR_vrf_0_7_BITS_15_TO_0_8_vrf_0_7_ETC___d350 =
+	      CASE_get_lane_lane_0_vrf_3_BITS_15_TO_0_1_vrf__ETC__q11;
     endcase
   end
 

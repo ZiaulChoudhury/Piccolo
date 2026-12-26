@@ -1169,3 +1169,120 @@ Logs: `window_poc/vec_fu_logs/veck_16.log`, `veck_128.log`. Regression: `genk_16
 - WindowVecFU **does** deliver a real speedup on all three kernels: drain-only **1.75–4.79×** vs SW-Naive (census/erosion ~4.7×; Sobel ~1.8×). Including pack still wins (**1.46–3.23×**).
 - 16×16 and 128×128 match: leaving L1 does not erase the gain. Census/erosion drop from ~45 cyc/win in software to **8–9** cyc/win; Sobel stays instruction-heavier (load + two dots + abs) at **19–21** cyc/win.
 - Limits: Sobel still needs CPU `iabs` after `vwin.dot`; census/erosion CPI is high (~2.7–2.9) because few instructions stall on `vwin.load`. At 128×128 `lfull` is 0.13–0.28 M (vs 0.79–1.02 M for scalar `win.get` in §9) — backpressure is lower, but the FU still waits on the consumer. Pack (~1.2k / ~74k cycles) is the main e2e tax.
+
+---
+
+## 10b. WindowVecFU 6-kernel suite — Gaussian, Median, Canny NMS (`2026-12-26`)
+
+**Question:** with two small VecFU additions (`vwin.red MED` and `vwin.getlane`), does the same 9-lane FU cover the remaining EXP-5 3×3 kernels (Gaussian, 3×3 median, Canny NMS) as well as Sobel / census / erosion?
+
+**Base:** `d1f8e15` on `window-vec-fu`. `mkLine` / `mkMerge` unchanged. `window_poc_gen_kernels.c` still **PASS** at 16×16 and 128×128.
+
+**RTL:** `red (vs1, op==3)` is a combinational 19-node 9-input compare-swap median (rank-4). `vwin.getlane rd, vs1, lane` is `f3=5` on `custom-1`; ALU traps `f3` 6..7.
+
+**Build / host:** same as §10 (`WINDOW_LB=lb_{16,128}x{16,128}_k3_p8`, `LPACE=0`, `WIN_DRAIN_MODE=scalar`, `-O3`, K=3, P=8, cold 64 KiB D$ scrub). Gaussian uses `vwin.load` + `vwin.dot` after loading `[1,2,1;2,4,2;1,2,1]` once. Median SW-Naive/SW-Opt use the same 19-node network. Canny NMS: `mag=min(255,|Gx|+|Gy|)`; buckets `12*|Gy|<5*|Gx|` → 0°, `12*|Gx|<5*|Gy|` → 90°, else `(Gx^Gy)>=0` → 45°, else 135°; keep `mag` iff `p11 >= n1 && p11 >= n2`. WB Canny: load + two dots + `getlane` of `p11` and the two selected neighbors.
+
+Every kernel **GOLDEN PASS** with bit-exact `cmp_out` vs SW-Naive on `wb_vec_drain` and `wb_vec_e2e`. Checksums: 16×16 Sobel 26126, census 17786, erode 4159, gauss 8587, median 8689, canny 3791; 128×128 Sobel 2448682, census 1937053, erode 145174, gauss 750874, median 755618, canny 654204.
+
+Speedup is `SW / WB` (**> 1×** means VecFU is faster).
+
+### 16×16 (NWIN=196)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win | vs Naive | vs Opt |
+|--------|------|------:|--------:|----:|--------:|---------:|-------:|
+| Sobel | SW-Naive | 7226 | 6365 | 1.135 | 36 | — | — |
+| Sobel | SW-Opt | 7581 | 6919 | 1.095 | 38 | 0.95× | — |
+| Sobel | pack | 1182 | 812 | 1.455 | — | — | — |
+| Sobel | WB-Vec drain | 4148 | 2473 | 1.677 | 21 | **1.74×** | **1.83×** |
+| Sobel | WB-Vec e2e | 4751 | 3283 | 1.447 | 24 | 1.52× | 1.60× |
+| Census | SW-Naive | 8962 | 8382 | 1.069 | 45 | — | — |
+| Census | SW-Opt | 9003 | 8276 | 1.087 | 45 | 1.00× | — |
+| Census | pack | 1182 | 812 | 1.455 | — | — | — |
+| Census | WB-Vec drain | 1925 | 656 | 2.934 | 9 | **4.66×** | **4.68×** |
+| Census | WB-Vec e2e | 2844 | 1466 | 1.939 | 14 | 3.15× | 3.17× |
+| Erode | SW-Naive | 8917 | 7735 | 1.152 | 45 | — | — |
+| Erode | SW-Opt | 8541 | 7783 | 1.097 | 43 | 1.04× | — |
+| Erode | pack | 1182 | 812 | 1.455 | — | — | — |
+| Erode | WB-Vec drain | 1917 | 656 | 2.922 | 9 | **4.65×** | **4.46×** |
+| Erode | WB-Vec e2e | 2780 | 1466 | 1.896 | 14 | 3.21× | 3.07× |
+| Gauss | SW-Naive | 5150 | 4450 | 1.157 | 26 | — | — |
+| Gauss | SW-Opt | 4969 | 4360 | 1.139 | 25 | 1.04× | — |
+| Gauss | pack | 1182 | 812 | 1.455 | — | — | — |
+| Gauss | WB-Vec drain | 2113 | 852 | 2.480 | 10 | **2.44×** | **2.35×** |
+| Gauss | WB-Vec e2e | 3061 | 1662 | 1.841 | 15 | 1.68× | 1.62× |
+| Median | SW-Naive | 16177 | 14644 | 1.104 | 82 | — | — |
+| Median | SW-Opt | 16454 | 14606 | 1.126 | 83 | 0.98× | — |
+| Median | pack | 1182 | 812 | 1.455 | — | — | — |
+| Median | WB-Vec drain | 1930 | 656 | 2.942 | 9 | **8.38×** | **8.53×** |
+| Median | WB-Vec e2e | 2779 | 1466 | 1.895 | 14 | 5.82× | 5.92× |
+| Canny | SW-Naive | 13284 | 12402 | 1.071 | 67 | — | — |
+| Canny | SW-Opt | 13212 | 12307 | 1.073 | 67 | 1.01× | — |
+| Canny | pack | 1182 | 812 | 1.455 | — | — | — |
+| Canny | WB-Vec drain | 9428 | 6604 | 1.427 | 48 | **1.41×** | **1.40×** |
+| Canny | WB-Vec e2e | 9693 | 7414 | 1.307 | 49 | 1.37× | 1.36× |
+
+**`win.stat` (WB-Vec drain):**
+
+| Kernel | lbusy | lidle | lfull | mbusy | midle | mwins | win_count |
+|--------|------:|------:|------:|------:|------:|------:|----------:|
+| Sobel | 80 | 62219 | 0 | 128 | 62171 | 28 | 196 |
+| Census | 80 | 60258 | 0 | 128 | 60210 | 28 | 196 |
+| Erode | 80 | 60247 | 0 | 128 | 60199 | 28 | 196 |
+| Gauss | 80 | 60392 | 0 | 128 | 60344 | 28 | 196 |
+| Median | 80 | 60270 | 0 | 128 | 60222 | 28 | 196 |
+| Canny | 80 | 66771 | 0 | 128 | 66723 | 28 | 196 |
+
+### 128×128 (NWIN=15876)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win | vs Naive | vs Opt |
+|--------|------|------:|--------:|----:|--------:|---------:|-------:|
+| Sobel | SW-Naive | 548938 | 499737 | 1.098 | 34 | — | — |
+| Sobel | SW-Opt | 595299 | 546875 | 1.088 | 37 | 0.92× | — |
+| Sobel | pack | 72343 | 53382 | 1.355 | — | — | — |
+| Sobel | WB-Vec drain | 301697 | 199783 | 1.510 | 19 | **1.82×** | **1.97×** |
+| Sobel | WB-Vec e2e | 373801 | 253164 | 1.476 | 23 | 1.47× | 1.59× |
+| Census | SW-Naive | 685644 | 653730 | 1.048 | 43 | — | — |
+| Census | SW-Opt | 684315 | 652726 | 1.048 | 43 | 1.00× | — |
+| Census | pack | 72264 | 53382 | 1.353 | — | — | — |
+| Census | WB-Vec drain | 143203 | 51840 | 2.762 | 9 | **4.79×** | **4.78×** |
+| Census | WB-Vec e2e | 215379 | 105221 | 2.046 | 13 | 3.18× | 3.18× |
+| Erode | SW-Naive | 663365 | 580426 | 1.142 | 41 | — | — |
+| Erode | SW-Opt | 645704 | 579175 | 1.114 | 40 | 1.03× | — |
+| Erode | pack | 72343 | 53382 | 1.355 | — | — | — |
+| Erode | WB-Vec drain | 141488 | 51840 | 2.729 | 8 | **4.69×** | **4.56×** |
+| Erode | WB-Vec e2e | 213617 | 105221 | 2.030 | 13 | 3.11× | 3.02× |
+| Gauss | SW-Naive | 383484 | 336198 | 1.140 | 24 | — | — |
+| Gauss | SW-Opt | 382427 | 335324 | 1.140 | 24 | 1.00× | — |
+| Gauss | pack | 72264 | 53382 | 1.353 | — | — | — |
+| Gauss | WB-Vec drain | 155863 | 67716 | 2.301 | 9 | **2.46×** | **2.45×** |
+| Gauss | WB-Vec e2e | 228078 | 121097 | 1.883 | 14 | 1.68× | 1.68× |
+| Median | SW-Naive | 1244133 | 1145611 | 1.085 | 78 | — | — |
+| Median | SW-Opt | 1239433 | 1150537 | 1.077 | 78 | 1.00× | — |
+| Median | pack | 72264 | 53382 | 1.353 | — | — | — |
+| Median | WB-Vec drain | 141461 | 51840 | 2.728 | 8 | **8.79×** | **8.76×** |
+| Median | WB-Vec e2e | 213684 | 105221 | 2.030 | 13 | 5.82× | 5.80× |
+| Canny | SW-Naive | 1008123 | 974811 | 1.034 | 63 | — | — |
+| Canny | SW-Opt | 1008351 | 973798 | 1.035 | 63 | 1.00× | — |
+| Canny | pack | 72264 | 53382 | 1.353 | — | — | — |
+| Canny | WB-Vec drain | 704248 | 542710 | 1.297 | 44 | **1.43×** | **1.43×** |
+| Canny | WB-Vec e2e | 776006 | 596091 | 1.301 | 48 | 1.30× | 1.30× |
+
+**`win.stat` (WB-Vec drain):**
+
+| Kernel | lbusy | lidle | lfull | mbusy | midle | mwins | win_count |
+|--------|------:|------:|------:|------:|------:|------:|----------:|
+| Sobel | 6016 | 425285 | 276855 | 8192 | 423109 | 2016 | 15876 |
+| Census | 6016 | 266996 | 129095 | 8192 | 264820 | 2016 | 15876 |
+| Erode | 6016 | 265259 | 127463 | 8192 | 263083 | 2016 | 15876 |
+| Gauss | 6016 | 279685 | 140781 | 8192 | 277509 | 2016 | 15876 |
+| Median | 6016 | 265257 | 127487 | 8192 | 263081 | 2016 | 15876 |
+| Canny | 6016 | 826999 | 651441 | 8192 | 824823 | 2016 | 15876 |
+
+Logs: `window_poc/vec_fu_logs/veck_16.log`, `veck_128.log`. Regression: `genk_16.log`, `genk_128.log` **PASS**.
+
+### Verdict
+
+- All six kernels **GOLDEN PASS** bit-exact vs SW-Naive. Drain speedups vs Naive: **1.41–8.79×** (Canny smallest; median largest). Including pack still wins on every kernel (**1.30–5.82×**).
+- Median is the new headline: the 19-node network is ~78–82 cyc/win in `-O3` software and **8–9** cyc/win as `vwin.red MED`. Gaussian is a single `vwin.dot` plus `>>4` (**2.44–2.46×** drain). Canny stays software-heavy on both sides because direction select and three `getlane`s sit on the CPU after two dots (**1.41–1.43×** drain, **1.30–1.37×** e2e).
+- 16×16 and 128×128 still match qualitatively. Canny’s extra scalar work raises 128×128 `lfull` to 0.65 M (vs 0.13–0.14 M on census/erode/median) because the consumer is slower, not because the producer changed. Pack remains the main e2e tax (~1.2k / ~72k cycles).
+

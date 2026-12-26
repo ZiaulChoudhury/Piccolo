@@ -565,6 +565,10 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    rg_result <= vfu.cmp (vd, lane);
 	    rg_state  <= WIN_DONE;
 	 end
+	 else if (f3 == f3_VWIN_GETLANE) begin
+	    rg_result <= vfu.get_lane (vd, lane);
+	    rg_state  <= WIN_DONE;
+	 end
 	 else begin
 	    $display ("%0d: ERROR: WindowBuffer.req: illegal vwin f3=0x%0h", cur_cycle, f3);
 	    rg_result <= 0;

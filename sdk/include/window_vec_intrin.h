@@ -3,8 +3,9 @@
  *   f3=0 vwin.load vd          f7[1:0]=vd
  *   f3=1 vwin.set  vd, rs1, ln f7[1:0]=vd, f7[5:2]=lane
  *   f3=2 vwin.dot  rd, vs1,vs2 f7[1:0]=vs1, f7[3:2]=vs2
- *   f3=3 vwin.red  rd, vs1, op f7[1:0]=vs1, f7[4:2]=op (0=SUM 1=MIN 2=MAX)
+ *   f3=3 vwin.red  rd, vs1, op f7[1:0]=vs1, f7[4:2]=op (0=SUM 1=MIN 2=MAX 3=MED)
  *   f3=4 vwin.cmp  rd, vs1, ln f7[1:0]=vs1, f7[5:2]=lane
+ *   f3=5 vwin.getlane rd, vs1, ln f7[1:0]=vs1, f7[5:2]=lane
  */
 #ifndef WINDOW_VEC_INTRIN_H
 #define WINDOW_VEC_INTRIN_H
@@ -14,6 +15,7 @@
 #define VWIN_RED_SUM 0
 #define VWIN_RED_MIN 1
 #define VWIN_RED_MAX 2
+#define VWIN_RED_MED 3
 
 static inline void __vwin_load(int vd)
 {
@@ -69,10 +71,16 @@ static inline int __vwin_red(int vs1, int op)
     VRED(0);  VRED(1);  VRED(2);  VRED(3);
     VRED(4);  VRED(5);  VRED(6);  VRED(7);
     VRED(8);  VRED(9);  VRED(10); VRED(11);
+    VRED(12); VRED(13); VRED(14); VRED(15);
 #undef VRED
     default: rd = 0; break;
     }
     return rd;
+}
+
+static inline int __vwin_red_med(int vs1)
+{
+    return __vwin_red(vs1, VWIN_RED_MED);
 }
 
 static inline unsigned __vwin_cmp(int vs1, int lane)
@@ -91,6 +99,27 @@ static inline unsigned __vwin_cmp(int vs1, int lane)
     VCMP(28); VCMP(29); VCMP(30); VCMP(31);
     VCMP(32); VCMP(33); VCMP(34); VCMP(35);
 #undef VCMP
+    default: rd = 0; break;
+    }
+    return rd;
+}
+
+static inline int __vwin_getlane(int vs1, int lane)
+{
+    int rd;
+    unsigned f7 = (unsigned)(((lane & 15) << 2) | (vs1 & 3));
+    switch (f7) {
+#define VGL(F) case F: __asm__ volatile (".insn r 0x2B, 5, " #F ", %0, x0, x0" : "=r"(rd)); break
+    VGL(0);  VGL(1);  VGL(2);  VGL(3);
+    VGL(4);  VGL(5);  VGL(6);  VGL(7);
+    VGL(8);  VGL(9);  VGL(10); VGL(11);
+    VGL(12); VGL(13); VGL(14); VGL(15);
+    VGL(16); VGL(17); VGL(18); VGL(19);
+    VGL(20); VGL(21); VGL(22); VGL(23);
+    VGL(24); VGL(25); VGL(26); VGL(27);
+    VGL(28); VGL(29); VGL(30); VGL(31);
+    VGL(32); VGL(33); VGL(34); VGL(35);
+#undef VGL
     default: rd = 0; break;
     }
     return rd;

@@ -581,6 +581,7 @@ Bit #(3) f3_VWIN_SET  = 3'b001;
 Bit #(3) f3_VWIN_DOT  = 3'b010;
 Bit #(3) f3_VWIN_RED  = 3'b011;
 Bit #(3) f3_VWIN_CMP  = 3'b100;
+Bit #(3) f3_VWIN_GETLANE = 3'b101;
 
 Bit #(10) f10_ADD    = 10'b000_0000_000;
 Bit #(10) f10_SUB    = 10'b010_0000_000;
