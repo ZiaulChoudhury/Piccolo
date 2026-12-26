@@ -1008,3 +1008,85 @@ Expect UART `PASS` / `pick: start` (E5) as applicable.
 | `../LineBuffer/paper_code/merger.bsv` | Counters + merge |
 
 *Last updated: 2026-12-24 — P-sweep complete with Gate 5 ignored at P=16; S_4 3.73/5.90/6.54× (16×16) and 3.70/6.13/6.76× (128×128).*
+
+---
+
+## 9. Generalized 3×3 kernel pilot — scalar `win.get` vs SW (`2026-12-26`)
+
+**Question:** does Stage-2 window-buffer scalar drain beat a strong `-O3` scalar software stencil on real 3×3 kernels?
+
+**Commit:** `6ebfdc088cd9b686625ffd07817364c48e0fc083` (`drain-modes`; includes the depth-4 beat-buffer fix). No RTL changes in this experiment.
+
+**Build:** `WINDOW_LB=lb_{16,128}x{16,128}_k3_p8`, `LPACE=0`, `WIN_DRAIN_MODE=scalar`, Verilator `RV32ACIMU`.  
+**Host:** `sdk/examples/window_poc_gen_kernels.c`, `piccolo-clang -O3 -DWIN_IMG=16|128 -DWIN_K=3 -DWIN_P=8`.  
+**Input:** `image[r][c]=(r+1)*(c+1)%100`, valid interior `(H-2)×(W-2)`. Cold 64 KiB D$ scrub before each timed region; `rdcycle`/`rdinstret`; no UART in the timed window.
+
+**Kernels (uint8 out):** Sobel `|Gx|+|Gy|` (sat 255); 8-bit census/LBP (clockwise from NW, bit=1 iff neighbor ≥ center); 3×3 grayscale erosion (`min` of 9).  
+**SW-Naive:** 9 `image[][]` reads per output. **SW-Opt:** sliding-column, 3 new `lbu` per interior pixel. **WB-Scalar:** non-blocking `__win_start` + three inline `win.get` words, unpack in registers (columns right→left, each top→bottom; same as `window_poc_drain.c`). Bit-exact **PASS** on every output pixel, all three kernels, both sizes.
+
+Speedup is `SW / WB` (values **< 1×** mean WB is slower). `wb_drain` excludes strip packing; `wb_e2e` is pack + start + drain. CPI is `cycles/instret` from `cpi_milli/1000`.
+
+### 16×16 (L1 D$-resident; NWIN=196, NBEATS=32)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win | vs Naive | vs Opt |
+|--------|------|------:|--------:|----:|--------:|---------:|-------:|
+| Sobel | SW-Naive | 7013 | 6365 | 1.101 | 35 | — | — |
+| Sobel | SW-Opt | 7742 | 6919 | 1.118 | 39 | 0.91× | — |
+| Sobel | pack | 1176 | 812 | 1.448 | — | — | — |
+| Sobel | WB-drain | 12230 | 10338 | 1.183 | 62 | **0.57×** | **0.63×** |
+| Sobel | WB-e2e | 13031 | 11148 | 1.168 | 66 | 0.54× | 0.59× |
+| Census | SW-Naive | 8960 | 8382 | 1.068 | 45 | — | — |
+| Census | SW-Opt | 8974 | 8276 | 1.084 | 45 | 1.00× | — |
+| Census | pack | 1150 | 812 | 1.416 | — | — | — |
+| Census | WB-drain | 13968 | 12294 | 1.136 | 71 | **0.64×** | **0.64×** |
+| Census | WB-e2e | 14813 | 13104 | 1.130 | 75 | 0.60× | 0.61× |
+| Erode | SW-Naive | 8892 | 7735 | 1.149 | 45 | — | — |
+| Erode | SW-Opt | 8534 | 7783 | 1.096 | 43 | 1.04× | — |
+| Erode | pack | 1170 | 812 | 1.440 | — | — | — |
+| Erode | WB-drain | 11118 | 9483 | 1.172 | 56 | **0.80×** | **0.77×** |
+| Erode | WB-e2e | 11955 | 10293 | 1.161 | 60 | 0.74× | 0.71× |
+
+**`win.stat` (WB-drain):**
+
+| Kernel | lbusy | lidle | lfull | mbusy | midle | mwins | win_count |
+|--------|------:|------:|------:|------:|------:|------:|----------:|
+| Sobel | 80 | 69227 | 0 | 128 | 69179 | 28 | 196 |
+| Census | 80 | 70704 | 0 | 128 | 70656 | 28 | 196 |
+| Erode | 80 | 68278 | 0 | 128 | 68230 | 28 | 196 |
+
+### 128×128 (exceeds 4 KiB DM L1 D$; NWIN=15876, NBEATS=2048)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win | vs Naive | vs Opt |
+|--------|------|------:|--------:|----:|--------:|---------:|-------:|
+| Sobel | SW-Naive | 548922 | 499737 | 1.098 | 34 | — | — |
+| Sobel | SW-Opt | 595312 | 546875 | 1.088 | 37 | 0.92× | — |
+| Sobel | pack | 74326 | 53382 | 1.392 | — | — | — |
+| Sobel | WB-drain | 947818 | 836302 | 1.133 | 59 | **0.58×** | **0.63×** |
+| Sobel | WB-e2e | 1022011 | 889683 | 1.148 | 64 | 0.54× | 0.58× |
+| Census | SW-Naive | 685620 | 653730 | 1.048 | 43 | — | — |
+| Census | SW-Opt | 684339 | 652726 | 1.048 | 43 | 1.00× | — |
+| Census | pack | 74248 | 53382 | 1.390 | — | — | — |
+| Census | WB-drain | 1104151 | 992366 | 1.112 | 69 | **0.62×** | **0.62×** |
+| Census | WB-e2e | 1178286 | 1045747 | 1.126 | 74 | 0.58× | 0.58× |
+| Erode | SW-Naive | 680407 | 580426 | 1.172 | 42 | — | — |
+| Erode | SW-Opt | 629315 | 579175 | 1.086 | 39 | 1.08× | — |
+| Erode | pack | 74248 | 53382 | 1.390 | — | — | — |
+| Erode | WB-drain | 859531 | 746055 | 1.152 | 54 | **0.79×** | **0.73×** |
+| Erode | WB-e2e | 933591 | 799436 | 1.167 | 58 | 0.73× | 0.67× |
+
+**`win.stat` (WB-drain):**
+
+| Kernel | lbusy | lidle | lfull | mbusy | midle | mwins | win_count |
+|--------|------:|------:|------:|------:|------:|------:|----------:|
+| Sobel | 6016 | 1072327 | 877190 | 8192 | 1070151 | 2016 | 15876 |
+| Census | 6016 | 1228307 | 1022839 | 8192 | 1226131 | 2016 | 15876 |
+| Erode | 6016 | 984121 | 794813 | 8192 | 981945 | 2016 | 15876 |
+
+Logs: `window_poc/drain_modes_logs/genk_16.log`, `genk_128.log`.
+
+### Verdict
+
+- Scalar-drain `win.get` does **not** yield a net speedup on these kernels: WB-drain is **0.57–0.80×** SW-Naive (about **1.25–1.74× slower**). The closest case is erosion (0.80× / 0.79×); Sobel is the worst (0.57× / 0.58×).
+- 16×16 (L1-resident) and 128×128 (beyond 4 KiB D$) match qualitatively; leaving L1 does not flip the comparison. SW-Opt only beats Naive on erosion (~4–8%); on Sobel, `-O3` Naive is already stronger than the hand-shifted 3-load inner loop.
+- The limiter is **instruction count**, not CPI: WB issues three `win.get` plus unpack/index-walk, so instret is ~1.6× Naive on Sobel (10338 vs 6365 at 16×16; 836k vs 500k at 128×128) at similar CPI (~1.10–1.18). Strip packing is cheap (1.2k / 74k cycles) and is not the bottleneck; including it (`wb_e2e`) makes WB another ~6–8% slower.
+- At 128×128, `lfull` is 0.79–1.02 M cycles (`lfull=0` on 16×16): scalar `win.get` backpressure fills mkLine. `lidle` ≫ `lbusy` on both sizes — the FU spends most of the run waiting on the scalar consumer, not producing windows.
