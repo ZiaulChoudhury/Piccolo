@@ -1,9 +1,11 @@
-/* Window-Vector FU 3x3 kernel suite (6 kernels): SW-Naive vs SW-Opt vs WB-VecFU.
+/* Window-Vector FU 3x3 kernel suite (6 kernels):
+ *   SW-Naive vs SW-Opt vs VecFU-Mem vs WB-VecFU.
  *
  *   piccolo-clang -O3 -DWIN_IMG=16|128 -DWIN_K=3 -DWIN_P=8 \
  *       examples/window_poc_vec_kernels.c -o /tmp/vec_kernels.elf
  *
  * Same scalar-drain RTL as window_poc_gen_kernels.c.
+ * VecFU-Mem feeds v0 from raster loads (9x vwin.set); no pack, win.*, or vwin.load.
  */
 #include "piccolo.h"
 #include "window_intrin.h"
@@ -41,6 +43,7 @@ static uint8_t image[IMG][IMG];
 static uint64_t beats[NBEATS] __attribute__((aligned(8)));
 static uint8_t out_naive[NROWS][NCOLS];
 static uint8_t out_opt[NROWS][NCOLS];
+static uint8_t out_mem[NROWS][NCOLS];
 static uint8_t out_wb[NROWS][NCOLS];
 static uint8_t dcache_scrub[65536] __attribute__((aligned(64)));
 
@@ -290,6 +293,31 @@ static inline uint8_t k_canny_nms(uint8_t p00, uint8_t p01, uint8_t p02,
         }                                                                        \
     } while (0)
 
+/* Memory-fed Vector FU: 9 raster loads into v0, then the same compute as WB-Vec. */
+static inline void mem_load_v0(int r, int c)
+{
+    __vwin_set(0, 0, image[r][c]);
+    __vwin_set(0, 1, image[r][c + 1]);
+    __vwin_set(0, 2, image[r][c + 2]);
+    __vwin_set(0, 3, image[r + 1][c]);
+    __vwin_set(0, 4, image[r + 1][c + 1]);
+    __vwin_set(0, 5, image[r + 1][c + 2]);
+    __vwin_set(0, 6, image[r + 2][c]);
+    __vwin_set(0, 7, image[r + 2][c + 1]);
+    __vwin_set(0, 8, image[r + 2][c + 2]);
+}
+
+#define MEM_LOOP(OUT, KERN_EXPR)                                                 \
+    do {                                                                         \
+        int r, c;                                                                \
+        for (r = 0; r < NROWS; r++) {                                            \
+            for (c = 0; c < NCOLS; c++) {                                        \
+                mem_load_v0(r, c);                                               \
+                (OUT)[r][c] = (KERN_EXPR);                                       \
+            }                                                                    \
+        }                                                                        \
+    } while (0)
+
 /* Hardware window order: FILL columns × REPL1 rows, then STEADY bands × REPL2. */
 #define VEC_STRIP_LOOP(OUT, KERN_EXPR)                                           \
     do {                                                                         \
@@ -322,10 +350,9 @@ static void load_gauss_weights(void)
     __vwin_set(3, 6, 1); __vwin_set(3, 7, 2); __vwin_set(3, 8, 1);
 }
 
-static uint8_t vec_sobel(void)
+static uint8_t compute_sobel(void)
 {
     int gx, gy, mag;
-    __vwin_load(0);
     gx = __vwin_dot(0, 1);
     gy = __vwin_dot(0, 2);
     mag = iabs(gx) + iabs(gy);
@@ -334,36 +361,30 @@ static uint8_t vec_sobel(void)
     return (uint8_t)mag;
 }
 
-static uint8_t vec_census(void)
+static uint8_t compute_census(void)
 {
-    __vwin_load(0);
     return (uint8_t)__vwin_cmp(0, 4);
 }
 
-static uint8_t vec_erode(void)
+static uint8_t compute_erode(void)
 {
-    __vwin_load(0);
     return (uint8_t)__vwin_red(0, VWIN_RED_MIN);
 }
 
-static uint8_t vec_gauss(void)
+static uint8_t compute_gauss(void)
 {
-    int s;
-    __vwin_load(0);
-    s = __vwin_dot(0, 3);
+    int s = __vwin_dot(0, 3);
     return (uint8_t)(s >> 4);
 }
 
-static uint8_t vec_median(void)
+static uint8_t compute_median(void)
 {
-    __vwin_load(0);
     return (uint8_t)__vwin_red_med(0);
 }
 
-static uint8_t vec_canny_nms(void)
+static uint8_t compute_canny_nms(void)
 {
     int gx, gy, ax, ay, mag, p11, n1, n2;
-    __vwin_load(0);
     gx = __vwin_dot(0, 1);
     gy = __vwin_dot(0, 2);
     p11 = __vwin_getlane(0, 4);
@@ -390,6 +411,13 @@ static uint8_t vec_canny_nms(void)
     return 0;
 }
 
+static uint8_t vec_sobel(void)  { __vwin_load(0); return compute_sobel(); }
+static uint8_t vec_census(void) { __vwin_load(0); return compute_census(); }
+static uint8_t vec_erode(void)  { __vwin_load(0); return compute_erode(); }
+static uint8_t vec_gauss(void)  { __vwin_load(0); return compute_gauss(); }
+static uint8_t vec_median(void) { __vwin_load(0); return compute_median(); }
+static uint8_t vec_canny_nms(void) { __vwin_load(0); return compute_canny_nms(); }
+
 static void report_timing(const char *kern, const char *impl,
                           unsigned long cyc, unsigned long inst)
 {
@@ -415,35 +443,42 @@ static void report_stat(const char *kern)
 
 static void naive_sobel(void)  { NAIVE_LOOP(out_naive, k_sobel); }
 static void opt_sobel(void)    { OPT_LOOP(out_opt, k_sobel); }
+static void mem_sobel(void)    { MEM_LOOP(out_mem, compute_sobel()); }
 static void wb_sobel(void)     { VEC_STRIP_LOOP(out_wb, vec_sobel()); }
 
 static void naive_census(void) { NAIVE_LOOP(out_naive, k_census); }
 static void opt_census(void)   { OPT_LOOP(out_opt, k_census); }
+static void mem_census(void)   { MEM_LOOP(out_mem, compute_census()); }
 static void wb_census(void)    { VEC_STRIP_LOOP(out_wb, vec_census()); }
 
 static void naive_erode(void)  { NAIVE_LOOP(out_naive, k_erode); }
 static void opt_erode(void)    { OPT_LOOP(out_opt, k_erode); }
+static void mem_erode(void)    { MEM_LOOP(out_mem, compute_erode()); }
 static void wb_erode(void)     { VEC_STRIP_LOOP(out_wb, vec_erode()); }
 
 static void naive_gauss(void)  { NAIVE_LOOP(out_naive, k_gauss); }
 static void opt_gauss(void)    { OPT_LOOP(out_opt, k_gauss); }
+static void mem_gauss(void)    { MEM_LOOP(out_mem, compute_gauss()); }
 static void wb_gauss(void)     { VEC_STRIP_LOOP(out_wb, vec_gauss()); }
 
 static void naive_median(void) { NAIVE_LOOP(out_naive, k_median); }
 static void opt_median(void)   { OPT_LOOP(out_opt, k_median); }
+static void mem_median(void)   { MEM_LOOP(out_mem, compute_median()); }
 static void wb_median(void)    { VEC_STRIP_LOOP(out_wb, vec_median()); }
 
 static void naive_canny(void)  { NAIVE_LOOP(out_naive, k_canny_nms); }
 static void opt_canny(void)    { OPT_LOOP(out_opt, k_canny_nms); }
+static void mem_canny(void)    { MEM_LOOP(out_mem, compute_canny_nms()); }
 static void wb_canny(void)     { VEC_STRIP_LOOP(out_wb, vec_canny_nms()); }
 
 static int run_kernel(const char *kern,
                       void (*naive_fn)(void),
                       void (*opt_fn)(void),
+                      void (*mem_fn)(void),
                       void (*wb_fn)(void))
 {
     unsigned long t0, t1, i0, i1;
-    unsigned chk;
+    unsigned chk, chk_opt, chk_mem, chk_wb;
 
     flush_dcache_cold();
     t0 = rdcycle(); i0 = rdinstret();
@@ -458,6 +493,16 @@ static int run_kernel(const char *kern,
     report_timing(kern, "opt", t1 - t0, i1 - i0);
     if (cmp_out(out_naive, out_opt, kern)) {
         piccolo_printf("KERN %s verify FAIL opt\n", kern);
+        return 1;
+    }
+
+    flush_dcache_cold();
+    t0 = rdcycle(); i0 = rdinstret();
+    mem_fn();
+    t1 = rdcycle(); i1 = rdinstret();
+    report_timing(kern, "vecfu_mem", t1 - t0, i1 - i0);
+    if (cmp_out(out_naive, out_mem, kern)) {
+        piccolo_printf("KERN %s verify FAIL vecfu_mem\n", kern);
         return 1;
     }
 
@@ -505,8 +550,12 @@ static int run_kernel(const char *kern,
     }
 
     chk = checksum_out(out_naive);
-    if (chk == 0) {
-        piccolo_printf("KERN %s GOLDEN FAIL checksum=0\n", kern);
+    chk_opt = checksum_out(out_opt);
+    chk_mem = checksum_out(out_mem);
+    chk_wb = checksum_out(out_wb);
+    if (chk == 0 || chk_opt != chk || chk_mem != chk || chk_wb != chk) {
+        piccolo_printf("KERN %s GOLDEN FAIL checksum naive=%u opt=%u mem=%u wb=%u\n",
+                       kern, chk, chk_opt, chk_mem, chk_wb);
         return 1;
     }
     piccolo_printf("KERN %s GOLDEN PASS checksum=%u\n", kern, chk);
@@ -524,12 +573,12 @@ int main(void)
     piccolo_printf("VECK_BEGIN img=%d k=%d p=%d nwin=%d nbeats=%d scalar -O3\n",
                    IMG, K, P, NWIN, NBEATS);
 
-    fails += run_kernel("sobel",  naive_sobel,  opt_sobel,  wb_sobel);
-    fails += run_kernel("census", naive_census, opt_census, wb_census);
-    fails += run_kernel("erode",  naive_erode,  opt_erode,  wb_erode);
-    fails += run_kernel("gauss",  naive_gauss,  opt_gauss,  wb_gauss);
-    fails += run_kernel("median", naive_median, opt_median, wb_median);
-    fails += run_kernel("canny",  naive_canny,  opt_canny,  wb_canny);
+    fails += run_kernel("sobel",  naive_sobel,  opt_sobel,  mem_sobel,  wb_sobel);
+    fails += run_kernel("census", naive_census, opt_census, mem_census, wb_census);
+    fails += run_kernel("erode",  naive_erode,  opt_erode,  mem_erode,  wb_erode);
+    fails += run_kernel("gauss",  naive_gauss,  opt_gauss,  mem_gauss,  wb_gauss);
+    fails += run_kernel("median", naive_median, opt_median, mem_median, wb_median);
+    fails += run_kernel("canny",  naive_canny,  opt_canny,  mem_canny,  wb_canny);
 
     if (fails) {
         piccolo_printf("window_poc_vec_kernels: FAIL fails=%d\n", fails);

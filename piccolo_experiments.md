@@ -1286,3 +1286,101 @@ Logs: `window_poc/vec_fu_logs/veck_16.log`, `veck_128.log`. Regression: `genk_16
 - Median is the new headline: the 19-node network is ~78–82 cyc/win in `-O3` software and **8–9** cyc/win as `vwin.red MED`. Gaussian is a single `vwin.dot` plus `>>4` (**2.44–2.46×** drain). Canny stays software-heavy on both sides because direction select and three `getlane`s sit on the CPU after two dots (**1.41–1.43×** drain, **1.30–1.37×** e2e).
 - 16×16 and 128×128 still match qualitatively. Canny’s extra scalar work raises 128×128 `lfull` to 0.65 M (vs 0.13–0.14 M on census/erode/median) because the consumer is slower, not because the producer changed. Pack remains the main e2e tax (~1.2k / ~72k cycles).
 
+---
+
+## 10c. Attribution Ablation: Memory-Fed Vector FU vs. Window Buffer + Vector FU (`2026-12-26`)
+
+**Question:** of the §10/§10b speedup, how much is the 9-lane vector ALU alone, and how much is the window buffer feeding it?
+
+**Base:** `fe24741` on `window-vec-fu`. Software-only: no BSV or generated Verilog edits.
+
+**VecFU-Mem:** same `WindowVecFU` compute as WB-Vec (`dot` / `red` / `cmp` / `getlane` and identical Sobel/Gaussian/Canny scalar post-process). Each output pixel loads the 3×3 neighborhood from raster `image[][]` with nine `__vwin_set(0, lane, val)` calls. No `pack`, `win.cfg`, `win.start`, or `vwin.load`. Weights `v1`/`v2`/`v3` preloaded once outside the timed loops. Cold 64 KiB D$ scrub before every timed run. `K=3`, `P=8`, `-O3`.
+
+All 6 kernels **GOLDEN PASS** at 16×16 and 128×128: bit-exact `cmp_out` vs SW-Naive and matching non-zero checksums for SW-Opt, VecFU-Mem, WB-Vec drain, and WB-Vec e2e.
+
+Speedups: `VecFU-Mem vs SW-Naive` = Naive/Mem (**> 1×** means the memory-fed vector ALU beats software). `WB-Vec drain vs VecFU-Mem` = Mem/drain and `WB-Vec e2e vs VecFU-Mem` = Mem/e2e (**> 1×** means the window buffer beats the plain memory-fed Vector FU).
+
+### 16×16 (NWIN=196)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win |
+|--------|------|------:|--------:|----:|--------:|
+| Sobel | SW-Naive | 7198 | 6365 | 1.130 | 36 |
+| Sobel | VecFU-Mem | 11077 | 6683 | 1.657 | 56 |
+| Sobel | WB-Vec drain | 4164 | 2473 | 1.683 | 21 |
+| Sobel | WB-Vec e2e | 5225 | 3283 | 1.591 | 26 |
+| Census | SW-Naive | 9006 | 8382 | 1.074 | 45 |
+| Census | VecFU-Mem | 9028 | 4672 | 1.932 | 46 |
+| Census | WB-Vec drain | 1894 | 656 | 2.887 | 9 |
+| Census | WB-Vec e2e | 2792 | 1466 | 1.904 | 14 |
+| Erode | SW-Naive | 9153 | 7735 | 1.183 | 46 |
+| Erode | VecFU-Mem | 8880 | 4672 | 1.900 | 45 |
+| Erode | WB-Vec drain | 1901 | 656 | 2.897 | 9 |
+| Erode | WB-Vec e2e | 2791 | 1466 | 1.903 | 14 |
+| Gauss | SW-Naive | 4960 | 4450 | 1.114 | 25 |
+| Gauss | VecFU-Mem | 9055 | 4868 | 1.860 | 46 |
+| Gauss | WB-Vec drain | 2092 | 852 | 2.455 | 10 |
+| Gauss | WB-Vec e2e | 2985 | 1662 | 1.796 | 15 |
+| Median | SW-Naive | 16153 | 14644 | 1.103 | 82 |
+| Median | VecFU-Mem | 8842 | 4672 | 1.892 | 45 |
+| Median | WB-Vec drain | 1916 | 656 | 2.920 | 9 |
+| Median | WB-Vec e2e | 2788 | 1466 | 1.901 | 14 |
+| Canny | SW-Naive | 13318 | 12402 | 1.073 | 67 |
+| Canny | VecFU-Mem | 15589 | 10301 | 1.513 | 79 |
+| Canny | WB-Vec drain | 9295 | 6604 | 1.407 | 47 |
+| Canny | WB-Vec e2e | 9712 | 7414 | 1.309 | 49 |
+
+| Kernel | VecFU-Mem vs SW-Naive | WB-Vec drain vs VecFU-Mem | WB-Vec e2e vs VecFU-Mem |
+|--------|----------------------:|--------------------------:|------------------------:|
+| Sobel | 0.65× | **2.66×** | **2.12×** |
+| Census | 1.00× | **4.77×** | **3.23×** |
+| Erode | 1.03× | **4.67×** | **3.18×** |
+| Gauss | 0.55× | **4.33×** | **3.03×** |
+| Median | **1.83×** | **4.61×** | **3.17×** |
+| Canny | 0.85× | **1.68×** | **1.61×** |
+
+### 128×128 (NWIN=15876)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win |
+|--------|------|------:|--------:|----:|--------:|
+| Sobel | SW-Naive | 532958 | 499737 | 1.066 | 33 |
+| Sobel | VecFU-Mem | 894384 | 530852 | 1.684 | 56 |
+| Sobel | WB-Vec drain | 301697 | 199783 | 1.510 | 19 |
+| Sobel | WB-Vec e2e | 373627 | 253164 | 1.475 | 23 |
+| Census | SW-Naive | 685616 | 653730 | 1.048 | 43 |
+| Census | VecFU-Mem | 697900 | 366545 | 1.903 | 43 |
+| Census | WB-Vec drain | 143333 | 51840 | 2.764 | 9 |
+| Census | WB-Vec e2e | 215298 | 105221 | 2.046 | 13 |
+| Erode | SW-Naive | 663345 | 580426 | 1.142 | 41 |
+| Erode | VecFU-Mem | 682286 | 366545 | 1.861 | 42 |
+| Erode | WB-Vec drain | 141617 | 51840 | 2.731 | 8 |
+| Erode | WB-Vec e2e | 213652 | 105221 | 2.030 | 13 |
+| Gauss | SW-Naive | 383529 | 336198 | 1.140 | 24 |
+| Gauss | VecFU-Mem | 713760 | 382421 | 1.866 | 44 |
+| Gauss | WB-Vec drain | 155952 | 67716 | 2.303 | 9 |
+| Gauss | WB-Vec e2e | 227869 | 121097 | 1.881 | 14 |
+| Median | SW-Naive | 1213456 | 1145611 | 1.059 | 76 |
+| Median | VecFU-Mem | 697900 | 366545 | 1.903 | 43 |
+| Median | WB-Vec drain | 143333 | 51840 | 2.764 | 9 |
+| Median | WB-Vec e2e | 215298 | 105221 | 2.046 | 13 |
+| Canny | SW-Naive | 1023881 | 974811 | 1.050 | 64 |
+| Canny | VecFU-Mem | 1234366 | 817488 | 1.509 | 77 |
+| Canny | WB-Vec drain | 704322 | 542710 | 1.297 | 44 |
+| Canny | WB-Vec e2e | 775790 | 596091 | 1.301 | 48 |
+
+| Kernel | VecFU-Mem vs SW-Naive | WB-Vec drain vs VecFU-Mem | WB-Vec e2e vs VecFU-Mem |
+|--------|----------------------:|--------------------------:|------------------------:|
+| Sobel | 0.60× | **2.96×** | **2.39×** |
+| Census | 0.98× | **4.87×** | **3.24×** |
+| Erode | 0.97× | **4.82×** | **3.19×** |
+| Gauss | 0.54× | **4.58×** | **3.13×** |
+| Median | **1.74×** | **4.87×** | **3.24×** |
+| Canny | 0.83× | **1.75×** | **1.59×** |
+
+Logs: `window_poc/vec_fu_logs/veck_mem_16.log`, `veck_mem_128.log`.
+
+### Verdict
+
+- The vector ALU alone does **not** explain the §10b gains. Feeding `v0` with nine `vwin.set` loads costs ~43–56 cyc/win on census/erode/gauss/median/sobel, so VecFU-Mem is **slower than SW-Naive** on Sobel, Gauss, and Canny (**0.54–0.85×**) and only ties census/erode (~1.00×). Median is the exception: `vwin.red MED` still beats the 19-node software network (**1.74–1.83×**) even with memory-fed lanes.
+- The window buffer is the dominant lever: WB-Vec drain is **2.66–4.87×** faster than VecFU-Mem on five kernels (Canny **1.68–1.75×**, where scalar NMS still dominates). Including `pack`, WB-Vec e2e remains **1.59–3.24×** faster than VecFU-Mem.
+- Attribution: §10b speedups vs software come mainly from replacing nine neighborhood loads + lane inserts with one `vwin.load` from the window buffer, not from the 9-lane ALU in isolation. 16×16 and 128×128 agree.
+
