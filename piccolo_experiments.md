@@ -1090,3 +1090,82 @@ Logs: `window_poc/drain_modes_logs/genk_16.log`, `genk_128.log`.
 - 16×16 (L1-resident) and 128×128 (beyond 4 KiB D$) match qualitatively; leaving L1 does not flip the comparison. SW-Opt only beats Naive on erosion (~4–8%); on Sobel, `-O3` Naive is already stronger than the hand-shifted 3-load inner loop.
 - The limiter is **instruction count**, not CPI: WB issues three `win.get` plus unpack/index-walk, so instret is ~1.6× Naive on Sobel (10338 vs 6365 at 16×16; 836k vs 500k at 128×128) at similar CPI (~1.10–1.18). Strip packing is cheap (1.2k / 74k cycles) and is not the bottleneck; including it (`wb_e2e`) makes WB another ~6–8% slower.
 - At 128×128, `lfull` is 0.79–1.02 M cycles (`lfull=0` on 16×16): scalar `win.get` backpressure fills mkLine. `lidle` ≫ `lbusy` on both sizes — the FU spends most of the run waiting on the scalar consumer, not producing windows.
+
+---
+
+## 10. 9-lane Window-Vector FU — 3×3 kernel pilot (`2026-12-26`)
+
+**Question:** does a Stage-2 9-lane `vwin.*` FU (`custom-1` / `0x2B`) beat `-O3` scalar software on Sobel, census, and erosion?
+
+**Commit:** `f95e55223051186c5cac838ab2d217232b02d264` (`window-vec-fu`, from `main` `3be0b04`). `mkLine` / `mkMerge` unchanged. Existing `win.*` (`custom-0`) and `window_poc_gen_kernels.c` still **PASS**.
+
+**Build:** `WINDOW_LB=lb_{16,128}x{16,128}_k3_p8`, `LPACE=0`, `WIN_DRAIN_MODE=scalar`.  
+**Host:** `sdk/examples/window_poc_vec_kernels.c`, `piccolo-clang -O3 -DWIN_IMG=16|128 -DWIN_K=3 -DWIN_P=8`. Same image, cold 64 KiB D$ scrub, `rdcycle`/`rdinstret` as §9.
+
+**ISA:** 4× `Vector#(9, Int#(16))` row-major (`lane 4` = center). `vwin.load` remaps drainQ bytes to row-major; `vwin.dot` / `vwin.red MIN` / `vwin.cmp` (lane 4). `vwin.load` waits in `WIN_VLOAD_WAIT` (req cannot sample `drainQ` without G0095). Bit-exact **PASS** vs SW-Naive/SW-Opt on every output pixel.
+
+Speedup is `SW / WB` (**> 1×** means VecFU is faster). `wb_vec_drain` excludes pack; `wb_vec_e2e` is pack + start + drain.
+
+### 16×16 (NWIN=196)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win | vs Naive | vs Opt |
+|--------|------|------:|--------:|----:|--------:|---------:|-------:|
+| Sobel | SW-Naive | 7247 | 6365 | 1.138 | 36 | — | — |
+| Sobel | SW-Opt | 7591 | 6919 | 1.097 | 38 | 0.95× | — |
+| Sobel | pack | 1227 | 812 | 1.511 | — | — | — |
+| Sobel | WB-Vec drain | 4133 | 2473 | 1.671 | 21 | **1.75×** | **1.84×** |
+| Sobel | WB-Vec e2e | 4758 | 3283 | 1.449 | 24 | 1.52× | 1.60× |
+| Census | SW-Naive | 8983 | 8382 | 1.071 | 45 | — | — |
+| Census | SW-Opt | 8984 | 8276 | 1.085 | 45 | 1.00× | — |
+| Census | pack | 1227 | 812 | 1.511 | — | — | — |
+| Census | WB-Vec drain | 1909 | 656 | 2.910 | 9 | **4.71×** | **4.71×** |
+| Census | WB-Vec e2e | 2811 | 1466 | 1.917 | 14 | 3.20× | 3.20× |
+| Erode | SW-Naive | 8906 | 7735 | 1.151 | 45 | — | — |
+| Erode | SW-Opt | 8604 | 7783 | 1.105 | 43 | 1.04× | — |
+| Erode | pack | 1227 | 812 | 1.511 | — | — | — |
+| Erode | WB-Vec drain | 1882 | 656 | 2.868 | 9 | **4.73×** | **4.57×** |
+| Erode | WB-Vec e2e | 2761 | 1466 | 1.883 | 14 | 3.23× | 3.12× |
+
+**`win.stat` (WB-Vec drain):**
+
+| Kernel | lbusy | lidle | lfull | mbusy | midle | mwins | win_count |
+|--------|------:|------:|------:|------:|------:|------:|----------:|
+| Sobel | 80 | 62242 | 0 | 128 | 62194 | 28 | 196 |
+| Census | 80 | 60264 | 0 | 128 | 60216 | 28 | 196 |
+| Erode | 80 | 60234 | 0 | 128 | 60186 | 28 | 196 |
+
+### 128×128 (NWIN=15876)
+
+| Kernel | Impl | cycles | instret | CPI | cyc/win | vs Naive | vs Opt |
+|--------|------|------:|--------:|----:|--------:|---------:|-------:|
+| Sobel | SW-Naive | 548948 | 499737 | 1.098 | 34 | — | — |
+| Sobel | SW-Opt | 595289 | 546875 | 1.088 | 37 | 0.92× | — |
+| Sobel | pack | 74315 | 53382 | 1.392 | — | — | — |
+| Sobel | WB-Vec drain | 301709 | 199783 | 1.510 | 19 | **1.82×** | **1.97×** |
+| Sobel | WB-Vec e2e | 375690 | 253164 | 1.483 | 23 | 1.46× | 1.58× |
+| Census | SW-Naive | 685634 | 653730 | 1.048 | 43 | — | — |
+| Census | SW-Opt | 684342 | 652726 | 1.048 | 43 | 1.00× | — |
+| Census | pack | 74248 | 53382 | 1.390 | — | — | — |
+| Census | WB-Vec drain | 143219 | 51840 | 2.762 | 9 | **4.79×** | **4.78×** |
+| Census | WB-Vec e2e | 217364 | 105221 | 2.065 | 13 | 3.15× | 3.15× |
+| Erode | SW-Naive | 663310 | 580426 | 1.142 | 41 | — | — |
+| Erode | SW-Opt | 645678 | 579175 | 1.114 | 40 | 1.03× | — |
+| Erode | pack | 74300 | 53382 | 1.391 | — | — | — |
+| Erode | WB-Vec drain | 141435 | 51840 | 2.728 | 8 | **4.69×** | **4.57×** |
+| Erode | WB-Vec e2e | 215602 | 105221 | 2.049 | 13 | 3.08× | 2.99× |
+
+**`win.stat` (WB-Vec drain):**
+
+| Kernel | lbusy | lidle | lfull | mbusy | midle | mwins | win_count |
+|--------|------:|------:|------:|------:|------:|------:|----------:|
+| Sobel | 6016 | 427290 | 276857 | 8192 | 425114 | 2016 | 15876 |
+| Census | 6016 | 268995 | 129085 | 8192 | 266819 | 2016 | 15876 |
+| Erode | 6016 | 267214 | 127484 | 8192 | 265038 | 2016 | 15876 |
+
+Logs: `window_poc/vec_fu_logs/veck_16.log`, `veck_128.log`. Regression: `genk_16.log`, `genk_128.log` **PASS**.
+
+### Verdict
+
+- WindowVecFU **does** deliver a real speedup on all three kernels: drain-only **1.75–4.79×** vs SW-Naive (census/erosion ~4.7×; Sobel ~1.8×). Including pack still wins (**1.46–3.23×**).
+- 16×16 and 128×128 match: leaving L1 does not erase the gain. Census/erosion drop from ~45 cyc/win in software to **8–9** cyc/win; Sobel stays instruction-heavier (load + two dots + abs) at **19–21** cyc/win.
+- Limits: Sobel still needs CPU `iabs` after `vwin.dot`; census/erosion CPI is high (~2.7–2.9) because few instructions stall on `vwin.load`. At 128×128 `lfull` is 0.13–0.28 M (vs 0.79–1.02 M for scalar `win.get` in §9) — backpressure is lower, but the FU still waits on the consumer. Pack (~1.2k / ~74k cycles) is the main e2e tax.
