@@ -608,7 +608,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 `ifdef ISA_WIN
    function Action fa_enq_win (Data_Stage1_to_Stage2 x);
       action
-	 wbuf.req (instr_funct3 (x.instr), x.val1, x.val2);
+	 wbuf.req (instr_opcode (x.instr) == op_CUSTOM_1, instr_funct3 (x.instr), instr_funct7 (x.instr), x.val1, x.val2);
       endaction
    endfunction
 `endif

@@ -1252,6 +1252,37 @@ function ALU_Outputs fv_ALU (ALU_Inputs inputs);
 `endif
       end
    end
+
+   // custom-1 window-vector FU: vwin.load / set / dot / red / cmp
+   else if (inputs.decoded_instr.opcode == op_CUSTOM_1) begin
+      let f3 = inputs.decoded_instr.funct3;
+      if (   (f3 == f3_VWIN_LOAD)
+	  || (f3 == f3_VWIN_SET)
+	  || (f3 == f3_VWIN_DOT)
+	  || (f3 == f3_VWIN_RED)
+	  || (f3 == f3_VWIN_CMP)) begin
+	 alu_outputs.op_stage2 = OP_Stage2_WIN;
+	 alu_outputs.rd        = inputs.decoded_instr.rd;
+	 alu_outputs.val1      = inputs.rs1_val;
+	 alu_outputs.val2      = inputs.rs2_val;
+`ifdef INCLUDE_TANDEM_VERIF
+	 alu_outputs.trace_data = mkTrace_I_RD (fall_through_pc (inputs),
+						fv_trace_isize (inputs),
+						fv_trace_instr (inputs),
+						inputs.decoded_instr.rd,
+						?);
+`endif
+      end
+      else begin
+	 alu_outputs.control = CONTROL_TRAP;
+`ifdef INCLUDE_TANDEM_VERIF
+	 alu_outputs.trace_data = mkTrace_TRAP (fall_through_pc (inputs),
+						fv_trace_isize (inputs),
+						fv_trace_instr (inputs),
+						?, ?, ?, ?, ?);
+`endif
+      end
+   end
 `endif
 
    else begin

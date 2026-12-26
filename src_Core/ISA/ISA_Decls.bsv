@@ -573,6 +573,15 @@ Bit #(3) f3_WIN_GET     = 3'b010;
 Bit #(3) f3_WIN_STAT    = 3'b011;
 Bit #(3) f3_WIN_START   = 3'b101;    // rs1 = base, rs2 = packed 64b beat count (D$ stream)
 
+// Custom-1: 9-lane Window-Vector FU — R-type, funct3 selects op
+Opcode op_CUSTOM_1 = 7'b01_010_11;    // 7'b0101011 = 0x2B
+
+Bit #(3) f3_VWIN_LOAD = 3'b000;
+Bit #(3) f3_VWIN_SET  = 3'b001;
+Bit #(3) f3_VWIN_DOT  = 3'b010;
+Bit #(3) f3_VWIN_RED  = 3'b011;
+Bit #(3) f3_VWIN_CMP  = 3'b100;
+
 Bit #(10) f10_ADD    = 10'b000_0000_000;
 Bit #(10) f10_SUB    = 10'b010_0000_000;
 Bit #(10) f10_SLL    = 10'b000_0000_001;

@@ -22,6 +22,7 @@ import ISA_Decls  :: *;
 
 import linebuffer :: *;
 import merger     :: *;
+import WindowVecFU :: *;
 `ifdef WIN_DRAIN_VECTOR
 import WinVecConsumer :: *;
 `endif
@@ -42,7 +43,7 @@ import WinVecConsumer :: *;
 #endif
 
 interface WindowBuffer_IFC;
-   method Action  req (Bit #(3) f3, WordXL v1, WordXL v2);
+   method Action  req (Bool is_vec, Bit #(3) f3, Bit #(7) f7, WordXL v1, WordXL v2);
    method Bool    valid;
    method WordXL  word;
 
@@ -60,7 +61,8 @@ typedef enum {
    WIN_STAT_SNAP,
    WIN_DONE,
    WIN_START_STALL,  // win.start while a stream is still in flight
-   WIN_CFG_STALL     // win.cfg while a stream is still in flight
+   WIN_CFG_STALL,    // win.cfg while a stream is still in flight
+   WIN_VLOAD_WAIT    // vwin.load stalled on empty drainQ
 } WinState deriving (Bits, Eq, FShow);
 
 (* synthesize *)
@@ -68,6 +70,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 
    Line  px <- mkLine;
    Merge mx <- mkMerge;
+   WindowVecFU_IFC vfu <- mkWindowVecFU;
 
    // Single site for drain-mode choice (win.cfg could drive this later).
    function Bool fn_drain_vector;
@@ -131,6 +134,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bit #(32)) rg_beat_xor     <- mkReg (0);
    Reg #(WordXL)    rg_stall_v1     <- mkReg (0);
    Reg #(WordXL)    rg_stall_v2     <- mkReg (0);
+   Reg #(Bit #(2))  rg_vload_vd     <- mkReg (0);
    // Registered copy of D$ request enable (avoids req vs mem_req_valid G0004).
    Reg #(Bool)      rg_dma_req      <- mkReg (False);
    PulseWire        pw_dma_clear    <- mkPulseWire;
@@ -451,6 +455,18 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_state  <= WIN_DONE;
    endrule
 
+`ifndef WIN_DRAIN_VECTOR
+   rule rl_vload_wait (rg_state == WIN_VLOAD_WAIT && drainQ.notEmpty);
+      let raw = drainQ.first;
+      drainQ.deq;
+      vfu.load_raw (rg_vload_vd, zeroExtend (raw));
+      rg_ser_valid <= False;
+      rg_ser_phase <= 0;
+      rg_result    <= 0;
+      rg_state     <= WIN_DONE;
+   endrule
+`endif
+
    rule rl_stat_snap (rg_state == WIN_STAT_SNAP);
       Bit #(32) sel = rg_stat_sel;
       Bit #(32) st  = 0;
@@ -516,8 +532,46 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_state <= WIN_CFG_RESET;
    endrule
 
-   method Action req (Bit #(3) f3, WordXL v1, WordXL v2);
-      if (f3 == f3_WIN_CFG)
+   method Action req (Bool is_vec, Bit #(3) f3, Bit #(7) f7, WordXL v1, WordXL v2);
+      if (is_vec) begin
+	 Bit #(2) vd   = f7[1:0];
+	 Bit #(4) lane = f7[5:2];
+	 if (f3 == f3_VWIN_LOAD) begin
+	    // Do not sample drainQ here (G0095). Stall in WIN_VLOAD_WAIT
+	    // until rl_vload_wait pops, same pattern as win.get.
+`ifndef WIN_DRAIN_VECTOR
+	    rg_vload_vd <= vd;
+	    rg_state    <= WIN_VLOAD_WAIT;
+`else
+	    $display ("%0d: ERROR: vwin.load in WIN_DRAIN_VECTOR build", cur_cycle);
+	    rg_result <= 0;
+	    rg_state  <= WIN_DONE;
+`endif
+	 end
+	 else if (f3 == f3_VWIN_SET) begin
+	    vfu.set_lane (vd, lane, unpack (truncate (v1)));
+	    rg_result <= 0;
+	    rg_state  <= WIN_DONE;
+	 end
+	 else if (f3 == f3_VWIN_DOT) begin
+	    rg_result <= vfu.dot (f7[1:0], f7[3:2]);
+	    rg_state  <= WIN_DONE;
+	 end
+	 else if (f3 == f3_VWIN_RED) begin
+	    rg_result <= vfu.red (f7[1:0], f7[4:2]);
+	    rg_state  <= WIN_DONE;
+	 end
+	 else if (f3 == f3_VWIN_CMP) begin
+	    rg_result <= vfu.cmp (vd, lane);
+	    rg_state  <= WIN_DONE;
+	 end
+	 else begin
+	    $display ("%0d: ERROR: WindowBuffer.req: illegal vwin f3=0x%0h", cur_cycle, f3);
+	    rg_result <= 0;
+	    rg_state  <= WIN_DONE;
+	 end
+      end
+      else if (f3 == f3_WIN_CFG)
 	 // Do not sample stream-inflight here (G0095). Stall one cycle, then
 	 // cfg when the previous stream is idle.
 	 rg_state <= WIN_CFG_STALL;

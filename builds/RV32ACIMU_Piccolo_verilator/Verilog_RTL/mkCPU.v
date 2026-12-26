@@ -1021,10 +1021,12 @@ module mkCPU(CLK,
 		stage2_wbuf$req_v1,
 		stage2_wbuf$req_v2,
 		stage2_wbuf$word;
+  wire [6 : 0] stage2_wbuf$req_f7;
   wire [2 : 0] stage2_wbuf$req_f3;
   wire stage2_wbuf$EN_mem_rsp,
        stage2_wbuf$EN_req,
        stage2_wbuf$mem_req_valid,
+       stage2_wbuf$req_is_vec,
        stage2_wbuf$valid;
 
   // ports of submodule stage3_f_reset_reqs
@@ -1191,59 +1193,61 @@ module mkCPU(CLK,
   // synopsys translate_on
 
   // remaining internal signals
-  reg [31 : 0] CASE_theResult__111_BITS_6_TO_0_0b100011_rs2_v_ETC__q7,
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102,
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1177,
-	       _theResult_____1_fst__h14582,
-	       rs1_val__h23232,
-	       x_out_bypass_rd_val__h7416,
-	       x_out_data_to_stage2_addr__h13301,
-	       x_out_data_to_stage2_val1__h13302,
-	       x_out_data_to_stage3_rd_val__h6674;
-  reg [4 : 0] x_out_bypass_rd__h7415,
-	      x_out_data_to_stage2_rd__h13300,
-	      x_out_data_to_stage3_rd__h6673;
+  reg [31 : 0] CASE_theResult__127_BITS_6_TO_0_0b1011_rs2_val_ETC__q7,
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113,
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1190,
+	       _theResult_____1_fst__h14629,
+	       rs1_val__h23446,
+	       x_out_bypass_rd_val__h7432,
+	       x_out_data_to_stage2_addr__h13317,
+	       x_out_data_to_stage2_val1__h13318,
+	       x_out_data_to_stage3_rd_val__h6690;
+  reg [4 : 0] x_out_bypass_rd__h7431,
+	      x_out_data_to_stage2_rd__h13316,
+	      x_out_data_to_stage3_rd__h6689;
   reg [3 : 0] CASE_rg_cur_priv_0b0_8_0b1_9_11__q4,
-	      CASE_theResult__111_BITS_31_TO_20_0b0_CASE_rg__ETC__q5,
-	      alu_outputs_exc_code__h13997;
-  reg [2 : 0] CASE_theResult__111_BITS_6_TO_0_0b1100011_0_0b_ETC__q17,
-	      CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16;
-  reg [1 : 0] CASE_theResult__111_BITS_6_TO_0_0b11_0_0b10001_ETC__q18;
-  reg CASE_theResult__111_BITS_14_TO_12_0b10_NOT_the_ETC__q8,
-      CASE_theResult__111_BITS_14_TO_12_0b10_theResu_ETC__q11,
-      CASE_theResult__111_BITS_6_TO_0_0b10011_IF_ime_ETC__q13,
-      CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q10,
-      CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q15,
-      CASE_theResult__111_BITS_6_TO_0_0b11_NOT_theRe_ETC__q9,
-      CASE_theResult__111_BITS_6_TO_0_0b11_theResult_ETC__q12,
-      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585,
+	      CASE_theResult__127_BITS_31_TO_20_0b0_CASE_rg__ETC__q5,
+	      alu_outputs_exc_code__h14044;
+  reg [2 : 0] CASE_theResult__127_BITS_6_TO_0_0b1100011_0_0b_ETC__q19,
+	      CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18;
+  reg [1 : 0] CASE_theResult__127_BITS_6_TO_0_0b11_0_0b10001_ETC__q20;
+  reg CASE_theResult__127_BITS_14_TO_12_0b10_NOT_the_ETC__q8,
+      CASE_theResult__127_BITS_14_TO_12_0b10_theResu_ETC__q12,
+      CASE_theResult__127_BITS_6_TO_0_0b10011_IF_ime_ETC__q15,
+      CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q11,
+      CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q17,
+      CASE_theResult__127_BITS_6_TO_0_0b1011_NOT_the_ETC__q9,
+      CASE_theResult__127_BITS_6_TO_0_0b1011_theResu_ETC__q13,
+      CASE_theResult__127_BITS_6_TO_0_0b11_NOT_theRe_ETC__q10,
+      CASE_theResult__127_BITS_6_TO_0_0b11_theResult_ETC__q14,
+      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603,
       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595,
-      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716,
-      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251,
+      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d126,
-      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311,
+      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d132,
+      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d155,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d164,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d197,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d202,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d210,
       IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d214;
-  wire [135 : 0] IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1373;
-  wire [127 : 0] csr_regfile_read_csr_mcycle__5_MINUS_rg_start__ETC___d1616;
-  wire [63 : 0] _theResult____h21949,
-		cpi__h21951,
-		cpifrac__h21952,
-		delta_CPI_cycles__h21947,
-		delta_CPI_instrs___1__h21993,
-		delta_CPI_instrs__h21948,
-		wdata_from_gpr__h19195,
-		x__h21950;
-  wire [35 : 0] IF_near_mem_imem_exc__43_THEN_near_mem_imem_ex_ETC___d1597;
-  wire [31 : 0] IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1103,
-		IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1104,
+  wire [135 : 0] IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1388;
+  wire [127 : 0] csr_regfile_read_csr_mcycle__5_MINUS_rg_start__ETC___d1634;
+  wire [63 : 0] _theResult____h22163,
+		cpi__h22165,
+		cpifrac__h22166,
+		delta_CPI_cycles__h22161,
+		delta_CPI_instrs___1__h22207,
+		delta_CPI_instrs__h22162,
+		wdata_from_gpr__h19325,
+		x__h22164;
+  wire [35 : 0] IF_near_mem_imem_exc__43_THEN_near_mem_imem_ex_ETC___d1615;
+  wire [31 : 0] IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1114,
+		IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1115,
 		IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_ime_ETC___d279,
-		IF_csr_regfile_read_csr_rg_trap_instr_613_BITS_ETC___d1671,
+		IF_csr_regfile_read_csr_rg_trap_instr_631_BITS_ETC___d1689,
 		IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d494,
 		IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d496,
 		IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d498,
@@ -1264,290 +1268,290 @@ module mkCPU(CLK,
 		IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d516,
 		IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d517,
 		IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c__ETC___d280,
-		IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1031,
-		SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1040,
-		_theResult_____1_fst__h14575,
-		_theResult_____1_fst__h14610,
-		_theResult____h5111,
-		_theResult___snd_snd__h16033,
-		addr_of_b32___1__h17615,
-		addr_of_b32___1__h20984,
-		addr_of_b32___1__h29317,
-		addr_of_b32__h17509,
-		addr_of_b32__h20878,
-		addr_of_b32__h29211,
-		alu_outputs___1_addr__h13477,
-		alu_outputs___1_addr__h13498,
-		alu_outputs___1_addr__h13525,
-		alu_outputs___1_addr__h13730,
-		alu_outputs___1_val1__h13625,
-		alu_outputs___1_val1__h13663,
-		alu_outputs___1_val1__h13932,
-		alu_outputs___1_val1__h13953,
-		branch_target__h13454,
-		data_to_stage2_addr__h13293,
-		data_to_stage2_val2__h13295,
-		eaddr__h13700,
-		fall_through_pc__h13096,
-		instr___1__h7635,
-		instr__h10268,
-		instr__h10452,
-		instr__h10581,
-		instr__h11018,
-		instr__h11190,
-		instr__h11363,
-		instr__h11556,
-		instr__h11749,
-		instr__h11866,
-		instr__h12044,
-		instr__h12163,
-		instr__h12258,
-		instr__h12394,
-		instr__h12530,
-		instr__h12666,
-		instr__h13004,
-		instr__h5109,
-		instr__h7938,
-		instr__h8083,
-		instr__h8275,
-		instr__h8470,
-		instr__h8699,
-		instr__h9042,
-		instr__h9432,
-		instr__h9548,
-		instr__h9613,
-		instr__h9930,
-		instr_out___1__h7773,
-		instr_out___1__h7805,
-		next_pc___1__h15351,
-		next_pc__h15349,
-		rd_val___1__h14489,
-		rd_val___1__h14571,
-		rd_val___1__h14578,
-		rd_val___1__h14585,
-		rd_val___1__h14592,
-		rd_val___1__h14599,
-		rd_val__h13046,
-		rd_val__h13670,
-		rd_val__h13684,
-		rd_val__h15933,
-		rd_val__h15985,
-		rd_val__h16007,
-		rd_val__h7580,
-		rs1_val__h22479,
-		rs1_val_bypassed__h5119,
-		rs2_val_bypassed__h5125,
-		trap_info_tval__h15171,
-		val__h13048,
-		val__h7582,
-		value__h15234,
-		x_out_data_to_stage2_instr__h13298,
-		x_out_data_to_stage2_val2__h13303,
-		x_out_next_pc__h13110,
-		y__h23510;
+		IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1040,
+		SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1049,
+		_theResult_____1_fst__h14622,
+		_theResult_____1_fst__h14657,
+		_theResult____h5127,
+		_theResult___snd_snd__h16117,
+		addr_of_b32___1__h17703,
+		addr_of_b32___1__h21198,
+		addr_of_b32___1__h29531,
+		addr_of_b32__h17597,
+		addr_of_b32__h21092,
+		addr_of_b32__h29425,
+		alu_outputs___1_addr__h13493,
+		alu_outputs___1_addr__h13514,
+		alu_outputs___1_addr__h13541,
+		alu_outputs___1_addr__h13746,
+		alu_outputs___1_val1__h13641,
+		alu_outputs___1_val1__h13679,
+		alu_outputs___1_val1__h13948,
+		alu_outputs___1_val1__h13969,
+		branch_target__h13470,
+		data_to_stage2_addr__h13309,
+		data_to_stage2_val2__h13311,
+		eaddr__h13716,
+		fall_through_pc__h13112,
+		instr___1__h7651,
+		instr__h10284,
+		instr__h10468,
+		instr__h10597,
+		instr__h11034,
+		instr__h11206,
+		instr__h11379,
+		instr__h11572,
+		instr__h11765,
+		instr__h11882,
+		instr__h12060,
+		instr__h12179,
+		instr__h12274,
+		instr__h12410,
+		instr__h12546,
+		instr__h12682,
+		instr__h13020,
+		instr__h5125,
+		instr__h7954,
+		instr__h8099,
+		instr__h8291,
+		instr__h8486,
+		instr__h8715,
+		instr__h9058,
+		instr__h9448,
+		instr__h9564,
+		instr__h9629,
+		instr__h9946,
+		instr_out___1__h7789,
+		instr_out___1__h7821,
+		next_pc___1__h15425,
+		next_pc__h15423,
+		rd_val___1__h14536,
+		rd_val___1__h14618,
+		rd_val___1__h14625,
+		rd_val___1__h14632,
+		rd_val___1__h14639,
+		rd_val___1__h14646,
+		rd_val__h13062,
+		rd_val__h13686,
+		rd_val__h13700,
+		rd_val__h16017,
+		rd_val__h16069,
+		rd_val__h16091,
+		rd_val__h7596,
+		rs1_val__h22693,
+		rs1_val_bypassed__h5135,
+		rs2_val_bypassed__h5141,
+		trap_info_tval__h15245,
+		val__h13064,
+		val__h7598,
+		value__h15308,
+		x_out_data_to_stage2_instr__h13314,
+		x_out_data_to_stage2_val2__h13319,
+		x_out_next_pc__h13126,
+		y__h23724;
   wire [20 : 0] SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345,
-		theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q3;
-  wire [19 : 0] imm20__h10320;
+		theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q3;
+  wire [19 : 0] imm20__h10336;
   wire [15 : 0] IF_imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_ime_ETC___d277,
 		imem_c_rg_cache_b16_BITS_15_TO_0__q1;
   wire [12 : 0] SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374,
-		theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q2;
-  wire [11 : 0] imm12__h10192,
-		imm12__h10816,
-		imm12__h11031,
-		imm12__h11227,
-		imm12__h11572,
-		imm12__h7939,
-		imm12__h8276,
-		offset__h8646,
-		theResult__111_BITS_31_TO_20__q14,
-		theResult__111_BITS_31_TO_25_CONCAT_theResult__ETC__q6;
-  wire [9 : 0] nzimm10__h10814, nzimm10__h11029;
-  wire [8 : 0] offset__h9557;
-  wire [7 : 0] offset__h7673;
-  wire [6 : 0] offset__h8218;
-  wire [5 : 0] imm6__h10190;
-  wire [4 : 0] data_to_stage2_rd__h13292,
-	       offset_BITS_4_TO_0___h8207,
-	       offset_BITS_4_TO_0___h8638,
-	       rd__h8278,
-	       rs1__h8277,
-	       shamt__h13612;
-  wire [3 : 0] alu_outputs___1_exc_code__h13928,
+		theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q2;
+  wire [11 : 0] imm12__h10208,
+		imm12__h10832,
+		imm12__h11047,
+		imm12__h11243,
+		imm12__h11588,
+		imm12__h7955,
+		imm12__h8292,
+		offset__h8662,
+		theResult__127_BITS_31_TO_20__q16,
+		theResult__127_BITS_31_TO_25_CONCAT_theResult__ETC__q6;
+  wire [9 : 0] nzimm10__h10830, nzimm10__h11045;
+  wire [8 : 0] offset__h9573;
+  wire [7 : 0] offset__h7689;
+  wire [6 : 0] offset__h8234;
+  wire [5 : 0] imm6__h10206;
+  wire [4 : 0] data_to_stage2_rd__h13308,
+	       offset_BITS_4_TO_0___h8223,
+	       offset_BITS_4_TO_0___h8654,
+	       rd__h8294,
+	       rs1__h8293,
+	       shamt__h13628;
+  wire [3 : 0] alu_outputs___1_exc_code__h13944,
 	       cur_verbosity__h3469,
-	       x_exc_code__h29497,
-	       x_out_trap_info_exc_code__h15174;
-  wire [1 : 0] priv__h19206, priv__h20032;
-  wire IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1245,
-       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1581,
-       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1588,
+	       x_exc_code__h29711,
+	       x_out_trap_info_exc_code__h15248;
+  wire [1 : 0] priv__h19336, priv__h20246;
+  wire IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1258,
+       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1599,
+       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1606,
        IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584,
        IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d586,
        IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588,
-       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d706,
        IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710,
-       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722,
-       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785,
-       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789,
-       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d748,
-       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d843,
-       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d856,
-       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d870,
-       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d890,
+       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714,
+       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726,
+       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792,
+       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796,
+       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d752,
+       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d850,
+       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d863,
+       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d877,
+       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d897,
        IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d521,
        IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d523,
        IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_3_8_ETC___d125,
        IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_3_8_ETC___d131,
-       NOT_IF_NOT_stage1_rg_full_20_21_OR_NOT_near_me_ETC___d1525,
+       NOT_IF_NOT_stage1_rg_full_20_21_OR_NOT_near_me_ETC___d1543,
        NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44,
        NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d638,
        NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691,
-       NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d918,
        NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d925,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1304,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1337,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1359,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1382,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1392,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1480,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1482,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1483,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1485,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1487,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490,
+       NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d932,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1317,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1350,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1372,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1397,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1407,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1498,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1500,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1501,
        NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1507,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1514,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1534,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1536,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1546,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1547,
-       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1568,
-       NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1505,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1505,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1521,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1525,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1532,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1552,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1554,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1564,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1565,
+       NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1586,
+       NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1523,
        NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d264,
        NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d533,
        NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535,
-       NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1259,
-       NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d814,
-       NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d828,
-       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1293,
-       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1301,
-       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375,
-       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1475,
-       NOT_rg_cur_priv_6_EQ_0b11_66_30_AND_NOT_rg_cur_ETC___d946,
-       NOT_rg_next_pc_695_BITS_1_TO_0_696_EQ_0b0_697__ETC___d1704,
-       NOT_soc_map_m_pc_reset_value__221_BITS_1_TO_0__ETC___d1233,
-       NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1600,
-       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1403,
-       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1447,
-       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1467,
-       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1471,
+       NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1272,
+       NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d821,
+       NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d835,
+       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1306,
+       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1314,
+       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390,
+       NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1493,
+       NOT_rg_cur_priv_6_EQ_0b11_73_37_AND_NOT_rg_cur_ETC___d953,
+       NOT_rg_next_pc_713_BITS_1_TO_0_714_EQ_0b0_715__ETC___d1722,
+       NOT_soc_map_m_pc_reset_value__234_BITS_1_TO_0__ETC___d1246,
+       NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1618,
+       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1418,
+       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1465,
+       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1485,
+       NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1489,
        NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d846,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d859,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d873,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d893,
-       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d967,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d853,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d866,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d880,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d900,
+       NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d974,
        NOT_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_0__ETC___d136,
        NOT_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1__ETC___d157,
-       csr_regfile_RDY_server_reset_response_get__201_ETC___d1216,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1250,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1267,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1284,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1285,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1386,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1406,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1421,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1426,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1436,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1439,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1450,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1458,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1465,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1551,
-       csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1562,
+       csr_regfile_RDY_server_reset_response_get__214_ETC___d1229,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1263,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1280,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1297,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1298,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1401,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1421,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1436,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1441,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1451,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1454,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1468,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1476,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1483,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1569,
+       csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1580,
        csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d359,
        csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d365,
-       gpr_regfile_RDY_server_reset_request_put__181__ETC___d1193,
-       imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1498,
-       imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1500,
+       gpr_regfile_RDY_server_reset_request_put__194__ETC___d1206,
+       imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1516,
+       imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1518,
        imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d249,
        imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257,
-       imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210,
+       imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223,
        imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_cache_ETC___d225,
        imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d13,
        imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d274,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1117,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1120,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1123,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1126,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1129,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1132,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1135,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1138,
-       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1141,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1130,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1133,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1136,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1139,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1142,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1145,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1148,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1151,
+       near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1154,
        near_mem_imem_pc__1_EQ_imem_c_rg_pc_PLUS_2_28___d229,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1007,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1572,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1014,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1590,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729,
        near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d819,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d833,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d850,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d863,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d877,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d897,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d960,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d969,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d973,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d977,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d981,
-       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d985,
-       rg_cur_priv_6_EQ_0b11_66_OR_rg_cur_priv_6_EQ_0_ETC___d888,
-       rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1571,
-       rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1629,
-       rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632,
-       rg_state_5_EQ_3_287_AND_stage3_rg_full_1_OR_st_ETC___d1307,
-       rg_trap_info_602_BITS_67_TO_36_603_EQ_csr_regf_ETC___d1612,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d807,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d826,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d840,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d857,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d870,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d884,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d904,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d967,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d976,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d980,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d984,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d988,
+       near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d992,
+       rg_cur_priv_6_EQ_0b11_73_OR_rg_cur_priv_6_EQ_0_ETC___d895,
+       rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1589,
+       rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1647,
+       rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650,
+       rg_state_5_EQ_3_300_AND_stage3_rg_full_1_OR_st_ETC___d1320,
+       rg_trap_info_620_BITS_67_TO_36_621_EQ_csr_regf_ETC___d1630,
        stage1_rg_full_20_AND_NOT_near_mem_imem_valid__ETC___d531,
-       stage1_rg_full_20_AND_imem_c_rg_pc_BITS_31_TO__ETC___d1247,
-       stage2_rg_full_0_AND_IF_stage2_rg_stage2_1_BIT_ETC___d1320,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1005,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1325,
+       stage1_rg_full_20_AND_imem_c_rg_pc_BITS_31_TO__ETC___d1260,
+       stage2_rg_full_0_AND_IF_stage2_rg_stage2_1_BIT_ETC___d1333,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1012,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1338,
        stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d806,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d816,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d817,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d830,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d831,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d848,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d861,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d875,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d895,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d937,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d951,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d954,
-       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d956,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d813,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d823,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d824,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d837,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d838,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d855,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d868,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d882,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d902,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d944,
        stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d958,
-       stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317,
-       stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1322,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d961,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d963,
+       stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d965,
+       stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330,
+       stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1335,
        stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d150,
        stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d568,
        stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_0_3_OR_ETC___d148,
-       stage2_wbuf_mem_req_valid__401_AND_NOT_stage2__ETC___d1454,
-       stage3_rg_full_1_OR_NOT_stage2_rg_full_0_51_OR_ETC___d1296;
+       stage2_wbuf_mem_req_valid__416_AND_NOT_stage2__ETC___d1472,
+       stage3_rg_full_1_OR_NOT_stage2_rg_full_0_51_OR_ETC___d1309;
 
   // action method hart0_server_reset_request_put
   assign RDY_hart0_server_reset_request_put = f_reset_reqs$FULL_N ;
@@ -2113,6 +2117,8 @@ module mkCPU(CLK,
 			     .RST_N(RST_N),
 			     .mem_rsp_data(stage2_wbuf$mem_rsp_data),
 			     .req_f3(stage2_wbuf$req_f3),
+			     .req_f7(stage2_wbuf$req_f7),
+			     .req_is_vec(stage2_wbuf$req_is_vec),
 			     .req_v1(stage2_wbuf$req_v1),
 			     .req_v2(stage2_wbuf$req_v2),
 			     .EN_req(stage2_wbuf$EN_req),
@@ -2162,29 +2168,29 @@ module mkCPU(CLK,
 
   // rule RL_rl_stage1_trap
   assign CAN_FIRE_RL_rl_stage1_trap =
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1571 &&
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1589 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1572 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1590 &&
 	     (near_mem$imem_exc ||
-	      ((_theResult____h5111[6:0] == 7'b1100011) ?
-		 _theResult____h5111[14:12] != 3'd0 &&
-		 _theResult____h5111[14:12] != 3'b001 &&
-		 _theResult____h5111[14:12] != 3'b100 &&
-		 _theResult____h5111[14:12] != 3'b101 &&
-		 _theResult____h5111[14:12] != 3'b110 &&
-		 _theResult____h5111[14:12] != 3'b111 :
-		 _theResult____h5111[6:0] != 7'b1101111 &&
-		 ((_theResult____h5111[6:0] == 7'b1100111) ?
-		    _theResult____h5111[14:12] != 3'd0 :
-		    (_theResult____h5111[6:0] != 7'b0110011 ||
-		     _theResult____h5111[31:25] != 7'b0000001) &&
-		    IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1588))) ;
+	      ((_theResult____h5127[6:0] == 7'b1100011) ?
+		 _theResult____h5127[14:12] != 3'd0 &&
+		 _theResult____h5127[14:12] != 3'b001 &&
+		 _theResult____h5127[14:12] != 3'b100 &&
+		 _theResult____h5127[14:12] != 3'b101 &&
+		 _theResult____h5127[14:12] != 3'b110 &&
+		 _theResult____h5127[14:12] != 3'b111 :
+		 _theResult____h5127[6:0] != 7'b1101111 &&
+		 ((_theResult____h5127[6:0] == 7'b1100111) ?
+		    _theResult____h5127[14:12] != 3'd0 :
+		    (_theResult____h5127[6:0] != 7'b0110011 ||
+		     _theResult____h5127[31:25] != 7'b0000001) &&
+		    IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1606))) ;
   assign WILL_FIRE_RL_rl_stage1_trap = CAN_FIRE_RL_rl_stage1_trap ;
 
   // rule RL_rl_trap
   assign CAN_FIRE_RL_rl_trap =
 	     rg_state == 4'd4 &&
-	     NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1600 ;
+	     NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1618 ;
   assign WILL_FIRE_RL_rl_trap = CAN_FIRE_RL_rl_trap ;
 
   // rule RL_rl_stage1_CSRR_W
@@ -2205,19 +2211,19 @@ module mkCPU(CLK,
 
   // rule RL_rl_stage1_restart_after_csrrx
   assign CAN_FIRE_RL_rl_stage1_restart_after_csrrx =
-	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 &&
+	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 &&
 	     rg_state == 4'd8 ;
   assign WILL_FIRE_RL_rl_stage1_restart_after_csrrx =
 	     CAN_FIRE_RL_rl_stage1_restart_after_csrrx ;
 
   // rule RL_rl_stage1_xRET
   assign CAN_FIRE_RL_rl_stage1_xRET =
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1571 &&
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1589 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1572 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1590 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b1110011 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d870 ;
+	     _theResult____h5127[6:0] == 7'b1110011 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d877 ;
   assign WILL_FIRE_RL_rl_stage1_xRET = CAN_FIRE_RL_rl_stage1_xRET ;
 
   // rule RL_rl_stage1_FENCE_I
@@ -2226,7 +2232,7 @@ module mkCPU(CLK,
 
   // rule RL_rl_finish_FENCE_I
   assign CAN_FIRE_RL_rl_finish_FENCE_I =
-	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 &&
+	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 &&
 	     near_mem$RDY_server_fence_i_response_get &&
 	     rg_state == 4'd9 ;
   assign WILL_FIRE_RL_rl_finish_FENCE_I = CAN_FIRE_RL_rl_finish_FENCE_I ;
@@ -2237,14 +2243,14 @@ module mkCPU(CLK,
 
   // rule RL_rl_finish_FENCE
   assign CAN_FIRE_RL_rl_finish_FENCE =
-	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 &&
+	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 &&
 	     near_mem$RDY_server_fence_response_get &&
 	     rg_state == 4'd10 ;
   assign WILL_FIRE_RL_rl_finish_FENCE = CAN_FIRE_RL_rl_finish_FENCE ;
 
   // rule RL_rl_finish_SFENCE_VMA
   assign CAN_FIRE_RL_rl_finish_SFENCE_VMA =
-	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 &&
+	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 &&
 	     rg_state == 4'd11 ;
   assign WILL_FIRE_RL_rl_finish_SFENCE_VMA =
 	     CAN_FIRE_RL_rl_finish_SFENCE_VMA ;
@@ -2255,10 +2261,10 @@ module mkCPU(CLK,
 
   // rule RL_rl_WFI_resume
   assign CAN_FIRE_RL_rl_WFI_resume =
-	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 &&
+	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 &&
 	     rg_state == 4'd12 &&
 	     csr_regfile$wfi_resume &&
-	     NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1600 ;
+	     NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1618 ;
   assign WILL_FIRE_RL_rl_WFI_resume = CAN_FIRE_RL_rl_WFI_resume ;
 
   // rule RL_rl_reset_from_WFI
@@ -2268,7 +2274,7 @@ module mkCPU(CLK,
 
   // rule RL_rl_trap_fetch
   assign CAN_FIRE_RL_rl_trap_fetch =
-	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 &&
+	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 &&
 	     rg_state == 4'd5 ;
   assign WILL_FIRE_RL_rl_trap_fetch = CAN_FIRE_RL_rl_trap_fetch ;
 
@@ -2279,7 +2285,7 @@ module mkCPU(CLK,
 	     stage1_rg_full &&
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1245 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1258 &&
 	     !stage2_rg_full &&
 	     !stage3_rg_full ;
   assign WILL_FIRE_RL_rl_stage1_interrupt = CAN_FIRE_RL_rl_stage1_interrupt ;
@@ -2293,21 +2299,21 @@ module mkCPU(CLK,
   assign CAN_FIRE_RL_rl_reset_complete =
 	     gpr_regfile$RDY_server_reset_response_get &&
 	     near_mem$RDY_server_reset_response_get &&
-	     csr_regfile_RDY_server_reset_response_get__201_ETC___d1216 &&
+	     csr_regfile_RDY_server_reset_response_get__214_ETC___d1229 &&
 	     rg_state == 4'd1 ;
   assign WILL_FIRE_RL_rl_reset_complete = MUX_rg_state$write_1__SEL_1 ;
 
   // rule RL_rl_pipe
   assign CAN_FIRE_RL_rl_pipe =
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1285 ||
-	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210) &&
-	     rg_state_5_EQ_3_287_AND_stage3_rg_full_1_OR_st_ETC___d1307 ;
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1298 ||
+	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223) &&
+	     rg_state_5_EQ_3_300_AND_stage3_rg_full_1_OR_st_ETC___d1320 ;
   assign WILL_FIRE_RL_rl_pipe =
 	     CAN_FIRE_RL_rl_pipe && !WILL_FIRE_RL_imem_c_rl_fetch_next_32b ;
 
   // rule RL_rl_reset_start
   assign CAN_FIRE_RL_rl_reset_start =
-	     gpr_regfile_RDY_server_reset_request_put__181__ETC___d1193 &&
+	     gpr_regfile_RDY_server_reset_request_put__194__ETC___d1206 &&
 	     rg_state == 4'd0 ;
   assign WILL_FIRE_RL_rl_reset_start = CAN_FIRE_RL_rl_reset_start ;
 
@@ -2350,8 +2356,8 @@ module mkCPU(CLK,
 	     near_mem$imem_valid ;
   assign MUX_imem_c_rg_cache_addr$write_1__SEL_3 =
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1514 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1521 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1532 &&
 	     near_mem$imem_valid ;
   assign MUX_imem_c_rg_cache_b16$write_1__SEL_5 =
 	     WILL_FIRE_RL_rl_trap_fetch && near_mem$imem_valid ;
@@ -2370,8 +2376,8 @@ module mkCPU(CLK,
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ;
   assign MUX_imem_c_rg_f3$write_1__SEL_2 =
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ;
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ;
   assign MUX_imem_c_rg_mstatus_MXR$write_1__SEL_4 =
 	     WILL_FIRE_RL_rl_WFI_resume ||
 	     WILL_FIRE_RL_rl_finish_SFENCE_VMA ||
@@ -2411,28 +2417,28 @@ module mkCPU(CLK,
   assign MUX_rg_state$write_1__SEL_8 =
 	     WILL_FIRE_RL_rl_stage1_xRET || WILL_FIRE_RL_rl_trap ;
   assign MUX_rg_state$write_1__SEL_9 =
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632 &&
-	     NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d814 ;
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650 &&
+	     NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d821 ;
   assign MUX_rg_state$write_1__SEL_10 =
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632 &&
-	     NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d828 ;
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650 &&
+	     NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d835 ;
   assign MUX_rg_state$write_1__SEL_11 =
 	     near_mem$RDY_server_fence_i_request_put &&
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632 &&
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b0001111 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d856 ;
+	     _theResult____h5127[6:0] == 7'b0001111 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d863 ;
   assign MUX_rg_state$write_1__SEL_12 =
 	     near_mem$RDY_server_fence_request_put &&
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632 &&
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b0001111 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d843 ;
+	     _theResult____h5127[6:0] == 7'b0001111 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d850 ;
   assign MUX_rg_state$write_1__SEL_13 =
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632 &&
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b1110011 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d890 ;
+	     _theResult____h5127[6:0] == 7'b1110011 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d897 ;
   assign MUX_rg_trap_info$write_1__SEL_1 =
 	     WILL_FIRE_RL_rl_stage1_CSRR_S_or_C ||
 	     WILL_FIRE_RL_rl_stage1_CSRR_W ;
@@ -2448,32 +2454,32 @@ module mkCPU(CLK,
 	     WILL_FIRE_RL_rl_stage2_nonpipe ;
   always@(rg_trap_instr or
 	  csr_regfile$read_csr or
-	  y__h23510 or
-	  IF_csr_regfile_read_csr_rg_trap_instr_613_BITS_ETC___d1671)
+	  y__h23724 or
+	  IF_csr_regfile_read_csr_rg_trap_instr_631_BITS_ETC___d1689)
   begin
     case (rg_trap_instr[14:12])
       3'b010, 3'b110:
 	  MUX_csr_regfile$mav_csr_write_2__VAL_2 =
-	      IF_csr_regfile_read_csr_rg_trap_instr_613_BITS_ETC___d1671;
+	      IF_csr_regfile_read_csr_rg_trap_instr_631_BITS_ETC___d1689;
       default: MUX_csr_regfile$mav_csr_write_2__VAL_2 =
-		   csr_regfile$read_csr[31:0] & y__h23510;
+		   csr_regfile$read_csr[31:0] & y__h23724;
     endcase
   end
   assign MUX_imem_c_rg_cache_b16$write_1__VAL_1 =
 	     { 1'd1, near_mem$imem_instr[31:16] } ;
   assign MUX_imem_c_rg_tval$write_1__VAL_5 = near_mem$imem_pc + 32'd4 ;
   assign MUX_near_mem$imem_req_2__VAL_1 =
-	     NOT_soc_map_m_pc_reset_value__221_BITS_1_TO_0__ETC___d1233 ?
-	       addr_of_b32___1__h17615 :
-	       addr_of_b32__h17509 ;
+	     NOT_soc_map_m_pc_reset_value__234_BITS_1_TO_0__ETC___d1246 ?
+	       addr_of_b32___1__h17703 :
+	       addr_of_b32__h17597 ;
   assign MUX_near_mem$imem_req_2__VAL_2 =
-	     NOT_IF_NOT_stage1_rg_full_20_21_OR_NOT_near_me_ETC___d1525 ?
-	       addr_of_b32___1__h20984 :
-	       addr_of_b32__h20878 ;
+	     NOT_IF_NOT_stage1_rg_full_20_21_OR_NOT_near_me_ETC___d1543 ?
+	       addr_of_b32___1__h21198 :
+	       addr_of_b32__h21092 ;
   assign MUX_near_mem$imem_req_2__VAL_5 =
-	     NOT_rg_next_pc_695_BITS_1_TO_0_696_EQ_0b0_697__ETC___d1704 ?
-	       addr_of_b32___1__h29317 :
-	       addr_of_b32__h29211 ;
+	     NOT_rg_next_pc_713_BITS_1_TO_0_714_EQ_0b0_715__ETC___d1722 ?
+	       addr_of_b32___1__h29531 :
+	       addr_of_b32__h29425 ;
   assign MUX_rg_state$write_1__VAL_1 = rg_run_on_reset ? 4'd3 : 4'd2 ;
   assign MUX_rg_state$write_1__VAL_2 =
 	     csr_regfile$access_permitted_1 ? 4'd8 : 4'd4 ;
@@ -2482,42 +2488,42 @@ module mkCPU(CLK,
   assign MUX_rg_trap_info$write_1__VAL_1 =
 	     { imem_c_rg_pc,
 	       4'd2,
-	       near_mem$imem_exc ? imem_c_rg_tval : trap_info_tval__h15171 } ;
+	       near_mem$imem_exc ? imem_c_rg_tval : trap_info_tval__h15245 } ;
   assign MUX_rg_trap_info$write_1__VAL_2 =
 	     { stage2_rg_stage2[167:136],
 	       near_mem$dmem_exc_code,
 	       stage2_rg_stage2[95:64] } ;
   assign MUX_rg_trap_info$write_1__VAL_3 =
 	     { imem_c_rg_pc,
-	       IF_near_mem_imem_exc__43_THEN_near_mem_imem_ex_ETC___d1597 } ;
+	       IF_near_mem_imem_exc__43_THEN_near_mem_imem_ex_ETC___d1615 } ;
   assign MUX_rg_trap_info$write_1__VAL_4 =
-	     { imem_c_rg_pc, x_exc_code__h29497, 32'd0 } ;
+	     { imem_c_rg_pc, x_exc_code__h29711, 32'd0 } ;
   assign MUX_stage1_rg_full$write_1__VAL_2 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1547 ||
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1562 ;
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1565 ||
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1580 ;
   assign MUX_stage2_rg_full$write_1__VAL_2 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1536 ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1534 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1554 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1552 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     (_theResult____h5111[6:0] == 7'b0000011 ||
-	      _theResult____h5111[6:0] == 7'b0100011 ||
-	      _theResult____h5111[6:0] == 7'b0101111) &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     (_theResult____h5127[6:0] == 7'b0000011 ||
+	      _theResult____h5127[6:0] == 7'b0100011 ||
+	      _theResult____h5127[6:0] == 7'b0101111) &&
 	     !stage2_rg_win_mem_issued ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1534 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1552 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ||
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ||
 	     stage2_rg_stage2[103:101] != 3'd0 &&
-	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251 &&
+	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264 &&
 	     stage2_rg_full ;
   assign MUX_stage3_rg_full$write_1__VAL_2 =
 	     stage2_rg_full &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311) ;
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324) ;
 
   // register cfg_logdelay
   assign cfg_logdelay$D_IN = set_verbosity_logdelay ;
@@ -2534,8 +2540,8 @@ module mkCPU(CLK,
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset &&
 	     near_mem$imem_valid ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1514 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1521 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1532 &&
 	     near_mem$imem_valid ||
 	     WILL_FIRE_RL_imem_c_rl_fetch_next_32b ;
 
@@ -2579,8 +2585,8 @@ module mkCPU(CLK,
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset &&
 	     near_mem$imem_valid ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1514 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1521 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1532 &&
 	     near_mem$imem_valid ||
 	     WILL_FIRE_RL_imem_c_rl_fetch_next_32b ||
 	     WILL_FIRE_RL_rl_reset_start ;
@@ -2590,8 +2596,8 @@ module mkCPU(CLK,
   assign imem_c_rg_f3$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
 	     WILL_FIRE_RL_rl_finish_SFENCE_VMA ||
@@ -2609,8 +2615,8 @@ module mkCPU(CLK,
   assign imem_c_rg_mstatus_MXR$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
 	     WILL_FIRE_RL_rl_finish_SFENCE_VMA ||
@@ -2622,7 +2628,7 @@ module mkCPU(CLK,
   always@(MUX_imem_c_rg_f3$write_1__SEL_1 or
 	  soc_map$m_pc_reset_value or
 	  MUX_imem_c_rg_f3$write_1__SEL_2 or
-	  x_out_next_pc__h13110 or
+	  x_out_next_pc__h13126 or
 	  WILL_FIRE_RL_rl_stage1_restart_after_csrrx or
 	  MUX_imem_c_rg_pc$write_1__SEL_4 or rg_next_pc)
   begin
@@ -2630,9 +2636,9 @@ module mkCPU(CLK,
       MUX_imem_c_rg_f3$write_1__SEL_1:
 	  imem_c_rg_pc$D_IN = soc_map$m_pc_reset_value[31:0];
       MUX_imem_c_rg_f3$write_1__SEL_2:
-	  imem_c_rg_pc$D_IN = x_out_next_pc__h13110;
+	  imem_c_rg_pc$D_IN = x_out_next_pc__h13126;
       WILL_FIRE_RL_rl_stage1_restart_after_csrrx:
-	  imem_c_rg_pc$D_IN = x_out_next_pc__h13110;
+	  imem_c_rg_pc$D_IN = x_out_next_pc__h13126;
       MUX_imem_c_rg_pc$write_1__SEL_4: imem_c_rg_pc$D_IN = rg_next_pc;
       default: imem_c_rg_pc$D_IN = 32'hAAAAAAAA /* unspecified value */ ;
     endcase
@@ -2640,8 +2646,8 @@ module mkCPU(CLK,
   assign imem_c_rg_pc$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_stage1_restart_after_csrrx ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
@@ -2654,8 +2660,8 @@ module mkCPU(CLK,
   assign imem_c_rg_priv$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
 	     WILL_FIRE_RL_rl_finish_SFENCE_VMA ||
@@ -2668,8 +2674,8 @@ module mkCPU(CLK,
   assign imem_c_rg_satp$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
 	     WILL_FIRE_RL_rl_finish_SFENCE_VMA ||
@@ -2683,8 +2689,8 @@ module mkCPU(CLK,
   assign imem_c_rg_sstatus_SUM$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
 	     WILL_FIRE_RL_rl_finish_SFENCE_VMA ||
@@ -2696,7 +2702,7 @@ module mkCPU(CLK,
   always@(MUX_imem_c_rg_f3$write_1__SEL_1 or
 	  soc_map$m_pc_reset_value or
 	  MUX_imem_c_rg_f3$write_1__SEL_2 or
-	  x_out_next_pc__h13110 or
+	  x_out_next_pc__h13126 or
 	  WILL_FIRE_RL_rl_stage1_restart_after_csrrx or
 	  MUX_imem_c_rg_pc$write_1__SEL_4 or
 	  rg_next_pc or
@@ -2707,9 +2713,9 @@ module mkCPU(CLK,
       MUX_imem_c_rg_f3$write_1__SEL_1:
 	  imem_c_rg_tval$D_IN = soc_map$m_pc_reset_value[31:0];
       MUX_imem_c_rg_f3$write_1__SEL_2:
-	  imem_c_rg_tval$D_IN = x_out_next_pc__h13110;
+	  imem_c_rg_tval$D_IN = x_out_next_pc__h13126;
       WILL_FIRE_RL_rl_stage1_restart_after_csrrx:
-	  imem_c_rg_tval$D_IN = x_out_next_pc__h13110;
+	  imem_c_rg_tval$D_IN = x_out_next_pc__h13126;
       MUX_imem_c_rg_pc$write_1__SEL_4: imem_c_rg_tval$D_IN = rg_next_pc;
       WILL_FIRE_RL_imem_c_rl_fetch_next_32b:
 	  imem_c_rg_tval$D_IN = MUX_imem_c_rg_tval$write_1__VAL_5;
@@ -2719,8 +2725,8 @@ module mkCPU(CLK,
   assign imem_c_rg_tval$EN =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_rl_stage1_restart_after_csrrx ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
 	     WILL_FIRE_RL_rl_WFI_resume ||
@@ -2734,7 +2740,7 @@ module mkCPU(CLK,
   assign rg_csr_pc$EN = MUX_rg_trap_info$write_1__SEL_1 ;
 
   // register rg_csr_val1
-  assign rg_csr_val1$D_IN = x_out_data_to_stage2_val1__h13302 ;
+  assign rg_csr_val1$D_IN = x_out_data_to_stage2_val1__h13318 ;
   assign rg_csr_val1$EN = MUX_rg_trap_info$write_1__SEL_1 ;
 
   // register rg_cur_priv
@@ -2762,13 +2768,13 @@ module mkCPU(CLK,
 
   // register rg_next_pc
   always@(MUX_rg_next_pc$write_1__SEL_1 or
-	  x_out_next_pc__h13110 or
+	  x_out_next_pc__h13126 or
 	  WILL_FIRE_RL_rl_trap or
 	  csr_regfile$csr_trap_actions or
 	  WILL_FIRE_RL_rl_stage1_xRET or csr_regfile$csr_ret_actions)
   begin
     case (1'b1) // synopsys parallel_case
-      MUX_rg_next_pc$write_1__SEL_1: rg_next_pc$D_IN = x_out_next_pc__h13110;
+      MUX_rg_next_pc$write_1__SEL_1: rg_next_pc$D_IN = x_out_next_pc__h13126;
       WILL_FIRE_RL_rl_trap:
 	  rg_next_pc$D_IN = csr_regfile$csr_trap_actions[97:66];
       WILL_FIRE_RL_rl_stage1_xRET:
@@ -2892,7 +2898,7 @@ module mkCPU(CLK,
   // register rg_trap_instr
   assign rg_trap_instr$D_IN =
 	     MUX_rg_trap_instr$write_1__SEL_1 ?
-	       x_out_data_to_stage2_instr__h13298 :
+	       x_out_data_to_stage2_instr__h13314 :
 	       stage2_rg_stage2[135:104] ;
   assign rg_trap_instr$EN =
 	     WILL_FIRE_RL_rl_stage1_interrupt ||
@@ -2974,10 +2980,10 @@ module mkCPU(CLK,
 
   // register stage2_rg_issue_win
   assign stage2_rg_issue_win$D_IN =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1337 ;
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1350 ;
   assign stage2_rg_issue_win$EN =
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1382 ;
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1397 ;
 
   // register stage2_rg_resetting
   assign stage2_rg_resetting$D_IN = stage2_f_reset_reqs$EMPTY_N ;
@@ -2988,19 +2994,19 @@ module mkCPU(CLK,
   assign stage2_rg_stage2$D_IN =
 	     { rg_cur_priv,
 	       imem_c_rg_pc,
-	       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1373 } ;
+	       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1388 } ;
   assign stage2_rg_stage2$EN =
 	     WILL_FIRE_RL_rl_pipe &&
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1337 ||
-	      NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1350 ||
+	      NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued ||
-	      NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1359) ;
+	      NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1372) ;
 
   // register stage2_rg_win_mem_addr
   assign stage2_rg_win_mem_addr$D_IN = stage2_wbuf$mem_addr ;
   assign stage2_rg_win_mem_addr$EN =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1465 ;
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1483 ;
 
   // register stage2_rg_win_mem_armed
   assign stage2_rg_win_mem_armed$D_IN =
@@ -3009,21 +3015,21 @@ module mkCPU(CLK,
 	      !near_mem$dmem_valid) ;
   assign stage2_rg_win_mem_armed$EN =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1458 ;
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1476 ;
 
   // register stage2_rg_win_mem_issued
   assign stage2_rg_win_mem_issued$D_IN =
 	     stage2_wbuf$mem_req_valid && !stage2_rg_win_mem_issued ;
   assign stage2_rg_win_mem_issued$EN =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1450 ;
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1468 ;
 
   // register stage2_rg_win_req_sent
   assign stage2_rg_win_req_sent$D_IN =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 ;
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 ;
   assign stage2_rg_win_req_sent$EN =
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1382 ;
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1397 ;
 
   // register stage3_rg_full
   always@(WILL_FIRE_RL_stage3_rl_reset or
@@ -3047,12 +3053,12 @@ module mkCPU(CLK,
 	     { stage2_rg_stage2[167:104],
 	       stage2_rg_stage2[169:168],
 	       1'd1,
-	       x_out_data_to_stage3_rd__h6673,
-	       x_out_data_to_stage3_rd_val__h6674 } ;
+	       x_out_data_to_stage3_rd__h6689,
+	       x_out_data_to_stage3_rd_val__h6690 } ;
   assign stage3_rg_stage3$EN =
 	     WILL_FIRE_RL_rl_pipe && stage2_rg_full &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311) ;
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324) ;
 
   // submodule csr_regfile
   assign csr_regfile$access_permitted_1_csr_addr = rg_trap_instr[31:20] ;
@@ -3061,12 +3067,12 @@ module mkCPU(CLK,
   assign csr_regfile$access_permitted_2_csr_addr = rg_trap_instr[31:20] ;
   assign csr_regfile$access_permitted_2_priv = rg_cur_priv ;
   assign csr_regfile$access_permitted_2_read_not_write =
-	     rs1_val__h23232 == 32'd0 ;
+	     rs1_val__h23446 == 32'd0 ;
   assign csr_regfile$csr_counter_read_fault_csr_addr = 12'h0 ;
   assign csr_regfile$csr_counter_read_fault_priv = 2'h0 ;
   assign csr_regfile$csr_ret_actions_from_priv =
-	     (!near_mem$imem_exc && _theResult____h5111[6:0] == 7'b1110011 &&
-	      IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d870) ?
+	     (!near_mem$imem_exc && _theResult____h5127[6:0] == 7'b1110011 &&
+	      IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d877) ?
 	       2'b11 :
 	       2'b0 ;
   assign csr_regfile$csr_trap_actions_exc_code = rg_trap_info[35:32] ;
@@ -3083,7 +3089,7 @@ module mkCPU(CLK,
   assign csr_regfile$mav_csr_write_csr_addr = rg_trap_instr[31:20] ;
   assign csr_regfile$mav_csr_write_word =
 	     MUX_csr_regfile$mav_csr_write_1__SEL_1 ?
-	       rs1_val__h22479 :
+	       rs1_val__h22693 :
 	       MUX_csr_regfile$mav_csr_write_2__VAL_2 ;
   assign csr_regfile$mav_read_csr_csr_addr = 12'h0 ;
   assign csr_regfile$nmi_req_set_not_clear = nmi_req_set_not_clear ;
@@ -3111,7 +3117,7 @@ module mkCPU(CLK,
   assign csr_regfile$EN_csr_minstret_incr =
 	     WILL_FIRE_RL_rl_pipe && stage2_rg_full &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311) ||
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324) ||
 	     WILL_FIRE_RL_rl_stage1_CSRR_W_2 &&
 	     csr_regfile$access_permitted_1 ||
 	     WILL_FIRE_RL_rl_stage1_CSRR_S_or_C_2 &&
@@ -3126,7 +3132,7 @@ module mkCPU(CLK,
   assign f_reset_reqs$D_IN = hart0_server_reset_request_put ;
   assign f_reset_reqs$ENQ = EN_hart0_server_reset_request_put ;
   assign f_reset_reqs$DEQ =
-	     gpr_regfile_RDY_server_reset_request_put__181__ETC___d1193 &&
+	     gpr_regfile_RDY_server_reset_request_put__194__ETC___d1206 &&
 	     rg_state == 4'd0 ;
   assign f_reset_reqs$CLR = 1'b0 ;
 
@@ -3138,8 +3144,8 @@ module mkCPU(CLK,
 
   // submodule gpr_regfile
   assign gpr_regfile$read_rs1_port2_rs1 = 5'h0 ;
-  assign gpr_regfile$read_rs1_rs1 = _theResult____h5111[19:15] ;
-  assign gpr_regfile$read_rs2_rs2 = _theResult____h5111[24:20] ;
+  assign gpr_regfile$read_rs1_rs1 = _theResult____h5127[19:15] ;
+  assign gpr_regfile$read_rs2_rs2 = _theResult____h5127[24:20] ;
   assign gpr_regfile$write_rd_rd =
 	     (MUX_csr_regfile$mav_csr_write_1__SEL_1 ||
 	      MUX_gpr_regfile$write_rd_1__SEL_3) ?
@@ -3174,37 +3180,37 @@ module mkCPU(CLK,
   assign near_mem$dmem_master_rvalid = dmem_master_rvalid ;
   assign near_mem$dmem_master_wready = dmem_master_wready ;
   assign near_mem$dmem_req_addr =
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued) ?
-	       x_out_data_to_stage2_addr__h13301 :
+	       x_out_data_to_stage2_addr__h13317 :
 	       stage2_wbuf$mem_addr ;
   assign near_mem$dmem_req_amo_funct7 =
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued) ?
-	       x_out_data_to_stage2_val1__h13302[6:0] :
+	       x_out_data_to_stage2_val1__h13318[6:0] :
 	       7'd0 ;
   assign near_mem$dmem_req_f3 =
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued) ?
-	       x_out_data_to_stage2_instr__h13298[14:12] :
+	       x_out_data_to_stage2_instr__h13314[14:12] :
 	       3'b011 ;
   assign near_mem$dmem_req_mstatus_MXR = csr_regfile$read_mstatus[19] ;
   assign near_mem$dmem_req_op =
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued) ?
-	       CASE_theResult__111_BITS_6_TO_0_0b11_0_0b10001_ETC__q18 :
+	       CASE_theResult__127_BITS_6_TO_0_0b11_0_0b10001_ETC__q20 :
 	       2'd0 ;
   assign near_mem$dmem_req_priv =
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued) ?
-	       priv__h19206 :
-	       priv__h20032 ;
+	       priv__h19336 :
+	       priv__h20246 ;
   assign near_mem$dmem_req_satp = csr_regfile$read_satp ;
   assign near_mem$dmem_req_sstatus_SUM = 1'd0 ;
   assign near_mem$dmem_req_store_value =
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued) ?
-	       wdata_from_gpr__h19195 :
+	       wdata_from_gpr__h19325 :
 	       64'd0 ;
   assign near_mem$imem_master_arready = imem_master_arready ;
   assign near_mem$imem_master_awready = imem_master_awready ;
@@ -3306,8 +3312,8 @@ module mkCPU(CLK,
   assign near_mem$EN_imem_req =
 	     WILL_FIRE_RL_rl_reset_complete && rg_run_on_reset ||
 	     WILL_FIRE_RL_rl_pipe &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 ||
 	     WILL_FIRE_RL_imem_c_rl_fetch_next_32b ||
 	     WILL_FIRE_RL_rl_stage1_restart_after_csrrx ||
 	     WILL_FIRE_RL_rl_trap_fetch ||
@@ -3317,7 +3323,7 @@ module mkCPU(CLK,
 	     WILL_FIRE_RL_rl_finish_FENCE_I ;
   assign near_mem$EN_dmem_req =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1406 ;
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1421 ;
   assign near_mem$EN_server_fence_i_request_put =
 	     MUX_rg_state$write_1__SEL_11 ;
   assign near_mem$EN_server_fence_i_response_get =
@@ -3352,37 +3358,39 @@ module mkCPU(CLK,
   assign stage2_f_reset_rsps$CLR = 1'b0 ;
 
   // submodule stage2_mbox
-  assign stage2_mbox$req_f3 = x_out_data_to_stage2_instr__h13298[14:12] ;
+  assign stage2_mbox$req_f3 = x_out_data_to_stage2_instr__h13314[14:12] ;
   assign stage2_mbox$req_is_OP_not_OP_32 =
-	     !x_out_data_to_stage2_instr__h13298[3] ;
-  assign stage2_mbox$req_v1 = x_out_data_to_stage2_val1__h13302 ;
-  assign stage2_mbox$req_v2 = x_out_data_to_stage2_val2__h13303 ;
+	     !x_out_data_to_stage2_instr__h13314[3] ;
+  assign stage2_mbox$req_v1 = x_out_data_to_stage2_val1__h13318 ;
+  assign stage2_mbox$req_v2 = x_out_data_to_stage2_val2__h13319 ;
   assign stage2_mbox$set_verbosity_verbosity = 4'h0 ;
   assign stage2_mbox$EN_set_verbosity = 1'b0 ;
   assign stage2_mbox$EN_req_reset = 1'b0 ;
   assign stage2_mbox$EN_rsp_reset = 1'b0 ;
   assign stage2_mbox$EN_req =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1392 ;
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1407 ;
 
   // submodule stage2_wbuf
   assign stage2_wbuf$mem_rsp_data =
 	     near_mem$dmem_exc ? 64'd0 : near_mem$dmem_word64 ;
   assign stage2_wbuf$req_f3 = stage2_rg_stage2[118:116] ;
+  assign stage2_wbuf$req_f7 = stage2_rg_stage2[135:129] ;
+  assign stage2_wbuf$req_is_vec = stage2_rg_stage2[110:104] == 7'b0101011 ;
   assign stage2_wbuf$req_v1 = stage2_rg_stage2[63:32] ;
   assign stage2_wbuf$req_v2 = stage2_rg_stage2[31:0] ;
   assign stage2_wbuf$EN_req =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378 ||
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393 ||
 	      stage2_rg_win_mem_issued) &&
 	     stage2_rg_issue_win ;
   assign stage2_wbuf$EN_mem_rsp =
 	     WILL_FIRE_RL_rl_pipe &&
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
 	     !stage2_rg_issue_win &&
-	     NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1471 ;
+	     NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1489 ;
 
   // submodule stage3_f_reset_reqs
   assign stage3_f_reset_reqs$ENQ = CAN_FIRE_RL_rl_reset_start ;
@@ -3395,333 +3403,333 @@ module mkCPU(CLK,
   assign stage3_f_reset_rsps$CLR = 1'b0 ;
 
   // remaining internal signals
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1103 =
-	     ((_theResult____h5111[6:0] == 7'b0010011 ||
-	       _theResult____h5111[6:0] == 7'b0110011) &&
-	      (_theResult____h5111[14:12] == 3'b001 ||
-	       _theResult____h5111[14:12] == 3'b101)) ?
-	       alu_outputs___1_val1__h13625 :
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1104 =
-	     (_theResult____h5111[6:0] == 7'b0110011 &&
-	      _theResult____h5111[31:25] == 7'b0000001) ?
-	       rs1_val_bypassed__h5119 :
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1103 ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1245 =
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789 ||
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1114 =
+	     ((_theResult____h5127[6:0] == 7'b0010011 ||
+	       _theResult____h5127[6:0] == 7'b0110011) &&
+	      (_theResult____h5127[14:12] == 3'b001 ||
+	       _theResult____h5127[14:12] == 3'b101)) ?
+	       alu_outputs___1_val1__h13641 :
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1115 =
+	     (_theResult____h5127[6:0] == 7'b0110011 &&
+	      _theResult____h5127[31:25] == 7'b0000001) ?
+	       rs1_val_bypassed__h5135 :
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1114 ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1258 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796 ||
 	     near_mem$imem_exc ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1581 =
-	     (_theResult____h5111[14:12] == 3'd0) ?
-	       _theResult____h5111[11:7] != 5'd0 ||
-	       _theResult____h5111[19:15] != 5'd0 ||
-	       _theResult____h5111[31:20] == 12'b0 ||
-	       _theResult____h5111[31:20] == 12'b000000000001 ||
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1599 =
+	     (_theResult____h5127[14:12] == 3'd0) ?
+	       _theResult____h5127[11:7] != 5'd0 ||
+	       _theResult____h5127[19:15] != 5'd0 ||
+	       _theResult____h5127[31:20] == 12'b0 ||
+	       _theResult____h5127[31:20] == 12'b000000000001 ||
 	       (rg_cur_priv != 2'b11 ||
-		_theResult____h5111[31:20] != 12'b001100000010) &&
-	       NOT_rg_cur_priv_6_EQ_0b11_66_30_AND_NOT_rg_cur_ETC___d946 :
-	       _theResult____h5111[14:12] != 3'b001 &&
-	       _theResult____h5111[14:12] != 3'b101 &&
-	       _theResult____h5111[14:12] != 3'b010 &&
-	       _theResult____h5111[14:12] != 3'b110 &&
-	       _theResult____h5111[14:12] != 3'b011 &&
-	       _theResult____h5111[14:12] != 3'b111 ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1588 =
-	     ((_theResult____h5111[6:0] == 7'b0010011 ||
-	       _theResult____h5111[6:0] == 7'b0110011) &&
-	      (_theResult____h5111[14:12] == 3'b001 ||
-	       _theResult____h5111[14:12] == 3'b101)) ?
-	       _theResult____h5111[31] ||
-	       _theResult____h5111[29:26] != 4'b0 ||
-	       _theResult____h5111[6:0] == 7'b0010011 &&
-	       _theResult____h5111[25] :
-	       CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q15 ;
+		_theResult____h5127[31:20] != 12'b001100000010) &&
+	       NOT_rg_cur_priv_6_EQ_0b11_73_37_AND_NOT_rg_cur_ETC___d953 :
+	       _theResult____h5127[14:12] != 3'b001 &&
+	       _theResult____h5127[14:12] != 3'b101 &&
+	       _theResult____h5127[14:12] != 3'b010 &&
+	       _theResult____h5127[14:12] != 3'b110 &&
+	       _theResult____h5127[14:12] != 3'b011 &&
+	       _theResult____h5127[14:12] != 3'b111 ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1606 =
+	     ((_theResult____h5127[6:0] == 7'b0010011 ||
+	       _theResult____h5127[6:0] == 7'b0110011) &&
+	      (_theResult____h5127[14:12] == 3'b001 ||
+	       _theResult____h5127[14:12] == 3'b101)) ?
+	       _theResult____h5127[31] ||
+	       _theResult____h5127[29:26] != 4'b0 ||
+	       _theResult____h5127[6:0] == 7'b0010011 &&
+	       _theResult____h5127[25] :
+	       CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q17 ;
   assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584 =
-	     rs1_val_bypassed__h5119 == rs2_val_bypassed__h5125 ;
+	     rs1_val_bypassed__h5135 == rs2_val_bypassed__h5141 ;
   assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d586 =
-	     (rs1_val_bypassed__h5119 ^ 32'h80000000) <
-	     (rs2_val_bypassed__h5125 ^ 32'h80000000) ;
+	     (rs1_val_bypassed__h5135 ^ 32'h80000000) <
+	     (rs2_val_bypassed__h5141 ^ 32'h80000000) ;
   assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588 =
-	     rs1_val_bypassed__h5119 < rs2_val_bypassed__h5125 ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d706 =
-	     ((_theResult____h5111[6:0] == 7'b0010011 ||
-	       _theResult____h5111[6:0] == 7'b0110011) &&
-	      (_theResult____h5111[14:12] == 3'b001 ||
-	       _theResult____h5111[14:12] == 3'b101)) ?
-	       _theResult____h5111[31] ||
-	       _theResult____h5111[29:26] != 4'b0 ||
-	       _theResult____h5111[6:0] == 7'b0010011 &&
-	       _theResult____h5111[25] :
-	       CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q10 ;
+	     rs1_val_bypassed__h5135 < rs2_val_bypassed__h5141 ;
   assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 =
-	     (_theResult____h5111[6:0] == 7'b1100011) ?
-	       _theResult____h5111[14:12] != 3'd0 &&
-	       _theResult____h5111[14:12] != 3'b001 &&
-	       _theResult____h5111[14:12] != 3'b100 &&
-	       _theResult____h5111[14:12] != 3'b101 &&
-	       _theResult____h5111[14:12] != 3'b110 &&
-	       _theResult____h5111[14:12] != 3'b111 ||
+	     ((_theResult____h5127[6:0] == 7'b0010011 ||
+	       _theResult____h5127[6:0] == 7'b0110011) &&
+	      (_theResult____h5127[14:12] == 3'b001 ||
+	       _theResult____h5127[14:12] == 3'b101)) ?
+	       _theResult____h5127[31] ||
+	       _theResult____h5127[29:26] != 4'b0 ||
+	       _theResult____h5127[6:0] == 7'b0010011 &&
+	       _theResult____h5127[25] :
+	       CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q11 ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 =
+	     (_theResult____h5127[6:0] == 7'b1100011) ?
+	       _theResult____h5127[14:12] != 3'd0 &&
+	       _theResult____h5127[14:12] != 3'b001 &&
+	       _theResult____h5127[14:12] != 3'b100 &&
+	       _theResult____h5127[14:12] != 3'b101 &&
+	       _theResult____h5127[14:12] != 3'b110 &&
+	       _theResult____h5127[14:12] != 3'b111 ||
 	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595 :
-	       _theResult____h5111[6:0] == 7'b1101111 ||
-	       _theResult____h5111[6:0] == 7'b1100111 ||
-	       (_theResult____h5111[6:0] != 7'b0110011 ||
-		_theResult____h5111[31:25] != 7'b0000001) &&
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d706 ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 =
-	     (_theResult____h5111[6:0] == 7'b1100011) ?
-	       _theResult____h5111[14:12] != 3'd0 &&
-	       _theResult____h5111[14:12] != 3'b001 &&
-	       _theResult____h5111[14:12] != 3'b100 &&
-	       _theResult____h5111[14:12] != 3'b101 &&
-	       _theResult____h5111[14:12] != 3'b110 &&
-	       _theResult____h5111[14:12] != 3'b111 ||
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 :
-	       _theResult____h5111[6:0] != 7'b1101111 &&
-	       (_theResult____h5111[6:0] != 7'b1100111 ||
-		_theResult____h5111[14:12] != 3'd0) ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 =
-	     (_theResult____h5111[6:0] == 7'b1100011) ?
-	       (_theResult____h5111[14:12] == 3'd0 ||
-		_theResult____h5111[14:12] == 3'b001 ||
-		_theResult____h5111[14:12] == 3'b100 ||
-		_theResult____h5111[14:12] == 3'b101 ||
-		_theResult____h5111[14:12] == 3'b110 ||
-		_theResult____h5111[14:12] == 3'b111) &&
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 :
-	       _theResult____h5111[6:0] == 7'b0110011 &&
-	       _theResult____h5111[31:25] == 7'b0000001 ||
-	       (((_theResult____h5111[6:0] == 7'b0010011 ||
-		  _theResult____h5111[6:0] == 7'b0110011) &&
-		 (_theResult____h5111[14:12] == 3'b001 ||
-		  _theResult____h5111[14:12] == 3'b101)) ?
-		  !_theResult____h5111[31] &&
-		  _theResult____h5111[29:26] == 4'b0 &&
-		  (_theResult____h5111[6:0] != 7'b0010011 ||
-		   !_theResult____h5111[25]) :
-		  CASE_theResult__111_BITS_6_TO_0_0b10011_IF_ime_ETC__q13) ;
-  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789 =
-	     (_theResult____h5111[6:0] == 7'b1100011) ?
-	       (_theResult____h5111[14:12] == 3'd0 ||
-		_theResult____h5111[14:12] == 3'b001 ||
-		_theResult____h5111[14:12] == 3'b100 ||
-		_theResult____h5111[14:12] == 3'b101 ||
-		_theResult____h5111[14:12] == 3'b110 ||
-		_theResult____h5111[14:12] == 3'b111) &&
+	       _theResult____h5127[6:0] == 7'b1101111 ||
+	       _theResult____h5127[6:0] == 7'b1100111 ||
+	       (_theResult____h5127[6:0] != 7'b0110011 ||
+		_theResult____h5127[31:25] != 7'b0000001) &&
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 =
+	     (_theResult____h5127[6:0] == 7'b1100011) ?
+	       _theResult____h5127[14:12] != 3'd0 &&
+	       _theResult____h5127[14:12] != 3'b001 &&
+	       _theResult____h5127[14:12] != 3'b100 &&
+	       _theResult____h5127[14:12] != 3'b101 &&
+	       _theResult____h5127[14:12] != 3'b110 &&
+	       _theResult____h5127[14:12] != 3'b111 ||
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 :
+	       _theResult____h5127[6:0] != 7'b1101111 &&
+	       (_theResult____h5127[6:0] != 7'b1100111 ||
+		_theResult____h5127[14:12] != 3'd0) ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 =
+	     (_theResult____h5127[6:0] == 7'b1100011) ?
+	       (_theResult____h5127[14:12] == 3'd0 ||
+		_theResult____h5127[14:12] == 3'b001 ||
+		_theResult____h5127[14:12] == 3'b100 ||
+		_theResult____h5127[14:12] == 3'b101 ||
+		_theResult____h5127[14:12] == 3'b110 ||
+		_theResult____h5127[14:12] == 3'b111) &&
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 :
+	       _theResult____h5127[6:0] == 7'b0110011 &&
+	       _theResult____h5127[31:25] == 7'b0000001 ||
+	       (((_theResult____h5127[6:0] == 7'b0010011 ||
+		  _theResult____h5127[6:0] == 7'b0110011) &&
+		 (_theResult____h5127[14:12] == 3'b001 ||
+		  _theResult____h5127[14:12] == 3'b101)) ?
+		  !_theResult____h5127[31] &&
+		  _theResult____h5127[29:26] == 4'b0 &&
+		  (_theResult____h5127[6:0] != 7'b0010011 ||
+		   !_theResult____h5127[25]) :
+		  CASE_theResult__127_BITS_6_TO_0_0b10011_IF_ime_ETC__q15) ;
+  assign IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796 =
+	     (_theResult____h5127[6:0] == 7'b1100011) ?
+	       (_theResult____h5127[14:12] == 3'd0 ||
+		_theResult____h5127[14:12] == 3'b001 ||
+		_theResult____h5127[14:12] == 3'b100 ||
+		_theResult____h5127[14:12] == 3'b101 ||
+		_theResult____h5127[14:12] == 3'b110 ||
+		_theResult____h5127[14:12] == 3'b111) &&
 	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595 :
-	       _theResult____h5111[6:0] == 7'b1101111 ||
-	       _theResult____h5111[6:0] == 7'b1100111 &&
-	       _theResult____h5111[14:12] == 3'd0 ;
+	       _theResult____h5127[6:0] == 7'b1101111 ||
+	       _theResult____h5127[6:0] == 7'b1100111 &&
+	       _theResult____h5127[14:12] == 3'd0 ;
   assign IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_ime_ETC___d279 =
 	     (imem_c_rg_pc[1:0] != 2'b0 &&
 	      imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d274) ?
 	       { 16'b0,
 		 IF_imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_ime_ETC___d277 } :
 	       near_mem$imem_instr ;
-  assign IF_csr_regfile_read_csr_rg_trap_instr_613_BITS_ETC___d1671 =
-	     csr_regfile$read_csr[31:0] | rs1_val__h23232 ;
+  assign IF_csr_regfile_read_csr_rg_trap_instr_631_BITS_ETC___d1689 =
+	     csr_regfile$read_csr[31:0] | rs1_val__h23446 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d494 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:10] == 6'b100011 &&
-	      instr__h5109[6:5] == 2'b0) ?
-	       instr__h12666 :
-	       ((csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b10 &&
-		 instr__h5109[15:12] == 4'b1001 &&
-		 instr__h5109[11:7] == 5'd0 &&
-		 instr__h5109[6:2] == 5'd0) ?
-		  instr__h13004 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:10] == 6'b100011 &&
+	      instr__h5125[6:5] == 2'b0) ?
+	       instr__h12682 :
+	       ((csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b10 &&
+		 instr__h5125[15:12] == 4'b1001 &&
+		 instr__h5125[11:7] == 5'd0 &&
+		 instr__h5125[6:2] == 5'd0) ?
+		  instr__h13020 :
 		  32'h0) ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d496 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:10] == 6'b100011 &&
-	      instr__h5109[6:5] == 2'b10) ?
-	       instr__h12394 :
-	       ((csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-		 instr__h5109[15:10] == 6'b100011 &&
-		 instr__h5109[6:5] == 2'b01) ?
-		  instr__h12530 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:10] == 6'b100011 &&
+	      instr__h5125[6:5] == 2'b10) ?
+	       instr__h12410 :
+	       ((csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+		 instr__h5125[15:10] == 6'b100011 &&
+		 instr__h5125[6:5] == 2'b01) ?
+		  instr__h12546 :
 		  IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d494) ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d498 =
 	     (csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d365 &&
-	      instr__h5109[6:2] != 5'd0) ?
-	       instr__h12163 :
-	       ((csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-		 instr__h5109[15:10] == 6'b100011 &&
-		 instr__h5109[6:5] == 2'b11) ?
-		  instr__h12258 :
+	      instr__h5125[6:2] != 5'd0) ?
+	       instr__h12179 :
+	       ((csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+		 instr__h5125[15:10] == 6'b100011 &&
+		 instr__h5125[6:5] == 2'b11) ?
+		  instr__h12274 :
 		  IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d496) ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d499 =
 	     (csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d359 &&
-	      instr__h5109[6:2] != 5'd0) ?
-	       instr__h12044 :
+	      instr__h5125[6:2] != 5'd0) ?
+	       instr__h12060 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d498 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d501 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b100 &&
-	      instr__h5109[11:10] == 2'b01 &&
-	      imm6__h10190 != 6'd0 &&
-	      !instr__h5109[12]) ?
-	       instr__h11749 :
-	       ((csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-		 instr__h5109[15:13] == 3'b100 &&
-		 instr__h5109[11:10] == 2'b10) ?
-		  instr__h11866 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b100 &&
+	      instr__h5125[11:10] == 2'b01 &&
+	      imm6__h10206 != 6'd0 &&
+	      !instr__h5125[12]) ?
+	       instr__h11765 :
+	       ((csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+		 instr__h5125[15:13] == 3'b100 &&
+		 instr__h5125[11:10] == 2'b10) ?
+		  instr__h11882 :
 		  IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d499) ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d502 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b100 &&
-	      instr__h5109[11:10] == 2'b0 &&
-	      imm6__h10190 != 6'd0 &&
-	      !instr__h5109[12]) ?
-	       instr__h11556 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b100 &&
+	      instr__h5125[11:10] == 2'b0 &&
+	      imm6__h10206 != 6'd0 &&
+	      !instr__h5125[12]) ?
+	       instr__h11572 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d501 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d503 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b10 &&
-	      instr__h5109[15:13] == 3'b0 &&
-	      instr__h5109[11:7] != 5'd0 &&
-	      imm6__h10190 != 6'd0 &&
-	      !instr__h5109[12]) ?
-	       instr__h11363 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b10 &&
+	      instr__h5125[15:13] == 3'b0 &&
+	      instr__h5125[11:7] != 5'd0 &&
+	      imm6__h10206 != 6'd0 &&
+	      !instr__h5125[12]) ?
+	       instr__h11379 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d502 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d505 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b011 &&
-	      instr__h5109[11:7] == 5'd2 &&
-	      nzimm10__h10814 != 10'd0) ?
-	       instr__h11018 :
-	       ((csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b0 &&
-		 instr__h5109[15:13] == 3'b0 &&
-		 nzimm10__h11029 != 10'd0) ?
-		  instr__h11190 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b011 &&
+	      instr__h5125[11:7] == 5'd2 &&
+	      nzimm10__h10830 != 10'd0) ?
+	       instr__h11034 :
+	       ((csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b0 &&
+		 instr__h5125[15:13] == 3'b0 &&
+		 nzimm10__h11045 != 10'd0) ?
+		  instr__h11206 :
 		  IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d503) ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d506 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b0 &&
-	      instr__h5109[11:7] != 5'd0 &&
-	      imm6__h10190 != 6'd0 ||
-	      csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b0 &&
-	      instr__h5109[11:7] == 5'd0 &&
-	      imm6__h10190 == 6'd0) ?
-	       instr__h10581 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b0 &&
+	      instr__h5125[11:7] != 5'd0 &&
+	      imm6__h10206 != 6'd0 ||
+	      csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b0 &&
+	      instr__h5125[11:7] == 5'd0 &&
+	      imm6__h10206 == 6'd0) ?
+	       instr__h10597 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d505 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d507 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b011 &&
-	      instr__h5109[11:7] != 5'd0 &&
-	      instr__h5109[11:7] != 5'd2 &&
-	      imm6__h10190 != 6'd0) ?
-	       instr__h10452 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b011 &&
+	      instr__h5125[11:7] != 5'd0 &&
+	      instr__h5125[11:7] != 5'd2 &&
+	      imm6__h10206 != 6'd0) ?
+	       instr__h10468 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d506 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d509 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b111) ?
-	       instr__h9930 :
-	       ((csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-		 instr__h5109[15:13] == 3'b010 &&
-		 instr__h5109[11:7] != 5'd0) ?
-		  instr__h10268 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b111) ?
+	       instr__h9946 :
+	       ((csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+		 instr__h5125[15:13] == 3'b010 &&
+		 instr__h5125[11:7] != 5'd0) ?
+		  instr__h10284 :
 		  IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d507) ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d510 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b110) ?
-	       instr__h9613 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b110) ?
+	       instr__h9629 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d509 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d511 =
 	     (csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d365 &&
-	      instr__h5109[6:2] == 5'd0) ?
-	       instr__h9548 :
+	      instr__h5125[6:2] == 5'd0) ?
+	       instr__h9564 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d510 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d512 =
 	     (csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d359 &&
-	      instr__h5109[6:2] == 5'd0) ?
-	       instr__h9432 :
+	      instr__h5125[6:2] == 5'd0) ?
+	       instr__h9448 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d511 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d513 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b001) ?
-	       instr__h9042 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b001) ?
+	       instr__h9058 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d512 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d514 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b01 &&
-	      instr__h5109[15:13] == 3'b101) ?
-	       instr__h8699 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b01 &&
+	      instr__h5125[15:13] == 3'b101) ?
+	       instr__h8715 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d513 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d515 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b0 &&
-	      instr__h5109[15:13] == 3'b110) ?
-	       instr__h8470 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b0 &&
+	      instr__h5125[15:13] == 3'b110) ?
+	       instr__h8486 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d514 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d516 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b0 &&
-	      instr__h5109[15:13] == 3'b010) ?
-	       instr__h8275 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b0 &&
+	      instr__h5125[15:13] == 3'b010) ?
+	       instr__h8291 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d515 ;
   assign IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d517 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b10 &&
-	      instr__h5109[15:13] == 3'b110) ?
-	       instr__h8083 :
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b10 &&
+	      instr__h5125[15:13] == 3'b110) ?
+	       instr__h8099 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d516 ;
   assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c__ETC___d280 =
 	     (imem_c_rg_pc[1:0] == 2'b0 &&
 	      imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d13 &&
 	      near_mem$imem_instr[1:0] != 2'b11) ?
-	       instr_out___1__h7805 :
+	       instr_out___1__h7821 :
 	       IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_ime_ETC___d279 ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1031 =
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1040 =
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d249 ?
-	       next_pc___1__h15351 :
-	       next_pc__h15349 ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1373 =
-	     { _theResult____h5111,
-	       CASE_theResult__111_BITS_6_TO_0_0b1100011_0_0b_ETC__q17,
-	       data_to_stage2_rd__h13292,
-	       data_to_stage2_addr__h13293,
-	       x_out_data_to_stage2_val1__h13302,
-	       data_to_stage2_val2__h13295 } ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d748 =
-	     _theResult____h5111[14:12] == 3'd0 &&
-	     (_theResult____h5111[6:0] != 7'b0110011 ||
-	      !_theResult____h5111[30]) ||
-	     _theResult____h5111[14:12] == 3'd0 &&
-	     _theResult____h5111[6:0] == 7'b0110011 &&
-	     _theResult____h5111[30] ||
-	     CASE_theResult__111_BITS_14_TO_12_0b10_theResu_ETC__q11 ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d843 =
-	     _theResult____h5111[14:12] == 3'd0 &&
-	     _theResult____h5111[11:7] == 5'd0 &&
-	     _theResult____h5111[19:15] == 5'd0 &&
-	     (_theResult____h5111[31:28] == 4'b0 ||
-	      _theResult____h5111[31:28] == 4'b1000) ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d856 =
-	     _theResult____h5111[14:12] == 3'b001 &&
-	     _theResult____h5111[11:7] == 5'd0 &&
-	     _theResult____h5111[19:15] == 5'd0 &&
-	     _theResult____h5111[31:20] == 12'b0 ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d870 =
-	     _theResult____h5111[14:12] == 3'd0 &&
-	     _theResult____h5111[11:7] == 5'd0 &&
-	     _theResult____h5111[19:15] == 5'd0 &&
+	       next_pc___1__h15425 :
+	       next_pc__h15423 ;
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1388 =
+	     { _theResult____h5127,
+	       CASE_theResult__127_BITS_6_TO_0_0b1100011_0_0b_ETC__q19,
+	       data_to_stage2_rd__h13308,
+	       data_to_stage2_addr__h13309,
+	       x_out_data_to_stage2_val1__h13318,
+	       data_to_stage2_val2__h13311 } ;
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d752 =
+	     _theResult____h5127[14:12] == 3'd0 &&
+	     (_theResult____h5127[6:0] != 7'b0110011 ||
+	      !_theResult____h5127[30]) ||
+	     _theResult____h5127[14:12] == 3'd0 &&
+	     _theResult____h5127[6:0] == 7'b0110011 &&
+	     _theResult____h5127[30] ||
+	     CASE_theResult__127_BITS_14_TO_12_0b10_theResu_ETC__q12 ;
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d850 =
+	     _theResult____h5127[14:12] == 3'd0 &&
+	     _theResult____h5127[11:7] == 5'd0 &&
+	     _theResult____h5127[19:15] == 5'd0 &&
+	     (_theResult____h5127[31:28] == 4'b0 ||
+	      _theResult____h5127[31:28] == 4'b1000) ;
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d863 =
+	     _theResult____h5127[14:12] == 3'b001 &&
+	     _theResult____h5127[11:7] == 5'd0 &&
+	     _theResult____h5127[19:15] == 5'd0 &&
+	     _theResult____h5127[31:20] == 12'b0 ;
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d877 =
+	     _theResult____h5127[14:12] == 3'd0 &&
+	     _theResult____h5127[11:7] == 5'd0 &&
+	     _theResult____h5127[19:15] == 5'd0 &&
 	     rg_cur_priv == 2'b11 &&
-	     _theResult____h5111[31:20] == 12'b001100000010 ;
-  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d890 =
-	     _theResult____h5111[14:12] == 3'd0 &&
-	     _theResult____h5111[11:7] == 5'd0 &&
-	     _theResult____h5111[19:15] == 5'd0 &&
-	     rg_cur_priv_6_EQ_0b11_66_OR_rg_cur_priv_6_EQ_0_ETC___d888 ;
+	     _theResult____h5127[31:20] == 12'b001100000010 ;
+  assign IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d897 =
+	     _theResult____h5127[14:12] == 3'd0 &&
+	     _theResult____h5127[11:7] == 5'd0 &&
+	     _theResult____h5127[19:15] == 5'd0 &&
+	     rg_cur_priv_6_EQ_0b11_73_OR_rg_cur_priv_6_EQ_0_ETC___d895 ;
   assign IF_imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_ime_ETC___d277 =
 	     imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d13 ?
 	       near_mem$imem_instr[31:16] :
 	       (imem_c_rg_cache_b16[16] ? imem_c_rg_cache_b16[15:0] : 16'd0) ;
-  assign IF_near_mem_imem_exc__43_THEN_near_mem_imem_ex_ETC___d1597 =
+  assign IF_near_mem_imem_exc__43_THEN_near_mem_imem_ex_ETC___d1615 =
 	     near_mem$imem_exc ?
 	       { near_mem$imem_exc_code, imem_c_rg_tval } :
-	       { alu_outputs_exc_code__h13997, trap_info_tval__h15171 } ;
+	       { alu_outputs_exc_code__h14044, trap_info_tval__h15245 } ;
   assign IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d521 =
-	     x_out_bypass_rd__h7415 == _theResult____h5111[19:15] ;
+	     x_out_bypass_rd__h7431 == _theResult____h5127[19:15] ;
   assign IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d523 =
-	     x_out_bypass_rd__h7415 == _theResult____h5111[24:20] ;
+	     x_out_bypass_rd__h7431 == _theResult____h5127[24:20] ;
   assign IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_3_8_ETC___d125 =
 	     (stage2_rg_stage2[103:101] == 3'd3) ?
 	       !stage2_mbox$valid :
@@ -3730,237 +3738,237 @@ module mkCPU(CLK,
 	     (stage2_rg_stage2[103:101] == 3'd3) ?
 	       stage2_mbox$valid :
 	       stage2_rg_win_req_sent && stage2_wbuf$valid ;
-  assign NOT_IF_NOT_stage1_rg_full_20_21_OR_NOT_near_me_ETC___d1525 =
-	     x_out_next_pc__h13110[1:0] != 2'b0 && near_mem$imem_valid &&
-	     addr_of_b32__h20878 == near_mem$imem_pc &&
+  assign NOT_IF_NOT_stage1_rg_full_20_21_OR_NOT_near_me_ETC___d1543 =
+	     x_out_next_pc__h13126[1:0] != 2'b0 && near_mem$imem_valid &&
+	     addr_of_b32__h21092 == near_mem$imem_pc &&
 	     near_mem$imem_instr[17:16] == 2'b11 ;
   assign NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 =
 	     cur_verbosity__h3469 > 4'd1 ;
   assign NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d638 =
-	     (_theResult____h5111[14:12] != 3'd0 ||
-	      _theResult____h5111[6:0] == 7'b0110011 &&
-	      _theResult____h5111[30]) &&
-	     (_theResult____h5111[14:12] != 3'd0 ||
-	      _theResult____h5111[6:0] != 7'b0110011 ||
-	      !_theResult____h5111[30]) &&
-	     CASE_theResult__111_BITS_14_TO_12_0b10_NOT_the_ETC__q8 ;
+	     (_theResult____h5127[14:12] != 3'd0 ||
+	      _theResult____h5127[6:0] == 7'b0110011 &&
+	      _theResult____h5127[30]) &&
+	     (_theResult____h5127[14:12] != 3'd0 ||
+	      _theResult____h5127[6:0] != 7'b0110011 ||
+	      !_theResult____h5127[30]) &&
+	     CASE_theResult__127_BITS_14_TO_12_0b10_NOT_the_ETC__q8 ;
   assign NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691 =
-	     (_theResult____h5111[31:27] != 5'b00010 ||
-	      _theResult____h5111[24:20] != 5'd0) &&
-	     _theResult____h5111[31:27] != 5'b00011 &&
-	     _theResult____h5111[31:27] != 5'b0 &&
-	     _theResult____h5111[31:27] != 5'b00001 &&
-	     _theResult____h5111[31:27] != 5'b01100 &&
-	     _theResult____h5111[31:27] != 5'b01000 &&
-	     _theResult____h5111[31:27] != 5'b00100 &&
-	     _theResult____h5111[31:27] != 5'b10000 &&
-	     _theResult____h5111[31:27] != 5'b11000 &&
-	     _theResult____h5111[31:27] != 5'b10100 &&
-	     _theResult____h5111[31:27] != 5'b11100 ||
-	     _theResult____h5111[14:12] != 3'b010 ;
-  assign NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d918 =
-	     _theResult____h5111[14:12] != 3'd0 ||
-	     _theResult____h5111[11:7] != 5'd0 ||
-	     _theResult____h5111[19:15] != 5'd0 ||
-	     _theResult____h5111[31:28] != 4'b0 &&
-	     _theResult____h5111[31:28] != 4'b1000 ;
+	     (_theResult____h5127[31:27] != 5'b00010 ||
+	      _theResult____h5127[24:20] != 5'd0) &&
+	     _theResult____h5127[31:27] != 5'b00011 &&
+	     _theResult____h5127[31:27] != 5'b0 &&
+	     _theResult____h5127[31:27] != 5'b00001 &&
+	     _theResult____h5127[31:27] != 5'b01100 &&
+	     _theResult____h5127[31:27] != 5'b01000 &&
+	     _theResult____h5127[31:27] != 5'b00100 &&
+	     _theResult____h5127[31:27] != 5'b10000 &&
+	     _theResult____h5127[31:27] != 5'b11000 &&
+	     _theResult____h5127[31:27] != 5'b10100 &&
+	     _theResult____h5127[31:27] != 5'b11100 ||
+	     _theResult____h5127[14:12] != 3'b010 ;
   assign NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d925 =
-	     _theResult____h5111[14:12] != 3'b001 ||
-	     _theResult____h5111[11:7] != 5'd0 ||
-	     _theResult____h5111[19:15] != 5'd0 ||
-	     _theResult____h5111[31:20] != 12'b0 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1304 =
+	     _theResult____h5127[14:12] != 3'd0 ||
+	     _theResult____h5127[11:7] != 5'd0 ||
+	     _theResult____h5127[19:15] != 5'd0 ||
+	     _theResult____h5127[31:28] != 4'b0 &&
+	     _theResult____h5127[31:28] != 4'b1000 ;
+  assign NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d932 =
+	     _theResult____h5127[14:12] != 3'b001 ||
+	     _theResult____h5127[11:7] != 5'd0 ||
+	     _theResult____h5127[19:15] != 5'd0 ||
+	     _theResult____h5127[31:20] != 12'b0 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1317 =
 	     !csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
 	     (!stage1_rg_full ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1301) &&
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1314) &&
 	     (!stage1_rg_full ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1293) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328 =
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1306) ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341 =
 	     (!csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
-	      stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1325) &&
+	      stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1338) &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 ||
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 ||
 	      !stage2_rg_full) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1337 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328 &&
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1350 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b1100011 &&
-	     _theResult____h5111[6:0] != 7'b1101111 &&
-	     _theResult____h5111[6:0] != 7'b1100111 &&
-	     _theResult____h5111[6:0] != 7'b0010011 &&
-	     _theResult____h5111[6:0] != 7'b0110011 &&
-	     _theResult____h5111[6:0] != 7'b0110111 &&
-	     _theResult____h5111[6:0] != 7'b0010111 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b1100011 &&
+	     _theResult____h5127[6:0] != 7'b1101111 &&
+	     _theResult____h5127[6:0] != 7'b1100111 &&
+	     _theResult____h5127[6:0] != 7'b0010011 &&
+	     _theResult____h5127[6:0] != 7'b0110011 &&
+	     _theResult____h5127[6:0] != 7'b0110111 &&
+	     _theResult____h5127[6:0] != 7'b0010111 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     (_theResult____h5111[6:0] == 7'b0000011 ||
-	      _theResult____h5111[6:0] == 7'b0100011 ||
-	      _theResult____h5111[6:0] == 7'b0101111) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1359 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     (_theResult____h5127[6:0] == 7'b0000011 ||
+	      _theResult____h5127[6:0] == 7'b0100011 ||
+	      _theResult____h5127[6:0] == 7'b0101111) ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1372 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1382 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1337 ||
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378 ||
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1397 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1350 ||
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393 ||
 	      stage2_rg_win_mem_issued) &&
 	     stage2_rg_issue_win ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1392 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1407 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	     !stage2_rg_win_mem_issued &&
-	     _theResult____h5111[6:0] == 7'b0110011 &&
-	     _theResult____h5111[31:25] == 7'b0000001 ||
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1386 ||
-	      stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1325 ||
-	      _theResult____h5111[6:0] != 7'b0000011 &&
-	      _theResult____h5111[6:0] != 7'b0100011 &&
-	      _theResult____h5111[6:0] != 7'b0101111 ||
+	     _theResult____h5127[6:0] == 7'b0110011 &&
+	     _theResult____h5127[31:25] == 7'b0000001 ||
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1401 ||
+	      stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1338 ||
+	      _theResult____h5127[6:0] != 7'b0000011 &&
+	      _theResult____h5127[6:0] != 7'b0100011 &&
+	      _theResult____h5127[6:0] != 7'b0101111 ||
 	      stage2_rg_win_mem_issued) &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1359 &&
-	     _theResult____h5111[6:0] == 7'b0110011 &&
-	     _theResult____h5111[31:25] == 7'b0000001 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1372 &&
+	     _theResult____h5127[6:0] == 7'b0110011 &&
+	     _theResult____h5127[31:25] == 7'b0000001 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 =
 	     !csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
 	     (!stage1_rg_full ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375) &&
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390) &&
 	     (!stage1_rg_full ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1475) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1480 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328 &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b1100011 &&
-	     _theResult____h5111[6:0] != 7'b1101111 &&
-	     _theResult____h5111[6:0] != 7'b1100111 &&
-	     _theResult____h5111[6:0] != 7'b0010011 &&
-	     _theResult____h5111[6:0] != 7'b0110011 &&
-	     _theResult____h5111[6:0] != 7'b0110111 &&
-	     _theResult____h5111[6:0] != 7'b0010111 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1482 =
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1493) ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1498 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b1100011 &&
+	     _theResult____h5127[6:0] != 7'b1101111 &&
+	     _theResult____h5127[6:0] != 7'b1100111 &&
+	     _theResult____h5127[6:0] != 7'b0010011 &&
+	     _theResult____h5127[6:0] != 7'b0110011 &&
+	     _theResult____h5127[6:0] != 7'b0110111 &&
+	     _theResult____h5127[6:0] != 7'b0010111 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1500 =
 	     !csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1483 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1482 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1501 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1500 &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 ||
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 ||
 	      !stage2_rg_full) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1485 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1483 &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     (_theResult____h5111[6:0] == 7'b0000011 ||
-	      _theResult____h5111[6:0] == 7'b0100011 ||
-	      _theResult____h5111[6:0] == 7'b0101111) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1487 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1483 &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1480 ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1485 &&
-	     !stage2_rg_win_mem_issued ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1487 ||
-	     !stage1_rg_full ;
   assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1501 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     (_theResult____h5127[6:0] == 7'b0000011 ||
+	      _theResult____h5127[6:0] == 7'b0100011 ||
+	      _theResult____h5127[6:0] == 7'b0101111) ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1505 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1501 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1498 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503 &&
+	     !stage2_rg_win_mem_issued ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1505 ||
+	     !stage1_rg_full ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1521 =
 	     !csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
 	     (!stage1_rg_full ||
-	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1498) &&
+	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1516) &&
 	     (!stage1_rg_full ||
-	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1500) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1507 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1328 &&
-	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1505 &&
-	     _theResult____h5111[6:0] != 7'b1100011 &&
-	     _theResult____h5111[6:0] != 7'b1101111 &&
-	     _theResult____h5111[6:0] != 7'b1100111 &&
-	     _theResult____h5111[6:0] != 7'b0010011 &&
-	     _theResult____h5111[6:0] != 7'b0110011 &&
-	     _theResult____h5111[6:0] != 7'b0110111 &&
-	     _theResult____h5111[6:0] != 7'b0010111 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1514 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1507 ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1483 &&
-	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1505 &&
-	     (_theResult____h5111[6:0] == 7'b0000011 ||
-	      _theResult____h5111[6:0] == 7'b0100011 ||
-	      _theResult____h5111[6:0] == 7'b0101111) &&
+	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1518) ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1525 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1341 &&
+	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1523 &&
+	     _theResult____h5127[6:0] != 7'b1100011 &&
+	     _theResult____h5127[6:0] != 7'b1101111 &&
+	     _theResult____h5127[6:0] != 7'b1100111 &&
+	     _theResult____h5127[6:0] != 7'b0010011 &&
+	     _theResult____h5127[6:0] != 7'b0110011 &&
+	     _theResult____h5127[6:0] != 7'b0110111 &&
+	     _theResult____h5127[6:0] != 7'b0010111 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1532 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1525 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1501 &&
+	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1523 &&
+	     (_theResult____h5127[6:0] == 7'b0000011 ||
+	      _theResult____h5127[6:0] == 7'b0100011 ||
+	      _theResult____h5127[6:0] == 7'b0101111) &&
 	     !stage2_rg_win_mem_issued ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1483 &&
-	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1505 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1501 &&
+	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1523 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ||
 	     !stage1_rg_full ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1534 =
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1552 =
 	     (!csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
 	      stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 ||
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 ||
 	      !stage2_rg_full) ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1536 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1534 &&
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1554 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1552 &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b1100011 &&
-	     _theResult____h5111[6:0] != 7'b1101111 &&
-	     _theResult____h5111[6:0] != 7'b1100111 &&
-	     _theResult____h5111[6:0] != 7'b0010011 &&
-	     _theResult____h5111[6:0] != 7'b0110011 &&
-	     _theResult____h5111[6:0] != 7'b0110111 &&
-	     _theResult____h5111[6:0] != 7'b0010111 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1546 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1534 &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 &&
-	     _theResult____h5111[6:0] != 7'b1100011 &&
-	     _theResult____h5111[6:0] != 7'b1101111 &&
-	     _theResult____h5111[6:0] != 7'b1100111 &&
-	     _theResult____h5111[6:0] != 7'b0010011 &&
-	     _theResult____h5111[6:0] != 7'b0110011 &&
-	     _theResult____h5111[6:0] != 7'b0110111 &&
-	     _theResult____h5111[6:0] != 7'b0010111 &&
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1547 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1546 ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1485 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b1100011 &&
+	     _theResult____h5127[6:0] != 7'b1101111 &&
+	     _theResult____h5127[6:0] != 7'b1100111 &&
+	     _theResult____h5127[6:0] != 7'b0010011 &&
+	     _theResult____h5127[6:0] != 7'b0110011 &&
+	     _theResult____h5127[6:0] != 7'b0110111 &&
+	     _theResult____h5127[6:0] != 7'b0010111 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1564 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1552 &&
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 &&
+	     _theResult____h5127[6:0] != 7'b1100011 &&
+	     _theResult____h5127[6:0] != 7'b1101111 &&
+	     _theResult____h5127[6:0] != 7'b1100111 &&
+	     _theResult____h5127[6:0] != 7'b0010011 &&
+	     _theResult____h5127[6:0] != 7'b0110011 &&
+	     _theResult____h5127[6:0] != 7'b0110111 &&
+	     _theResult____h5127[6:0] != 7'b0010111 &&
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1565 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1564 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1503 &&
 	     !stage2_rg_win_mem_issued ||
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1487 ||
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1505 ||
 	     !stage1_rg_full ;
-  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1568 =
+  assign NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1586 =
 	     !csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1505 =
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d1523 =
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
   assign NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d264 =
 	     imem_c_rg_pc[1:0] != 2'b0 &&
 	     imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_cache_ETC___d225 &&
@@ -3979,7 +3987,7 @@ module mkCPU(CLK,
 	     imem_c_rg_pc[1:0] == 2'b0 &&
 	     imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d13 &&
 	     near_mem$imem_instr[1:0] != 2'b11 ;
-  assign NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1259 =
+  assign NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1272 =
 	     (!imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_cache_ETC___d225 ||
 	      !near_mem_imem_pc__1_EQ_imem_c_rg_pc_PLUS_2_28___d229 ||
 	      !imem_c_rg_cache_b16[16] ||
@@ -3989,70 +3997,70 @@ module mkCPU(CLK,
 	      imem_c_rg_cache_b16_BITS_15_TO_0__q1[1:0] == 2'b11) ||
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     near_mem$imem_exc ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
-  assign NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d814 =
-	     !near_mem$imem_exc && _theResult____h5111[6:0] == 7'b1110011 &&
-	     (_theResult____h5111[14:12] == 3'b001 ||
-	      _theResult____h5111[14:12] == 3'b101) ;
-  assign NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d828 =
-	     !near_mem$imem_exc && _theResult____h5111[6:0] == 7'b1110011 &&
-	     (_theResult____h5111[14:12] == 3'b010 ||
-	      _theResult____h5111[14:12] == 3'b110 ||
-	      _theResult____h5111[14:12] == 3'b011 ||
-	      _theResult____h5111[14:12] == 3'b111) ;
-  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1293 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
+  assign NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d821 =
+	     !near_mem$imem_exc && _theResult____h5127[6:0] == 7'b1110011 &&
+	     (_theResult____h5127[14:12] == 3'b001 ||
+	      _theResult____h5127[14:12] == 3'b101) ;
+  assign NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d835 =
+	     !near_mem$imem_exc && _theResult____h5127[6:0] == 7'b1110011 &&
+	     (_theResult____h5127[14:12] == 3'b010 ||
+	      _theResult____h5127[14:12] == 3'b110 ||
+	      _theResult____h5127[14:12] == 3'b011 ||
+	      _theResult____h5127[14:12] == 3'b111) ;
+  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1306 =
 	     !near_mem$imem_valid ||
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1301 =
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1314 =
 	     !near_mem$imem_valid ||
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	     near_mem$imem_exc ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
-  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
+  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390 =
 	     !near_mem$imem_valid ||
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     near_mem$imem_exc ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
-  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1475 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
+  assign NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1493 =
 	     !near_mem$imem_valid ||
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign NOT_rg_cur_priv_6_EQ_0b11_66_30_AND_NOT_rg_cur_ETC___d946 =
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign NOT_rg_cur_priv_6_EQ_0b11_73_37_AND_NOT_rg_cur_ETC___d953 =
 	     rg_cur_priv != 2'b11 &&
 	     (rg_cur_priv != 2'b01 || csr_regfile$read_mstatus[21]) &&
 	     (rg_cur_priv != 2'b0 || !csr_regfile$read_misa[13]) ||
-	     _theResult____h5111[31:20] != 12'b000100000101 ;
-  assign NOT_rg_next_pc_695_BITS_1_TO_0_696_EQ_0b0_697__ETC___d1704 =
+	     _theResult____h5127[31:20] != 12'b000100000101 ;
+  assign NOT_rg_next_pc_713_BITS_1_TO_0_714_EQ_0b0_715__ETC___d1722 =
 	     rg_next_pc[1:0] != 2'b0 && near_mem$imem_valid &&
-	     addr_of_b32__h29211 == near_mem$imem_pc &&
+	     addr_of_b32__h29425 == near_mem$imem_pc &&
 	     near_mem$imem_instr[17:16] == 2'b11 ;
-  assign NOT_soc_map_m_pc_reset_value__221_BITS_1_TO_0__ETC___d1233 =
+  assign NOT_soc_map_m_pc_reset_value__234_BITS_1_TO_0__ETC___d1246 =
 	     soc_map$m_pc_reset_value[1:0] != 2'b0 && near_mem$imem_valid &&
-	     addr_of_b32__h17509 == near_mem$imem_pc &&
+	     addr_of_b32__h17597 == near_mem$imem_pc &&
 	     near_mem$imem_instr[17:16] == 2'b11 ;
-  assign NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1600 =
+  assign NOT_stage1_rg_full_20_21_OR_near_mem_imem_vali_ETC___d1618 =
 	     !stage1_rg_full ||
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 ;
-  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1403 =
+  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1418 =
 	     (!stage2_rg_full ||
 	      stage2_rg_stage2[103:101] != 3'd1 &&
 	      stage2_rg_stage2[103:101] != 3'd2 &&
 	      stage2_rg_stage2[103:101] != 3'd4) &&
 	     stage2_wbuf$mem_req_valid &&
 	     !stage2_rg_win_mem_issued ;
-  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1447 =
+  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1465 =
 	     (!stage2_rg_full ||
 	      stage2_rg_stage2[103:101] != 3'd1 &&
 	      stage2_rg_stage2[103:101] != 3'd2 &&
@@ -4060,7 +4068,7 @@ module mkCPU(CLK,
 	     (stage2_wbuf$mem_req_valid && !stage2_rg_win_mem_issued ||
 	      stage2_rg_win_mem_issued && stage2_rg_win_mem_armed &&
 	      near_mem$dmem_valid) ;
-  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1467 =
+  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1485 =
 	     (!stage2_rg_full ||
 	      stage2_rg_stage2[103:101] != 3'd1 &&
 	      stage2_rg_stage2[103:101] != 3'd2 &&
@@ -4069,7 +4077,7 @@ module mkCPU(CLK,
 	     stage2_rg_win_mem_armed &&
 	     near_mem$dmem_valid &&
 	     near_mem$dmem_exc ;
-  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1471 =
+  assign NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1489 =
 	     (!stage2_rg_full ||
 	      stage2_rg_stage2[103:101] != 3'd1 &&
 	      stage2_rg_stage2[103:101] != 3'd2 &&
@@ -4082,50 +4090,50 @@ module mkCPU(CLK,
 	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d214 ||
 	     !IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d521 &&
 	     !IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d523 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 =
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 =
 	     !stage2_rg_full || stage2_rg_stage2[103:101] == 3'd0 ||
 	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d214 ||
 	     !IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d521 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 =
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 =
 	     !stage2_rg_full || stage2_rg_stage2[103:101] == 3'd0 ||
 	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d214 ||
 	     !IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d523 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d846 =
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d853 =
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b0001111 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d843 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d859 =
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+	     _theResult____h5127[6:0] == 7'b0001111 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d850 ;
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d866 =
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b0001111 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d856 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d873 =
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+	     _theResult____h5127[6:0] == 7'b0001111 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d863 ;
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d880 =
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b1110011 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d870 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d893 =
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+	     _theResult____h5127[6:0] == 7'b1110011 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d877 ;
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d900 =
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     _theResult____h5111[6:0] == 7'b1110011 &&
-	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d890 ;
-  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d967 =
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     (_theResult____h5111[6:0] == 7'b1100011 ||
-	      _theResult____h5111[6:0] == 7'b1101111 ||
-	      _theResult____h5111[6:0] == 7'b1100111 ||
-	      (_theResult____h5111[6:0] != 7'b0110011 ||
-	       _theResult____h5111[31:25] != 7'b0000001) &&
-	      (_theResult____h5111[6:0] == 7'b0010011 ||
-	       _theResult____h5111[6:0] == 7'b0110011 ||
-	       _theResult____h5111[6:0] == 7'b0110111 ||
-	       _theResult____h5111[6:0] == 7'b0010111)) ;
+	     _theResult____h5127[6:0] == 7'b1110011 &&
+	     IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d897 ;
+  assign NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d974 =
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     (_theResult____h5127[6:0] == 7'b1100011 ||
+	      _theResult____h5127[6:0] == 7'b1101111 ||
+	      _theResult____h5127[6:0] == 7'b1100111 ||
+	      (_theResult____h5127[6:0] != 7'b0110011 ||
+	       _theResult____h5127[31:25] != 7'b0000001) &&
+	      (_theResult____h5127[6:0] == 7'b0010011 ||
+	       _theResult____h5127[6:0] == 7'b0110011 ||
+	       _theResult____h5127[6:0] == 7'b0110111 ||
+	       _theResult____h5127[6:0] == 7'b0010111)) ;
   assign NOT_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_0__ETC___d136 =
 	     (stage2_rg_stage2[103:101] == 3'd1 ||
 	      stage2_rg_stage2[103:101] == 3'd4 ||
@@ -4141,275 +4149,275 @@ module mkCPU(CLK,
 	     stage2_rg_stage2[103:101] != 3'd0 &&
 	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d155 ;
   assign SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345 =
-	     { {9{offset__h8646[11]}}, offset__h8646 } ;
+	     { {9{offset__h8662[11]}}, offset__h8662 } ;
   assign SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374 =
-	     { {4{offset__h9557[8]}}, offset__h9557 } ;
-  assign SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1040 =
-	     { {20{theResult__111_BITS_31_TO_20__q14[11]}},
-	       theResult__111_BITS_31_TO_20__q14 } ;
-  assign _theResult_____1_fst__h14575 =
-	     (_theResult____h5111[14:12] == 3'd0 &&
-	      _theResult____h5111[6:0] == 7'b0110011 &&
-	      _theResult____h5111[30]) ?
-	       rd_val___1__h14571 :
-	       _theResult_____1_fst__h14582 ;
-  assign _theResult_____1_fst__h14610 =
-	     rs1_val_bypassed__h5119 & _theResult___snd_snd__h16033 ;
-  assign _theResult____h21949 =
-	     (delta_CPI_instrs__h21948 == 64'd0) ?
-	       delta_CPI_instrs___1__h21993 :
-	       delta_CPI_instrs__h21948 ;
-  assign _theResult____h5111 = x_out_data_to_stage2_instr__h13298 ;
-  assign _theResult___snd_snd__h16033 =
-	     (_theResult____h5111[6:0] == 7'b0010011) ?
-	       SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1040 :
-	       rs2_val_bypassed__h5125 ;
-  assign addr_of_b32___1__h17615 = addr_of_b32__h17509 + 32'd4 ;
-  assign addr_of_b32___1__h20984 = addr_of_b32__h20878 + 32'd4 ;
-  assign addr_of_b32___1__h29317 = addr_of_b32__h29211 + 32'd4 ;
-  assign addr_of_b32__h17509 = { soc_map$m_pc_reset_value[31:2], 2'd0 } ;
-  assign addr_of_b32__h20878 = { x_out_next_pc__h13110[31:2], 2'd0 } ;
-  assign addr_of_b32__h29211 = { rg_next_pc[31:2], 2'd0 } ;
-  assign alu_outputs___1_addr__h13477 =
+	     { {4{offset__h9573[8]}}, offset__h9573 } ;
+  assign SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1049 =
+	     { {20{theResult__127_BITS_31_TO_20__q16[11]}},
+	       theResult__127_BITS_31_TO_20__q16 } ;
+  assign _theResult_____1_fst__h14622 =
+	     (_theResult____h5127[14:12] == 3'd0 &&
+	      _theResult____h5127[6:0] == 7'b0110011 &&
+	      _theResult____h5127[30]) ?
+	       rd_val___1__h14618 :
+	       _theResult_____1_fst__h14629 ;
+  assign _theResult_____1_fst__h14657 =
+	     rs1_val_bypassed__h5135 & _theResult___snd_snd__h16117 ;
+  assign _theResult____h22163 =
+	     (delta_CPI_instrs__h22162 == 64'd0) ?
+	       delta_CPI_instrs___1__h22207 :
+	       delta_CPI_instrs__h22162 ;
+  assign _theResult____h5127 = x_out_data_to_stage2_instr__h13314 ;
+  assign _theResult___snd_snd__h16117 =
+	     (_theResult____h5127[6:0] == 7'b0010011) ?
+	       SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1049 :
+	       rs2_val_bypassed__h5141 ;
+  assign addr_of_b32___1__h17703 = addr_of_b32__h17597 + 32'd4 ;
+  assign addr_of_b32___1__h21198 = addr_of_b32__h21092 + 32'd4 ;
+  assign addr_of_b32___1__h29531 = addr_of_b32__h29425 + 32'd4 ;
+  assign addr_of_b32__h17597 = { soc_map$m_pc_reset_value[31:2], 2'd0 } ;
+  assign addr_of_b32__h21092 = { x_out_next_pc__h13126[31:2], 2'd0 } ;
+  assign addr_of_b32__h29425 = { rg_next_pc[31:2], 2'd0 } ;
+  assign alu_outputs___1_addr__h13493 =
 	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595 ?
-	       branch_target__h13454 :
-	       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1031 ;
-  assign alu_outputs___1_addr__h13498 =
+	       branch_target__h13470 :
+	       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1040 ;
+  assign alu_outputs___1_addr__h13514 =
 	     imem_c_rg_pc +
-	     { {11{theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q3[20]}},
-	       theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q3 } ;
-  assign alu_outputs___1_addr__h13525 = { eaddr__h13700[31:1], 1'd0 } ;
-  assign alu_outputs___1_addr__h13730 =
-	     rs1_val_bypassed__h5119 +
-	     { {20{theResult__111_BITS_31_TO_25_CONCAT_theResult__ETC__q6[11]}},
-	       theResult__111_BITS_31_TO_25_CONCAT_theResult__ETC__q6 } ;
-  assign alu_outputs___1_exc_code__h13928 =
-	     (_theResult____h5111[14:12] == 3'd0) ?
-	       ((_theResult____h5111[11:7] == 5'd0 &&
-		 _theResult____h5111[19:15] == 5'd0) ?
-		  CASE_theResult__111_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 :
+	     { {11{theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q3[20]}},
+	       theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q3 } ;
+  assign alu_outputs___1_addr__h13541 = { eaddr__h13716[31:1], 1'd0 } ;
+  assign alu_outputs___1_addr__h13746 =
+	     rs1_val_bypassed__h5135 +
+	     { {20{theResult__127_BITS_31_TO_25_CONCAT_theResult__ETC__q6[11]}},
+	       theResult__127_BITS_31_TO_25_CONCAT_theResult__ETC__q6 } ;
+  assign alu_outputs___1_exc_code__h13944 =
+	     (_theResult____h5127[14:12] == 3'd0) ?
+	       ((_theResult____h5127[11:7] == 5'd0 &&
+		 _theResult____h5127[19:15] == 5'd0) ?
+		  CASE_theResult__127_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 :
 		  4'd2) :
 	       4'd2 ;
-  assign alu_outputs___1_val1__h13625 =
-	     (_theResult____h5111[14:12] == 3'b001) ?
-	       rd_val__h15933 :
-	       (_theResult____h5111[30] ? rd_val__h16007 : rd_val__h15985) ;
-  assign alu_outputs___1_val1__h13663 =
-	     (_theResult____h5111[14:12] == 3'd0 &&
-	      (_theResult____h5111[6:0] != 7'b0110011 ||
-	       !_theResult____h5111[30])) ?
-	       rd_val___1__h14489 :
-	       _theResult_____1_fst__h14575 ;
-  assign alu_outputs___1_val1__h13932 =
-	     _theResult____h5111[14] ?
-	       { 27'd0, _theResult____h5111[19:15] } :
-	       rs1_val_bypassed__h5119 ;
-  assign alu_outputs___1_val1__h13953 =
-	     { 25'd0, _theResult____h5111[31:25] } ;
-  assign branch_target__h13454 =
+  assign alu_outputs___1_val1__h13641 =
+	     (_theResult____h5127[14:12] == 3'b001) ?
+	       rd_val__h16017 :
+	       (_theResult____h5127[30] ? rd_val__h16091 : rd_val__h16069) ;
+  assign alu_outputs___1_val1__h13679 =
+	     (_theResult____h5127[14:12] == 3'd0 &&
+	      (_theResult____h5127[6:0] != 7'b0110011 ||
+	       !_theResult____h5127[30])) ?
+	       rd_val___1__h14536 :
+	       _theResult_____1_fst__h14622 ;
+  assign alu_outputs___1_val1__h13948 =
+	     _theResult____h5127[14] ?
+	       { 27'd0, _theResult____h5127[19:15] } :
+	       rs1_val_bypassed__h5135 ;
+  assign alu_outputs___1_val1__h13969 =
+	     { 25'd0, _theResult____h5127[31:25] } ;
+  assign branch_target__h13470 =
 	     imem_c_rg_pc +
-	     { {19{theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q2[12]}},
-	       theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q2 } ;
-  assign cpi__h21951 = x__h21950 / 64'd10 ;
-  assign cpifrac__h21952 = x__h21950 % 64'd10 ;
-  assign csr_regfile_RDY_server_reset_response_get__201_ETC___d1216 =
+	     { {19{theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q2[12]}},
+	       theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q2 } ;
+  assign cpi__h22165 = x__h22164 / 64'd10 ;
+  assign cpifrac__h22166 = x__h22164 % 64'd10 ;
+  assign csr_regfile_RDY_server_reset_response_get__214_ETC___d1229 =
 	     csr_regfile$RDY_server_reset_response_get &&
 	     stage1_f_reset_rsps$EMPTY_N &&
 	     stage2_f_reset_rsps$EMPTY_N &&
 	     stage3_f_reset_rsps$EMPTY_N &&
 	     f_reset_rsps$FULL_N &&
 	     (!rg_run_on_reset ||
-	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210) ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1250 =
+	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223) ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1263 =
 	     (csr_regfile$interrupt_pending[4] || csr_regfile$nmi_pending) &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1250 ||
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1263 ||
 	     stage2_rg_stage2[103:101] != 3'd0 &&
-	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251 &&
+	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264 &&
 	     stage2_rg_full ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1267 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
-	     NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1259 ||
-	     _theResult____h5111[6:0] == 7'b1100011 ||
-	     _theResult____h5111[6:0] == 7'b1101111 ||
-	     _theResult____h5111[6:0] == 7'b1100111 ||
-	     _theResult____h5111[6:0] == 7'b0010011 ||
-	     _theResult____h5111[6:0] == 7'b0110011 ||
-	     _theResult____h5111[6:0] == 7'b0110111 ||
-	     _theResult____h5111[6:0] == 7'b0010111 ||
-	     _theResult____h5111[6:0] == 7'b0000011 ||
-	     _theResult____h5111[6:0] == 7'b0100011 ||
-	     _theResult____h5111[6:0] == 7'b0101111 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1284 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1267 &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
-	      NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1259 ||
-	      _theResult____h5111[6:0] != 7'b0000011 &&
-	      _theResult____h5111[6:0] != 7'b0100011 &&
-	      _theResult____h5111[6:0] != 7'b0101111 ||
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1280 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
+	     NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1272 ||
+	     _theResult____h5127[6:0] == 7'b1100011 ||
+	     _theResult____h5127[6:0] == 7'b1101111 ||
+	     _theResult____h5127[6:0] == 7'b1100111 ||
+	     _theResult____h5127[6:0] == 7'b0010011 ||
+	     _theResult____h5127[6:0] == 7'b0110011 ||
+	     _theResult____h5127[6:0] == 7'b0110111 ||
+	     _theResult____h5127[6:0] == 7'b0010111 ||
+	     _theResult____h5127[6:0] == 7'b0000011 ||
+	     _theResult____h5127[6:0] == 7'b0100011 ||
+	     _theResult____h5127[6:0] == 7'b0101111 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1297 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1280 &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
+	      NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1272 ||
+	      _theResult____h5127[6:0] != 7'b0000011 &&
+	      _theResult____h5127[6:0] != 7'b0100011 &&
+	      _theResult____h5127[6:0] != 7'b0101111 ||
 	      stage2_rg_win_mem_issued) &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
-	      NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1259 ||
-	      _theResult____h5111[6:0] == 7'b0000011 ||
-	      _theResult____h5111[6:0] == 7'b0100011 ||
-	      _theResult____h5111[6:0] == 7'b0101111) &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
+	      NOT_imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_c_ETC___d1272 ||
+	      _theResult____h5127[6:0] == 7'b0000011 ||
+	      _theResult____h5127[6:0] == 7'b0100011 ||
+	      _theResult____h5127[6:0] == 7'b0101111) &&
 	     stage1_rg_full ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1285 =
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1298 =
 	     (csr_regfile$interrupt_pending[4] || csr_regfile$nmi_pending) &&
-	     stage1_rg_full_20_AND_imem_c_rg_pc_BITS_31_TO__ETC___d1247 ||
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1284 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
+	     stage1_rg_full_20_AND_imem_c_rg_pc_BITS_31_TO__ETC___d1260 ||
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1297 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
 	     !stage1_rg_full ||
-	     NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375 ||
-	     _theResult____h5111[6:0] != 7'b0000011 &&
-	     _theResult____h5111[6:0] != 7'b0100011 &&
-	     _theResult____h5111[6:0] != 7'b0101111 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
+	     NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390 ||
+	     _theResult____h5127[6:0] != 7'b0000011 &&
+	     _theResult____h5127[6:0] != 7'b0100011 &&
+	     _theResult____h5127[6:0] != 7'b0101111 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
 	     !stage1_rg_full ||
-	     NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375 ||
-	     _theResult____h5111[6:0] == 7'b1100011 ||
-	     _theResult____h5111[6:0] == 7'b1101111 ||
-	     _theResult____h5111[6:0] == 7'b1100111 ||
-	     _theResult____h5111[6:0] == 7'b0010011 ||
-	     _theResult____h5111[6:0] == 7'b0110011 ||
-	     _theResult____h5111[6:0] == 7'b0110111 ||
-	     _theResult____h5111[6:0] == 7'b0010111 ||
-	     _theResult____h5111[6:0] == 7'b0000011 ||
-	     _theResult____h5111[6:0] == 7'b0100011 ||
-	     _theResult____h5111[6:0] == 7'b0101111 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1386 =
+	     NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390 ||
+	     _theResult____h5127[6:0] == 7'b1100011 ||
+	     _theResult____h5127[6:0] == 7'b1101111 ||
+	     _theResult____h5127[6:0] == 7'b1100111 ||
+	     _theResult____h5127[6:0] == 7'b0010011 ||
+	     _theResult____h5127[6:0] == 7'b0110011 ||
+	     _theResult____h5127[6:0] == 7'b0110111 ||
+	     _theResult____h5127[6:0] == 7'b0010111 ||
+	     _theResult____h5127[6:0] == 7'b0000011 ||
+	     _theResult____h5127[6:0] == 7'b0100011 ||
+	     _theResult____h5127[6:0] == 7'b0101111 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1401 =
 	     csr_regfile$interrupt_pending[4] || csr_regfile$nmi_pending ||
 	     stage2_rg_stage2[103:101] != 3'd0 &&
-	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251 &&
+	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264 &&
 	     stage2_rg_full ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1406 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1421 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	      !stage2_rg_win_mem_issued ||
 	      !stage2_rg_issue_win &&
-	      NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1403) ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1421 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1386 ||
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1325 ||
-	     _theResult____h5111[6:0] == 7'b1100011 ||
-	     _theResult____h5111[6:0] == 7'b1101111 ||
-	     _theResult____h5111[6:0] == 7'b1100111 ||
-	     _theResult____h5111[6:0] == 7'b0010011 ||
-	     _theResult____h5111[6:0] == 7'b0110011 ||
-	     _theResult____h5111[6:0] == 7'b0110111 ||
-	     _theResult____h5111[6:0] == 7'b0010111 ||
-	     _theResult____h5111[6:0] == 7'b0000011 ||
-	     _theResult____h5111[6:0] == 7'b0100011 ||
-	     _theResult____h5111[6:0] == 7'b0101111 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1421 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	      NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1418) ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1436 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1401 ||
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1338 ||
+	     _theResult____h5127[6:0] == 7'b1100011 ||
+	     _theResult____h5127[6:0] == 7'b1101111 ||
+	     _theResult____h5127[6:0] == 7'b1100111 ||
+	     _theResult____h5127[6:0] == 7'b0010011 ||
+	     _theResult____h5127[6:0] == 7'b0110011 ||
+	     _theResult____h5127[6:0] == 7'b0110111 ||
+	     _theResult____h5127[6:0] == 7'b0010111 ||
+	     _theResult____h5127[6:0] == 7'b0000011 ||
+	     _theResult____h5127[6:0] == 7'b0100011 ||
+	     _theResult____h5127[6:0] == 7'b0101111 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1436 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	     !stage2_rg_win_mem_issued &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1426 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1421 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1441 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1436 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	     !stage2_rg_win_mem_issued &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d967 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1436 =
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d974 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1451 =
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	     !stage2_rg_win_mem_issued &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     _theResult____h5111[6:0] == 7'b0101111 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1439 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1421 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     _theResult____h5127[6:0] == 7'b0101111 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1454 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1436 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	     !stage2_rg_win_mem_issued &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1005 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1450 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378 ||
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1012 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1468 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393 ||
 	      stage2_rg_win_mem_issued) &&
 	     !stage2_rg_issue_win &&
-	     NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1447 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1458 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378 ||
+	     NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1465 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1476 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393 ||
 	      stage2_rg_win_mem_issued) &&
 	     !stage2_rg_issue_win &&
 	     (!stage2_rg_full ||
 	      stage2_rg_stage2[103:101] != 3'd1 &&
 	      stage2_rg_stage2[103:101] != 3'd2 &&
 	      stage2_rg_stage2[103:101] != 3'd4) &&
-	     stage2_wbuf_mem_req_valid__401_AND_NOT_stage2__ETC___d1454 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1465 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1378 ||
+	     stage2_wbuf_mem_req_valid__416_AND_NOT_stage2__ETC___d1472 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1483 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1393 ||
 	      stage2_rg_win_mem_issued) &&
 	     !stage2_rg_issue_win &&
-	     NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1403 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1551 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
-	     NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375 ||
-	     _theResult____h5111[6:0] == 7'b1100011 ||
-	     _theResult____h5111[6:0] == 7'b1101111 ||
-	     _theResult____h5111[6:0] == 7'b1100111 ||
-	     _theResult____h5111[6:0] == 7'b0010011 ||
-	     _theResult____h5111[6:0] == 7'b0110011 ||
-	     _theResult____h5111[6:0] == 7'b0110111 ||
-	     _theResult____h5111[6:0] == 7'b0010111 ||
-	     _theResult____h5111[6:0] == 7'b0000011 ||
-	     _theResult____h5111[6:0] == 7'b0100011 ||
-	     _theResult____h5111[6:0] == 7'b0101111 ;
-  assign csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1562 =
-	     csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1551 &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375 ||
-	      _theResult____h5111[6:0] != 7'b0000011 &&
-	      _theResult____h5111[6:0] != 7'b0100011 &&
-	      _theResult____h5111[6:0] != 7'b0101111 ||
+	     NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1418 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1569 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
+	     NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390 ||
+	     _theResult____h5127[6:0] == 7'b1100011 ||
+	     _theResult____h5127[6:0] == 7'b1101111 ||
+	     _theResult____h5127[6:0] == 7'b1100111 ||
+	     _theResult____h5127[6:0] == 7'b0010011 ||
+	     _theResult____h5127[6:0] == 7'b0110011 ||
+	     _theResult____h5127[6:0] == 7'b0110111 ||
+	     _theResult____h5127[6:0] == 7'b0010111 ||
+	     _theResult____h5127[6:0] == 7'b0000011 ||
+	     _theResult____h5127[6:0] == 7'b0100011 ||
+	     _theResult____h5127[6:0] == 7'b0101111 ;
+  assign csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1580 =
+	     csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1569 &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390 ||
+	      _theResult____h5127[6:0] != 7'b0000011 &&
+	      _theResult____h5127[6:0] != 7'b0100011 &&
+	      _theResult____h5127[6:0] != 7'b0101111 ||
 	      stage2_rg_win_mem_issued) &&
-	     (csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1254 ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1375 ||
-	      _theResult____h5111[6:0] == 7'b0000011 ||
-	      _theResult____h5111[6:0] == 7'b0100011 ||
-	      _theResult____h5111[6:0] == 7'b0101111) &&
+	     (csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1267 ||
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1390 ||
+	      _theResult____h5127[6:0] == 7'b0000011 ||
+	      _theResult____h5127[6:0] == 7'b0100011 ||
+	      _theResult____h5127[6:0] == 7'b0101111) &&
 	     stage1_rg_full ;
-  assign csr_regfile_read_csr_mcycle__5_MINUS_rg_start__ETC___d1616 =
-	     delta_CPI_cycles__h21947 * 64'd10 ;
+  assign csr_regfile_read_csr_mcycle__5_MINUS_rg_start__ETC___d1634 =
+	     delta_CPI_cycles__h22161 * 64'd10 ;
   assign csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d359 =
-	     csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b10 &&
-	     instr__h5109[15:12] == 4'b1000 &&
-	     instr__h5109[11:7] != 5'd0 ;
+	     csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b10 &&
+	     instr__h5125[15:12] == 4'b1000 &&
+	     instr__h5125[11:7] != 5'd0 ;
   assign csr_regfile_read_misa__3_BIT_2_60_AND_IF_NOT_i_ETC___d365 =
-	     csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b10 &&
-	     instr__h5109[15:12] == 4'b1001 &&
-	     instr__h5109[11:7] != 5'd0 ;
+	     csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b10 &&
+	     instr__h5125[15:12] == 4'b1001 &&
+	     instr__h5125[11:7] != 5'd0 ;
   assign cur_verbosity__h3469 =
 	     (csr_regfile$read_csr_minstret < cfg_logdelay) ?
 	       4'd0 :
 	       cfg_verbosity ;
-  assign data_to_stage2_addr__h13293 = x_out_data_to_stage2_addr__h13301 ;
-  assign data_to_stage2_rd__h13292 = x_out_data_to_stage2_rd__h13300 ;
-  assign data_to_stage2_val2__h13295 = x_out_data_to_stage2_val2__h13303 ;
-  assign delta_CPI_cycles__h21947 =
+  assign data_to_stage2_addr__h13309 = x_out_data_to_stage2_addr__h13317 ;
+  assign data_to_stage2_rd__h13308 = x_out_data_to_stage2_rd__h13316 ;
+  assign data_to_stage2_val2__h13311 = x_out_data_to_stage2_val2__h13319 ;
+  assign delta_CPI_cycles__h22161 =
 	     csr_regfile$read_csr_mcycle - rg_start_CPI_cycles ;
-  assign delta_CPI_instrs___1__h21993 = delta_CPI_instrs__h21948 + 64'd1 ;
-  assign delta_CPI_instrs__h21948 =
+  assign delta_CPI_instrs___1__h22207 = delta_CPI_instrs__h22162 + 64'd1 ;
+  assign delta_CPI_instrs__h22162 =
 	     csr_regfile$read_csr_minstret - rg_start_CPI_instrs ;
-  assign eaddr__h13700 =
-	     rs1_val_bypassed__h5119 +
-	     SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1040 ;
-  assign fall_through_pc__h13096 =
+  assign eaddr__h13716 =
+	     rs1_val_bypassed__h5135 +
+	     SEXT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_ETC___d1049 ;
+  assign fall_through_pc__h13112 =
 	     imem_c_rg_pc +
 	     (NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d533 ?
 		32'd4 :
 		32'd2) ;
-  assign gpr_regfile_RDY_server_reset_request_put__181__ETC___d1193 =
+  assign gpr_regfile_RDY_server_reset_request_put__194__ETC___d1206 =
 	     gpr_regfile$RDY_server_reset_request_put &&
 	     near_mem$RDY_server_reset_request_put &&
 	     csr_regfile$RDY_server_reset_request_put &&
@@ -4418,18 +4426,18 @@ module mkCPU(CLK,
 	     stage2_f_reset_reqs$FULL_N &&
 	     stage3_f_reset_reqs$FULL_N ;
   assign imem_c_rg_cache_b16_BITS_15_TO_0__q1 = imem_c_rg_cache_b16[15:0] ;
-  assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1498 =
+  assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1516 =
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     near_mem$imem_exc ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
-  assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1500 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
+  assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d1518 =
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
   assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d249 =
 	     (imem_c_rg_pc[1:0] == 2'b0 ||
 	      !imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_cache_ETC___d225 ||
@@ -4450,7 +4458,7 @@ module mkCPU(CLK,
 	     (imem_c_rg_pc[1:0] != 2'b0 ||
 	      !imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d13 ||
 	      near_mem$imem_instr[1:0] == 2'b11) ;
-  assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1210 =
+  assign imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_near_me_ETC___d1223 =
 	     imem_c_rg_pc[1:0] == 2'b0 || !near_mem$imem_valid ||
 	     !imem_c_rg_pc_BITS_31_TO_2_0_EQ_near_mem_imem_p_ETC___d13 ||
 	     near_mem$imem_instr[17:16] != 2'b11 ;
@@ -4464,457 +4472,457 @@ module mkCPU(CLK,
 	     imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_cache_ETC___d225 &&
 	     imem_c_rg_cache_b16[16] &&
 	     imem_c_rg_cache_b16_BITS_15_TO_0__q1[1:0] != 2'b11 ;
-  assign imm12__h10192 = { {6{imm6__h10190[5]}}, imm6__h10190 } ;
-  assign imm12__h10816 = { {2{nzimm10__h10814[9]}}, nzimm10__h10814 } ;
-  assign imm12__h11031 = { 2'd0, nzimm10__h11029 } ;
-  assign imm12__h11227 = { 7'b0, instr__h5109[6:2] } ;
-  assign imm12__h11572 = { 7'b0100000, instr__h5109[6:2] } ;
-  assign imm12__h7939 = { 4'd0, offset__h7673 } ;
-  assign imm12__h8276 = { 5'd0, offset__h8218 } ;
-  assign imm20__h10320 = { {14{imm6__h10190[5]}}, imm6__h10190 } ;
-  assign imm6__h10190 = { instr__h5109[12], instr__h5109[6:2] } ;
-  assign instr___1__h7635 =
-	     (csr_regfile$read_misa[2] && instr__h5109[1:0] == 2'b10 &&
-	      instr__h5109[11:7] != 5'd0 &&
-	      instr__h5109[15:13] == 3'b010) ?
-	       instr__h7938 :
+  assign imm12__h10208 = { {6{imm6__h10206[5]}}, imm6__h10206 } ;
+  assign imm12__h10832 = { {2{nzimm10__h10830[9]}}, nzimm10__h10830 } ;
+  assign imm12__h11047 = { 2'd0, nzimm10__h11045 } ;
+  assign imm12__h11243 = { 7'b0, instr__h5125[6:2] } ;
+  assign imm12__h11588 = { 7'b0100000, instr__h5125[6:2] } ;
+  assign imm12__h7955 = { 4'd0, offset__h7689 } ;
+  assign imm12__h8292 = { 5'd0, offset__h8234 } ;
+  assign imm20__h10336 = { {14{imm6__h10206[5]}}, imm6__h10206 } ;
+  assign imm6__h10206 = { instr__h5125[12], instr__h5125[6:2] } ;
+  assign instr___1__h7651 =
+	     (csr_regfile$read_misa[2] && instr__h5125[1:0] == 2'b10 &&
+	      instr__h5125[11:7] != 5'd0 &&
+	      instr__h5125[15:13] == 3'b010) ?
+	       instr__h7954 :
 	       IF_csr_regfile_read_misa__3_BIT_2_60_AND_IF_NO_ETC___d517 ;
-  assign instr__h10268 =
-	     { imm12__h10192, 8'd0, instr__h5109[11:7], 7'b0010011 } ;
-  assign instr__h10452 = { imm20__h10320, instr__h5109[11:7], 7'b0110111 } ;
-  assign instr__h10581 =
-	     { imm12__h10192,
-	       instr__h5109[11:7],
+  assign instr__h10284 =
+	     { imm12__h10208, 8'd0, instr__h5125[11:7], 7'b0010011 } ;
+  assign instr__h10468 = { imm20__h10336, instr__h5125[11:7], 7'b0110111 } ;
+  assign instr__h10597 =
+	     { imm12__h10208,
+	       instr__h5125[11:7],
 	       3'b0,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       7'b0010011 } ;
-  assign instr__h11018 =
-	     { imm12__h10816,
-	       instr__h5109[11:7],
+  assign instr__h11034 =
+	     { imm12__h10832,
+	       instr__h5125[11:7],
 	       3'b0,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       7'b0010011 } ;
-  assign instr__h11190 = { imm12__h11031, 8'd16, rd__h8278, 7'b0010011 } ;
-  assign instr__h11363 =
-	     { imm12__h11227,
-	       instr__h5109[11:7],
+  assign instr__h11206 = { imm12__h11047, 8'd16, rd__h8294, 7'b0010011 } ;
+  assign instr__h11379 =
+	     { imm12__h11243,
+	       instr__h5125[11:7],
 	       3'b001,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       7'b0010011 } ;
-  assign instr__h11556 =
-	     { imm12__h11227, rs1__h8277, 3'b101, rs1__h8277, 7'b0010011 } ;
-  assign instr__h11749 =
-	     { imm12__h11572, rs1__h8277, 3'b101, rs1__h8277, 7'b0010011 } ;
-  assign instr__h11866 =
-	     { imm12__h10192, rs1__h8277, 3'b111, rs1__h8277, 7'b0010011 } ;
-  assign instr__h12044 =
+  assign instr__h11572 =
+	     { imm12__h11243, rs1__h8293, 3'b101, rs1__h8293, 7'b0010011 } ;
+  assign instr__h11765 =
+	     { imm12__h11588, rs1__h8293, 3'b101, rs1__h8293, 7'b0010011 } ;
+  assign instr__h11882 =
+	     { imm12__h10208, rs1__h8293, 3'b111, rs1__h8293, 7'b0010011 } ;
+  assign instr__h12060 =
 	     { 7'b0,
-	       instr__h5109[6:2],
+	       instr__h5125[6:2],
 	       8'd0,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       7'b0110011 } ;
-  assign instr__h12163 =
+  assign instr__h12179 =
 	     { 7'b0,
-	       instr__h5109[6:2],
-	       instr__h5109[11:7],
+	       instr__h5125[6:2],
+	       instr__h5125[11:7],
 	       3'b0,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       7'b0110011 } ;
-  assign instr__h12258 =
-	     { 7'b0, rd__h8278, rs1__h8277, 3'b111, rs1__h8277, 7'b0110011 } ;
-  assign instr__h12394 =
-	     { 7'b0, rd__h8278, rs1__h8277, 3'b110, rs1__h8277, 7'b0110011 } ;
-  assign instr__h12530 =
-	     { 7'b0, rd__h8278, rs1__h8277, 3'b100, rs1__h8277, 7'b0110011 } ;
-  assign instr__h12666 =
+  assign instr__h12274 =
+	     { 7'b0, rd__h8294, rs1__h8293, 3'b111, rs1__h8293, 7'b0110011 } ;
+  assign instr__h12410 =
+	     { 7'b0, rd__h8294, rs1__h8293, 3'b110, rs1__h8293, 7'b0110011 } ;
+  assign instr__h12546 =
+	     { 7'b0, rd__h8294, rs1__h8293, 3'b100, rs1__h8293, 7'b0110011 } ;
+  assign instr__h12682 =
 	     { 7'b0100000,
-	       rd__h8278,
-	       rs1__h8277,
+	       rd__h8294,
+	       rs1__h8293,
 	       3'b0,
-	       rs1__h8277,
+	       rs1__h8293,
 	       7'b0110011 } ;
-  assign instr__h13004 =
+  assign instr__h13020 =
 	     { 12'b000000000001,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       3'b0,
-	       instr__h5109[11:7],
+	       instr__h5125[11:7],
 	       7'b1110011 } ;
-  assign instr__h5109 =
+  assign instr__h5125 =
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d264 ?
-	       instr_out___1__h7773 :
+	       instr_out___1__h7789 :
 	       IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c__ETC___d280 ;
-  assign instr__h7938 =
-	     { imm12__h7939, 8'd18, instr__h5109[11:7], 7'b0000011 } ;
-  assign instr__h8083 =
+  assign instr__h7954 =
+	     { imm12__h7955, 8'd18, instr__h5125[11:7], 7'b0000011 } ;
+  assign instr__h8099 =
 	     { 4'd0,
-	       instr__h5109[8:7],
-	       instr__h5109[12],
-	       instr__h5109[6:2],
+	       instr__h5125[8:7],
+	       instr__h5125[12],
+	       instr__h5125[6:2],
 	       8'd18,
-	       offset_BITS_4_TO_0___h8207,
+	       offset_BITS_4_TO_0___h8223,
 	       7'b0100011 } ;
-  assign instr__h8275 =
-	     { imm12__h8276, rs1__h8277, 3'b010, rd__h8278, 7'b0000011 } ;
-  assign instr__h8470 =
+  assign instr__h8291 =
+	     { imm12__h8292, rs1__h8293, 3'b010, rd__h8294, 7'b0000011 } ;
+  assign instr__h8486 =
 	     { 5'd0,
-	       instr__h5109[5],
-	       instr__h5109[12],
-	       rd__h8278,
-	       rs1__h8277,
+	       instr__h5125[5],
+	       instr__h5125[12],
+	       rd__h8294,
+	       rs1__h8293,
 	       3'b010,
-	       offset_BITS_4_TO_0___h8638,
+	       offset_BITS_4_TO_0___h8654,
 	       7'b0100011 } ;
-  assign instr__h8699 =
+  assign instr__h8715 =
 	     { SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[20],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[10:1],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[11],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[19:12],
 	       12'd111 } ;
-  assign instr__h9042 =
+  assign instr__h9058 =
 	     { SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[20],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[10:1],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[11],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d345[19:12],
 	       12'd239 } ;
-  assign instr__h9432 = { 12'd0, instr__h5109[11:7], 15'd103 } ;
-  assign instr__h9548 = { 12'd0, instr__h5109[11:7], 15'd231 } ;
-  assign instr__h9613 =
+  assign instr__h9448 = { 12'd0, instr__h5125[11:7], 15'd103 } ;
+  assign instr__h9564 = { 12'd0, instr__h5125[11:7], 15'd231 } ;
+  assign instr__h9629 =
 	     { SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[12],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[10:5],
 	       5'd0,
-	       rs1__h8277,
+	       rs1__h8293,
 	       3'b0,
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[4:1],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[11],
 	       7'b1100011 } ;
-  assign instr__h9930 =
+  assign instr__h9946 =
 	     { SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[12],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[10:5],
 	       5'd0,
-	       rs1__h8277,
+	       rs1__h8293,
 	       3'b001,
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[4:1],
 	       SEXT_IF_NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AN_ETC___d374[11],
 	       7'b1100011 } ;
-  assign instr_out___1__h7773 =
+  assign instr_out___1__h7789 =
 	     { near_mem$imem_instr[15:0], imem_c_rg_cache_b16[15:0] } ;
-  assign instr_out___1__h7805 = { 16'b0, near_mem$imem_instr[15:0] } ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1117 =
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+  assign instr_out___1__h7821 = { 16'b0, near_mem$imem_instr[15:0] } ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1130 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1120 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1133 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d806 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1123 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d813 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1136 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d817 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1126 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d824 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1139 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d831 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1129 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d838 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1142 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d848 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1132 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d855 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1145 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d861 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1135 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d868 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1148 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d875 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1138 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d882 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1151 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d895 ;
-  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1141 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d902 ;
+  assign near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1154 =
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d958 ;
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d965 ;
   assign near_mem_imem_pc__1_EQ_imem_c_rg_pc_PLUS_2_28___d229 =
-	     near_mem$imem_pc == next_pc___1__h15351 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1007 =
+	     near_mem$imem_pc == next_pc___1__h15425 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1014 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1005 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1329 =
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1012 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1342 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1572 =
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1590 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793 =
-	     near_mem$imem_valid &&
-	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 ;
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) ;
   assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d807 =
+	     near_mem$imem_valid &&
+	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d819 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d826 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d817 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d833 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d824 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d840 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d831 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d850 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d838 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d857 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d848 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d863 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d855 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d870 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d861 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d877 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d868 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d884 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d875 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d897 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d882 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d904 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d895 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d960 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d902 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d967 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d958 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d969 =
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d965 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d976 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d967 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d973 =
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d974 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d980 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     _theResult____h5111[6:0] == 7'b0000011 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d977 =
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     _theResult____h5127[6:0] == 7'b0000011 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d984 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     _theResult____h5111[6:0] == 7'b0100011 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d981 =
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     _theResult____h5127[6:0] == 7'b0100011 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d988 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     _theResult____h5111[6:0] == 7'b0110011 &&
-	     _theResult____h5111[31:25] == 7'b0000001 ;
-  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d985 =
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     _theResult____h5127[6:0] == 7'b0110011 &&
+	     _theResult____h5127[31:25] == 7'b0000001 ;
+  assign near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d992 =
 	     near_mem$imem_valid &&
 	     NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     _theResult____h5111[6:0] == 7'b0101111 ;
-  assign next_pc___1__h15351 = imem_c_rg_pc + 32'd2 ;
-  assign next_pc__h15349 = imem_c_rg_pc + 32'd4 ;
-  assign nzimm10__h10814 =
-	     { instr__h5109[12],
-	       instr__h5109[4:3],
-	       instr__h5109[5],
-	       instr__h5109[2],
-	       instr__h5109[6],
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     _theResult____h5127[6:0] == 7'b0101111 ;
+  assign next_pc___1__h15425 = imem_c_rg_pc + 32'd2 ;
+  assign next_pc__h15423 = imem_c_rg_pc + 32'd4 ;
+  assign nzimm10__h10830 =
+	     { instr__h5125[12],
+	       instr__h5125[4:3],
+	       instr__h5125[5],
+	       instr__h5125[2],
+	       instr__h5125[6],
 	       4'b0 } ;
-  assign nzimm10__h11029 =
-	     { instr__h5109[10:7],
-	       instr__h5109[12:11],
-	       instr__h5109[5],
-	       instr__h5109[6],
+  assign nzimm10__h11045 =
+	     { instr__h5125[10:7],
+	       instr__h5125[12:11],
+	       instr__h5125[5],
+	       instr__h5125[6],
 	       2'b0 } ;
-  assign offset_BITS_4_TO_0___h8207 = { instr__h5109[11:9], 2'b0 } ;
-  assign offset_BITS_4_TO_0___h8638 =
-	     { instr__h5109[11:10], instr__h5109[6], 2'b0 } ;
-  assign offset__h7673 =
-	     { instr__h5109[3:2],
-	       instr__h5109[12],
-	       instr__h5109[6:4],
+  assign offset_BITS_4_TO_0___h8223 = { instr__h5125[11:9], 2'b0 } ;
+  assign offset_BITS_4_TO_0___h8654 =
+	     { instr__h5125[11:10], instr__h5125[6], 2'b0 } ;
+  assign offset__h7689 =
+	     { instr__h5125[3:2],
+	       instr__h5125[12],
+	       instr__h5125[6:4],
 	       2'b0 } ;
-  assign offset__h8218 =
-	     { instr__h5109[5], instr__h5109[12:10], instr__h5109[6], 2'b0 } ;
-  assign offset__h8646 =
-	     { instr__h5109[12],
-	       instr__h5109[8],
-	       instr__h5109[10:9],
-	       instr__h5109[6],
-	       instr__h5109[7],
-	       instr__h5109[2],
-	       instr__h5109[11],
-	       instr__h5109[5:3],
+  assign offset__h8234 =
+	     { instr__h5125[5], instr__h5125[12:10], instr__h5125[6], 2'b0 } ;
+  assign offset__h8662 =
+	     { instr__h5125[12],
+	       instr__h5125[8],
+	       instr__h5125[10:9],
+	       instr__h5125[6],
+	       instr__h5125[7],
+	       instr__h5125[2],
+	       instr__h5125[11],
+	       instr__h5125[5:3],
 	       1'b0 } ;
-  assign offset__h9557 =
-	     { instr__h5109[12],
-	       instr__h5109[6:5],
-	       instr__h5109[2],
-	       instr__h5109[11:10],
-	       instr__h5109[4:3],
+  assign offset__h9573 =
+	     { instr__h5125[12],
+	       instr__h5125[6:5],
+	       instr__h5125[2],
+	       instr__h5125[11:10],
+	       instr__h5125[4:3],
 	       1'b0 } ;
-  assign priv__h19206 =
+  assign priv__h19336 =
 	     csr_regfile$read_mstatus[17] ?
 	       csr_regfile$read_mstatus[12:11] :
 	       rg_cur_priv ;
-  assign priv__h20032 =
+  assign priv__h20246 =
 	     csr_regfile$read_mstatus[17] ?
 	       csr_regfile$read_mstatus[12:11] :
 	       stage2_rg_stage2[169:168] ;
-  assign rd__h8278 = { 2'b01, instr__h5109[4:2] } ;
-  assign rd_val___1__h14489 =
-	     rs1_val_bypassed__h5119 + _theResult___snd_snd__h16033 ;
-  assign rd_val___1__h14571 =
-	     rs1_val_bypassed__h5119 - _theResult___snd_snd__h16033 ;
-  assign rd_val___1__h14578 =
-	     ((rs1_val_bypassed__h5119 ^ 32'h80000000) <
-	      (_theResult___snd_snd__h16033 ^ 32'h80000000)) ?
+  assign rd__h8294 = { 2'b01, instr__h5125[4:2] } ;
+  assign rd_val___1__h14536 =
+	     rs1_val_bypassed__h5135 + _theResult___snd_snd__h16117 ;
+  assign rd_val___1__h14618 =
+	     rs1_val_bypassed__h5135 - _theResult___snd_snd__h16117 ;
+  assign rd_val___1__h14625 =
+	     ((rs1_val_bypassed__h5135 ^ 32'h80000000) <
+	      (_theResult___snd_snd__h16117 ^ 32'h80000000)) ?
 	       32'd1 :
 	       32'd0 ;
-  assign rd_val___1__h14585 =
-	     (rs1_val_bypassed__h5119 < _theResult___snd_snd__h16033) ?
+  assign rd_val___1__h14632 =
+	     (rs1_val_bypassed__h5135 < _theResult___snd_snd__h16117) ?
 	       32'd1 :
 	       32'd0 ;
-  assign rd_val___1__h14592 =
-	     rs1_val_bypassed__h5119 ^ _theResult___snd_snd__h16033 ;
-  assign rd_val___1__h14599 =
-	     rs1_val_bypassed__h5119 | _theResult___snd_snd__h16033 ;
-  assign rd_val__h13046 =
+  assign rd_val___1__h14639 =
+	     rs1_val_bypassed__h5135 ^ _theResult___snd_snd__h16117 ;
+  assign rd_val___1__h14646 =
+	     rs1_val_bypassed__h5135 | _theResult___snd_snd__h16117 ;
+  assign rd_val__h13062 =
 	     (stage3_rg_full && stage3_rg_stage3[37] &&
-	      stage3_rg_stage3[36:32] == _theResult____h5111[24:20]) ?
+	      stage3_rg_stage3[36:32] == _theResult____h5127[24:20]) ?
 	       stage3_rg_stage3[31:0] :
 	       gpr_regfile$read_rs2 ;
-  assign rd_val__h13670 = { _theResult____h5111[31:12], 12'h0 } ;
-  assign rd_val__h13684 = imem_c_rg_pc + rd_val__h13670 ;
-  assign rd_val__h15933 = rs1_val_bypassed__h5119 << shamt__h13612 ;
-  assign rd_val__h15985 = rs1_val_bypassed__h5119 >> shamt__h13612 ;
-  assign rd_val__h16007 =
-	     rs1_val_bypassed__h5119 >> shamt__h13612 |
-	     ~(32'hFFFFFFFF >> shamt__h13612) &
-	     {32{rs1_val_bypassed__h5119[31]}} ;
-  assign rd_val__h7580 =
+  assign rd_val__h13686 = { _theResult____h5127[31:12], 12'h0 } ;
+  assign rd_val__h13700 = imem_c_rg_pc + rd_val__h13686 ;
+  assign rd_val__h16017 = rs1_val_bypassed__h5135 << shamt__h13628 ;
+  assign rd_val__h16069 = rs1_val_bypassed__h5135 >> shamt__h13628 ;
+  assign rd_val__h16091 =
+	     rs1_val_bypassed__h5135 >> shamt__h13628 |
+	     ~(32'hFFFFFFFF >> shamt__h13628) &
+	     {32{rs1_val_bypassed__h5135[31]}} ;
+  assign rd_val__h7596 =
 	     (stage3_rg_full && stage3_rg_stage3[37] &&
-	      stage3_rg_stage3[36:32] == _theResult____h5111[19:15]) ?
+	      stage3_rg_stage3[36:32] == _theResult____h5127[19:15]) ?
 	       stage3_rg_stage3[31:0] :
 	       gpr_regfile$read_rs1 ;
-  assign rg_cur_priv_6_EQ_0b11_66_OR_rg_cur_priv_6_EQ_0_ETC___d888 =
+  assign rg_cur_priv_6_EQ_0b11_73_OR_rg_cur_priv_6_EQ_0_ETC___d895 =
 	     (rg_cur_priv == 2'b11 ||
 	      rg_cur_priv == 2'b01 && !csr_regfile$read_mstatus[21] ||
 	      rg_cur_priv == 2'b0 && csr_regfile$read_misa[13]) &&
-	     _theResult____h5111[31:20] == 12'b000100000101 ;
-  assign rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1571 =
+	     _theResult____h5127[31:20] == 12'b000100000101 ;
+  assign rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1589 =
 	     rg_state == 4'd3 &&
-	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1568 &&
+	     NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1586 &&
 	     !stage3_rg_full &&
 	     !stage2_rg_full ;
-  assign rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1629 =
+  assign rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1647 =
 	     rg_state == 4'd3 &&
 	     (!csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1632 =
-	     rg_state_5_EQ_3_287_AND_NOT_csr_regfile_interr_ETC___d1629 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1650 =
+	     rg_state_5_EQ_3_300_AND_NOT_csr_regfile_interr_ETC___d1647 &&
 	     !stage3_rg_full &&
 	     !stage2_rg_full &&
 	     stage1_rg_full &&
-	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1572 ;
-  assign rg_state_5_EQ_3_287_AND_stage3_rg_full_1_OR_st_ETC___d1307 =
+	     near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1590 ;
+  assign rg_state_5_EQ_3_300_AND_stage3_rg_full_1_OR_st_ETC___d1320 =
 	     rg_state == 4'd3 &&
 	     (stage3_rg_full || stage2_rg_full || stage1_rg_full) &&
-	     stage3_rg_full_1_OR_NOT_stage2_rg_full_0_51_OR_ETC___d1296 &&
-	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1304 ||
+	     stage3_rg_full_1_OR_NOT_stage2_rg_full_0_51_OR_ETC___d1309 &&
+	     (NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1317 ||
 	      stage2_rg_full ||
 	      stage3_rg_full) ;
-  assign rg_trap_info_602_BITS_67_TO_36_603_EQ_csr_regf_ETC___d1612 =
+  assign rg_trap_info_620_BITS_67_TO_36_621_EQ_csr_regf_ETC___d1630 =
 	     rg_trap_info[67:36] == csr_regfile$csr_trap_actions[97:66] ;
-  assign rs1__h8277 = { 2'b01, instr__h5109[9:7] } ;
-  assign rs1_val__h22479 =
+  assign rs1__h8293 = { 2'b01, instr__h5125[9:7] } ;
+  assign rs1_val__h22693 =
 	     (rg_trap_instr[14:12] == 3'b001) ?
 	       rg_csr_val1 :
 	       { 27'd0, rg_trap_instr[19:15] } ;
-  assign rs1_val_bypassed__h5119 =
-	     (_theResult____h5111[19:15] == 5'd0) ? 32'd0 : val__h7582 ;
-  assign rs2_val_bypassed__h5125 =
-	     (_theResult____h5111[24:20] == 5'd0) ? 32'd0 : val__h13048 ;
-  assign shamt__h13612 =
-	     (_theResult____h5111[6:0] == 7'b0010011) ?
-	       _theResult____h5111[24:20] :
-	       rs2_val_bypassed__h5125[4:0] ;
+  assign rs1_val_bypassed__h5135 =
+	     (_theResult____h5127[19:15] == 5'd0) ? 32'd0 : val__h7598 ;
+  assign rs2_val_bypassed__h5141 =
+	     (_theResult____h5127[24:20] == 5'd0) ? 32'd0 : val__h13064 ;
+  assign shamt__h13628 =
+	     (_theResult____h5127[6:0] == 7'b0010011) ?
+	       _theResult____h5127[24:20] :
+	       rs2_val_bypassed__h5141[4:0] ;
   assign stage1_rg_full_20_AND_NOT_near_mem_imem_valid__ETC___d531 =
 	     stage1_rg_full &&
 	     (!near_mem$imem_valid ||
 	      imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d257 ||
 	      stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525) ;
-  assign stage1_rg_full_20_AND_imem_c_rg_pc_BITS_31_TO__ETC___d1247 =
+  assign stage1_rg_full_20_AND_imem_c_rg_pc_BITS_31_TO__ETC___d1260 =
 	     stage1_rg_full &&
 	     imem_c_rg_pc_BITS_31_TO_2_0_EQ_imem_c_rg_cache_ETC___d225 &&
 	     (near_mem_imem_pc__1_EQ_imem_c_rg_pc_PLUS_2_28___d229 &&
@@ -4923,170 +4931,170 @@ module mkCPU(CLK,
 	      imem_c_rg_cache_b16[16] &&
 	      imem_c_rg_cache_b16_BITS_15_TO_0__q1[1:0] != 2'b11) &&
 	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1245 ;
-  assign stage2_rg_full_0_AND_IF_stage2_rg_stage2_1_BIT_ETC___d1320 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1258 ;
+  assign stage2_rg_full_0_AND_IF_stage2_rg_stage2_1_BIT_ETC___d1333 =
 	     stage2_rg_full &&
-	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 &&
+	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
 	     stage2_rg_stage2[103:101] != 3'd0 &&
 	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d155 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1005 =
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1012 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      _theResult____h5111[6:0] != 7'b1100011 &&
-	      _theResult____h5111[6:0] != 7'b1101111 &&
-	      _theResult____h5111[6:0] != 7'b1100111 &&
-	      (_theResult____h5111[6:0] == 7'b0110011 &&
-	       _theResult____h5111[31:25] == 7'b0000001 ||
-	       _theResult____h5111[6:0] != 7'b0010011 &&
-	       _theResult____h5111[6:0] != 7'b0110011 &&
-	       _theResult____h5111[6:0] != 7'b0110111 &&
-	       _theResult____h5111[6:0] != 7'b0010111)) &&
+	      _theResult____h5127[6:0] != 7'b1100011 &&
+	      _theResult____h5127[6:0] != 7'b1101111 &&
+	      _theResult____h5127[6:0] != 7'b1100111 &&
+	      (_theResult____h5127[6:0] == 7'b0110011 &&
+	       _theResult____h5127[31:25] == 7'b0000001 ||
+	       _theResult____h5127[6:0] != 7'b0010011 &&
+	       _theResult____h5127[6:0] != 7'b0110011 &&
+	       _theResult____h5127[6:0] != 7'b0110111 &&
+	       _theResult____h5127[6:0] != 7'b0010111)) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      _theResult____h5111[6:0] != 7'b0000011) &&
+	      _theResult____h5127[6:0] != 7'b0000011) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      _theResult____h5111[6:0] != 7'b0100011) &&
+	      _theResult____h5127[6:0] != 7'b0100011) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      _theResult____h5111[6:0] != 7'b0110011 ||
-	      _theResult____h5111[31:25] != 7'b0000001) &&
+	      _theResult____h5127[6:0] != 7'b0110011 ||
+	      _theResult____h5127[31:25] != 7'b0000001) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      _theResult____h5111[6:0] != 7'b0101111) ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1325 =
+	      _theResult____h5127[6:0] != 7'b0101111) ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d1338 =
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     near_mem$imem_exc ||
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710 &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722 ;
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714 &&
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726 ;
   assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 =
 	     stage2_rg_full && stage2_rg_stage2[103:101] != 3'd0 &&
 	     IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d210 &&
 	     (IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d521 ||
 	      IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d523) ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d792 =
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d799 =
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     !near_mem$imem_exc &&
-	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d785 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789) ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d806 =
+	     (IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d792 ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796) ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d813 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
 	     !near_mem$imem_exc &&
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d816 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d823 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d814 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d817 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d821 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d824 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d816 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d830 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d823 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d837 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	     NOT_near_mem_imem_exc__43_27_AND_IF_imem_c_rg__ETC___d828 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d831 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	     NOT_near_mem_imem_exc__43_31_AND_IF_imem_c_rg__ETC___d835 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d838 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d830 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d848 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d837 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d855 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d846 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d861 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d853 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d868 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d859 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d875 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d866 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d882 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d873 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d895 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d880 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d902 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d893 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d937 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d900 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d944 =
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     near_mem$imem_exc ||
-	     _theResult____h5111[6:0] != 7'b1110011 ||
-	     _theResult____h5111[14:12] != 3'd0 ||
-	     _theResult____h5111[11:7] != 5'd0 ||
-	     _theResult____h5111[19:15] != 5'd0 ||
+	     _theResult____h5127[6:0] != 7'b1110011 ||
+	     _theResult____h5127[14:12] != 3'd0 ||
+	     _theResult____h5127[11:7] != 5'd0 ||
+	     _theResult____h5127[19:15] != 5'd0 ||
 	     rg_cur_priv != 2'b11 ||
-	     _theResult____h5111[31:20] != 12'b001100000010 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d951 =
+	     _theResult____h5127[31:20] != 12'b001100000010 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d958 =
 	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	     near_mem$imem_exc ||
-	     _theResult____h5111[6:0] != 7'b1110011 ||
-	     _theResult____h5111[14:12] != 3'd0 ||
-	     _theResult____h5111[11:7] != 5'd0 ||
-	     _theResult____h5111[19:15] != 5'd0 ||
-	     NOT_rg_cur_priv_6_EQ_0b11_66_30_AND_NOT_rg_cur_ETC___d946 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d954 =
+	     _theResult____h5127[6:0] != 7'b1110011 ||
+	     _theResult____h5127[14:12] != 3'd0 ||
+	     _theResult____h5127[11:7] != 5'd0 ||
+	     _theResult____h5127[19:15] != 5'd0 ||
+	     NOT_rg_cur_priv_6_EQ_0b11_73_37_AND_NOT_rg_cur_ETC___d953 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d961 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      _theResult____h5111[6:0] != 7'b0001111 ||
-	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d918) &&
-	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
-	      near_mem$imem_exc ||
-	      _theResult____h5111[6:0] != 7'b0001111 ||
+	      _theResult____h5127[6:0] != 7'b0001111 ||
 	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d925) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d937 &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d951 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d956 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      _theResult____h5111[6:0] != 7'b1110011 ||
-	      _theResult____h5111[14:12] != 3'b001 &&
-	      _theResult____h5111[14:12] != 3'b101) &&
+	      _theResult____h5127[6:0] != 7'b0001111 ||
+	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d932) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d944 &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d958 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d963 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      _theResult____h5111[6:0] != 7'b1110011 ||
-	      _theResult____h5111[14:12] != 3'b010 &&
-	      _theResult____h5111[14:12] != 3'b110 &&
-	      _theResult____h5111[14:12] != 3'b011 &&
-	      _theResult____h5111[14:12] != 3'b111) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d954 ;
-  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d958 =
+	      _theResult____h5127[6:0] != 7'b1110011 ||
+	      _theResult____h5127[14:12] != 3'b001 &&
+	      _theResult____h5127[14:12] != 3'b101) &&
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d710) &&
+	      _theResult____h5127[6:0] != 7'b1110011 ||
+	      _theResult____h5127[14:12] != 3'b010 &&
+	      _theResult____h5127[14:12] != 3'b110 &&
+	      _theResult____h5127[14:12] != 3'b011 &&
+	      _theResult____h5127[14:12] != 3'b111) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d961 ;
+  assign stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d965 =
 	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
 	      near_mem$imem_exc ||
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d722) &&
-	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d956 ;
-  assign stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d714) &&
+	     (stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d525 ||
+	      near_mem$imem_exc ||
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d726) &&
+	     stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d963 ;
+  assign stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330 =
 	     stage2_rg_full &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311) &&
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324) &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 ;
-  assign stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1322 =
+  assign stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1335 =
 	     stage2_rg_full &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
-	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311) &&
+	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324) &&
 	     NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
 	     (stage2_rg_stage2[103:101] == 3'd0 ||
 	      IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d164) ;
@@ -5108,90 +5116,90 @@ module mkCPU(CLK,
 	     stage2_rg_stage2[103:101] != 3'd2 ||
 	     !near_mem$dmem_valid ||
 	     !near_mem$dmem_exc ;
-  assign stage2_wbuf_mem_req_valid__401_AND_NOT_stage2__ETC___d1454 =
+  assign stage2_wbuf_mem_req_valid__416_AND_NOT_stage2__ETC___d1472 =
 	     stage2_wbuf$mem_req_valid && !stage2_rg_win_mem_issued ||
 	     stage2_rg_win_mem_issued &&
 	     (near_mem$dmem_valid || !stage2_rg_win_mem_armed) ;
-  assign stage3_rg_full_1_OR_NOT_stage2_rg_full_0_51_OR_ETC___d1296 =
+  assign stage3_rg_full_1_OR_NOT_stage2_rg_full_0_51_OR_ETC___d1309 =
 	     (stage3_rg_full || !stage2_rg_full ||
 	      stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_0_3_OR_ETC___d148) &&
 	     (stage3_rg_full || stage2_rg_full || !stage1_rg_full ||
-	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1293) ;
-  assign theResult__111_BITS_31_TO_20__q14 = _theResult____h5111[31:20] ;
-  assign theResult__111_BITS_31_TO_25_CONCAT_theResult__ETC__q6 =
-	     { _theResult____h5111[31:25], _theResult____h5111[11:7] } ;
-  assign theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q2 =
-	     { _theResult____h5111[31],
-	       _theResult____h5111[7],
-	       _theResult____h5111[30:25],
-	       _theResult____h5111[11:8],
+	      NOT_near_mem_imem_valid_22_OR_imem_c_rg_pc_BIT_ETC___d1306) ;
+  assign theResult__127_BITS_31_TO_20__q16 = _theResult____h5127[31:20] ;
+  assign theResult__127_BITS_31_TO_25_CONCAT_theResult__ETC__q6 =
+	     { _theResult____h5127[31:25], _theResult____h5127[11:7] } ;
+  assign theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q2 =
+	     { _theResult____h5127[31],
+	       _theResult____h5127[7],
+	       _theResult____h5127[30:25],
+	       _theResult____h5127[11:8],
 	       1'b0 } ;
-  assign theResult__111_BIT_31_CONCAT_theResult__111_BI_ETC__q3 =
-	     { _theResult____h5111[31],
-	       _theResult____h5111[19:12],
-	       _theResult____h5111[20],
-	       _theResult____h5111[30:21],
+  assign theResult__127_BIT_31_CONCAT_theResult__127_BI_ETC__q3 =
+	     { _theResult____h5127[31],
+	       _theResult____h5127[19:12],
+	       _theResult____h5127[20],
+	       _theResult____h5127[30:21],
 	       1'b0 } ;
-  assign trap_info_tval__h15171 =
-	     (_theResult____h5111[6:0] != 7'b1101111 &&
-	      _theResult____h5111[6:0] != 7'b1100111 &&
-	      (_theResult____h5111[6:0] != 7'b1110011 ||
-	       _theResult____h5111[14:12] != 3'd0 ||
-	       _theResult____h5111[11:7] != 5'd0 ||
-	       _theResult____h5111[19:15] != 5'd0 ||
-	       _theResult____h5111[31:20] != 12'b0 &&
-	       _theResult____h5111[31:20] != 12'b000000000001)) ?
+  assign trap_info_tval__h15245 =
+	     (_theResult____h5127[6:0] != 7'b1101111 &&
+	      _theResult____h5127[6:0] != 7'b1100111 &&
+	      (_theResult____h5127[6:0] != 7'b1110011 ||
+	       _theResult____h5127[14:12] != 3'd0 ||
+	       _theResult____h5127[11:7] != 5'd0 ||
+	       _theResult____h5127[19:15] != 5'd0 ||
+	       _theResult____h5127[31:20] != 12'b0 &&
+	       _theResult____h5127[31:20] != 12'b000000000001)) ?
 	       (NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d533 ?
-		  _theResult____h5111 :
-		  { 16'd0, instr__h5109[15:0] }) :
-	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1177 ;
-  assign val__h13048 =
+		  _theResult____h5127 :
+		  { 16'd0, instr__h5125[15:0] }) :
+	       IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1190 ;
+  assign val__h13064 =
 	     (stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d568 &&
 	      IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d523) ?
-	       x_out_bypass_rd_val__h7416 :
-	       rd_val__h13046 ;
-  assign val__h7582 =
+	       x_out_bypass_rd_val__h7432 :
+	       rd_val__h13062 ;
+  assign val__h7598 =
 	     (stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d568 &&
 	      IF_stage2_rg_full_0_THEN_IF_stage2_rg_stage2_1_ETC___d521) ?
-	       x_out_bypass_rd_val__h7416 :
-	       rd_val__h7580 ;
-  assign value__h15234 =
-	     near_mem$imem_exc ? imem_c_rg_tval : trap_info_tval__h15171 ;
-  assign wdata_from_gpr__h19195 = { 32'd0, data_to_stage2_val2__h13295 } ;
-  assign x__h21950 =
-	     csr_regfile_read_csr_mcycle__5_MINUS_rg_start__ETC___d1616[63:0] /
-	     _theResult____h21949 ;
-  assign x_exc_code__h29497 =
+	       x_out_bypass_rd_val__h7432 :
+	       rd_val__h7596 ;
+  assign value__h15308 =
+	     near_mem$imem_exc ? imem_c_rg_tval : trap_info_tval__h15245 ;
+  assign wdata_from_gpr__h19325 = { 32'd0, data_to_stage2_val2__h13311 } ;
+  assign x__h22164 =
+	     csr_regfile_read_csr_mcycle__5_MINUS_rg_start__ETC___d1634[63:0] /
+	     _theResult____h22163 ;
+  assign x_exc_code__h29711 =
 	     (csr_regfile$interrupt_pending[4] && !csr_regfile$nmi_pending) ?
 	       csr_regfile$interrupt_pending[3:0] :
 	       4'd0 ;
-  assign x_out_data_to_stage2_instr__h13298 =
+  assign x_out_data_to_stage2_instr__h13314 =
 	     imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_c__ETC___d249 ?
-	       instr___1__h7635 :
-	       instr__h5109 ;
-  assign x_out_data_to_stage2_val2__h13303 =
-	     (_theResult____h5111[6:0] == 7'b1100011) ?
-	       branch_target__h13454 :
-	       ((_theResult____h5111[6:0] == 7'b0110011 &&
-		 _theResult____h5111[31:25] == 7'b0000001) ?
-		  rs2_val_bypassed__h5125 :
-		  CASE_theResult__111_BITS_6_TO_0_0b100011_rs2_v_ETC__q7) ;
-  assign x_out_next_pc__h13110 =
-	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d789 ?
-	       data_to_stage2_addr__h13293 :
-	       fall_through_pc__h13096 ;
-  assign x_out_trap_info_exc_code__h15174 =
+	       instr___1__h7651 :
+	       instr__h5125 ;
+  assign x_out_data_to_stage2_val2__h13319 =
+	     (_theResult____h5127[6:0] == 7'b1100011) ?
+	       branch_target__h13470 :
+	       ((_theResult____h5127[6:0] == 7'b0110011 &&
+		 _theResult____h5127[31:25] == 7'b0000001) ?
+		  rs2_val_bypassed__h5141 :
+		  CASE_theResult__127_BITS_6_TO_0_0b1011_rs2_val_ETC__q7) ;
+  assign x_out_next_pc__h13126 =
+	     IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d796 ?
+	       data_to_stage2_addr__h13309 :
+	       fall_through_pc__h13112 ;
+  assign x_out_trap_info_exc_code__h15248 =
 	     near_mem$imem_exc ?
 	       near_mem$imem_exc_code :
-	       alu_outputs_exc_code__h13997 ;
-  assign y__h23510 = ~rs1_val__h23232 ;
+	       alu_outputs_exc_code__h14044 ;
+  assign y__h23724 = ~rs1_val__h23446 ;
   always@(stage2_rg_stage2)
   begin
     case (stage2_rg_stage2[103:101])
       3'd0, 3'd1, 3'd4:
-	  x_out_data_to_stage3_rd__h6673 = stage2_rg_stage2[100:96];
-      3'd2: x_out_data_to_stage3_rd__h6673 = 5'd0;
-      default: x_out_data_to_stage3_rd__h6673 = stage2_rg_stage2[100:96];
+	  x_out_data_to_stage3_rd__h6689 = stage2_rg_stage2[100:96];
+      3'd2: x_out_data_to_stage3_rd__h6689 = 5'd0;
+      default: x_out_data_to_stage3_rd__h6689 = stage2_rg_stage2[100:96];
     endcase
   end
   always@(stage2_rg_stage2 or
@@ -5199,33 +5207,33 @@ module mkCPU(CLK,
   begin
     case (stage2_rg_stage2[103:101])
       3'd0, 3'd2:
-	  x_out_data_to_stage3_rd_val__h6674 = stage2_rg_stage2[63:32];
+	  x_out_data_to_stage3_rd_val__h6690 = stage2_rg_stage2[63:32];
       3'd1, 3'd4:
-	  x_out_data_to_stage3_rd_val__h6674 = near_mem$dmem_word64[31:0];
-      3'd3: x_out_data_to_stage3_rd_val__h6674 = stage2_mbox$word;
-      default: x_out_data_to_stage3_rd_val__h6674 = stage2_wbuf$word;
+	  x_out_data_to_stage3_rd_val__h6690 = near_mem$dmem_word64[31:0];
+      3'd3: x_out_data_to_stage3_rd_val__h6690 = stage2_mbox$word;
+      default: x_out_data_to_stage3_rd_val__h6690 = stage2_wbuf$word;
     endcase
   end
   always@(stage2_rg_stage2)
   begin
     case (stage2_rg_stage2[103:101])
-      3'd0, 3'd1, 3'd4: x_out_bypass_rd__h7415 = stage2_rg_stage2[100:96];
-      default: x_out_bypass_rd__h7415 = stage2_rg_stage2[100:96];
+      3'd0, 3'd1, 3'd4: x_out_bypass_rd__h7431 = stage2_rg_stage2[100:96];
+      default: x_out_bypass_rd__h7431 = stage2_rg_stage2[100:96];
     endcase
   end
   always@(stage2_rg_stage2 or stage2_wbuf$word or stage2_mbox$word)
   begin
     case (stage2_rg_stage2[103:101])
-      3'd0, 3'd1, 3'd4: x_out_bypass_rd_val__h7416 = stage2_rg_stage2[63:32];
-      3'd3: x_out_bypass_rd_val__h7416 = stage2_mbox$word;
-      default: x_out_bypass_rd_val__h7416 = stage2_wbuf$word;
+      3'd0, 3'd1, 3'd4: x_out_bypass_rd_val__h7432 = stage2_rg_stage2[63:32];
+      3'd3: x_out_bypass_rd_val__h7432 = stage2_mbox$word;
+      default: x_out_bypass_rd_val__h7432 = stage2_wbuf$word;
     endcase
   end
   always@(rg_trap_instr or rg_csr_val1)
   begin
     case (rg_trap_instr[14:12])
-      3'b010, 3'b011: rs1_val__h23232 = rg_csr_val1;
-      default: rs1_val__h23232 = { 27'd0, rg_trap_instr[19:15] };
+      3'b010, 3'b011: rs1_val__h23446 = rg_csr_val1;
+      default: rs1_val__h23446 = { 27'd0, rg_trap_instr[19:15] };
     endcase
   end
   always@(stage2_rg_stage2 or
@@ -5342,19 +5350,20 @@ module mkCPU(CLK,
 		   IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_3_8_ETC___d131;
     endcase
   end
-  always@(_theResult____h5111)
+  always@(_theResult____h5127)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0000011,
+      7'b0001011,
       7'b0010011,
       7'b0010111,
       7'b0110011,
       7'b0110111,
       7'b1100111,
       7'b1101111:
-	  x_out_data_to_stage2_rd__h13300 = _theResult____h5111[11:7];
-      7'b1100011: x_out_data_to_stage2_rd__h13300 = 5'd0;
-      default: x_out_data_to_stage2_rd__h13300 = _theResult____h5111[11:7];
+	  x_out_data_to_stage2_rd__h13316 = _theResult____h5127[11:7];
+      7'b1100011: x_out_data_to_stage2_rd__h13316 = 5'd0;
+      default: x_out_data_to_stage2_rd__h13316 = _theResult____h5127[11:7];
     endcase
   end
   always@(rg_cur_priv)
@@ -5365,20 +5374,20 @@ module mkCPU(CLK,
       default: CASE_rg_cur_priv_0b0_8_0b1_9_11__q4 = 4'd11;
     endcase
   end
-  always@(_theResult____h5111 or CASE_rg_cur_priv_0b0_8_0b1_9_11__q4)
+  always@(_theResult____h5127 or CASE_rg_cur_priv_0b0_8_0b1_9_11__q4)
   begin
-    case (_theResult____h5111[31:20])
+    case (_theResult____h5127[31:20])
       12'b0:
-	  CASE_theResult__111_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 =
+	  CASE_theResult__127_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 =
 	      CASE_rg_cur_priv_0b0_8_0b1_9_11__q4;
       12'b000000000001:
-	  CASE_theResult__111_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 = 4'd3;
-      default: CASE_theResult__111_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 = 4'd2;
+	  CASE_theResult__127_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 = 4'd3;
+      default: CASE_theResult__127_BITS_31_TO_20_0b0_CASE_rg__ETC__q5 = 4'd2;
     endcase
   end
-  always@(_theResult____h5111 or alu_outputs___1_exc_code__h13928)
+  always@(_theResult____h5127 or alu_outputs___1_exc_code__h13944)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0000011,
       7'b0001111,
       7'b0010011,
@@ -5387,55 +5396,55 @@ module mkCPU(CLK,
       7'b0110011,
       7'b0110111,
       7'b1100011:
-	  alu_outputs_exc_code__h13997 = 4'd2;
-      7'b1100111, 7'b1101111: alu_outputs_exc_code__h13997 = 4'd0;
+	  alu_outputs_exc_code__h14044 = 4'd2;
+      7'b1100111, 7'b1101111: alu_outputs_exc_code__h14044 = 4'd0;
       7'b1110011:
-	  alu_outputs_exc_code__h13997 = alu_outputs___1_exc_code__h13928;
-      default: alu_outputs_exc_code__h13997 = 4'd2;
+	  alu_outputs_exc_code__h14044 = alu_outputs___1_exc_code__h13944;
+      default: alu_outputs_exc_code__h14044 = 4'd2;
     endcase
   end
-  always@(_theResult____h5111 or rs2_val_bypassed__h5125)
+  always@(_theResult____h5127 or rs2_val_bypassed__h5141)
   begin
-    case (_theResult____h5111[6:0])
-      7'b0100011, 7'b0101111:
-	  CASE_theResult__111_BITS_6_TO_0_0b100011_rs2_v_ETC__q7 =
-	      rs2_val_bypassed__h5125;
-      default: CASE_theResult__111_BITS_6_TO_0_0b100011_rs2_v_ETC__q7 =
-		   rs2_val_bypassed__h5125;
+    case (_theResult____h5127[6:0])
+      7'b0001011, 7'b0100011, 7'b0101111:
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_rs2_val_ETC__q7 =
+	      rs2_val_bypassed__h5141;
+      default: CASE_theResult__127_BITS_6_TO_0_0b1011_rs2_val_ETC__q7 =
+		   rs2_val_bypassed__h5141;
     endcase
   end
-  always@(_theResult____h5111 or
+  always@(_theResult____h5127 or
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588 or
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584 or
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d586)
   begin
-    case (_theResult____h5111[14:12])
+    case (_theResult____h5127[14:12])
       3'd0:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 =
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 =
 	      !IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584;
       3'b001:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 =
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 =
 	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584;
       3'b100:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 =
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 =
 	      !IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d586;
       3'b101:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 =
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 =
 	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d586;
       3'b110:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 =
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 =
 	      !IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588;
-      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d716 =
-		   _theResult____h5111[14:12] != 3'b111 ||
+      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d720 =
+		   _theResult____h5127[14:12] != 3'b111 ||
 		   IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588;
     endcase
   end
-  always@(_theResult____h5111 or
+  always@(_theResult____h5127 or
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588 or
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584 or
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d586)
   begin
-    case (_theResult____h5111[14:12])
+    case (_theResult____h5127[14:12])
       3'd0:
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595 =
 	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d584;
@@ -5452,180 +5461,212 @@ module mkCPU(CLK,
 	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595 =
 	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588;
       default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d595 =
-		   _theResult____h5111[14:12] == 3'b111 &&
+		   _theResult____h5127[14:12] == 3'b111 &&
 		   !IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d588;
     endcase
   end
-  always@(_theResult____h5111)
+  always@(_theResult____h5127)
   begin
-    case (_theResult____h5111[14:12])
+    case (_theResult____h5127[14:12])
       3'b010, 3'b011, 3'b100, 3'b110:
-	  CASE_theResult__111_BITS_14_TO_12_0b10_NOT_the_ETC__q8 =
-	      _theResult____h5111[6:0] != 7'b0010011 &&
-	      _theResult____h5111[31] &&
-	      _theResult____h5111[30] &&
-	      _theResult____h5111[29:25] != 5'b0;
-      default: CASE_theResult__111_BITS_14_TO_12_0b10_NOT_the_ETC__q8 =
-		   _theResult____h5111[14:12] != 3'b111 ||
-		   _theResult____h5111[6:0] != 7'b0010011 &&
-		   _theResult____h5111[31] &&
-		   _theResult____h5111[30] &&
-		   _theResult____h5111[29:25] != 5'b0;
+	  CASE_theResult__127_BITS_14_TO_12_0b10_NOT_the_ETC__q8 =
+	      _theResult____h5127[6:0] != 7'b0010011 &&
+	      _theResult____h5127[31] &&
+	      _theResult____h5127[30] &&
+	      _theResult____h5127[29:25] != 5'b0;
+      default: CASE_theResult__127_BITS_14_TO_12_0b10_NOT_the_ETC__q8 =
+		   _theResult____h5127[14:12] != 3'b111 ||
+		   _theResult____h5127[6:0] != 7'b0010011 &&
+		   _theResult____h5127[31] &&
+		   _theResult____h5127[30] &&
+		   _theResult____h5127[29:25] != 5'b0;
     endcase
   end
-  always@(_theResult____h5111 or
+  always@(_theResult____h5127 or
 	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691)
   begin
-    case (_theResult____h5111[6:0])
-      7'b0000011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_NOT_theRe_ETC__q9 =
-	      _theResult____h5111[14:12] != 3'd0 &&
-	      _theResult____h5111[14:12] != 3'b100 &&
-	      _theResult____h5111[14:12] != 3'b001 &&
-	      _theResult____h5111[14:12] != 3'b101 &&
-	      _theResult____h5111[14:12] != 3'b010;
-      7'b0100011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_NOT_theRe_ETC__q9 =
-	      _theResult____h5111[14:12] != 3'd0 &&
-	      _theResult____h5111[14:12] != 3'b001 &&
-	      _theResult____h5111[14:12] != 3'b010;
-      default: CASE_theResult__111_BITS_6_TO_0_0b11_NOT_theRe_ETC__q9 =
-		   (_theResult____h5111[6:0] == 7'b0101111) ?
-		     NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691 :
-		     _theResult____h5111[6:0] != 7'b0001011 ||
-		     _theResult____h5111[14:12] != 3'd0 &&
-		     _theResult____h5111[14:12] != 3'b010 &&
-		     _theResult____h5111[14:12] != 3'b011 &&
-		     _theResult____h5111[14:12] != 3'b101;
+    case (_theResult____h5127[6:0])
+      7'b0001011:
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_NOT_the_ETC__q9 =
+	      _theResult____h5127[14:12] != 3'd0 &&
+	      _theResult____h5127[14:12] != 3'b010 &&
+	      _theResult____h5127[14:12] != 3'b011 &&
+	      _theResult____h5127[14:12] != 3'b101;
+      7'b0101111:
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_NOT_the_ETC__q9 =
+	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691;
+      default: CASE_theResult__127_BITS_6_TO_0_0b1011_NOT_the_ETC__q9 =
+		   _theResult____h5127[6:0] != 7'b0101011 ||
+		   _theResult____h5127[14:12] != 3'd0 &&
+		   _theResult____h5127[14:12] != 3'b001 &&
+		   _theResult____h5127[14:12] != 3'b010 &&
+		   _theResult____h5127[14:12] != 3'b011 &&
+		   _theResult____h5127[14:12] != 3'b100;
     endcase
   end
-  always@(_theResult____h5111 or
-	  CASE_theResult__111_BITS_6_TO_0_0b11_NOT_theRe_ETC__q9 or
+  always@(_theResult____h5127 or
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_NOT_the_ETC__q9)
+  begin
+    case (_theResult____h5127[6:0])
+      7'b0000011:
+	  CASE_theResult__127_BITS_6_TO_0_0b11_NOT_theRe_ETC__q10 =
+	      _theResult____h5127[14:12] != 3'd0 &&
+	      _theResult____h5127[14:12] != 3'b100 &&
+	      _theResult____h5127[14:12] != 3'b001 &&
+	      _theResult____h5127[14:12] != 3'b101 &&
+	      _theResult____h5127[14:12] != 3'b010;
+      7'b0100011:
+	  CASE_theResult__127_BITS_6_TO_0_0b11_NOT_theRe_ETC__q10 =
+	      _theResult____h5127[14:12] != 3'd0 &&
+	      _theResult____h5127[14:12] != 3'b001 &&
+	      _theResult____h5127[14:12] != 3'b010;
+      default: CASE_theResult__127_BITS_6_TO_0_0b11_NOT_theRe_ETC__q10 =
+		   CASE_theResult__127_BITS_6_TO_0_0b1011_NOT_the_ETC__q9;
+    endcase
+  end
+  always@(_theResult____h5127 or
+	  CASE_theResult__127_BITS_6_TO_0_0b11_NOT_theRe_ETC__q10 or
 	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d638)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0010011, 7'b0110011:
-	  CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q10 =
+	  CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q11 =
 	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d638;
-      default: CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q10 =
-		   _theResult____h5111[6:0] != 7'b0110111 &&
-		   _theResult____h5111[6:0] != 7'b0010111 &&
-		   CASE_theResult__111_BITS_6_TO_0_0b11_NOT_theRe_ETC__q9;
+      default: CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q11 =
+		   _theResult____h5127[6:0] != 7'b0110111 &&
+		   _theResult____h5127[6:0] != 7'b0010111 &&
+		   CASE_theResult__127_BITS_6_TO_0_0b11_NOT_theRe_ETC__q10;
     endcase
   end
-  always@(_theResult____h5111)
+  always@(_theResult____h5127)
   begin
-    case (_theResult____h5111[14:12])
+    case (_theResult____h5127[14:12])
       3'b010, 3'b011, 3'b100, 3'b110:
-	  CASE_theResult__111_BITS_14_TO_12_0b10_theResu_ETC__q11 =
-	      _theResult____h5111[6:0] == 7'b0010011 ||
-	      !_theResult____h5111[31] ||
-	      !_theResult____h5111[30] ||
-	      _theResult____h5111[29:25] == 5'b0;
-      default: CASE_theResult__111_BITS_14_TO_12_0b10_theResu_ETC__q11 =
-		   _theResult____h5111[14:12] == 3'b111 &&
-		   (_theResult____h5111[6:0] == 7'b0010011 ||
-		    !_theResult____h5111[31] ||
-		    !_theResult____h5111[30] ||
-		    _theResult____h5111[29:25] == 5'b0);
+	  CASE_theResult__127_BITS_14_TO_12_0b10_theResu_ETC__q12 =
+	      _theResult____h5127[6:0] == 7'b0010011 ||
+	      !_theResult____h5127[31] ||
+	      !_theResult____h5127[30] ||
+	      _theResult____h5127[29:25] == 5'b0;
+      default: CASE_theResult__127_BITS_14_TO_12_0b10_theResu_ETC__q12 =
+		   _theResult____h5127[14:12] == 3'b111 &&
+		   (_theResult____h5127[6:0] == 7'b0010011 ||
+		    !_theResult____h5127[31] ||
+		    !_theResult____h5127[30] ||
+		    _theResult____h5127[29:25] == 5'b0);
     endcase
   end
-  always@(_theResult____h5111)
+  always@(_theResult____h5127)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
+      7'b0001011:
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_theResu_ETC__q13 =
+	      _theResult____h5127[14:12] == 3'd0 ||
+	      _theResult____h5127[14:12] == 3'b010 ||
+	      _theResult____h5127[14:12] == 3'b011 ||
+	      _theResult____h5127[14:12] == 3'b101;
+      7'b0101111:
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_theResu_ETC__q13 =
+	      (_theResult____h5127[31:27] == 5'b00010 &&
+	       _theResult____h5127[24:20] == 5'd0 ||
+	       _theResult____h5127[31:27] == 5'b00011 ||
+	       _theResult____h5127[31:27] == 5'b0 ||
+	       _theResult____h5127[31:27] == 5'b00001 ||
+	       _theResult____h5127[31:27] == 5'b01100 ||
+	       _theResult____h5127[31:27] == 5'b01000 ||
+	       _theResult____h5127[31:27] == 5'b00100 ||
+	       _theResult____h5127[31:27] == 5'b10000 ||
+	       _theResult____h5127[31:27] == 5'b11000 ||
+	       _theResult____h5127[31:27] == 5'b10100 ||
+	       _theResult____h5127[31:27] == 5'b11100) &&
+	      _theResult____h5127[14:12] == 3'b010;
+      default: CASE_theResult__127_BITS_6_TO_0_0b1011_theResu_ETC__q13 =
+		   _theResult____h5127[6:0] == 7'b0101011 &&
+		   (_theResult____h5127[14:12] == 3'd0 ||
+		    _theResult____h5127[14:12] == 3'b001 ||
+		    _theResult____h5127[14:12] == 3'b010 ||
+		    _theResult____h5127[14:12] == 3'b011 ||
+		    _theResult____h5127[14:12] == 3'b100);
+    endcase
+  end
+  always@(_theResult____h5127 or
+	  CASE_theResult__127_BITS_6_TO_0_0b1011_theResu_ETC__q13)
+  begin
+    case (_theResult____h5127[6:0])
       7'b0000011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_theResult_ETC__q12 =
-	      _theResult____h5111[14:12] == 3'd0 ||
-	      _theResult____h5111[14:12] == 3'b100 ||
-	      _theResult____h5111[14:12] == 3'b001 ||
-	      _theResult____h5111[14:12] == 3'b101 ||
-	      _theResult____h5111[14:12] == 3'b010;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_theResult_ETC__q14 =
+	      _theResult____h5127[14:12] == 3'd0 ||
+	      _theResult____h5127[14:12] == 3'b100 ||
+	      _theResult____h5127[14:12] == 3'b001 ||
+	      _theResult____h5127[14:12] == 3'b101 ||
+	      _theResult____h5127[14:12] == 3'b010;
       7'b0100011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_theResult_ETC__q12 =
-	      _theResult____h5111[14:12] == 3'd0 ||
-	      _theResult____h5111[14:12] == 3'b001 ||
-	      _theResult____h5111[14:12] == 3'b010;
-      default: CASE_theResult__111_BITS_6_TO_0_0b11_theResult_ETC__q12 =
-		   (_theResult____h5111[6:0] == 7'b0101111) ?
-		     (_theResult____h5111[31:27] == 5'b00010 &&
-		      _theResult____h5111[24:20] == 5'd0 ||
-		      _theResult____h5111[31:27] == 5'b00011 ||
-		      _theResult____h5111[31:27] == 5'b0 ||
-		      _theResult____h5111[31:27] == 5'b00001 ||
-		      _theResult____h5111[31:27] == 5'b01100 ||
-		      _theResult____h5111[31:27] == 5'b01000 ||
-		      _theResult____h5111[31:27] == 5'b00100 ||
-		      _theResult____h5111[31:27] == 5'b10000 ||
-		      _theResult____h5111[31:27] == 5'b11000 ||
-		      _theResult____h5111[31:27] == 5'b10100 ||
-		      _theResult____h5111[31:27] == 5'b11100) &&
-		     _theResult____h5111[14:12] == 3'b010 :
-		     _theResult____h5111[6:0] == 7'b0001011 &&
-		     (_theResult____h5111[14:12] == 3'd0 ||
-		      _theResult____h5111[14:12] == 3'b010 ||
-		      _theResult____h5111[14:12] == 3'b011 ||
-		      _theResult____h5111[14:12] == 3'b101);
+	  CASE_theResult__127_BITS_6_TO_0_0b11_theResult_ETC__q14 =
+	      _theResult____h5127[14:12] == 3'd0 ||
+	      _theResult____h5127[14:12] == 3'b001 ||
+	      _theResult____h5127[14:12] == 3'b010;
+      default: CASE_theResult__127_BITS_6_TO_0_0b11_theResult_ETC__q14 =
+		   CASE_theResult__127_BITS_6_TO_0_0b1011_theResu_ETC__q13;
     endcase
   end
-  always@(_theResult____h5111 or
-	  CASE_theResult__111_BITS_6_TO_0_0b11_theResult_ETC__q12 or
-	  IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d748)
+  always@(_theResult____h5127 or
+	  CASE_theResult__127_BITS_6_TO_0_0b11_theResult_ETC__q14 or
+	  IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d752)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0010011, 7'b0110011:
-	  CASE_theResult__111_BITS_6_TO_0_0b10011_IF_ime_ETC__q13 =
-	      IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d748;
-      default: CASE_theResult__111_BITS_6_TO_0_0b10011_IF_ime_ETC__q13 =
-		   _theResult____h5111[6:0] == 7'b0110111 ||
-		   _theResult____h5111[6:0] == 7'b0010111 ||
-		   CASE_theResult__111_BITS_6_TO_0_0b11_theResult_ETC__q12;
+	  CASE_theResult__127_BITS_6_TO_0_0b10011_IF_ime_ETC__q15 =
+	      IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d752;
+      default: CASE_theResult__127_BITS_6_TO_0_0b10011_IF_ime_ETC__q15 =
+		   _theResult____h5127[6:0] == 7'b0110111 ||
+		   _theResult____h5127[6:0] == 7'b0010111 ||
+		   CASE_theResult__127_BITS_6_TO_0_0b11_theResult_ETC__q14;
     endcase
   end
-  always@(_theResult____h5111 or
-	  _theResult_____1_fst__h14610 or
-	  rd_val___1__h14578 or
-	  rd_val___1__h14585 or rd_val___1__h14592 or rd_val___1__h14599)
+  always@(_theResult____h5127 or
+	  _theResult_____1_fst__h14657 or
+	  rd_val___1__h14625 or
+	  rd_val___1__h14632 or rd_val___1__h14639 or rd_val___1__h14646)
   begin
-    case (_theResult____h5111[14:12])
-      3'b010: _theResult_____1_fst__h14582 = rd_val___1__h14578;
-      3'b011: _theResult_____1_fst__h14582 = rd_val___1__h14585;
-      3'b100: _theResult_____1_fst__h14582 = rd_val___1__h14592;
-      3'b110: _theResult_____1_fst__h14582 = rd_val___1__h14599;
-      default: _theResult_____1_fst__h14582 = _theResult_____1_fst__h14610;
+    case (_theResult____h5127[14:12])
+      3'b010: _theResult_____1_fst__h14629 = rd_val___1__h14625;
+      3'b011: _theResult_____1_fst__h14629 = rd_val___1__h14632;
+      3'b100: _theResult_____1_fst__h14629 = rd_val___1__h14639;
+      3'b110: _theResult_____1_fst__h14629 = rd_val___1__h14646;
+      default: _theResult_____1_fst__h14629 = _theResult_____1_fst__h14657;
     endcase
   end
-  always@(_theResult____h5111 or
-	  rs1_val_bypassed__h5119 or
-	  eaddr__h13700 or
-	  alu_outputs___1_addr__h13730 or
-	  alu_outputs___1_addr__h13477 or
-	  alu_outputs___1_addr__h13525 or alu_outputs___1_addr__h13498)
+  always@(_theResult____h5127 or
+	  rs1_val_bypassed__h5135 or
+	  eaddr__h13716 or
+	  alu_outputs___1_addr__h13746 or
+	  alu_outputs___1_addr__h13493 or
+	  alu_outputs___1_addr__h13541 or alu_outputs___1_addr__h13514)
   begin
-    case (_theResult____h5111[6:0])
-      7'b0000011: x_out_data_to_stage2_addr__h13301 = eaddr__h13700;
+    case (_theResult____h5127[6:0])
+      7'b0000011: x_out_data_to_stage2_addr__h13317 = eaddr__h13716;
       7'b0100011:
-	  x_out_data_to_stage2_addr__h13301 = alu_outputs___1_addr__h13730;
+	  x_out_data_to_stage2_addr__h13317 = alu_outputs___1_addr__h13746;
       7'b1100011:
-	  x_out_data_to_stage2_addr__h13301 = alu_outputs___1_addr__h13477;
+	  x_out_data_to_stage2_addr__h13317 = alu_outputs___1_addr__h13493;
       7'b1100111:
-	  x_out_data_to_stage2_addr__h13301 = alu_outputs___1_addr__h13525;
+	  x_out_data_to_stage2_addr__h13317 = alu_outputs___1_addr__h13541;
       7'b1101111:
-	  x_out_data_to_stage2_addr__h13301 = alu_outputs___1_addr__h13498;
-      default: x_out_data_to_stage2_addr__h13301 = rs1_val_bypassed__h5119;
+	  x_out_data_to_stage2_addr__h13317 = alu_outputs___1_addr__h13514;
+      default: x_out_data_to_stage2_addr__h13317 = rs1_val_bypassed__h5135;
     endcase
   end
-  always@(_theResult____h5111 or imem_c_rg_pc or data_to_stage2_addr__h13293)
+  always@(_theResult____h5127 or imem_c_rg_pc or data_to_stage2_addr__h13309)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b1100111, 7'b1101111:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1177 =
-	      data_to_stage2_addr__h13293;
-      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1177 =
-		   (_theResult____h5111[6:0] == 7'b1110011 &&
-		    _theResult____h5111[14:12] == 3'd0 &&
-		    _theResult____h5111[11:7] == 5'd0 &&
-		    _theResult____h5111[19:15] == 5'd0 &&
-		    _theResult____h5111[31:20] == 12'b000000000001) ?
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1190 =
+	      data_to_stage2_addr__h13309;
+      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1190 =
+		   (_theResult____h5127[6:0] == 7'b1110011 &&
+		    _theResult____h5127[14:12] == 3'd0 &&
+		    _theResult____h5127[11:7] == 5'd0 &&
+		    _theResult____h5127[19:15] == 5'd0 &&
+		    _theResult____h5127[31:20] == 12'b000000000001) ?
 		     imem_c_rg_pc :
 		     32'd0;
     endcase
@@ -5637,12 +5678,12 @@ module mkCPU(CLK,
   begin
     case (stage2_rg_stage2[103:101])
       3'd1, 3'd2, 3'd4:
-	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251 =
+	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264 =
 	      !near_mem$dmem_valid || near_mem$dmem_exc;
       3'd3:
-	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251 =
+	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264 =
 	      !stage2_mbox$valid;
-      default: IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1251 =
+      default: IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1264 =
 		   !stage2_rg_win_req_sent || !stage2_wbuf$valid;
     endcase
   end
@@ -5653,140 +5694,152 @@ module mkCPU(CLK,
   begin
     case (stage2_rg_stage2[103:101])
       3'd1, 3'd2, 3'd4:
-	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 =
+	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 =
 	      near_mem$dmem_valid && !near_mem$dmem_exc;
       3'd3:
-	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 =
+	  IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 =
 	      stage2_mbox$valid;
-      default: IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311 =
+      default: IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324 =
 		   stage2_rg_win_req_sent && stage2_wbuf$valid;
     endcase
   end
-  always@(_theResult____h5111 or
-	  rs1_val_bypassed__h5119 or
-	  alu_outputs___1_val1__h13663 or
-	  rd_val__h13684 or
-	  alu_outputs___1_val1__h13953 or
-	  rd_val__h13670 or alu_outputs___1_val1__h13932)
+  always@(_theResult____h5127 or
+	  rs1_val_bypassed__h5135 or
+	  alu_outputs___1_val1__h13679 or
+	  rd_val__h13700 or
+	  alu_outputs___1_val1__h13969 or
+	  rd_val__h13686 or alu_outputs___1_val1__h13948)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
+      7'b0001011:
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+	      rs1_val_bypassed__h5135;
       7'b0010011, 7'b0110011:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 =
-	      alu_outputs___1_val1__h13663;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+	      alu_outputs___1_val1__h13679;
       7'b0010111:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 =
-	      rd_val__h13684;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+	      rd_val__h13700;
       7'b0101111:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 =
-	      alu_outputs___1_val1__h13953;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+	      alu_outputs___1_val1__h13969;
       7'b0110111:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 =
-	      rd_val__h13670;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+	      rd_val__h13686;
       7'b1110011:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 =
-	      alu_outputs___1_val1__h13932;
-      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1102 =
-		   rs1_val_bypassed__h5119;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+	      alu_outputs___1_val1__h13948;
+      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1113 =
+		   rs1_val_bypassed__h5135;
     endcase
   end
-  always@(_theResult____h5111 or
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1104 or
-	  IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1031)
+  always@(_theResult____h5127 or
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1115 or
+	  IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1040)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b1100111, 7'b1101111:
-	  x_out_data_to_stage2_val1__h13302 =
-	      IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1031;
-      default: x_out_data_to_stage2_val1__h13302 =
-		   IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1104;
+	  x_out_data_to_stage2_val1__h13318 =
+	      IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_imem_ETC___d1040;
+      default: x_out_data_to_stage2_val1__h13318 =
+		   IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1115;
     endcase
   end
-  always@(_theResult____h5111 or
+  always@(_theResult____h5127 or
+	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d932 or
 	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d925 or
-	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d918 or
 	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691 or
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1581)
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1599)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0000011:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 =
-	      _theResult____h5111[14:12] != 3'd0 &&
-	      _theResult____h5111[14:12] != 3'b100 &&
-	      _theResult____h5111[14:12] != 3'b001 &&
-	      _theResult____h5111[14:12] != 3'b101 &&
-	      _theResult____h5111[14:12] != 3'b010;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
+	      _theResult____h5127[14:12] != 3'd0 &&
+	      _theResult____h5127[14:12] != 3'b100 &&
+	      _theResult____h5127[14:12] != 3'b001 &&
+	      _theResult____h5127[14:12] != 3'b101 &&
+	      _theResult____h5127[14:12] != 3'b010;
+      7'b0001011:
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
+	      _theResult____h5127[14:12] != 3'd0 &&
+	      _theResult____h5127[14:12] != 3'b010 &&
+	      _theResult____h5127[14:12] != 3'b011 &&
+	      _theResult____h5127[14:12] != 3'b101;
       7'b0001111:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 =
-	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d925 &&
-	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d918;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
+	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d932 &&
+	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d925;
       7'b0100011:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 =
-	      _theResult____h5111[14:12] != 3'd0 &&
-	      _theResult____h5111[14:12] != 3'b001 &&
-	      _theResult____h5111[14:12] != 3'b010;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
+	      _theResult____h5127[14:12] != 3'd0 &&
+	      _theResult____h5127[14:12] != 3'b001 &&
+	      _theResult____h5127[14:12] != 3'b010;
       7'b0101111:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 =
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
 	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d691;
       7'b1110011:
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 =
-	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1581;
-      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 =
-		   _theResult____h5111[6:0] != 7'b0001011 ||
-		   _theResult____h5111[14:12] != 3'd0 &&
-		   _theResult____h5111[14:12] != 3'b010 &&
-		   _theResult____h5111[14:12] != 3'b011 &&
-		   _theResult____h5111[14:12] != 3'b101;
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
+	      IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1599;
+      default: IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 =
+		   _theResult____h5127[6:0] != 7'b0101011 ||
+		   _theResult____h5127[14:12] != 3'd0 &&
+		   _theResult____h5127[14:12] != 3'b001 &&
+		   _theResult____h5127[14:12] != 3'b010 &&
+		   _theResult____h5127[14:12] != 3'b011 &&
+		   _theResult____h5127[14:12] != 3'b100;
     endcase
   end
-  always@(_theResult____h5111 or
-	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585 or
+  always@(_theResult____h5127 or
+	  IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603 or
 	  NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d638)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0010011, 7'b0110011:
-	  CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q15 =
+	  CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q17 =
 	      NOT_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT__ETC___d638;
-      default: CASE_theResult__111_BITS_6_TO_0_0b10011_NOT_IF_ETC__q15 =
-		   _theResult____h5111[6:0] != 7'b0110111 &&
-		   _theResult____h5111[6:0] != 7'b0010111 &&
-		   IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1585;
+      default: CASE_theResult__127_BITS_6_TO_0_0b10011_NOT_IF_ETC__q17 =
+		   _theResult____h5127[6:0] != 7'b0110111 &&
+		   _theResult____h5127[6:0] != 7'b0010111 &&
+		   IF_IF_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_OR_NOT_i_ETC___d1603;
     endcase
   end
-  always@(_theResult____h5111)
+  always@(_theResult____h5127)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0000011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16 = 3'd1;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18 = 3'd1;
+      7'b0001011:
+	  CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18 = 3'd5;
       7'b0010011, 7'b0010111, 7'b0110011, 7'b0110111:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16 = 3'd0;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18 = 3'd0;
       7'b0100011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16 = 3'd2;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18 = 3'd2;
       7'b0101111:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16 = 3'd4;
-      default: CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16 = 3'd5;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18 = 3'd4;
+      default: CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18 = 3'd5;
     endcase
   end
-  always@(_theResult____h5111 or
-	  CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16)
+  always@(_theResult____h5127 or
+	  CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b1100011, 7'b1100111, 7'b1101111:
-	  CASE_theResult__111_BITS_6_TO_0_0b1100011_0_0b_ETC__q17 = 3'd0;
-      default: CASE_theResult__111_BITS_6_TO_0_0b1100011_0_0b_ETC__q17 =
-		   (_theResult____h5111[6:0] == 7'b0110011 &&
-		    _theResult____h5111[31:25] == 7'b0000001) ?
+	  CASE_theResult__127_BITS_6_TO_0_0b1100011_0_0b_ETC__q19 = 3'd0;
+      default: CASE_theResult__127_BITS_6_TO_0_0b1100011_0_0b_ETC__q19 =
+		   (_theResult____h5127[6:0] == 7'b0110011 &&
+		    _theResult____h5127[31:25] == 7'b0000001) ?
 		     3'd3 :
-		     CASE_theResult__111_BITS_6_TO_0_0b11_1_0b10011_ETC__q16;
+		     CASE_theResult__127_BITS_6_TO_0_0b11_1_0b1011__ETC__q18;
     endcase
   end
-  always@(_theResult____h5111)
+  always@(_theResult____h5127)
   begin
-    case (_theResult____h5111[6:0])
+    case (_theResult____h5127[6:0])
       7'b0000011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_0_0b10001_ETC__q18 = 2'd0;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_0_0b10001_ETC__q20 = 2'd0;
       7'b0100011:
-	  CASE_theResult__111_BITS_6_TO_0_0b11_0_0b10001_ETC__q18 = 2'd1;
-      default: CASE_theResult__111_BITS_6_TO_0_0b11_0_0b10001_ETC__q18 = 2'd2;
+	  CASE_theResult__127_BITS_6_TO_0_0b11_0_0b10001_ETC__q20 = 2'd1;
+      default: CASE_theResult__127_BITS_6_TO_0_0b11_0_0b10001_ETC__q20 = 2'd2;
     endcase
   end
 
@@ -6136,8 +6189,8 @@ module mkCPU(CLK,
       if (WILL_FIRE_RL_rl_show_pipe &&
 	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d150)
 	$write("  grd:%0d  rd_val:%h\n",
-	       x_out_data_to_stage3_rd__h6673,
-	       x_out_data_to_stage3_rd_val__h6674);
+	       x_out_data_to_stage3_rd__h6689,
+	       x_out_data_to_stage3_rd_val__h6690);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage2_rg_full) $write("");
     if (RST_N != `BSV_RESET_VALUE)
@@ -6364,7 +6417,7 @@ module mkCPU(CLK,
       if (WILL_FIRE_RL_rl_show_pipe && stage2_rg_full &&
 	  (stage2_rg_stage2[103:101] == 3'd0 ||
 	   IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d202))
-	$write("Rd %0d ", x_out_bypass_rd__h7415);
+	$write("Rd %0d ", x_out_bypass_rd__h7431);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe &&
 	  (!stage2_rg_full ||
@@ -6383,7 +6436,7 @@ module mkCPU(CLK,
 	   IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d202) &&
 	  (stage2_rg_stage2[103:101] == 3'd0 ||
 	   IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d214))
-	$write("rd_val:%h", x_out_bypass_rd_val__h7416);
+	$write("rd_val:%h", x_out_bypass_rd_val__h7432);
     if (RST_N != `BSV_RESET_VALUE) if (WILL_FIRE_RL_rl_show_pipe) $write("}");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe) $write("\n");
@@ -6391,7 +6444,7 @@ module mkCPU(CLK,
       if (WILL_FIRE_RL_rl_show_pipe)
 	$display("    Stage1: pc 0x%08h instr 0x%08h priv %0d",
 		 imem_c_rg_pc,
-		 x_out_data_to_stage2_instr__h13298,
+		 x_out_data_to_stage2_instr__h13314,
 		 rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe) $write("        ");
@@ -6401,11 +6454,11 @@ module mkCPU(CLK,
 	$write("Output_Stage1", " BUSY pc:%h", imem_c_rg_pc);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("Output_Stage1", " NONPIPE: pc:%h", imem_c_rg_pc);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("Output_Stage1");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full)
@@ -6416,11 +6469,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write(" PIPE: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6430,46 +6483,46 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d807)
 	$write("CONTROL_STRAIGHT");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d806)
+	  stage2_rg_full_0_AND_NOT_stage2_rg_stage2_1_BI_ETC___d813)
 	$write("CONTROL_BRANCH");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d819)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d826)
 	$write("CONTROL_CSRR_W");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d833)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d840)
 	$write("CONTROL_CSRR_S_or_C");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d850)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d857)
 	$write("CONTROL_FENCE");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d863)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d870)
 	$write("CONTROL_FENCE_I");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d877)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d884)
 	$write("CONTROL_MRET");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d897)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d904)
 	$write("CONTROL_WFI");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d960)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d967)
 	$write("CONTROL_TRAP");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6479,11 +6532,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write(" ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6493,7 +6546,7 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6503,7 +6556,7 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6513,7 +6566,7 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6523,7 +6576,7 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6533,11 +6586,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("}");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6547,14 +6600,14 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("data_to_Stage 2 {pc:%h  instr:%h  priv:%0d\n",
 	       imem_c_rg_pc,
-	       x_out_data_to_stage2_instr__h13298,
+	       x_out_data_to_stage2_instr__h13314,
 	       rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6564,11 +6617,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("            op_stage2:");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6578,31 +6631,31 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d969)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d976)
 	$write("OP_Stage2_ALU");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d973)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d980)
 	$write("OP_Stage2_LD");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d977)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d984)
 	$write("OP_Stage2_ST");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d981)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d988)
 	$write("OP_Stage2_M");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d985)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d992)
 	$write("OP_Stage2_AMO");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1007)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d1014)
 	$write("OP_Stage2_WIN");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6612,12 +6665,12 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
-	$write("  rd:%0d\n", x_out_data_to_stage2_rd__h13300);
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
+	$write("  rd:%0d\n", x_out_data_to_stage2_rd__h13316);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
     if (RST_N != `BSV_RESET_VALUE)
@@ -6626,15 +6679,15 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("            addr:%h  val1:%h  val2:%h}",
-	       x_out_data_to_stage2_addr__h13301,
-	       x_out_data_to_stage2_val1__h13302,
-	       x_out_data_to_stage2_val2__h13303);
+	       x_out_data_to_stage2_addr__h13317,
+	       x_out_data_to_stage2_val1__h13318,
+	       x_out_data_to_stage2_val2__h13319);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
     if (RST_N != `BSV_RESET_VALUE)
@@ -6643,11 +6696,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write(" ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6660,67 +6713,67 @@ module mkCPU(CLK,
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1117)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1130)
 	$write("CONTROL_STRAIGHT");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1120)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1133)
 	$write("CONTROL_BRANCH");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1123)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1136)
 	$write("CONTROL_CSRR_W");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1126)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1139)
 	$write("CONTROL_CSRR_S_or_C");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1129)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1142)
 	$write("CONTROL_FENCE");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1132)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1145)
 	$write("CONTROL_FENCE_I");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1135)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1148)
 	$write("CONTROL_MRET");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1138)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1151)
 	$write("CONTROL_WFI");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
 	  near_mem$imem_valid &&
 	  NOT_imem_c_rg_pc_BITS_1_TO_0_EQ_0b0_AND_imem_c_ETC___d535 &&
 	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d541 &&
-	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1141)
+	  near_mem_imem_exc__43_OR_IF_IF_imem_c_rg_pc_BI_ETC___d1154)
 	$write("CONTROL_TRAP");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6730,11 +6783,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write(" ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6744,11 +6797,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("Trap_Info { ", "epc: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6758,11 +6811,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write("'h%h", imem_c_rg_pc);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6772,11 +6825,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write(", ", "exc_code: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6786,11 +6839,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
-	$write("'h%h", x_out_trap_info_exc_code__h15174);
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
+	$write("'h%h", x_out_trap_info_exc_code__h15248);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6800,11 +6853,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
 	$write(", ", "tval: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6814,11 +6867,11 @@ module mkCPU(CLK,
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d725)
-	$write("'h%h", value__h15234, " }");
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d729)
+	$write("'h%h", value__h15308, " }");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && stage1_rg_full &&
-	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d793)
+	  near_mem_imem_valid_AND_NOT_imem_c_rg_pc_BITS__ETC___d800)
 	$write("");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_show_pipe && !stage1_rg_full) $write("");
@@ -6842,22 +6895,22 @@ module mkCPU(CLK,
 	$display("%0d: %m.rl_stage1_trap", csr_regfile$read_csr_mcycle);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_trap &&
-	  rg_trap_info_602_BITS_67_TO_36_603_EQ_csr_regf_ETC___d1612)
+	  rg_trap_info_620_BITS_67_TO_36_621_EQ_csr_regf_ETC___d1630)
 	$display("%0d: %m.rl_stage1_trap: Tight infinite trap loop: pc 0x%0x instr 0x%08x",
 		 csr_regfile$read_csr_mcycle,
 		 csr_regfile$csr_trap_actions[97:66],
 		 rg_trap_instr);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_trap &&
-	  rg_trap_info_602_BITS_67_TO_36_603_EQ_csr_regf_ETC___d1612)
+	  rg_trap_info_620_BITS_67_TO_36_621_EQ_csr_regf_ETC___d1630)
 	$display("CPI: %0d.%0d = (%0d/%0d) since last 'continue'",
-		 cpi__h21951,
-		 cpifrac__h21952,
-		 delta_CPI_cycles__h21947,
-		 _theResult____h21949);
+		 cpi__h22165,
+		 cpifrac__h22166,
+		 delta_CPI_cycles__h22161,
+		 _theResult____h22163);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_trap &&
-	  rg_trap_info_602_BITS_67_TO_36_603_EQ_csr_regf_ETC___d1612)
+	  rg_trap_info_620_BITS_67_TO_36_621_EQ_csr_regf_ETC___d1630)
 	$finish(32'd0);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_trap && cur_verbosity__h3469 == 4'd1)
@@ -6896,7 +6949,7 @@ module mkCPU(CLK,
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
 	$display("    S1: write CSRRW/CSRRWI Rs1 %0d Rs1_val 0x%0h csr 0x%0h csr_val 0x%0h Rd %0d",
 		 rg_trap_instr[19:15],
-		 rs1_val__h22479,
+		 rs1_val__h22693,
 		 rg_trap_instr[31:20],
 		 csr_regfile$read_csr[31:0],
 		 rg_trap_instr[11:7]);
@@ -6906,7 +6959,7 @@ module mkCPU(CLK,
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
 	$display("    Trap on CSR permissions: Rs1 %0d Rs1_val 0x%0h csr 0x%0h Rd %0d",
 		 rg_trap_instr[19:15],
-		 rs1_val__h22479,
+		 rs1_val__h22693,
 		 rg_trap_instr[31:20],
 		 rg_trap_instr[11:7]);
     if (RST_N != `BSV_RESET_VALUE)
@@ -6934,7 +6987,7 @@ module mkCPU(CLK,
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
 	$display("    S1: write CSRR_S_or_C: Rs1 %0d Rs1_val 0x%0h csr 0x%0h csr_val 0x%0h Rd %0d",
 		 rg_trap_instr[19:15],
-		 rs1_val__h23232,
+		 rs1_val__h23446,
 		 rg_trap_instr[31:20],
 		 csr_regfile$read_csr[31:0],
 		 rg_trap_instr[11:7]);
@@ -6944,7 +6997,7 @@ module mkCPU(CLK,
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
 	$display("    Trap on CSR permissions: Rs1 %0d Rs1_val 0x%0h csr 0x%0h Rd %0d",
 		 rg_trap_instr[19:15],
-		 rs1_val__h23232,
+		 rs1_val__h23446,
 		 rg_trap_instr[31:20],
 		 rg_trap_instr[11:7]);
     if (RST_N != `BSV_RESET_VALUE)
@@ -6955,7 +7008,7 @@ module mkCPU(CLK,
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_stage1_restart_after_csrrx &&
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
-	$display("    CPU_Stage1.enq: 0x%08h", x_out_next_pc__h13110);
+	$display("    CPU_Stage1.enq: 0x%08h", x_out_next_pc__h13126);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_stage1_xRET &&
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
@@ -6965,7 +7018,7 @@ module mkCPU(CLK,
 	$display("instret:%0d  PC:0x%0h  instr:0x%0h  priv:%0d",
 		 csr_regfile$read_csr_minstret,
 		 imem_c_rg_pc,
-		 x_out_data_to_stage2_instr__h13298,
+		 x_out_data_to_stage2_instr__h13314,
 		 rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_stage1_xRET && cur_verbosity__h3469 != 4'd0)
@@ -6982,7 +7035,7 @@ module mkCPU(CLK,
 	$display("instret:%0d  PC:0x%0h  instr:0x%0h  priv:%0d",
 		 csr_regfile$read_csr_minstret,
 		 imem_c_rg_pc,
-		 x_out_data_to_stage2_instr__h13298,
+		 x_out_data_to_stage2_instr__h13314,
 		 rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_stage1_FENCE_I &&
@@ -7009,7 +7062,7 @@ module mkCPU(CLK,
 	$display("instret:%0d  PC:0x%0h  instr:0x%0h  priv:%0d",
 		 csr_regfile$read_csr_minstret,
 		 imem_c_rg_pc,
-		 x_out_data_to_stage2_instr__h13298,
+		 x_out_data_to_stage2_instr__h13314,
 		 rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_stage1_FENCE &&
@@ -7048,7 +7101,7 @@ module mkCPU(CLK,
 	$display("instret:%0d  PC:0x%0h  instr:0x%0h  priv:%0d",
 		 csr_regfile$read_csr_minstret,
 		 imem_c_rg_pc,
-		 x_out_data_to_stage2_instr__h13298,
+		 x_out_data_to_stage2_instr__h13314,
 		 rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_stage1_WFI &&
@@ -7110,41 +7163,41 @@ module mkCPU(CLK,
 		 stage3_rg_stage3[31:0]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317)
+	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330)
 	$write("    S3.enq: ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317)
+	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330)
 	$write("data_to_Stage3 {pc:%h  instr:%h  priv:%0d\n",
 	       stage2_rg_stage2[167:136],
 	       stage2_rg_stage2[135:104],
 	       stage2_rg_stage2[169:168]);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317)
+	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330)
 	$write("        rd_valid:");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_IF_stage2_rg_stage2_1_BIT_ETC___d1320)
+	  stage2_rg_full_0_AND_IF_stage2_rg_stage2_1_BIT_ETC___d1333)
 	$write("False");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1322)
+	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1335)
 	$write("True");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317)
+	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330)
 	$write("  grd:%0d  rd_val:%h\n",
-	       x_out_data_to_stage3_rd__h6673,
-	       x_out_data_to_stage3_rd_val__h6674);
+	       x_out_data_to_stage3_rd__h6689,
+	       x_out_data_to_stage3_rd_val__h6690);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1317)
+	  stage2_rg_full_0_AND_stage2_rg_stage2_1_BITS_1_ETC___d1330)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe && stage2_rg_full &&
 	  (stage2_rg_stage2[103:101] == 3'd0 ||
-	   IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1311) &&
+	   IF_stage2_rg_stage2_1_BITS_103_TO_101_2_EQ_1_4_ETC___d1324) &&
 	  cur_verbosity__h3469 == 4'd1)
 	$display("instret:%0d  PC:0x%0h  instr:0x%0h  priv:%0d",
 		 csr_regfile$read_csr_minstret,
@@ -7153,88 +7206,88 @@ module mkCPU(CLK,
 		 rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438)
 	$write("    CPU_Stage2.enq (Data_Stage1_to_Stage2) ");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438)
 	$write("data_to_Stage 2 {pc:%h  instr:%h  priv:%0d\n",
 	       imem_c_rg_pc,
-	       x_out_data_to_stage2_instr__h13298,
+	       x_out_data_to_stage2_instr__h13314,
 	       rg_cur_priv);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438)
 	$write("            op_stage2:");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1426)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1441)
 	$write("OP_Stage2_ALU");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	  !stage2_rg_win_mem_issued &&
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
-	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	  _theResult____h5111[6:0] == 7'b0000011)
+	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	  _theResult____h5127[6:0] == 7'b0000011)
 	$write("OP_Stage2_LD");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	  !stage2_rg_win_mem_issued &&
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
-	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	  _theResult____h5111[6:0] == 7'b0100011)
+	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	  _theResult____h5127[6:0] == 7'b0100011)
 	$write("OP_Stage2_ST");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1347 &&
+	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1360 &&
 	  !stage2_rg_win_mem_issued &&
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44 &&
-	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d795 &&
-	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d796 &&
-	  _theResult____h5111[6:0] == 7'b0110011 &&
-	  _theResult____h5111[31:25] == 7'b0000001)
+	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d802 &&
+	  NOT_stage2_rg_full_0_51_OR_stage2_rg_stage2_1__ETC___d803 &&
+	  _theResult____h5127[6:0] == 7'b0110011 &&
+	  _theResult____h5127[31:25] == 7'b0000001)
 	$write("OP_Stage2_M");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1436)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1451)
 	$write("OP_Stage2_AMO");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1439)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1454)
 	$write("OP_Stage2_WIN");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423)
-	$write("  rd:%0d\n", x_out_data_to_stage2_rd__h13300);
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438)
+	$write("  rd:%0d\n", x_out_data_to_stage2_rd__h13316);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438)
 	$write("            addr:%h  val1:%h  val2:%h}",
-	       x_out_data_to_stage2_addr__h13301,
-	       x_out_data_to_stage2_val1__h13302,
-	       x_out_data_to_stage2_val2__h13303);
+	       x_out_data_to_stage2_addr__h13317,
+	       x_out_data_to_stage2_val1__h13318,
+	       x_out_data_to_stage2_val2__h13319);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1423)
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1438)
 	$write("\n");
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  csr_regfile_interrupt_pending_rg_cur_priv_6_23_ETC___d1383 &&
+	  csr_regfile_interrupt_pending_rg_cur_priv_6_25_ETC___d1398 &&
 	  !stage2_rg_issue_win &&
-	  NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1467)
+	  NOT_stage2_rg_full_0_51_OR_NOT_stage2_rg_stage_ETC___d1485)
 	$display("ERROR: WIN mem rsp exc code %0d addr 0x%0h",
 		 near_mem$dmem_exc_code,
 		 stage2_rg_win_mem_addr);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_pipe &&
-	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1478 &&
-	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1490 &&
+	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1496 &&
+	  NOT_csr_regfile_interrupt_pending_rg_cur_priv__ETC___d1508 &&
 	  NOT_IF_csr_regfile_read_csr_minstret__8_ULT_cf_ETC___d44)
-	$display("    CPU_Stage1.enq: 0x%08h", x_out_next_pc__h13110);
+	$display("    CPU_Stage1.enq: 0x%08h", x_out_next_pc__h13126);
     if (RST_N != `BSV_RESET_VALUE)
       if (WILL_FIRE_RL_rl_reset_start)
 	$display("================================================================");
