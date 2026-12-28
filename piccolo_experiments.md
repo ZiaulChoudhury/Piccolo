@@ -1090,3 +1090,122 @@ Logs: `window_poc/drain_modes_logs/genk_16.log`, `genk_128.log`.
 - 16×16 (L1-resident) and 128×128 (beyond 4 KiB D$) match qualitatively; leaving L1 does not flip the comparison. SW-Opt only beats Naive on erosion (~4–8%); on Sobel, `-O3` Naive is already stronger than the hand-shifted 3-load inner loop.
 - The limiter is **instruction count**, not CPI: WB issues three `win.get` plus unpack/index-walk, so instret is ~1.6× Naive on Sobel (10338 vs 6365 at 16×16; 836k vs 500k at 128×128) at similar CPI (~1.10–1.18). Strip packing is cheap (1.2k / 74k cycles) and is not the bottleneck; including it (`wb_e2e`) makes WB another ~6–8% slower.
 - At 128×128, `lfull` is 0.79–1.02 M cycles (`lfull=0` on 16×16): scalar `win.get` backpressure fills mkLine. `lidle` ≫ `lbusy` on both sizes — the FU spends most of the run waiting on the scalar consumer, not producing windows.
+
+---
+
+## 10. Standalone `mkLine`+`mkMerge` pipeline efficiency (`2026-12-29`)
+
+**Question:** with no Piccolo CPU and no L1 D-cache, what is the intrinsic unconstrained cycle cost of the window buffer, and what closed form \(T(W,H,K,P)\) does the RTL obey?
+
+**Harness:** Bluesim `window_poc/TbLineMerge.bsv`. Instantiates snapshot `mkLine` and `mkMerge` only. Driver pushes one packed column strip on every cycle `mkLine.put_ready` is true. Sink pops every `mkMerge.get_beat` on the cycle it is valid (always-ready, zero backpressure). `SHIFT=10` in every snapshot `params.bsvh`. Configure path is the \(P \ge K\) Piccolo contract: `px.configure(W,0,0,P-K+1,P+K-1-K+1,K-1)`, `mx.configure(K,K-1,2^K-1,0,0,W)`. Image `(r+1)*(c+1)%100`. Golden pack: columns right→left, each window top→bottom. Every run below **PASS** with `wins=(W-K+1)*(H-K+1)` and `mism=0`.
+
+**Reproduce:**
+
+```bash
+window_poc/run_tb_line_merge.sh
+HEIGHT=12 window_poc/run_tb_line_merge.sh 16 3 8
+window_poc/run_tb_line_merge.sh 224 3 8
+```
+
+Logs: `window_poc/tb_line_merge_logs/*.log`, consolidated `window_poc/tb_line_merge_logs/all_results.txt`.
+
+**Cycle epoch:** `t_start` is the cycle of the first accepted input beat (Bluesim cycle 1 after configure). `T_total = t_end - t_start + 1` through the last valid output beat. `T_valid` counts cycles with a `mkMerge` output beat. `T_warmup = t_first_out - t_start`. `T_tail = t_end - t_last_in`. Steady-state II is the intra-band output gap. `eta_meas = T_valid / T_total`. Ideal valid-window ratio is `(W-K+1)*(H-K+1)/(W*H)`.
+
+### Raw measured table
+
+| W | H | K | P | N_in | T_total | T_valid | T_in_stall | T_warmup | T_tail | II | eta_meas | ideal | wins |
+|---:|---:|---:|---:|-----:|--------:|--------:|-----------:|---------:|-------:|---:|---------:|------:|-----:|
+| 16 | 16 | 3 | 4 | 64 | 268 | 56 | 2 | 23 | 202 | 4 | 0.2090 | 0.7656 | 196 |
+| 32 | 32 | 3 | 4 | 256 | 1036 | 240 | 376 | 23 | 404 | 4 | 0.2317 | 0.8789 | 900 |
+| 13 | 13 | 3 | 8 | 26 | 116 | 22 | 0 | 23 | 90 | 4 | 0.1897 | 0.7160 | 121 |
+| 14 | 14 | 3 | 8 | 28 | 124 | 24 | 0 | 23 | 96 | 4 | 0.1935 | 0.7347 | 144 |
+| 16 | 12 | 3 | 8 | 32 | 140 | 28 | 0 | 23 | 108 | 4 | 0.2000 | 0.7292 | 140 |
+| 16 | 16 | 3 | 8 | 32 | 140 | 28 | 0 | 23 | 108 | 4 | 0.2000 | 0.7656 | 196 |
+| 16 | 20 | 3 | 8 | 48 | 204 | 42 | 0 | 23 | 156 | 4 | 0.2059 | 0.7875 | 252 |
+| 32 | 16 | 3 | 8 | 64 | 268 | 60 | 0 | 23 | 204 | 4 | 0.2239 | 0.8203 | 420 |
+| 32 | 32 | 3 | 8 | 128 | 524 | 120 | 112 | 23 | 284 | 4 | 0.2290 | 0.8789 | 900 |
+| 64 | 64 | 3 | 8 | 512 | 2060 | 496 | 1075 | 23 | 473 | 4 | 0.2408 | 0.9385 | 3844 |
+| 128 | 128 | 3 | 8 | 2048 | 8204 | 2016 | 5683 | 23 | 473 | 4 | 0.2457 | 0.9690 | 15876 |
+| 224 | 224 | 3 | 8 | 6272 | 25100 | 6216 | 18355 | 23 | 473 | 4 | 0.2476 | 0.9822 | 49284 |
+| 227 | 227 | 3 | 8 | 6583 | 26344 | 6525 | 19288 | 23 | 473 | 4 | 0.2477 | 0.9825 | 50625 |
+| 16 | 16 | 3 | 16 | 16 | 76 | 14 | 0 | 23 | 60 | 4 | 0.1842 | 0.7656 | 196 |
+| 16 | 16 | 5 | 8 | 32 | 140 | 24 | 0 | 31 | 108 | 4 | 0.1714 | 0.5625 | 144 |
+| 16 | 24 | 5 | 8 | 48 | 204 | 36 | 0 | 31 | 156 | 4 | 0.1765 | 0.6250 | 240 |
+| 32 | 32 | 5 | 8 | 128 | 524 | 112 | 112 | 31 | 284 | 4 | 0.2137 | 0.7656 | 784 |
+| 64 | 64 | 5 | 8 | 512 | 2060 | 480 | 1075 | 31 | 473 | 4 | 0.2330 | 0.8789 | 3600 |
+| 32 | 32 | 5 | 16 | 64 | 268 | 56 | 0 | 31 | 204 | 4 | 0.2090 | 0.7656 | 784 |
+
+Required snapshots `lb_16x16_k3_p8` and `lb_128x128_k3_p8` are the 16×16 / 128×128 K=3 P=8 rows. Extra generator points include 32×32 and 64×64 K=3 P=8 and 32×32 K=5 P=8. Remainder heights (`H % P ≠ 0`) pad the last band to `P` rows; cycle counts follow `ceil(H/P)` bands, and the golden checker counts only the `H-K+1` valid output rows.
+
+`T_in_stall=0` on maps whose input stream fits in the line-buffer input queue plus in-flight pipe (`N_in` small). Larger maps stall the always-ready driver because `mkMerge` retires one column every **4** cycles. That stall is intrinsic to this RTL pair under unconstrained feed.
+
+### Closed-form cycle formula (0-cycle residual)
+
+Measured constants on every PASS row: steady-state **II = 4**, **SHIFT = 10**. Let
+
+\[
+N_B=\lceil H/P\rceil,\qquad N_{in}=N_B\cdot W.
+\]
+
+**Valid output beats** (FILL then STEADY, one beat per output column per band):
+
+\[
+T_{valid}(W,H,K,P)=N_B\cdot(W-K+1).
+\]
+
+**Warm-up** from first input beat to first valid output beat, separating K-column fill from barrel/pipeline latency:
+
+\[
+T_{warmup}(K)=SHIFT+1+II\cdot K=11+4K.
+\]
+
+K=3 → 23; K=5 → 31. Independent of W, H, and P on the measured set.
+
+**Band-boundary gap** between the last output of band \(b\) and the first output of band \(b+1\):
+
+\[
+G(K)=II\cdot K=4K
+\]
+
+(K=3 → 12, K=5 → 20). Intra-band gap is II=4, so each extra band adds \(G-II=II\cdot(K-1)\) cycles beyond a continuous II=4 stream.
+
+**Total cycles**, first input through last output, inclusive:
+
+\[
+\begin{aligned}
+T_{total}(W,H,K,P)
+&=T_{warmup}+1+II\cdot(T_{valid}-1)+(N_B-1)\cdot(G-II)\\
+&=(SHIFT+1+II\cdot K)+1+II\cdot\bigl(N_B(W-K+1)-1\bigr)+(N_B-1)\cdot II\cdot(K-1).
+\end{aligned}
+\]
+
+The K terms cancel, leaving the reduced exact form used for projections:
+
+\[
+T_{total}(W,H,K,P)=II\cdot N_{in}+SHIFT+2=4\cdot\lceil H/P\rceil\cdot W+12.
+\]
+
+`SHIFT+2=12` is the constant pipeline latency \(\delta\) after counting every input column at II=4. `T_valid` still carries K and W; H and P enter through \(N_B=\lceil H/P\rceil\).
+
+**Residual:** predicted vs measured `T_total`, `T_valid`, and `T_warmup` match with **0-cycle error** on all **19** rows above (including remainder 13×13, 14×14, 16×12, 16×20, rectangular 32×16, P=4/8/16, K=3/5, and 224/227).
+
+As \(W,H\to\infty\), `eta_meas → 1/II = 0.25`. Large-map `eta_meas` sits near 0.25 even when the ideal window ratio is >0.98, because each output beat occupies 4 cycles.
+
+K=11 was not run on the stock merger IFC: `configure` takes `Bit#(8)` for the `2^K-1` mask, and `OutBits=256` cannot hold an 11×11×8 window. K=11 rows below are the same formula with P=16 so that \(P\ge K\).
+
+### Projected workload efficiency
+
+One spatial plane per `T_total`. `C*T_total` is C sequential planes. P=8 for K≤5 (Piccolo default snapshots). P=16 for K=11.
+
+| Workload | W×H×C | K | P | N_B | T_valid | T_total | eta | ideal | C·T_total | Source |
+|----------|------:|--:|--:|----:|--------:|--------:|----:|------:|----------:|--------|
+| Gaussian Blur | 1920×1080×3 | 3 | 8 | 135 | 258930 | 1036812 | 0.2497 | 0.9971 | 3110436 | formula |
+| Gaussian Blur | 1920×1080×3 | 11 | 16 | 68 | 129880 | 522252 | 0.2487 | 0.9856 | 1566756 | formula (K=11 extrap.) |
+| Generic Filter | 7680×4320×3 | 5 | 8 | 540 | 4145040 | 16588812 | 0.2499 | 0.9986 | 49766436 | formula |
+| Generic Filter | 720×480×3 | 5 | 8 | 60 | 42960 | 172812 | 0.2486 | 0.9862 | 518436 | formula |
+| AlexNet Conv1 | 227×227×3 | 11 | 16 | 15 | 3255 | 13632 | 0.2388 | 0.9138 | 40896 | formula (K=11 extrap.) |
+| AlexNet Conv3 | 13×13×256 | 3 | 8 | 2 | 22 | 116 | 0.1897 | 0.7160 | 29696 | **RTL measured** |
+| VGG16 Conv1_1 | 224×224×3 | 3 | 8 | 28 | 6216 | 25100 | 0.2476 | 0.9822 | 75300 | **RTL measured** |
+| VGG16 Conv5_3 | 14×14×512 | 3 | 8 | 2 | 24 | 124 | 0.1935 | 0.7347 | 63488 | **RTL measured** |
+
+Full-HD / 8K planes sit at **eta ≈ 0.25**. Tiny conv maps (13×13, 14×14) sit near **0.19** because warm-up and the K-dependent band gap are a larger fraction of `T_total`. The ideal window ratio stays high on large maps; the RTL beat efficiency is set by II=4.
