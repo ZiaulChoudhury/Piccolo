@@ -1,0 +1,17 @@
+WARNING: [Synth 8-6014] Unused sequential element DOA_R2_reg was removed.  [wb_area/entries/7_4/rtl/BRAM2.v:96]
+WARNING: [Synth 8-6014] Unused sequential element DOB_R2_reg was removed.  [wb_area/entries/7_4/rtl/BRAM2.v:109]
+WARNING: [Synth 8-6014] Unused sequential element mem/RAM_reg was removed. 
+WARNING: [Synth 8-7129] Port EN_configure in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Synth 8-7129] Port configure__s1 in module mkLine is either unconnected or has no load [wb_area/entries/7_4/rtl/mkLine.v:53]
+WARNING: [Synth 8-7129] Port configure__s2 in module mkLine is either unconnected or has no load [wb_area/entries/7_4/rtl/mkLine.v:53]
+WARNING: [Synth 8-7129] Port configure__s3 in module mkLine is either unconnected or has no load [wb_area/entries/7_4/rtl/mkLine.v:53]
+WARNING: [Synth 8-7129] Port configure__s4 in module mkLine is either unconnected or has no load [wb_area/entries/7_4/rtl/mkLine.v:53]
+WARNING: [Synth 8-7129] Port configure_a in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Synth 8-7129] Port configure_br in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Synth 8-7129] Port configure_bx in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Synth 8-7129] Port configure_i in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Synth 8-7129] Port configure_ix in module mkLine is either unconnected or has no load [wb_area/entries/7_4/rtl/mkLine.v:53]
+WARNING: [Synth 8-7129] Port configure_m in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Synth 8-7129] Port configure_tx in module mkLine is either unconnected or has no load [wb_area/entries/7_4/rtl/mkLine.v:53]
+WARNING: [Synth 8-7129] Port configure_wx in module mkMerge is either unconnected or has no load [wb_area/entries/7_4/rtl/mkMerge.v:46]
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "CLK" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
