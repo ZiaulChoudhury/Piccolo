@@ -14,7 +14,7 @@ unless `results.csv` says so.
 | K | P | LUT | FF | BRAM36 | mkLine LUT | mkLine FF | mkMerge LUT | mkMerge FF | WNS (ns) | Validated in | Status |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 | 3 | 4 | 53 | 201 | 1.0 | 37 | 45 | 13 | 156 | 3.317 | Piccolo | PASS |
-| 5 | 4 |  |  |  |  |  |  |  |  |  | not run |
+| 5 | 4 | 46 | 377 | 2.0 | 30 | 45 | 13 | 332 | 3.113 | standalone test | PASS |
 | 7 | 4 |  |  |  |  |  |  |  |  |  | not run |
 | 9 | 4 |  |  |  |  |  |  |  |  |  | not run |
 | 3 | 16 |  |  |  |  |  |  |  |  |  | not run |

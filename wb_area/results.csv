@@ -1,6 +1,6 @@
 K,P,W,validation,LUT,LUTRAM,SRL,FF,RAMB36,RAMB18,BRAM36_equiv,DSP,mkLine_LUT,mkLine_FF,mkMerge_LUT,mkMerge_FF,WNS_ns,status
 3,4,2048,soc,53,0,0,201,1,0,1.0,0,37,45,13,156,3.317,PASS
-5,4,2048,,,,,,,,,,,,,,,not run
+5,4,2048,standalone,46,0,0,377,2,0,2.0,0,30,45,13,332,3.113,PASS
 7,4,2048,,,,,,,,,,,,,,,not run
 9,4,2048,,,,,,,,,,,,,,,not run
 3,16,2048,,,,,,,,,,,,,,,not run
