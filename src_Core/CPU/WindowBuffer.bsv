@@ -36,6 +36,16 @@ import WinVecConsumer :: *;
 #define LPACE (SHIFT + 2)
 #endif
 
+// Windows per column in the first sweep that emits. The cleaned sources in
+// wb_area define it; the window_poc snapshots do not.
+#ifndef FIRST_LANES
+#if (REPL < KERNL)
+#define FIRST_LANES REPL
+#else
+#define FIRST_LANES (REPL - KERNL + 1)
+#endif
+#endif
+
 // Small slack between production and the selected drain consumer.
 #ifndef DRAIN_Q
 #define DRAIN_Q 16
@@ -135,6 +145,24 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bool)      rg_dma_req      <- mkReg (False);
    PulseWire        pw_dma_clear    <- mkPulseWire;
 
+   // Counters behind win.stat 1-7, kept here so that mkLine and mkMerge hold
+   // none. Busy: a strip, vector or beat crossed the module's interface in the
+   // cycle. Idle: any other cycle. Both stop at the freeze.
+   Reg #(Bool)      rg_perf_on      <- mkReg (True);
+   Reg #(Bit #(32)) rg_line_busy    <- mkReg (0);
+   Reg #(Bit #(32)) rg_line_idle    <- mkReg (0);
+   Reg #(Bit #(32)) rg_line_stall   <- mkReg (0);   // mkLine could not take a strip
+   Reg #(Bit #(32)) rg_merge_busy   <- mkReg (0);
+   Reg #(Bit #(32)) rg_merge_idle   <- mkReg (0);
+   Reg #(Bit #(32)) rg_strips       <- mkReg (0);
+   Reg #(Bit #(32)) rg_beats        <- mkReg (0);
+   PulseWire        pw_strip        <- mkPulseWireOR;
+   PulseWire        pw_vector       <- mkPulseWire;
+   PulseWire        pw_beat         <- mkPulseWire;
+   PulseWire        pw_line_stall   <- mkPulseWire;
+   PulseWire        pw_perf_clear   <- mkPulseWireOR;
+   PulseWire        pw_perf_freeze  <- mkPulseWire;
+
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
    Reg #(Bool)   dw_valid  <- mkDWire (False);
    Reg #(WordXL) dw_result <- mkDWire (?);
@@ -172,6 +200,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 #  else
 	 px.put (zeroExtend (data));
 #  endif
+	 pw_strip.send;
 	 rg_put_count <= rg_put_count + 1;
 	 if ((rg_put_count & 32'h7f) == 0)
 	    $display ("%0d: WindowBuffer: put#%0d (stream probe)",
@@ -181,6 +210,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 Bit #(MEMIN) acc = rg_strip_acc | (zeroExtend (data) << shamt);
 	 if (rg_strip_n == fromInteger (STRIP_BEATS - 1)) begin
 	    px.put (acc);
+	    pw_strip.send;
 	    rg_strip_acc <= 0;
 	    rg_strip_n   <= 0;
 	    rg_put_count <= rg_put_count + 1;
@@ -236,8 +266,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 px.configure (IMG, 0, 0, REPL - KERNL + 1, REPLPADD - KERNL + 1, KERNL - 1);
 #endif
 	 mx.configure (KERNL, KERNL - 1, fromInteger ((2 ** KERNL) - 1), 0, 0, IMG);
-	 px.clear_perf;
-	 mx.clear_perf;
+	 pw_perf_clear.send;
 	 rg_cfg_done <= True;
       endaction
    endfunction
@@ -246,8 +275,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
       action
 	 px.clean_line;
 	 mx.clear_state;
-	 px.clear_perf;
-	 mx.clear_perf;
+	 pw_perf_clear.send;
 	 rg_put_count    <= 0;
 	 rg_win_count    <= 0;
 	 rg_cfg_done     <= False;
@@ -303,23 +331,52 @@ module mkWindowBuffer (WindowBuffer_IFC);
    rule rl_line_to_merge;
       let d <- px.get;
       mx.put (d);
+      pw_vector.send;
    endrule
 
-   // Paper contract: first (IMG-K+1) beats emit REPL1=P-K+1 windows (FILL);
-   // later beats emit REPL2=P (STEADY). P<K always emits REPL per beat.
+   rule rl_perf_stall (! px.put_ready);
+      pw_line_stall.send;
+   endrule
+
+   (* fire_when_enabled *)
+   rule rl_perf;
+      if (pw_perf_clear) begin
+	 rg_perf_on    <= True;
+	 rg_line_busy  <= 0;
+	 rg_line_idle  <= 0;
+	 rg_line_stall <= 0;
+	 rg_merge_busy <= 0;
+	 rg_merge_idle <= 0;
+	 rg_strips     <= 0;
+	 rg_beats      <= 0;
+      end
+      else begin
+	 if (pw_perf_freeze) rg_perf_on <= False;
+	 if (pw_strip) rg_strips <= rg_strips + 1;
+	 if (pw_beat)  rg_beats  <= rg_beats + 1;
+	 if (rg_perf_on) begin
+	    if (pw_strip || pw_vector) rg_line_busy <= rg_line_busy + 1;
+	    else                       rg_line_idle <= rg_line_idle + 1;
+	    if (pw_vector || pw_beat)  rg_merge_busy <= rg_merge_busy + 1;
+	    else                       rg_merge_idle <= rg_merge_idle + 1;
+	    if (pw_line_stall) rg_line_stall <= rg_line_stall + 1;
+	 end
+      end
+   endrule
+
+   // The first (IMG-K+1) beats carry FIRST_LANES windows: P-K+1 when P>=K, and
+   // for P<K the windows completed by the sweep that ends the fill. Later
+   // beats carry P.
    rule rl_drain_merge (rg_pend_n == 0);
       let beat <- mx.get_beat;
       Bit #(6) n;
-#if (REPL < KERNL)
-      n = fromInteger (REPL);
-#else
       if (rg_init_cols < fromInteger (IMG - KERNL + 1)) begin
-	 n = fromInteger (REPL - KERNL + 1);
+	 n = fromInteger (FIRST_LANES);
 	 rg_init_cols <= rg_init_cols + 1;
       end
       else
 	 n = fromInteger (REPL);
-#endif
+      pw_beat.send;
       for (Integer i = 0; i < REPL; i = i + 1)
 	 rg_pend[i] <= beat[i];
       rg_pend_n <= n;
@@ -354,8 +411,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    endrule
 
    rule rl_freeze_after_feed (rg_feed_closing && dw_fu_drained);
-      px.freeze_perf;
-      mx.freeze_perf;
+      pw_perf_freeze.send;
       rg_feed_closing <= False;
       rg_perf_frozen  <= True;
       $display ("%0d: WindowBuffer: freeze puts=%0d nb=%0d",
@@ -458,16 +514,15 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 if (px.put_ready) st = st | 1;
 	 if (fn_get_ready) st = st | 2;
       end
-      else if (sel == 1) st = px.busy_cycles;
-      else if (sel == 2) st = px.idle_cycles;
-      else if (sel == 3) st = px.full_stall_cycles;
-      else if (sel == 4) st = mx.busy_cycles;
-      else if (sel == 5) st = mx.idle_cycles;
-      else if (sel == 6) st = px.put_count;
-      else if (sel == 7) st = mx.win_count;
+      else if (sel == 1) st = rg_line_busy;
+      else if (sel == 2) st = rg_line_idle;
+      else if (sel == 3) st = rg_line_stall;
+      else if (sel == 4) st = rg_merge_busy;
+      else if (sel == 5) st = rg_merge_idle;
+      else if (sel == 6) st = rg_strips;
+      else if (sel == 7) st = rg_beats;
       else if (sel == 8) begin
-	 px.clear_perf;
-	 mx.clear_perf;
+	 pw_perf_clear.send;
 	 rg_feed_closing <= False;
 	 rg_perf_frozen     <= False;
 	 st = 0;

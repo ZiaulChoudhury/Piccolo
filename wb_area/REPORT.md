@@ -1,0 +1,127 @@
+# Window buffer area: report
+
+Vivado 2027.1, part `xcvu9p-flga2104-2L-e`, 200 MHz clock constraint (5.000 ns),
+out-of-context synthesis only. No place-and-route and no power analysis.
+
+## Results
+
+LUT, FF and BRAM are the `wb_core` row of the hierarchical report: `mkLine`,
+`mkMerge`, and the few LUTs that connect them. The stimulus source and the output
+reduction around `wb_core` are not included. No entry uses LUTRAM, SRL or DSP
+unless `results.csv` says so.
+
+<!-- results -->
+| K | P | LUT | FF | BRAM36 | mkLine LUT | mkLine FF | mkMerge LUT | mkMerge FF | WNS (ns) | Validated in | Status |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 3 | 4 | 53 | 201 | 1.0 | 37 | 45 | 13 | 156 | 3.317 | Piccolo | PASS |
+| 5 | 4 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 4 |  |  |  |  |  |  |  |  |  | not run |
+| 9 | 4 |  |  |  |  |  |  |  |  |  | not run |
+| 3 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 5 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 9 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 3 | 64 |  |  |  |  |  |  |  |  |  | not run |
+| 5 | 64 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 64 |  |  |  |  |  |  |  |  |  | not run |
+| 9 | 64 |  |  |  |  |  |  |  |  |  | not run |
+| 3 | 256 |  |  |  |  |  |  |  |  |  | not run |
+| 5 | 256 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 256 |  |  |  |  |  |  |  |  |  | not run |
+| 9 | 256 |  |  |  |  |  |  |  |  |  | not run |
+<!-- end of results -->
+
+WNS is the synthesis estimate for the whole wrapped top, including the stimulus
+source and the output reduction. It is not a routed result.
+
+### How to read the numbers
+
+- **`mkMerge` flip-flops.** The source declares P separate windows of K*K*8 bits.
+  Neighbouring windows share most of their pixels, so many of those registers
+  always hold the same value, and Vivado keeps one copy. K*(P+K-1)*8 bits
+  remain, plus an 11-bit column counter and a valid bit. For (3,4): 144 + 12 = 156.
+- **`mkLine` flip-flops.** The strip register (P*8 bits), the 11-bit column
+  counter, the sweep counter (1 or 2 bits) and a valid bit. For (3,4): 32 + 13 = 45.
+- **BRAM.** The overlap memory is (K-1)*8 bits by 2048 words. It depends on K and
+  the width only, not on P.
+- **`mkLine` LUTs** are mostly the 2-to-1 selection between the first emitting
+  sweep, when fewer than K-1 rows are held, and later sweeps.
+
+## Cleanup
+
+The two modules, their methods, the data layout and the output order are kept.
+
+| Change | Why |
+|---|---|
+| Overlap word is (K-1)*8 bits, was 32. Window is K*K*8 bits, was 256. Strip is P*8 bits, was padded to P+K-1 elements. | Sizes follow from K, P and 8 bits. |
+| Column counters count to the exact width; for 2048 they have 11 bits. | The old 10-bit fields stop at 1023. The old generator refuses 2048. |
+| Overlap FIFO holds exactly W words. Read and write pointers are both the column counter. | The FIFO always holds one word per column, so its pointers and the column counter are the same number. The library FIFO asked for 4096 entries and built 8192. The next word is read ahead, so the FIFO sustains one word per cycle. |
+| `inQ` holds one strip, was 32. `shorOut0` (64) and `winQ` (16) are gone. | One entry is enough for one strip per cycle, because it can be refilled in the cycle it is emptied. A finished beat waits in the window registers, which hold while it is not taken. |
+| The four 10-stage barrel shifters are gone. | Their amounts were constants. The one offset that is needed is wiring plus a 2-to-1 selection. |
+| `q0`, `q1` and `qK` are gone. | They unpacked or copied data. Columns are cut out of the vector by wiring. |
+| Performance counters, `pw_active` and the `fl_*` counters are gone. | Not part of the buffer. `drained` comes from the valid bits. |
+| `configure` keeps its arguments and stores none of them. | Everything it carried is fixed when the sources are generated. The wrapper is unchanged there, and the old snapshots still build. |
+| Only counters and valid bits are reset. | Data registers and the memory do not need it. |
+| Fill counts sweeps exactly: one store-only sweep for (5,4) and (7,4), two for (9,4). | The old code gave one or three. |
+| (7,4): sweep 1 stores rows 4-7 and emits 2 windows per column. | Rows 0-6 and 1-7 are complete then. The old code had no such sweep. |
+
+### Storage for (3, 4), before and after
+
+Bits declared in the generated Verilog, before synthesis. "Before" is
+`gen_lb_snapshot.py --tb fixed` at width 1000, because it cannot generate 2048;
+its storage is the same at widths 16 and 1000. The pointers inside the library
+queues are not counted.
+
+| Storage | Before | After |
+|---|---:|---:|
+| Overlap memory | 32 x 8192 = 262,144 | 16 x 2048 = 32,768 |
+| Input queue | 32 x 48 = 1,536 | 1 x 32 = 32 |
+| `shorOut0` queue | 64 x 48 = 3,072 | 0 |
+| `winQ` queue | 16 x 1024 = 16,384 | 0 |
+| Barrel shifters | 4 x 549 = 2,196 | 0 |
+| Window registers | 4 x 256 = 1,024 | 4 x 72 = 288 |
+| Pipeline registers in `mkMerge` | 195 | 0 |
+| Counters, control, configuration, FIFO pointers and cache | 651 | 25 |
+
+## Changes to Piccolo
+
+`src_Core/CPU/WindowBuffer.bsv` only:
+
+- The counters behind `win.stat` live there now. Selector 6 counts strips and 7
+  counts beats, as before. 11 and 12 are unchanged.
+- Selectors 1-5 describe the module interfaces as seen by the wrapper:
+  1 and 2 are cycles in which a strip or a vector did or did not cross the `mkLine`
+  interface, 3 is cycles in which `mkLine` could not take a strip, 4 and 5 are
+  cycles in which a vector or a beat did or did not cross the `mkMerge` interface.
+- The number of valid windows in the first emitting sweep comes from the generated
+  `FIRST_LANES`. The `window_poc` snapshots do not define it and get the old value.
+
+With this change, `window_poc_drain.c` still passes in Piccolo with the old
+snapshots `lb_16x16_k3_p4` and `lb_16x16_k3_p8` (196 of 196 windows each).
+
+`sdk/examples/window_poc_quick.c` is new. The Makefile did not need a change.
+
+## Validation
+
+(3,4) passes inside Piccolo, and the injected fault fails:
+`entries/3_4/soc_validation.txt`. The CPU reads windows slowly through `win.get`,
+so that run shows correctness and backpressure, not throughput. Throughput is
+measured in the standalone test of the same Verilog: one beat per cycle inside a
+band and K-1 idle cycles between bands.
+
+On the case of the baseline run (16x16, K=3, P=4, 4 sweeps, 56 beats), measured
+from the first strip accepted to the last beat:
+
+| | Total cycles | Before the first beat | Idle after bands 1, 2, 3 | Cycles per beat |
+|---|---:|---:|---|---:|
+| Original, `--tb baseline` | 268 | | | 4 |
+| Original, `--tb fixed` | 90 | 17 | 13, 2, 2 | 1 |
+| Cleaned | 66 | 4 | 2, 2, 2 | 1 |
+
+The other entries are validated standalone, as listed in `README.md`.
+
+## Limits
+
+- Only (3,4) was run inside Piccolo.
+- The CPU wrapper counts the windows of a beat in 6 bits, so it cannot serve
+  P = 64 or 256. This was so before and does not affect the measured modules.

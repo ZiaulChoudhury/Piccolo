@@ -1,0 +1,7 @@
+build/
+__pycache__/
+# Full Verilog is kept for two entries. The others are rebuilt by flow.py and
+# checked against the hashes in manifest.txt.
+entries/*/rtl/
+!entries/3_4/rtl/
+!entries/9_64/rtl/

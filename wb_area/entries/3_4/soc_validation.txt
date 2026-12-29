@@ -1,0 +1,26 @@
+K=3 P=4 W=2048 inside Piccolo, Verilator 5.020
+
+PASS no rule in the SoC is reported as unable to fire
+
+--- window_poc_quick.c 
+QUICK: W=2048 K=3 P=4 got=12276 of 12276 compared=48 bad=0
+QUICK: strips=4096 of 4096 beats=4092 of 4092 wins=12276 complete=1 extra=0 timeout=0 cycles=405023
+STAT: line busy=4110 idle=397402 stall=397096 merge busy=4106 idle=397406
+window_poc_quick: GOLDEN PASS
+
+--- window_poc_quick.c -DINJECT_BAD_PIXEL
+MISMATCH sweep=1 col=2045 lane=3
+QUICK: W=2048 K=3 P=4 got=12276 of 12276 compared=48 bad=1
+QUICK: strips=4096 of 4096 beats=4092 of 4092 wins=12276 complete=1 extra=0 timeout=0 cycles=425614
+STAT: line busy=4109 idle=417060 stall=416728 merge busy=4106 idle=417063
+window_poc_quick: GOLDEN FAIL
+
+--- SHA-256 of the sources and of the Verilog that ran
+9eb8f9daf027a5067c80b2246ec0806b3f579ca3bdf014b08256b0600566968c  params.bsvh
+9db682a1fa7456f273a9d9a03e97866d6f2c35af3bc11a3049b6f0baa5466779  linebuffer.bsv
+0df73676fd00a4aaa40abb0413832cd8eeed05d3644c863f0fb38416995cd537  merger.bsv
+a225a0b61131b233b8c0bf3d668c62f60d91d0a705d275f587c00fa6214cb1f1  BRAM2.v
+0eb94a5f1f88208521ad008d5820da4cfa351d96462b0154017f645e29ef7976  mkLine.v
+ed962812be6b4218815f92e3e5d7bcf80a93105c4a403d1918d8dadf944b71fa  mkMerge.v
+
+SOC VALIDATION PASS

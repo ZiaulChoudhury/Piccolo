@@ -1,0 +1,6 @@
+PASS SoC: see soc_validation.txt
+PASS standalone compile gives the same mkLine.v and mkMerge.v, ignoring comments
+PASS structure: memory 16 x 2048, beat 288 bits, registers mkLine 45, mkMerge 300
+PASS standalone free-running: sweeps=2 frames=2 beats=8184 windows=24552 compared=24552 cycles_per_beat=1 idle_between_bands=2
+PASS standalone random stalls: sweeps=2 frames=2 beats=8184 windows=24552 compared=24552
+PASS wrapper: cycles=12000 beats=11982 unknown=0 toggles=6024,5987,5999,5907, 32 independent input bits

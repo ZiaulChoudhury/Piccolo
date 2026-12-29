@@ -1,0 +1,23 @@
+// K=3 P=4 W=2048. Written by wb_area/gen_clean.py. Do not edit.
+#define B 8
+#define KERNL 3
+#define REPL 4
+#define IMG 2048
+#define REPLPADD 6
+#define OVL 2
+#define WIN 9
+#define WINREST 6
+#define MEMIN 32
+#define MEMOUT 48
+#define OutBits 72
+#define COLBITS 11
+#define SWEEPBITS 1
+#define STORE_SWEEPS 0
+#define STEADY_SWEEP 1
+#define FIRST_LANES 2
+#define FIRST_SHIFT 2
+#define SHIFT 10
+// Cycles between strips in the CPU wrapper. The buffer needs none.
+#ifndef LPACE
+#define LPACE 0
+#endif
