@@ -1,0 +1,8 @@
+build/
+*.bo
+*.bi
+*.ba
+*.so
+*.o
+exe_sim
+dump.txt
