@@ -1,25 +1,10 @@
 *~
-README.html
-build_dir
-*.bo
-*.ba
-*.o
-obj_dir
-elf_to_hex
-Mem.hex
-exe*
-*.log
-Tests/Logs
-log_*.txt
-*_edited.v
-*.trace_mem_load
-AA_*
-symbol_table.txt
-vpi_wrapper_*
-
-# Bare-metal example binaries (rebuild with piccolo-clang)
-sdk/examples/*.elf
+__pycache__/
 
 # Build output, including the generated window-buffer sources
 /build/
-__pycache__/
+*.bo
+*.ba
+*.o
+*.log
+*.vcd
