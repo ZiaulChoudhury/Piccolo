@@ -23,9 +23,9 @@ unless `results.csv` says so.
 | 9 | 4 | 53 | 922 | 4.0 | 37 | 46 | 13 | 876 | 3.048 | standalone test | PASS |
 | 3 | 16 | 101 | 585 | 1.0 | 85 | 141 | 13 | 444 | 3.266 | standalone test | PASS |
 | 5 | 16 | 101 | 953 | 2.0 | 85 | 141 | 13 | 812 | 3.253 | standalone test | PASS |
-| 7 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 16 | 103 | 1385 | 3.0 | 87 | 141 | 13 | 1244 | 3.243 | standalone test | PASS |
 | 9 | 16 | 103 | 1881 | 4.0 | 87 | 141 | 13 | 1740 | 3.235 | standalone test | PASS |
-| 3 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/3_64/free/obj' |
+| 3 | 64 |  |  |  |  |  |  |  |  |  | not run |
 | 5 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/5_64/stall/obj' |
 | 7 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/7_64/free/obj' |
 | 9 | 64 | 304 | 5725 | 4.0 | 288 | 529 | 13 | 5196 | 3.18 | standalone test | PASS |
