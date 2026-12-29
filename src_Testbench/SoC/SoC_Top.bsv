@@ -58,11 +58,6 @@ import UART_Model     :: *;
 import Camera_Model   :: *;
 `endif
 
-`ifdef INCLUDE_ACCEL0
-import AXI4_Accel_IFC :: *;
-import AXI4_Accel     :: *;
-`endif
-
 `ifdef INCLUDE_TANDEM_VERIF
 import TV_Info :: *;
 `endif
@@ -152,11 +147,6 @@ module mkSoC_Top (SoC_Top_IFC);
    // SoC IPs
    UART_IFC   uart0  <- mkUART;
 
-`ifdef INCLUDE_ACCEL0
-   // Accel0 master to fabric
-   AXI4_Accel_IFC  accel0 <- mkAXI4_Accel;
-`endif
-
    // ----------------
    // SoC fabric master connections
    // Note: see 'SoC_Map' for 'master_num' definitions
@@ -166,11 +156,6 @@ module mkSoC_Top (SoC_Top_IFC);
 
    // CPU DMem master to fabric
    mkConnection (core.cpu_dmem_master,  fabric.v_from_masters [dmem_master_num]);
-
-`ifdef INCLUDE_ACCEL0
-   // accel_aes0 to fabric
-   mkConnection (accel0.master,  fabric.v_from_masters [accel0_master_num]);
-`endif
 
    // ----------------
    // SoC fabric slave connections
@@ -186,11 +171,6 @@ module mkSoC_Top (SoC_Top_IFC);
 
    // Fabric to UART0
    mkConnection (fabric.v_to_slaves [uart0_slave_num],  uart0.slave);
-
-`ifdef INCLUDE_ACCEL0
-   // Fabric to accel0
-   mkConnection (fabric.v_to_slaves [accel0_slave_num], accel0.slave);
-`endif
 
 `ifdef HTIF_MEMORY
    AXI4_Slave_IFC#(Wd_Id, Wd_Addr, Wd_Data, Wd_User) htif <- mkAxi4LRegFile(bytes_per_htif);
@@ -223,12 +203,6 @@ module mkSoC_Top (SoC_Top_IFC);
       // UART
       core.core_external_interrupt_sources [irq_num_uart0].m_interrupt_req (intr);
       Integer last_irq_num = irq_num_uart0;
-
-`ifdef INCLUDE_ACCEL0
-      Bool intr_accel0 = accel0.interrupt_req;
-      core.core_external_interrupt_sources [irq_num_accel0].m_interrupt_req (intr_accel0);
-      last_irq_num = irq_num_accel0;
-`endif
 
       // Tie off remaining interrupt request lines (2..N)
       for (Integer j = last_irq_num + 1; j < valueOf (N_External_Interrupt_Sources); j = j + 1)
@@ -273,12 +247,6 @@ module mkSoC_Top (SoC_Top_IFC);
 				       soc_map.m_mem0_controller_addr_lim);
 
 	 uart0.set_addr_map (soc_map.m_uart0_addr_base, soc_map.m_uart0_addr_lim);
-
-`ifdef INCLUDE_ACCEL0
-	 accel0.init (fabric_default_id,
-		      soc_map.m_accel0_addr_base,
-		      soc_map.m_accel0_addr_lim);
-`endif
 
 	 if (verbosity != 0) begin
 	    $display ("  SoC address map:");

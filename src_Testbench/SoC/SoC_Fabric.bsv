@@ -68,13 +68,6 @@ module mkFabric_AXI4 (Fabric_AXI4_IFC);
 	 return tuple2 (True, fromInteger (htif_slave_num));
 `endif
 
-`ifdef INCLUDE_ACCEL0
-      // Accelerator 0
-      else if (   (soc_map.m_accel0_addr_base <= addr)
-	       && (addr < soc_map.m_accel0_addr_lim))
-	 return tuple2 (True, fromInteger (accel0_slave_num));
-`endif
-
       else
 	 return tuple2 (False, ?);
    endfunction
