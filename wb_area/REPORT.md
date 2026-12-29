@@ -32,7 +32,7 @@ unless `results.csv` says so.
 | 3 | 256 | 1081 | 8281 | 1.0 | 1065 | 2077 | 13 | 6204 | 3.145 | standalone test | PASS |
 | 5 | 256 | 1080 | 12488 | 2.0 | 1064 | 2076 | 13 | 10412 | 3.133 | standalone test | PASS |
 | 7 | 256 | 1083 | 16760 | 3.0 | 1067 | 2076 | 13 | 14684 | 3.125 | standalone test | PASS |
-| 9 | 256 |  |  |  |  |  |  |  |  |  | not run |
+| 9 | 256 | 1084 | 21097 | 4.0 | 1068 | 2077 | 13 | 19020 | 3.119 | standalone test | PASS |
 <!-- end of results -->
 
 WNS is the synthesis estimate for the whole wrapped top, including the stimulus
