@@ -34,16 +34,21 @@ include $(REPO)/builds/Resources/Include_Common.mk
 
 include $(REPO)/builds/Resources/Include_verilator.mk
 
-# Frozen LineBuffer snapshot: lb_4x4_k3_p4 (default) or lb_16x16_k3_p8 / lb_128x128_k3_p8
-WINDOW_LB ?= lb_4x4_k3_p4
-CUSTOM_DIRS = $(REPO)/window_poc/$(WINDOW_LB):$(REPO)/window_poc
-# ISA_WIN: Near_Mem-class WindowBuffer + custom-0 win.* instructions
-# WIN_DRAIN_MODE: scalar (default, win.get) or vector (sim consumer)
+# Window-buffer sources, generated for the chosen configuration
+W ?= 16
+K ?= 3
+P ?= 8
+WB_DIR = $(REPO)/build/wb_W$(W)_k$(K)_p$(P)
+
+.PHONY: window_buffer
+window_buffer:
+	python3 $(REPO)/window_poc/gen_window_buffer.py $(W) $(K) $(P) --out $(WB_DIR)
+
+compile: window_buffer
+
+CUSTOM_DIRS = $(WB_DIR):$(REPO)/window_poc
+BSC_COMPILATION_FLAGS += -D ISA_WIN -cpp -Xcpp -I$(WB_DIR)
 WIN_DRAIN_MODE ?= scalar
-BSC_COMPILATION_FLAGS += -D ISA_WIN -cpp -Xcpp -I$(REPO)/window_poc/$(WINDOW_LB)
-ifdef LPACE
-BSC_COMPILATION_FLAGS += -Xcpp -DLPACE=$(LPACE)
-endif
 ifeq ($(WIN_DRAIN_MODE),vector)
 BSC_COMPILATION_FLAGS += -D WIN_DRAIN_VECTOR
 endif

@@ -19,3 +19,7 @@ vpi_wrapper_*
 
 # Bare-metal example binaries (rebuild with piccolo-clang)
 sdk/examples/*.elf
+
+# Build output, including the generated window-buffer sources
+/build/
+__pycache__/
