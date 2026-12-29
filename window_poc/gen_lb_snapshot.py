@@ -1,7 +1,19 @@
 #!/usr/bin/env python3
-"""Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells."""
+"""Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells.
+
+  gen_lb_snapshot.py W K P            legacy snapshot in window_poc/lb_WxW_kK_pP
+                                      (unchanged output for the SoC scripts)
+  gen_lb_snapshot.py W K P --tb SCHED --height H --out DIR
+                                      snapshot for TbLineMerge.bsv with the
+                                      mkLine.configure settings in params.bsvh;
+                                      SCHED is `fixed` or `baseline`.
+                                      Exit 3 if the RTL cannot support the case.
+  gen_lb_snapshot.py W K P --check    print the derived settings only
+"""
 from __future__ import annotations
 
+import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -231,22 +243,152 @@ endpackage
 """
 
 
+# Limits read from lb_16x16_k3_p8/linebuffer.bsv, gen_merger() and write_params().
+BPP = 8
+SHIFT_BITS = 10
+WORDSIZE = 32          # mkLine overlap word
+OUTBITS = 256          # mkMerge window word
+WIDTH_MAX = (1 << 10) - 1   # image_width, cx0..cx2 are UInt#(10)
+MEM_DEPTH = 4096
+LOOP_MAX = (1 << 2) - 1     # loop_over, th are UInt#(2)
+MASK_MAX = 8                # mkMerge.configure mask m is Bit#(8)
+ITER_MAX = (1 << 4)         # iter = K-1 is UInt#(4)
+
+
+class Unsupported(ValueError):
+    pass
+
+
+def fill_sweeps_for(loop_over: int) -> int:
+    """Number of store-only sweeps mkLine performs for a given loop_over.
+    th is not advanced by the first sweep, so loop_over>=2 gives loop_over+1."""
+    if loop_over == 0:
+        return 0
+    return 1 if loop_over == 1 else loop_over + 1
+
+
+def tb_config(w: int, h: int, k: int, p: int) -> dict:
+    """Derive mkLine.configure(W, loop_over, s1, s2, s3, s4) from the RTL."""
+    o = k - 1
+    if p < 1 or k < 2:
+        raise Unsupported("need P>=1 and K>=2")
+    if w > WIDTH_MAX or w > MEM_DEPTH:
+        raise Unsupported(f"W={w} exceeds 10-bit mkLine width ({WIDTH_MAX})")
+    if w < k + 1 or h < k:
+        raise Unsupported("frame too small for K")
+    if k * k * BPP > OUTBITS:
+        raise Unsupported(f"window needs {k*k*BPP} bits > OutBits={OUTBITS}")
+    if o * BPP > WORDSIZE:
+        raise Unsupported(f"overlap needs {o*BPP} bits > WORDSIZE={WORDSIZE}")
+    if k > min(MASK_MAX, ITER_MAX):
+        raise Unsupported("K exceeds mkMerge.configure mask/iter width")
+    if max(p, o) >= (1 << SHIFT_BITS):
+        raise Unsupported("shift exceeds SHIFT width")
+    memin = (p + o) * BPP
+    narrow = (f"; also MEMIN={memin} < WORDSIZE={WORDSIZE} (truncate/zeroExtend in mkLine)"
+              if memin < WORDSIZE else "")
+
+    def check_width():
+        if narrow:
+            raise Unsupported(narrow[7:])
+
+    if p >= k:
+        check_width()
+        return dict(loop_over=0, s1=0, s2=p - k + 1, s3=p, s4=o, fill=0, first=p - k + 1)
+
+    need = -(-o // p)  # store-only sweeps before a strip completes a window
+    options = {fill_sweeps_for(l): l for l in range(1, LOOP_MAX + 1)}
+    if need not in options:
+        why = ("RTL does 1 sweep (loop_over=1) or loop_over+1 sweeps (loop_over>=2)"
+               if need <= max(options) else "loop_over/th are only 2 bits")
+        raise Unsupported(f"needs {need} fill sweeps; {why}{narrow}")
+    # s1 doubles after every concatenate sweep: offsets p, 2p, 4p, ...
+    for j in range(1, need):
+        if p << (j - 1) != j * p:
+            raise Unsupported(
+                f"needs {need} fill sweeps; s1 doubles so sweep {j} lands at "
+                f"offset {p << (j - 1)} instead of {j * p}")
+    if need * p != o:
+        raise Unsupported(f"{need} fill sweeps hold {need*p} rows != K-1={o}")
+    if h < need * p + 1:
+        raise Unsupported("frame shorter than fill sweeps")
+    check_width()
+    return dict(loop_over=options[need], s1=p, s2=p, s3=p, s4=need * p,
+                fill=need, first=p)
+
+
+def fix_schedule(src: str) -> str:
+    """Give every pipeline rule its own activity PulseWire and OR them.
+
+    PulseWire.send conflicts with itself, so a shared wire lets only one
+    stage fire per cycle. rl_perf_count still counts a cycle as busy when
+    at least one stage fired."""
+    n = src.count("pw_active.send;")
+    if n == 0:
+        raise RuntimeError("no pw_active.send found")
+    for i in range(n):
+        src = src.replace("pw_active.send;", f"pw_active[{i}].send;", 1)
+    decl = (f"// One wire per pipeline rule: a shared PulseWire serializes the stages.\n"
+            f"PulseWire pw_active[{n}];\n"
+            f"for (Integer i = 0; i < {n}; i = i + 1)\n"
+            f"    pw_active[i] <- mkPulseWire;\n"
+            f"Bool any_active = " + " || ".join(f"pw_active[{i}]" for i in range(n)) + ";")
+    src, c = re.subn(r"PulseWire\s+pw_active\s*<-\s*mkPulseWire;", decl, src)
+    assert c == 1
+    assert "if (pw_active)" in src
+    return src.replace("if (pw_active)", "if (any_active)")
+
+
+def write_tb_params(out: Path, h: int, cfg: dict) -> None:
+    keys = dict(TB_HEIGHT=h, TB_LOOP=cfg["loop_over"], TB_S1=cfg["s1"], TB_S2=cfg["s2"],
+                TB_S3=cfg["s3"], TB_S4=cfg["s4"], TB_FILL_SWEEPS=cfg["fill"],
+                TB_FIRST_LANES=cfg["first"])
+    with (out / "params.bsvh").open("a") as f:
+        f.write("// mkLine.configure settings and sweep layout for TbLineMerge.bsv\n")
+        for key, val in keys.items():
+            f.write(f"#define {key} {val}\n")
+
+
 def main() -> int:
-    if len(sys.argv) != 4:
-        print(f"Usage: {sys.argv[0]} <IMG> <K> <P>")
-        return 2
-    img, k, p = map(int, sys.argv[1:])
-    if (img - (k - 1)) % p != 0:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("img", type=int)
+    ap.add_argument("k", type=int)
+    ap.add_argument("p", type=int)
+    ap.add_argument("--height", type=int)
+    ap.add_argument("--tb", choices=("fixed", "baseline"))
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--out", type=Path)
+    a = ap.parse_args()
+    img, k, p = a.img, a.k, a.p
+    h = a.height if a.height is not None else img
+
+    cfg = None
+    if a.tb or a.check:
+        try:
+            cfg = tb_config(img, h, k, p)
+        except Unsupported as e:
+            print(f"SKIP {e}")
+            return 3
+        if a.check:
+            print(" ".join(f"{key}={val}" for key, val in cfg.items()))
+            return 0
+    elif (img - (k - 1)) % p != 0:
         print(f"WARN: (IMG-(K-1))%P = {(img - (k - 1)) % p} (paper still runs)")
-    name = f"lb_{img}x{img}_k{k}_p{p}"
-    out = ROOT / name
+
+    name = f"lb_{img}x{h}_k{k}_p{p}"
+    out = a.out or ROOT / name
     out.mkdir(parents=True, exist_ok=True)
+    fix = fix_schedule if a.tb == "fixed" else (lambda s: s)
     for f in ("datatypes.bsv", "barrell.bsv", "barrelr.bsv", "linebuffer.bsv"):
         src, dst = TEMPLATE / f, out / f
-        if src.resolve() != dst.resolve():
+        if f == "linebuffer.bsv" and a.tb == "fixed":
+            dst.write_text(fix(src.read_text()))
+        elif src.resolve() != dst.resolve():
             shutil.copy2(src, dst)
     write_params(out, img, k, p)
-    (out / "merger.bsv").write_text(gen_merger(k, p))
+    if cfg:
+        write_tb_params(out, h, cfg)
+    (out / "merger.bsv").write_text(fix(gen_merger(k, p)))
     print(f"✅ {name}  MEMIN={(p+k-1)*8}  REPL1={p-k+1}")
     return 0
 

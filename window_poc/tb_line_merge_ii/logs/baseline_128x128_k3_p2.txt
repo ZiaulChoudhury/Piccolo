@@ -1,0 +1,4 @@
+design=baseline
+TB_CFG W=128 H=128 K=3 P=2 loop_over=1 s1=2 s2=2 s3=2 s4=2 fill_sweeps=1 bands=64 exp_in=8192 exp_beats=7938 exp_wins=15876
+TB_RESULT W=128 H=128 K=3 P=2 in_offered=31934 in_accepted=8192 T_total=32407 T_active=7938 T_warmup=162 T_fill=128 T_lat=34 T_refill=682 T_other=23625 II_min=4 II_max=4 II_sum=31500 II_n=7875 refill_first=11 refill_max=11 wins=15876 peak_wins=15876 line_busy=24320 line_idle=8087 merge_busy=32256 merge_idle=151 T_tail=473 t_start=1 t_last_in=31934 t_first_out=163 t_end=32407 rtl_ok=1
+REF_CHECK checked=15876 mismatches=0 PASS

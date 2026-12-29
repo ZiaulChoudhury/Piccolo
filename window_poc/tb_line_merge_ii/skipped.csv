@@ -1,0 +1,4 @@
+group,W,H,K,P,reason
+P,128,128,3,1,needs 2 fill sweeps; RTL does 1 sweep (loop_over=1) or loop_over+1 sweeps (loop_over>=2); also MEMIN=24 < WORDSIZE=32 (truncate/zeroExtend in mkLine)
+P,128,128,5,1,needs 4 fill sweeps; s1 doubles so sweep 3 lands at offset 4 instead of 3
+P,128,128,5,2,needs 2 fill sweeps; RTL does 1 sweep (loop_over=1) or loop_over+1 sweeps (loop_over>=2)

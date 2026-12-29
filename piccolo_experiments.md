@@ -1209,3 +1209,199 @@ One spatial plane per `T_total`. `C*T_total` is C sequential planes. P=8 for K�
 | VGG16 Conv5_3 | 14×14×512 | 3 | 8 | 2 | 24 | 124 | 0.1935 | 0.7347 | 63488 | **RTL measured** |
 
 Full-HD / 8K planes sit at **eta ≈ 0.25**. Tiny conv maps (13×13, 14×14) sit near **0.19** because warm-up and the K-dependent band gap are a larger fraction of `T_total`. The ideal window ratio stays high on large maps; the RTL beat efficiency is set by II=4.
+
+---
+
+## 11. Standalone window-buffer efficiency after removing the 4-cycle interval (`2026-12-29`)
+
+**Question:** what is the measured efficiency of `mkLine`+`mkMerge` once the 4-cycle output interval seen in §10 is found and removed? Every cycle count and counter below comes from Bluesim RTL simulation. There are no projections. Percentages and differences are arithmetic on measured counts.
+
+Base: `main` @ `026512c`. All runs: one 8-bit plane, unit stride, valid windows only.
+
+### Method
+
+- `window_poc/TbLineMerge.bsv` instantiates `mkLine` and `mkMerge` directly. The driver offers one strip on every cycle while input remains, and the sink takes every `get_beat` on the cycle it is available.
+- Each configuration is built twice by `gen_lb_snapshot.py --tb baseline|fixed`. `baseline` is the unmodified §10 RTL. It reproduced the §10 `T_total` and `T_valid` counts on all 10 configurations shared with `window_poc/tb_line_merge_logs/all_results.txt`.
+- `T_total`: first accepted input strip through last valid output beat, inclusive. `T_active`: cycles in that span with a valid `mkMerge` beat. Efficiency = `T_active / T_total`.
+- The idle remainder is split with no overlap, and the testbench checks that `T_active + warmup + refill + other = T_total`:
+  - `warmup` = `t_first_out − t_start`. For P < K, `fill` is the number of cycles from `t_start` through acceptance of the last strip of the store-only fill sweeps, and `lat` is the rest of `warmup`.
+  - `lat` therefore holds the `K−1` column fill of the first band together with pipeline latency. The ports do not separate these two.
+  - `refill` = idle cycles between the last beat of one band and the first beat of the next.
+  - `other` = idle cycles between beats inside a band.
+- `II` = measured distance in cycles between consecutive beats inside a band. Minimum and maximum II were equal in every run.
+- `offered` counts cycles in which the driver held a strip out; `accepted` counts strips taken. `wins` is useful windows; `peak` = `T_active × P`. `L busy` and `M busy` are the internal `busy_cycles` counters over `[t_start, t_end]`.
+- When `H % P ≠ 0` the last band is zero-padded and only its useful lanes count as windows. Its beats still count in `T_active`.
+- Every output beat is dumped, and the Python reference in `tb_line_merge_suite.py` compares every byte of every window. The input is an asymmetric 8-bit pattern, so swapped rows and columns are caught. The testbench also waits 64 cycles past `t_end` to catch extra beats. All 58 runs passed with zero mismatches.
+
+Reproduce with `window_poc/run_tb_line_merge.sh` (or `window_poc/run_tb_line_merge.sh W H K P` for one point). Outputs in `window_poc/tb_line_merge_ii/`: `results.csv` (one row per run), `logs/`, `sched/`, `skipped.csv`.
+
+### Cause and fix of the 4-cycle interval
+
+**Cause.** `bsc -show-schedule` and `-show-rule-rel` confirm the suspected conflict. Every pipeline stage in `mkMerge` calls `pw_active.send` on one shared `PulseWire`, and `send` conflicts with itself. Each strip crosses four stages (`_Load` → `_Load2` → `_activate2` → `_activate11_fill`/`_activate11_emit`). Only one of them could fire per cycle, so one strip advanced every 4 cycles. `-show-rule-rel` lists `pw_active.wset vs. pw_active.wset` as a conflict in both orders. The baseline counters show the same thing: the 8192 `mkMerge` busy cycles for 2048 strips equal one cycle per stage per strip. `mkLine` had the same conflict (warning G0010): `load_when_P_more_K_store_overlap` and `load_steady_state_overlap_enq` blocked the other `mkLine` stages. The barrel shifters and the testbench had no blocking rules.
+
+**Fix.** `fix_schedule()` in `gen_lb_snapshot.py` gives each of these rules (5 in `mkMerge`, 7 in `mkLine`) its own `PulseWire` and ORs them. The rule conditions, state and datapath are unchanged. In the fixed build, no module has any blocking rule.
+
+**Counter meaning.** `rl_perf_count` still counts a cycle as busy when at least one stage fires. The values drop because stages now overlap (16×16, K=3, P=8: `L busy` 80 → 54, `M busy` 128 → 38). Busy counts from before and after the fix should not be compared as amounts of work.
+
+**Result.** Steady-state II went from **4** to **1** in all 29 configurations. With the fix, `other` = 0 and offered = accepted in every run.
+
+**Scope.** The fix is applied when the generator is called with `--tb fixed`. The plain `gen_lb_snapshot.py W K P` call and the checked-in `window_poc/lb_*` snapshots still produce the unfixed RTL, because `drain_modes_validate.sh` and `testbench_piccolo.sh` regenerate those snapshots for SoC builds. The fixed modules were not built or tested inside the Piccolo SoC.
+
+### Supported configurations and P < K settings
+
+`tb_config()` in `gen_lb_snapshot.py` checks each case before a build. Limits read from the RTL and generator:
+
+| Limit | Source | Accepted |
+|-------|--------|----------|
+| 10-bit `image_width`, `cx0`–`cx2` | `linebuffer.bsv` | W ≤ 1023 (640 is accepted) |
+| 4096-entry overlap BRAM FIFO | `linebuffer.bsv` | W ≤ 4096 |
+| 16-bit flow counters `fl_*` | `linebuffer.bsv` | only compared pairwise for `drained`; no run here exceeds 65535 strips |
+| 2-bit `loop_over`, `th` | `linebuffer.bsv` | `loop_over` ≤ 3 |
+| `WORDSIZE` = 32 | `gen_lb_snapshot.py` | `(K−1)·8 ≤ 32`, so K ≤ 5; also `(P+K−1)·8 ≥ 32` for `truncate`/`zeroExtend` |
+| `OutBits` = 256 | `gen_lb_snapshot.py` | `K·K·8 ≤ 256`, so K ≤ 5 |
+| mask `m` is `Bit#(8)`, `iter` `UInt#(4)` | `mkMerge.configure` | K ≤ 8 |
+
+For P ≥ K the generator keeps the existing settings: `loop_over=0, s1=0, s2=P−K+1, s3=P, s4=K−1`.
+
+For P < K, `mkLine` needs F = `(K−1)/P` store-only sweeps before the first output sweep. Each later strip then yields P windows. The generator sets:
+
+- `loop_over`. The first sweep does not advance `th`, so `loop_over=1` gives 1 fill sweep and `loop_over=L≥2` gives L+1. F=2 cannot be expressed, and the 2-bit fields stop at F=4.
+- `s1=P`, used only when F>1. `s1` doubles after each concatenating sweep, so only offsets P and 2P line up and F=4 fails.
+- `s3=P` (advance of the stored overlap per band) and `s4=F·P` (left shift of the new strip). `s2=P`; `shift_right` is unused in this mode.
+- F·P must equal K−1, because `REPLPADD = P+K−1` leaves no room for more stored rows.
+- Input sweeps = `ceil(H/P)`, of which the first F produce no output.
+
+| K | P | F | loop_over | s1 | s2 | s3 | s4 |
+|--:|--:|--:|--:|--:|--:|--:|--:|
+| 3 | 2 | 1 | 1 | 2 | 2 | 2 | 2 |
+| 5 | 4 | 1 | 1 | 4 | 4 | 4 | 4 |
+
+`WindowBuffer.bsv` uses `(loop_over=1, s1=1, s2=P, s3=P, s4=K−1)` for any P < K. That agrees with these two cases on every field that is used when F=1, but it is correct only for F=1.
+
+### Skipped cases
+
+| W×H | K | P | Reason |
+|-----|--:|--:|--------|
+| 128×128 | 3 | 1 | Needs 2 fill sweeps, which `loop_over` cannot express. `MEMIN`=24 is also narrower than `WORDSIZE`=32, so `mkLine` does not elaborate. |
+| 128×128 | 5 | 1 | Needs 4 fill sweeps. `loop_over=3` runs 4, but `s1` doubles (1, 2, 4), so the fourth sweep is stored at row 4 instead of 3. |
+| 128×128 | 5 | 2 | Needs 2 fill sweeps; the RTL performs 1 or 3. Running 3 would store 48 bits in a 32-bit `WORDSIZE`. |
+
+### Results: fixed design
+
+#### P sweep (128×128)
+
+| W×H | K | P | T_total | T_active | eff % | II | warmup | fill | lat | refill | other | offered | accepted | wins | peak | L busy | M busy |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128×128 | 3 | 2 | 8218 | 7938 | 96.59 | 1 | 156 | 128 | 28 | 124 | 0 | 8192 | 8192 | 15876 | 15876 | 8214 | 8067 |
+| 128×128 | 3 | 4 | 4122 | 4032 | 97.82 | 1 | 17 | 0 | 17 | 73 | 0 | 4096 | 4096 | 15876 | 16128 | 4118 | 4102 |
+| 128×128 | 3 | 8 | 2074 | 2016 | 97.20 | 1 | 17 | 0 | 17 | 41 | 0 | 2048 | 2048 | 15876 | 16128 | 2070 | 2054 |
+| 128×128 | 3 | 16 | 1050 | 1008 | 96.00 | 1 | 17 | 0 | 17 | 25 | 0 | 1024 | 1024 | 15876 | 16128 | 1046 | 1030 |
+| 128×128 | 5 | 4 | 4122 | 3844 | 93.26 | 1 | 158 | 128 | 30 | 120 | 0 | 4096 | 4096 | 15376 | 15376 | 4118 | 3971 |
+| 128×128 | 5 | 8 | 2074 | 1984 | 95.66 | 1 | 19 | 0 | 19 | 71 | 0 | 2048 | 2048 | 15376 | 15872 | 2070 | 2054 |
+| 128×128 | 5 | 16 | 1050 | 992 | 94.48 | 1 | 19 | 0 | 19 | 39 | 0 | 1024 | 1024 | 15376 | 15872 | 1046 | 1030 |
+
+#### Frame-size sweep (P=8)
+
+| W×H | K | P | T_total | T_active | eff % | II | warmup | fill | lat | refill | other | offered | accepted | wins | peak | L busy | M busy |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128×128 | 3 | 8 | 2074 | 2016 | 97.20 | 1 | 17 | 0 | 17 | 41 | 0 | 2048 | 2048 | 15876 | 16128 | 2070 | 2054 |
+| 128×128 | 5 | 8 | 2074 | 1984 | 95.66 | 1 | 19 | 0 | 19 | 71 | 0 | 2048 | 2048 | 15376 | 15872 | 2070 | 2054 |
+| 13×13 | 3 | 8 | 52 | 22 | 42.31 | 1 | 17 | 0 | 17 | 13 | 0 | 26 | 26 | 121 | 176 | 48 | 32 |
+| 14×14 | 3 | 8 | 54 | 24 | 44.44 | 1 | 17 | 0 | 17 | 13 | 0 | 28 | 28 | 144 | 192 | 50 | 34 |
+| 16×16 | 3 | 8 | 58 | 28 | 48.28 | 1 | 17 | 0 | 17 | 13 | 0 | 32 | 32 | 196 | 224 | 54 | 38 |
+| 32×32 | 3 | 8 | 154 | 120 | 77.92 | 1 | 17 | 0 | 17 | 17 | 0 | 128 | 128 | 900 | 960 | 150 | 134 |
+| 64×64 | 3 | 8 | 538 | 496 | 92.19 | 1 | 17 | 0 | 17 | 25 | 0 | 512 | 512 | 3844 | 3968 | 534 | 518 |
+| 224×224 | 3 | 8 | 6298 | 6216 | 98.70 | 1 | 17 | 0 | 17 | 65 | 0 | 6272 | 6272 | 49284 | 49728 | 6294 | 6278 |
+| 256×256 | 3 | 8 | 8218 | 8128 | 98.90 | 1 | 17 | 0 | 17 | 73 | 0 | 8192 | 8192 | 64516 | 65024 | 8214 | 8198 |
+| 512×512 | 3 | 8 | 32794 | 32640 | 99.53 | 1 | 17 | 0 | 17 | 137 | 0 | 32768 | 32768 | 260100 | 261120 | 32790 | 32774 |
+| 640×480 | 3 | 8 | 38426 | 38280 | 99.62 | 1 | 17 | 0 | 17 | 129 | 0 | 38400 | 38400 | 304964 | 306240 | 38422 | 38406 |
+| 13×13 | 5 | 8 | 52 | 18 | 34.62 | 1 | 19 | 0 | 19 | 15 | 0 | 26 | 26 | 81 | 144 | 48 | 32 |
+| 14×14 | 5 | 8 | 54 | 20 | 37.04 | 1 | 19 | 0 | 19 | 15 | 0 | 28 | 28 | 100 | 160 | 50 | 34 |
+| 16×16 | 5 | 8 | 58 | 24 | 41.38 | 1 | 19 | 0 | 19 | 15 | 0 | 32 | 32 | 144 | 192 | 54 | 38 |
+| 32×32 | 5 | 8 | 154 | 112 | 72.73 | 1 | 19 | 0 | 19 | 23 | 0 | 128 | 128 | 784 | 896 | 150 | 134 |
+| 64×64 | 5 | 8 | 538 | 480 | 89.22 | 1 | 19 | 0 | 19 | 39 | 0 | 512 | 512 | 3600 | 3840 | 534 | 518 |
+| 224×224 | 5 | 8 | 6298 | 6160 | 97.81 | 1 | 19 | 0 | 19 | 119 | 0 | 6272 | 6272 | 48400 | 49280 | 6294 | 6278 |
+| 256×256 | 5 | 8 | 8218 | 8064 | 98.13 | 1 | 19 | 0 | 19 | 135 | 0 | 8192 | 8192 | 63504 | 64512 | 8214 | 8198 |
+| 512×512 | 5 | 8 | 32794 | 32512 | 99.14 | 1 | 19 | 0 | 19 | 263 | 0 | 32768 | 32768 | 258064 | 260096 | 32790 | 32774 |
+| 640×480 | 5 | 8 | 38426 | 38160 | 99.31 | 1 | 19 | 0 | 19 | 247 | 0 | 38400 | 38400 | 302736 | 305280 | 38422 | 38406 |
+
+#### Height not divisible by P (W=128, K=3, P=8)
+
+| W×H | K | P | T_total | T_active | eff % | II | warmup | fill | lat | refill | other | offered | accepted | wins | peak | L busy | M busy |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128×128 | 3 | 8 | 2074 | 2016 | 97.20 | 1 | 17 | 0 | 17 | 41 | 0 | 2048 | 2048 | 15876 | 16128 | 2070 | 2054 |
+| 128×129 | 3 | 8 | 2202 | 2142 | 97.28 | 1 | 17 | 0 | 17 | 43 | 0 | 2176 | 2176 | 16002 | 17136 | 2198 | 2182 |
+| 128×130 | 3 | 8 | 2202 | 2142 | 97.28 | 1 | 17 | 0 | 17 | 43 | 0 | 2176 | 2176 | 16128 | 17136 | 2198 | 2182 |
+| 128×132 | 3 | 8 | 2202 | 2142 | 97.28 | 1 | 17 | 0 | 17 | 43 | 0 | 2176 | 2176 | 16380 | 17136 | 2198 | 2182 |
+| 128×135 | 3 | 8 | 2202 | 2142 | 97.28 | 1 | 17 | 0 | 17 | 43 | 0 | 2176 | 2176 | 16758 | 17136 | 2198 | 2182 |
+
+### Results: baseline (unfixed) design
+
+#### P sweep (128×128)
+
+| W×H | K | P | T_total | T_active | eff % | II | warmup | fill | lat | refill | other | offered | accepted | wins | peak | L busy | M busy |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128×128 | 3 | 2 | 32407 | 7938 | 24.49 | 4 | 162 | 128 | 34 | 682 | 23625 | 31934 | 8192 | 15876 | 15876 | 24320 | 32256 |
+| 128×128 | 3 | 4 | 16396 | 4032 | 24.59 | 4 | 23 | 0 | 23 | 341 | 12000 | 15923 | 4096 | 15876 | 16128 | 12160 | 16384 |
+| 128×128 | 3 | 8 | 8204 | 2016 | 24.57 | 4 | 23 | 0 | 23 | 165 | 6000 | 7731 | 2048 | 15876 | 16128 | 6016 | 8192 |
+| 128×128 | 3 | 16 | 4108 | 1008 | 24.54 | 4 | 23 | 0 | 23 | 77 | 3000 | 3635 | 1024 | 15876 | 16128 | 2944 | 4096 |
+| 128×128 | 5 | 4 | 16023 | 3844 | 23.99 | 4 | 170 | 128 | 42 | 570 | 11439 | 15551 | 4096 | 15376 | 15376 | 12032 | 15872 |
+| 128×128 | 5 | 8 | 8204 | 1984 | 24.18 | 4 | 31 | 0 | 31 | 285 | 5904 | 7731 | 2048 | 15376 | 15872 | 6016 | 8192 |
+| 128×128 | 5 | 16 | 4108 | 992 | 24.15 | 4 | 31 | 0 | 31 | 133 | 2952 | 3635 | 1024 | 15376 | 15872 | 2944 | 4096 |
+
+#### Frame-size sweep (P=8)
+
+| W×H | K | P | T_total | T_active | eff % | II | warmup | fill | lat | refill | other | offered | accepted | wins | peak | L busy | M busy |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128×128 | 3 | 8 | 8204 | 2016 | 24.57 | 4 | 23 | 0 | 23 | 165 | 6000 | 7731 | 2048 | 15876 | 16128 | 6016 | 8192 |
+| 128×128 | 5 | 8 | 8204 | 1984 | 24.18 | 4 | 31 | 0 | 31 | 285 | 5904 | 7731 | 2048 | 15376 | 15872 | 6016 | 8192 |
+| 13×13 | 3 | 8 | 116 | 22 | 18.97 | 4 | 23 | 0 | 23 | 11 | 60 | 26 | 26 | 121 | 176 | 65 | 104 |
+| 14×14 | 3 | 8 | 124 | 24 | 19.35 | 4 | 23 | 0 | 23 | 11 | 66 | 28 | 28 | 144 | 192 | 70 | 112 |
+| 16×16 | 3 | 8 | 140 | 28 | 20.00 | 4 | 23 | 0 | 23 | 11 | 78 | 32 | 32 | 196 | 224 | 80 | 128 |
+| 32×32 | 3 | 8 | 524 | 120 | 22.90 | 4 | 23 | 0 | 23 | 33 | 348 | 240 | 128 | 900 | 960 | 352 | 512 |
+| 64×64 | 3 | 8 | 2060 | 496 | 24.08 | 4 | 23 | 0 | 23 | 77 | 1464 | 1587 | 512 | 3844 | 3968 | 1472 | 2048 |
+| 224×224 | 3 | 8 | 25100 | 6216 | 24.76 | 4 | 23 | 0 | 23 | 297 | 18564 | 24627 | 6272 | 49284 | 49728 | 18592 | 25088 |
+| 256×256 | 3 | 8 | 32780 | 8128 | 24.80 | 4 | 23 | 0 | 23 | 341 | 24288 | 32308 | 8192 | 64516 | 65024 | 24320 | 32768 |
+| 512×512 | 3 | 8 | 131084 | 32640 | 24.90 | 4 | 23 | 0 | 23 | 693 | 97728 | 130611 | 32768 | 260100 | 261120 | 97792 | 131072 |
+| 640×480 | 3 | 8 | 153612 | 38280 | 24.92 | 4 | 23 | 0 | 23 | 649 | 114660 | 153139 | 38400 | 304964 | 306240 | 114560 | 153600 |
+| 13×13 | 5 | 8 | 116 | 18 | 15.52 | 4 | 31 | 0 | 31 | 19 | 48 | 26 | 26 | 81 | 144 | 65 | 104 |
+| 14×14 | 5 | 8 | 124 | 20 | 16.13 | 4 | 31 | 0 | 31 | 19 | 54 | 28 | 28 | 100 | 160 | 70 | 112 |
+| 16×16 | 5 | 8 | 140 | 24 | 17.14 | 4 | 31 | 0 | 31 | 19 | 66 | 32 | 32 | 144 | 192 | 80 | 128 |
+| 32×32 | 5 | 8 | 524 | 112 | 21.37 | 4 | 31 | 0 | 31 | 57 | 324 | 240 | 128 | 784 | 896 | 352 | 512 |
+| 64×64 | 5 | 8 | 2060 | 480 | 23.30 | 4 | 31 | 0 | 31 | 133 | 1416 | 1587 | 512 | 3600 | 3840 | 1472 | 2048 |
+| 224×224 | 5 | 8 | 25100 | 6160 | 24.54 | 4 | 31 | 0 | 31 | 513 | 18396 | 24627 | 6272 | 48400 | 49280 | 18592 | 25088 |
+| 256×256 | 5 | 8 | 32780 | 8064 | 24.60 | 4 | 31 | 0 | 31 | 589 | 24096 | 32308 | 8192 | 63504 | 64512 | 24320 | 32768 |
+| 512×512 | 5 | 8 | 131084 | 32512 | 24.80 | 4 | 31 | 0 | 31 | 1197 | 97344 | 130611 | 32768 | 258064 | 260096 | 97792 | 131072 |
+| 640×480 | 5 | 8 | 153612 | 38160 | 24.84 | 4 | 31 | 0 | 31 | 1121 | 114300 | 153139 | 38400 | 302736 | 305280 | 114560 | 153600 |
+
+#### Height not divisible by P (W=128, K=3, P=8)
+
+| W×H | K | P | T_total | T_active | eff % | II | warmup | fill | lat | refill | other | offered | accepted | wins | peak | L busy | M busy |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 128×128 | 3 | 8 | 8204 | 2016 | 24.57 | 4 | 23 | 0 | 23 | 165 | 6000 | 7731 | 2048 | 15876 | 16128 | 6016 | 8192 |
+| 128×129 | 3 | 8 | 8716 | 2142 | 24.58 | 4 | 23 | 0 | 23 | 176 | 6375 | 8243 | 2176 | 16002 | 17136 | 6400 | 8704 |
+| 128×130 | 3 | 8 | 8716 | 2142 | 24.58 | 4 | 23 | 0 | 23 | 176 | 6375 | 8243 | 2176 | 16128 | 17136 | 6400 | 8704 |
+| 128×132 | 3 | 8 | 8716 | 2142 | 24.58 | 4 | 23 | 0 | 23 | 176 | 6375 | 8243 | 2176 | 16380 | 17136 | 6400 | 8704 |
+| 128×135 | 3 | 8 | 8716 | 2142 | 24.58 | 4 | 23 | 0 | 23 | 176 | 6375 | 8243 | 2176 | 16758 | 17136 | 6400 | 8704 |
+
+### How efficiency changes (fixed design)
+
+`T_total` exceeds the number of accepted strips by 26 cycles in every run. For K=3 that overhead is the same whether it shows up as warmup and refill (P ≥ K) or mostly as warmup (P < K).
+
+- **P.** Doubling P halves the number of input strips, and `T_total` nearly halves with it. Efficiency dips slightly as P grows (K=3: 97.82% at P=4, 97.20% at P=8, 96.00% at P=16), because the fixed 26-cycle overhead is spread over fewer beats.
+- **K.** `T_total` is identical for K=3 and K=5 at the same W, H and P. K=5 spends 2 more cycles per band filling columns, so warmup (+2) and each refill (+2) grow and efficiency falls (128×128, P=8: 97.20% → 95.66%).
+- **Frame size.** Efficiency rises steeply with size: 42.31% at 13×13, 77.92% at 32×32, 92.19% at 64×64 and 99.53% at 512×512 for K=3. On 13×13 the 30 idle cycles (17 warmup + 13 refill) outnumber the 22 active ones. Wider frames amortize the per-band `K−1` fill, which is why 640×480 (99.62%) edges out 512×512.
+- **First band transition.** With P ≥ K the first transition costs 13 (K=3) or 15 (K=5) idle cycles, against `K−1` later. `load_steady_state` is enabled only after all W overlap entries of the first band have left the 10-stage `shift_right` pipeline, and later bands also pass through the 10-stage `shift_left`. This is structural, so it was left alone.
+- **P < K.** The initial fill sweep costs 128 cycles, and `lat` is 28–30 rather than 17–19 because the first band already takes the steady path. Later transitions cost only `K−1` cycles. Efficiency is lower than for the next P up (96.59% for K=3, P=2; 93.26% for K=5, P=4), while lane use is full (`wins` = `peak`). With only one fill sweep supported, the multi-sweep concatenate path was not measured.
+- **Partial last band.** H=129…135 all add one full band (128 cycles) and measure 97.28%. Beat efficiency hides the lost lanes: at H=129, 16002 of 17136 lane slots hold useful windows, compared with 15876 of 16128 at H=128.
+
+### Earlier measurements taken with the unfixed RTL
+
+Every Piccolo measurement in this file that uses `mkLine`/`mkMerge` was taken with the shared `pw_active`. It is present in all snapshot revisions from `7b5a885` (E1/E3) through `026512c`. These results were left untouched and should be rechecked with the fixed schedule before reuse:
+
+- §3 **E8** and everything built on it: the C1/C2 roofline runs, C4 ping-pong (blocking, non-blocking, lean) and the C4 P-sweep. E8b `mkMerge` busy = 8192 and `mkLine` busy = 6016 match the unfixed baseline here. §3 attributes the remaining ~10k idle cycles mostly to pipeline drain; the shared wire is another contributor.
+- §9 scalar `win.get` pilot (`mbusy` 8192 = 4 × 2048).
+- §10: the II=4 constant, the derived formula and the projections all describe the unfixed schedule. The §10 `T_total` formula must not be used for the fixed design.
+- §1–§3 E1 and E3–E7 (and E2) also carry the shared wire in the older pre-E8 RTL, which was not measured here. E7's 12-cycle pacing already exceeds the 4-cycle interval.
+
+E0 (stub), C_PREP and the software baselines (C_sw, SW-Naive, SW-Opt) do not exercise this pipeline.
