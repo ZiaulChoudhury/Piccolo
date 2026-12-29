@@ -10,6 +10,7 @@ and an image width of 2048. K, P and the width are fixed in each entry.
 | | |
 |---|---|
 | Results | [`results.csv`](results.csv), and with explanations in [`REPORT.md`](REPORT.md) |
+| Verilog | `entries/<K>_<P>/rtl/` |
 | Vivado reports | `entries/<K>_<P>/reports/` |
 | Validation logs | `entries/<K>_<P>/validation.txt`, and for (3,4) `soc_validation.txt` |
 
@@ -251,5 +252,6 @@ vivado -mode batch -source wb_area/synth.tcl -tclargs wb_area/entries/3_4 xcvu9p
 | `results.py` | Reads the reports into `results.csv` and `REPORT.md`. |
 | `entries/<K>_<P>/` | `src/`, `rtl/`, `manifest.txt` (SHA-256), `validation.txt`, `status.txt`, `reports/`. |
 
-`rtl/` is committed for (3,4) and (9,64) only. For the others, `flow.py` or `verify.py`
-rebuilds it, and `manifest.txt` identifies it.
+`rtl/` holds the exact Verilog that Vivado read, for all 16 entries: `mkLine.v`,
+`mkMerge.v`, `BRAM2.v` and the synthesis wrapper `wb_synth_top.v`. `manifest.txt` has the
+hashes.

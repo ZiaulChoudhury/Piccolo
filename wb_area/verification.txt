@@ -1,17 +1,17 @@
 SAME      K=3 P=4: sources, verilog, library, wrapper, soc, kept
-SAME      K=5 P=4: sources, verilog, library, wrapper
-SAME      K=7 P=4: sources, verilog, library, wrapper
-SAME      K=9 P=4: sources, verilog, library, wrapper
-SAME      K=3 P=16: sources, verilog, library, wrapper
-SAME      K=5 P=16: sources, verilog, library, wrapper
-SAME      K=7 P=16: sources, verilog, library, wrapper
-SAME      K=9 P=16: sources, verilog, library, wrapper
-SAME      K=3 P=64: sources, verilog, library, wrapper
-SAME      K=5 P=64: sources, verilog, library, wrapper
-SAME      K=7 P=64: sources, verilog, library, wrapper
-SAME      K=3 P=256: sources, verilog, library, wrapper
+SAME      K=5 P=4: sources, verilog, library, wrapper, kept
+SAME      K=7 P=4: sources, verilog, library, wrapper, kept
+SAME      K=9 P=4: sources, verilog, library, wrapper, kept
+SAME      K=3 P=16: sources, verilog, library, wrapper, kept
+SAME      K=5 P=16: sources, verilog, library, wrapper, kept
+SAME      K=7 P=16: sources, verilog, library, wrapper, kept
+SAME      K=9 P=16: sources, verilog, library, wrapper, kept
+SAME      K=3 P=64: sources, verilog, library, wrapper, kept
+SAME      K=5 P=64: sources, verilog, library, wrapper, kept
+SAME      K=7 P=64: sources, verilog, library, wrapper, kept
+SAME      K=3 P=256: sources, verilog, library, wrapper, kept
 SAME      K=9 P=64: sources, verilog, library, wrapper, kept
-SAME      K=5 P=256: sources, verilog, library, wrapper
-SAME      K=7 P=256: sources, verilog, library, wrapper
-SAME      K=9 P=256: sources, verilog, library, wrapper
+SAME      K=5 P=256: sources, verilog, library, wrapper, kept
+SAME      K=7 P=256: sources, verilog, library, wrapper, kept
+SAME      K=9 P=256: sources, verilog, library, wrapper, kept
 16 of 16 entries: the synthesized RTL is the RTL of the committed sources

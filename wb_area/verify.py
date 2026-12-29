@@ -14,7 +14,7 @@ synthesis:
   wrapper   wb_synth_top.v, files.f and constraints.xdc are what gen_top.py writes
   soc       (3,4) only: mkLine.v, mkMerge.v and BRAM2.v are the files that ran
             inside Piccolo (soc_validation.txt)
-  kept      Verilog committed in rtl/ is what the manifest names
+  kept      the Verilog committed in rtl/ is what the manifest names
 """
 import shutil
 import sys
@@ -55,9 +55,8 @@ def verify(tag):
         log = (entry / "soc_validation.txt").read_text()
         result["soc"] = "SOC VALIDATION PASS" in log and all(
             f"{kept['rtl/' + f]}  {f}" in log for f in flow.CORE)
-    if tag in ("3_4", "9_64"):
-        result["kept"] = same(*((f"rtl/{f}", entry / "rtl" / f)
-                                for f in (*flow.CORE, "wb_synth_top.v")))
+    result["kept"] = same(*((f"rtl/{f}", entry / "rtl" / f)
+                            for f in (*flow.CORE, "wb_synth_top.v")))
     ok = all(result.values())
     print("SAME     " if ok else "DIFFERENT", f"K={k} P={p}:",
           ", ".join(n if v else f"{n} DIFFERS" for n, v in result.items()), flush=True)
