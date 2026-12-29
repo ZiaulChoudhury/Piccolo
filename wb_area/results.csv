@@ -5,7 +5,7 @@ K,P,W,validation,LUT,LUTRAM,SRL,FF,RAMB36,RAMB18,BRAM36_equiv,DSP,mkLine_LUT,mkL
 9,4,2048,standalone,53,0,0,922,4,0,4.0,0,37,46,13,876,3.048,PASS
 3,16,2048,,,,,,,,,,,,,,,not run
 5,16,2048,,,,,,,,,,,,,,,FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/5_16/free/obj'
-7,16,2048,,,,,,,,,,,,,,,not run
+7,16,2048,,,,,,,,,,,,,,,FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/7_16/free/obj'
 9,16,2048,,,,,,,,,,,,,,,not run
 3,64,2048,,,,,,,,,,,,,,,not run
 5,64,2048,,,,,,,,,,,,,,,not run
