@@ -37,6 +37,7 @@ def check_dump(path, w, h, k, p, pmax, winbits):
             ref[c].append(win)
 
     fill_sweeps = 0 if p >= k else -(-( k - 1) // p)
+    fill_waste = fill_sweeps * p - (k - 1) if p < k else 0
     nbands = -(-h // p)
     beat_bytes = pmax * (winbits // 8)
 
@@ -45,14 +46,24 @@ def check_dump(path, w, h, k, p, pmax, winbits):
     mism = 0
     mask_err = 0
     checked = 0
-    row = 0  # output row (always starts at 0 — no fill waste)
+    row = 0
+
+    # The last fill sweep may also emit if fill_waste > 0
+    first_output_band = fill_sweeps
+    if fill_waste > 0 and fill_sweeps > 0:
+        first_output_band = fill_sweeps - 1  # last fill sweep emits too
 
     for b in range(nbands):
-        if b < fill_sweeps:
+        if b < first_output_band:
             continue
-        # Compute expected valid lanes
-        if b == fill_sweeps and p >= k:
+
+        # Compute expected valid lanes for this band
+        if b == first_output_band and p >= k:
             lanes = p - k + 1
+        elif b == first_output_band and fill_waste > 0:
+            lanes = p - fill_waste  # last fill sweep: reduced lanes
+        elif b == fill_sweeps and p < k and fill_waste == 0:
+            lanes = p
         else:
             lanes = p
         # Clip to remaining output rows
@@ -61,7 +72,7 @@ def check_dump(path, w, h, k, p, pmax, winbits):
             break
 
         for c in range(ncol):
-            beat_idx = (b - fill_sweeps) * ncol + c
+            beat_idx = (b - first_output_band) * ncol + c
             if beat_idx >= len(lines):
                 mism += 1
                 continue
@@ -109,7 +120,7 @@ def check_dump(path, w, h, k, p, pmax, winbits):
         mism += 1
 
     # Check total beat count
-    expected_beats = (nbands - fill_sweeps) * ncol
+    expected_beats = (nbands - first_output_band) * ncol
     if len(lines) != expected_beats:
         print("BEAT COUNT: got %d expected %d" % (len(lines), expected_beats))
         # Extra beats are an error

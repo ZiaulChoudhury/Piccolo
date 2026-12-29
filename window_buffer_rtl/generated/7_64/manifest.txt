@@ -1,2 +1,8 @@
 K_MAX=7 P_MAX=64 IC_MAX=1024 D=8
+mode=configurable
 top=mkHardware
+core_path=mkHardware/core
+clock=CLK
+reset=RST_N
+overlap_bram_width=48
+overlap_bram_depth=1024

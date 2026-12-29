@@ -5,25 +5,15 @@
 #define K_MAX      5
 #define P_MAX      64
 #define IC_MAX     1024
-
-// Overlap memory word: (K_MAX-1)*D bits
 #define OVL_WIDTH  32
-
-// Aggregate vector: (P_MAX + K_MAX - 1) elements of D bits
 #define AGG_ELEMS  68
 #define AGG_WIDTH  544
-
-// Input strip width: P_MAX * D bits
 #define IN_WIDTH   512
-
-// Window lane: K_MAX^2 * D bits
 #define WIN_BITS   200
-
-// Column bits: K_MAX * D
 #define COL_BITS   40
-
-// Counter widths
 #define IC_BITS    11
 #define P_BITS     7
 #define K_BITS     3
 #define FILL_BITS  7
+#define SH_BITS    10
+#define FIXED_MODE 0

@@ -1,5 +1,7 @@
+BRAM2.v
+FIFO2.v
 mkCore.v
 mkHardware.v
 mkLine.v
 mkMerge.v
-# Bluespec library modules
+SizedFIFO.v

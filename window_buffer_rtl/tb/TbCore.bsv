@@ -24,9 +24,15 @@ import Core       :: *;
 #define NROW     ((TB_HEIGHT) - (TB_K) + 1)
 #define NWIN     ((NROW) * (NCOL))
 #define NFILL_SWEEPS ((TB_K > TB_P) ? (((TB_K) - 1 + (TB_P) - 1) / (TB_P)) : 0)
-#define NOUTB    (((NBAND) - (NFILL_SWEEPS)) * (NCOL))
-// First band valid lanes: P-K+1 for P>=K, P for P<K (all windows start at row 0)
-#define FIRST_LANES ((TB_P >= TB_K) ? (TB_P - TB_K + 1) : TB_P)
+// Output bands: for fill_waste > 0, the last fill sweep also emits
+#define FIRST_OUTPUT_BAND ((FILL_WASTE > 0 && NFILL_SWEEPS > 0) ? (NFILL_SWEEPS - 1) : NFILL_SWEEPS)
+#define NOUTB    (((NBAND) - (FIRST_OUTPUT_BAND)) * (NCOL))
+// First band valid lanes
+// P>=K: P-K+1
+// P<K: P - (F*P - (K-1)) where F = ceil((K-1)/P)
+#define FILL_SWEEPS ((TB_K > TB_P) ? (((TB_K) - 1 + (TB_P) - 1) / (TB_P)) : 0)
+#define FILL_WASTE  ((TB_K > TB_P) ? ((FILL_SWEEPS) * (TB_P) - ((TB_K) - 1)) : 0)
+#define FIRST_LANES ((TB_P >= TB_K) ? (TB_P - TB_K + 1) : (TB_P - FILL_WASTE))
 
 (* synthesize *)
 module mkTbCore ();
