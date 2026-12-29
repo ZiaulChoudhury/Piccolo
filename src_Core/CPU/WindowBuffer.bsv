@@ -1,7 +1,9 @@
 // Copyright (c) 2026 — Near_Mem-class window FU for Piccolo
 // Stage2 box: mkLine + mkMerge behind win.cfg / win.get / win.stat / win.start
 //             win.start retires at once; its D$ stream runs on rg_nb_stream.
-//             Software reads the windows with win.get, 32 bits at a time.
+//             WIN_DRAIN_MODE selects at build time who takes the windows:
+//             scalar: software reads them with win.get, 32 bits at a time.
+//             vector: mkWinVecConsumer, a simulation model, takes whole beats.
 //             W, K and P come from the generated params.bsvh.
 //
 // Note: Piccolo MMU_Cache D$ is strictly 1-outstanding. "Outstanding" on the
@@ -22,12 +24,15 @@ import ISA_Decls  :: *;
 
 import linebuffer :: *;
 import merger     :: *;
+`ifdef WIN_DRAIN_VECTOR
+import WinVecConsumer :: *;
+`endif
 #include "params.bsvh"
 
 // 64b DRAM beats needed to carry REPL pixels (zero-padded to MEMIN in HW).
 #define STRIP_BEATS ((REPL + 7) / 8)
 
-// Small slack between window production and win.get.
+// Small slack between window production and win.get (scalar mode).
 #ifndef DRAIN_Q
 #define DRAIN_Q 16
 #endif
@@ -60,6 +65,15 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Line  px <- mkLine;
    Merge mx <- mkMerge;
 
+   // Drain mode chosen at build time by WIN_DRAIN_MODE.
+   function Bool fn_drain_vector;
+`ifdef WIN_DRAIN_VECTOR
+      return True;
+`else
+      return False;
+`endif
+   endfunction
+
    Reg #(WinState)  rg_state     <- mkReg (WIN_IDLE);
    Reg #(Bit #(32)) rg_stat_sel  <- mkReg (0);
    Reg #(WordXL)    rg_result    <- mkReg (0);
@@ -80,7 +94,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bit #(3))                 rg_n       <- mkReg (0);
    Vector #(4, Reg #(Bit #(64)))  rg_s       <- replicateM (mkRegU);
 
+`ifndef WIN_DRAIN_VECTOR
    FIFOF #(Bit #(OutBits)) drainQ <- mkSizedFIFOF (DRAIN_Q);
+`endif
 
    Reg #(Bit #(OutBits)) rg_pend[32];
    for (Integer i = 0; i < 32; i = i + 1)
@@ -118,8 +134,24 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bool)   dw_valid  <- mkDWire (False);
    Reg #(WordXL) dw_result <- mkDWire (?);
 
+`ifdef WIN_DRAIN_VECTOR
+   WinVecConsumer_IFC vec_cons <- mkWinVecConsumer;
+`endif
+
    function Bool fn_get_ready;
+`ifdef WIN_DRAIN_VECTOR
+      return False;
+`else
       return rg_ser_valid || drainQ.notEmpty;
+`endif
+   endfunction
+
+   function Bool fn_drain_ready;
+`ifdef WIN_DRAIN_VECTOR
+      return (rg_pend_n != 0);
+`else
+      return rg_ser_valid || drainQ.notEmpty;
+`endif
    endfunction
 
    function Action fa_strip_put (Bit #(64) data);
@@ -212,7 +244,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_perf_frozen     <= False;
 	 rg_nb_stream    <= False;
 	 rg_beat_xor     <= 0;
+`ifndef WIN_DRAIN_VECTOR
 	 drainQ.clear;
+`endif
       endaction
    endfunction
 
@@ -232,12 +266,14 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	       rg_ser_phase <= ph + 1;
 	 end
 	 else begin
+`ifndef WIN_DRAIN_VECTOR
 	    let w = drainQ.first;
 	    drainQ.deq;
 	    rdata = truncate (w);
 	    rg_ser_win   <= w;
 	    rg_ser_valid <= (nchunk > 1);
 	    rg_ser_phase <= 1;
+`endif
 	 end
 	 return rdata;
       endactionvalue
@@ -270,6 +306,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_pend_i <= 0;
    endrule
 
+`ifndef WIN_DRAIN_VECTOR
    rule rl_flush_pend (rg_pend_n != 0 && drainQ.notFull);
       let w = rg_pend[rg_pend_i];
       drainQ.enq (w);
@@ -277,10 +314,21 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_pend_n <= rg_pend_n - 1;
       rg_win_count <= rg_win_count + 1;
    endrule
+`else
+   rule rl_vec_drain (rg_pend_n != 0 && vec_cons.accept);
+      Vector #(REPL, Bit #(OutBits)) beat = newVector;
+      for (Integer i = 0; i < REPL; i = i + 1)
+	 beat[i] = rg_pend[i];
+      vec_cons.put_beat (beat, rg_pend_n);
+      rg_win_count <= rg_win_count + zeroExtend (rg_pend_n);
+      rg_pend_n <= 0;
+      rg_pend_i <= 0;
+   endrule
+`endif
 
    // Freeze once line+merge have produced the last beat into rg_pend.
-   // Do not wait for software to empty rg_pend / drainQ, so slow win.get
-   // code cannot inflate busy/idle past end of production.
+   // Do not wait for the drain consumer to empty rg_pend / drainQ, so a
+   // slow consumer cannot inflate busy/idle past end of production.
    rule rl_drain_probe;
       dw_fu_drained <= px.drained && mx.drained;
    endrule
@@ -405,8 +453,10 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 st = 0;
       end
       else if (sel == 10) begin
-	 // bits 0 and 1: win.get will not stall; bits 31:8: windows produced
-	 if (fn_get_ready) st = st | 3;
+	 // bit 0: a window is ready to drain (selected mode's queue/pending)
+	 // bit 1: win.get will not stall; bits 31:8: windows drained from rg_pend
+	 if (fn_drain_ready) st = st | 1;
+	 if (fn_get_ready)  st = st | 2;
 	 st = st | (rg_win_count << 8);
       end
       else if (sel == 11) begin

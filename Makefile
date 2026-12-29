@@ -6,22 +6,30 @@
 #
 #   make                  build the simulator for the default configuration
 #   make W=16 K=3 P=4     build another window-buffer configuration
+#   make WIN_DRAIN_MODE=vector    build with the simulated vector consumer
 #   make rtl              generate Verilog only
 #   make clean            remove all build output
 #
 # W = image width, K = window size (KxK), P = rows per input strip.
-# Each configuration has its own folders under build/:
-#   build/wb_W<W>_k<K>_p<P>/    generated window-buffer sources
-#   build/sim_W<W>_k<K>_p<P>/   Verilog_RTL/, compiler output and exe_HW_sim
+# WIN_DRAIN_MODE = scalar (default): software reads windows with win.get.
+#                  vector: a simulation model takes them and writes dump files.
+# Each configuration and drain mode has its own folders under build/:
+#   build/wb_W<W>_k<K>_p<P>/           generated sources, same for both modes
+#   build/sim_W<W>_k<K>_p<P>_<mode>/   Verilog_RTL/, compiler output, exe_HW_sim
 
 W ?= 16
 K ?= 3
 P ?= 8
+WIN_DRAIN_MODE ?= scalar
+
+ifeq ($(filter $(WIN_DRAIN_MODE),scalar vector),)
+$(error WIN_DRAIN_MODE must be scalar or vector, not '$(WIN_DRAIN_MODE)')
+endif
 
 REPO    := $(CURDIR)
 CONFIG   = W$(W)_k$(K)_p$(P)
 WB_DIR   = $(REPO)/build/wb_$(CONFIG)
-SIM_DIR  = $(REPO)/build/sim_$(CONFIG)
+SIM_DIR  = $(REPO)/build/sim_$(CONFIG)_$(WIN_DRAIN_MODE)
 
 TOPFILE   = $(REPO)/src_Testbench/Top/Top_HW_Side.bsv
 TOPMODULE = mkTop_HW_Side
@@ -60,7 +68,7 @@ CORE_DIRS = $(REPO)/src_Core/CPU:$(REPO)/src_Core/ISA:$(REPO)/src_Core/RegFiles:
 
 TESTBENCH_DIRS = $(REPO)/src_Testbench/Top:$(REPO)/src_Testbench/SoC:$(REPO)/src_Testbench/Fabrics/AXI4
 
-BSC_PATH = $(WB_DIR):$(CORE_DIRS):$(TESTBENCH_DIRS):+
+BSC_PATH = $(WB_DIR):$(REPO)/window_poc:$(CORE_DIRS):$(TESTBENCH_DIRS):+
 
 BSC_FLAGS = \
 	-D RV32 \
@@ -76,7 +84,12 @@ BSC_FLAGS = \
 	+RTS -K128M -RTS  -show-range-conflict \
 	-cpp -Xcpp -I$(WB_DIR)
 
-BSV_SOURCES = $(wildcard $(REPO)/src_Core/*/*.bsv \
+ifeq ($(WIN_DRAIN_MODE),vector)
+BSC_FLAGS += -D WIN_DRAIN_VECTOR
+endif
+
+BSV_SOURCES = $(wildcard $(REPO)/window_poc/*.bsv \
+			 $(REPO)/src_Core/*/*.bsv \
 			 $(REPO)/src_Testbench/*/*.bsv \
 			 $(REPO)/src_Testbench/*/*.bsvi \
 			 $(REPO)/src_Testbench/Fabrics/*/*.bsv)
