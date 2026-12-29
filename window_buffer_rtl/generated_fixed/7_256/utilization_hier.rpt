@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
+| Date         : Tue Dec 29 20:06:43 2026
+| Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file utilization_hier.rpt
+| Design       : mkHardware
+| Device       : xcvu9p-flga2104-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|    Instance    |  Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| mkHardware     |   (top) |      23050 |      23050 |       0 |    0 | 22242 |      1 |      1 |    0 |          0 |
+|   (mkHardware) |   (top) |      21758 |      21758 |       0 |    0 |  5478 |      0 |      0 |    0 |          0 |
+|   core         |  mkCore |       1292 |       1292 |       0 |    0 | 16764 |      1 |      1 |    0 |          0 |
+|     (core)     |  mkCore |          2 |          2 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     ln         |  mkLine |       1052 |       1052 |       0 |    0 |  2082 |      1 |      1 |    0 |          0 |
+|       (ln)     |  mkLine |       1028 |       1028 |       0 |    0 |  2082 |      0 |      0 |    0 |          0 |
+|       mem      |   BRAM2 |         24 |         24 |       0 |    0 |     0 |      1 |      1 |    0 |          0 |
+|     mg         | mkMerge |        238 |        238 |       0 |    0 | 14682 |      0 |      0 |    0 |          0 |
++----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+
