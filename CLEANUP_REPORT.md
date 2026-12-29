@@ -29,14 +29,14 @@ Base: `main` at `321ca0e36c2520d32a9db510aa8cbceda158d611`. This is a cleanup. A
 | `src_Testbench/gdbstub_tcp_tcp/`, `src_SSITH_P1/` | Removed | GDB stub; FPGA integration |
 | `builds/` | Replaced by `Makefile` | Kept only `builds/Resources/Verilator_resources/`, which the Makefile uses |
 | `Tests/`, `sdk/` | Removed | Used from `main` for verification only |
-| `window_poc/` | Replaced | Now `gen_window_buffer.py` (from `gen_lb_snapshot.py`) and `templates/` (from `lb_16x16_k3_p8`). Removed all `lb_*` snapshots, testbenches, scripts, logs and `WinVecConsumer.bsv`. |
+| `window_poc/` | Replaced | Now `gen_window_buffer.py` (from `gen_lb_snapshot.py`) and `templates/` (from `lb_16x16_k3_p8`). Removed all `lb_*` snapshots, testbenches, scripts and logs. `WinVecConsumer.bsv` is kept unchanged from `main`. |
 | `doc/known_limits.md`, `CLEANUP_REPORT.md` | Added | |
 
 ## Changes inside the core
 
 - **`WindowBuffer.bsv`**
   - Removed the `put#`, `launch start`, `freeze` and `cfg done` prints. Error prints stay.
-  - Removed the vector drain mode (`WIN_DRAIN_VECTOR`, `fn_drain_vector`, `fn_drain_ready`).
+  - Kept the vector drain mode (`WIN_DRAIN_VECTOR`, `fn_drain_vector`, `fn_drain_ready`, `rl_vec_drain`) and the meaning of `win.stat` selector 10. Commit `ab06c01` removed them by mistake; a later commit restored them from `main`. `fn_drain_vector` now has no caller, because only the removed `cfg done` print used it.
   - Removed `rg_put_count`, which only the prints read.
   - Removed the `LPACE = SHIFT + 2` fallback. `params.bsvh` always defines `LPACE`.
   - The conversion of a 64-bit beat to a strip now works for every strip width. Before, widths of 40 and 56 bits did not compile (K=3 P=3, K=3 P=5, K=4 P=4).
@@ -75,13 +75,47 @@ Tools: bsc 2023.01-6-g034050db, Verilator 5.042, clang/lld for RV32IMAC. The bas
 
 The simulation logs of each pair are identical, including every counter value, after dropping the removed prints and the simulation speed. The adapted test is a temporary copy of `window_poc_drain.c` that reads `(K*K+3)/4` chunks per window. The original handles only K=3.
 
+These runs were made before the vector drain mode was restored. After the restore, all checks for (16, 3, 8) and (16, 5, 8) were rerun in scalar mode on both trees. Every result and cycle count is the same as in the table.
+
+### Vector drain mode
+
+Built with `WIN_DRAIN_MODE=vector` on both trees. The consumer is a simulation model (`window_poc/WinVecConsumer.bsv`), so these runs check the windows it receives, not a hardware consumer. Verified configurations: (16, 3, 4), (16, 3, 8) and (16, 3, 16).
+
+| W, K, P | Check | Baseline | Release | Baseline cycles | Release cycles |
+|---|---|---|---|---:|---:|
+| 16, 3, 4 | drain | pass | pass | 68,571 | 68,571 |
+| 16, 3, 4 | drain, random stalls | pass | pass | 68,571 | 68,571 |
+| 16, 3, 4 | drain, slow consumer | pass | pass | 68,571 | 68,571 |
+| 16, 3, 4 | 128-frame stress | pass | pass | 967,771 | 967,771 |
+| 16, 3, 4 | 128-frame stress, random stalls | pass | pass | 967,767 | 967,767 |
+| 16, 3, 4 | 128-frame stress, slow consumer | pass | pass | 969,307 | 969,307 |
+| 16, 3, 8 | drain | pass | pass | 69,250 | 69,250 |
+| 16, 3, 8 | drain, random stalls | pass | pass | 69,250 | 69,250 |
+| 16, 3, 8 | drain, slow consumer | pass | pass | 69,250 | 69,250 |
+| 16, 3, 8 | 128-frame stress | pass | pass | 861,468 | 861,468 |
+| 16, 3, 8 | 128-frame stress, random stalls | pass | pass | 861,468 | 861,468 |
+| 16, 3, 8 | 128-frame stress, slow consumer | pass | pass | 861,468 | 861,468 |
+| 16, 3, 16 | drain | pass | pass | 69,108 | 69,108 |
+| 16, 3, 16 | drain, random stalls | pass | pass | 69,108 | 69,108 |
+| 16, 3, 16 | drain, slow consumer | pass | pass | 69,108 | 69,108 |
+| 16, 3, 16 | 128-frame stress | pass | pass | 847,760 | 847,760 |
+| 16, 3, 16 | 128-frame stress, random stalls | pass | pass | 847,760 | 847,760 |
+| 16, 3, 16 | 128-frame stress, slow consumer | pass | pass | 847,760 | 847,760 |
+
+- The checks come from `main`'s `window_poc/drain_modes_validate.sh`. The slow-consumer runs and the stalled stress runs were added, and every check was run for all three values of P. The script's 128x128 vector runs were not made.
+- A pass means that the program reports the right window count and stream checksum, and that `check_vec_dump.py` finds every window and sum correct in the dump files.
+- The dump files of each pair are byte-identical, and so are the logs after the filtering described above.
+- The script's check of the busy counters expects 80 and 128, the values without the throughput fix. With the fix they differ, so they were compared between the two trees instead, and they match.
+- Most stalled runs take as many cycles as the unstalled ones: the consumer still keeps up with the input, so the stalls do not reach the program. Only the P=4 stress runs show a difference.
+- A `win.cfg` issued right after `win.start` with a slow consumer loses the last 8 of 196 windows on both trees. See `doc/known_limits.md`.
+
 ### ISA regression (W=16, K=3, P=8)
 
-`Tests/Run_regression.py` with RV32ACIMU: 67 of 67 pass on both trees, with identical logs and cycle counts.
+`Tests/Run_regression.py` with RV32ACIMU: 67 of 67 pass on both trees, with identical logs and cycle counts. This was run in scalar mode before the vector drain mode was restored, and was not repeated.
 
 ### Builds
 
-- All five configurations build on both trees, and no module has a "can never fire" warning.
+- All five scalar configurations and all three vector configurations build on both trees, and no module has a "can never fire" warning. After the restore, the scalar builds for (16, 3, 8) and (16, 5, 8) were repeated.
 - Each of the first four commits was built. The first three were built but not simulated.
 
 ### Generated sources
@@ -144,3 +178,4 @@ Adapted drain test. There is no baseline run, so these show correct windows, not
 - Unused items in the window-buffer sources (listed in `doc/known_limits.md`), so that the generated sources match `main`.
 - `src_Core` and `src_Testbench` still contain code for options this build does not set, such as `INCLUDE_GDB_CONTROL` and RV64. It is stock Piccolo code.
 - The hang when `win.cfg` is issued with too many unread windows. It exists on `main` too and is documented as a limit.
+- The loss of the last windows when `win.cfg` is issued before a slow vector consumer has taken them. It exists on `main` too and is documented as a limit.
