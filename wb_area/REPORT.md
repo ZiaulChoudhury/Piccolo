@@ -16,7 +16,7 @@ unless `results.csv` says so.
 | 3 | 4 | 53 | 201 | 1.0 | 37 | 45 | 13 | 156 | 3.317 | Piccolo | PASS |
 | 5 | 4 | 46 | 377 | 2.0 | 30 | 45 | 13 | 332 | 3.113 | standalone test | PASS |
 | 7 | 4 | 96 | 618 | 3.0 | 80 | 46 | 13 | 572 | 3.044 | standalone test | PASS |
-| 9 | 4 |  |  |  |  |  |  |  |  |  | not run |
+| 9 | 4 | 53 | 922 | 4.0 | 37 | 46 | 13 | 876 | 3.048 | standalone test | PASS |
 | 3 | 16 |  |  |  |  |  |  |  |  |  | not run |
 | 5 | 16 |  |  |  |  |  |  |  |  |  | not run |
 | 7 | 16 |  |  |  |  |  |  |  |  |  | not run |

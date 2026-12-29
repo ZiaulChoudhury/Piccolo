@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
-| Date         : Tue Dec 29 21:13:33 2026
+| Date         : Tue Dec 29 21:16:13 2026
 | Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
 | Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file /wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/entries/9_4/reports/utilization_hier.rpt
 | Design       : wb_synth_top
@@ -22,14 +22,14 @@ Table of Contents
 +-----------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
 |        Instance       |           Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
 +-----------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
-| wb_synth_top          |                      (top) |        632 |        632 |       0 |    0 | 1103 |      0 |      0 |    1 |          0 |
+| wb_synth_top          |                      (top) |        635 |        635 |       0 |    0 | 1103 |      4 |      0 |    0 |          0 |
 |   (wb_synth_top)      |                      (top) |         62 |         62 |       0 |    0 |  101 |      0 |      0 |    0 |          0 |
-|   core                |                    wb_core |         50 |         50 |       0 |    0 |  922 |      0 |      0 |    1 |          0 |
+|   core                |                    wb_core |         53 |         53 |       0 |    0 |  922 |      4 |      0 |    0 |          0 |
 |     (core)            |                    wb_core |          3 |          3 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
 |     mx                |                    mkMerge |         13 |         13 |       0 |    0 |  876 |      0 |      0 |    0 |          0 |
-|     px                |                     mkLine |         34 |         34 |       0 |    0 |   46 |      0 |      0 |    1 |          0 |
+|     px                |                     mkLine |         37 |         37 |       0 |    0 |   46 |      4 |      0 |    0 |          0 |
 |       (px)            |                     mkLine |         22 |         22 |       0 |    0 |   46 |      0 |      0 |    0 |          0 |
-|       mem             |                      BRAM2 |         12 |         12 |       0 |    0 |    0 |      0 |      0 |    1 |          0 |
+|       mem             |                      BRAM2 |         15 |         15 |       0 |    0 |    0 |      4 |      0 |    0 |          0 |
 |   lanes[0].parity     |                   xor_tree |        130 |        130 |       0 |    0 |   19 |      0 |      0 |    0 |          0 |
 |     (lanes[0].parity) |                   xor_tree |        126 |        126 |       0 |    0 |   18 |      0 |      0 |    0 |          0 |
 |     more.next         | xor_tree__parameterized0_8 |          4 |          4 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |

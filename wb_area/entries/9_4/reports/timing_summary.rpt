@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
-| Date              : Tue Dec 29 21:13:49 2026
+| Date              : Tue Dec 29 21:16:31 2026
 | Host              : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
 | Command           : report_timing_summary -file /wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/entries/9_4/reports/timing_summary.rpt
 | Design            : wb_synth_top
@@ -139,7 +139,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-      2.905        0.000                      0                 2130        0.074        0.000                      0                 2130        1.800        0.000                       0                  1104  
+      3.048        0.000                      0                 2236        0.046        0.000                      0                 2236        1.958        0.000                       0                  1111  
 
 
 All user specified timing constraints are met.
@@ -162,7 +162,7 @@ CLK    {0.000 2.500}        5.000           200.000
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-CLK                 2.905        0.000                      0                 2130        0.074        0.000                      0                 2130        1.800        0.000                       0                  1104  
+CLK                 3.048        0.000                      0                 2236        0.046        0.000                      0                 2236        1.958        0.000                       0                  1111  
 
 
 ------------------------------------------------------------------------------------------------
@@ -193,26 +193,26 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  CLK
   To Clock:  CLK
 
-Setup :            0  Failing Endpoints,  Worst Slack        2.905ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.074ns,  Total Violation        0.000ns
-PW    :            0  Failing Endpoints,  Worst Slack        1.800ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        3.048ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.046ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.958ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             2.905ns  (required time - arrival time)
+Slack (MET) :             3.048ns  (required time - arrival time)
   Source:                 core/mx/beat_valid_reg/C
                             (rising edge-triggered cell FDRE clocked by CLK  {rise@0.000ns fall@2.500ns period=5.000ns})
-  Destination:            core/px/mem/RAM_reg_uram_0/ADDR_A[3]
-                            (rising edge-triggered cell URAM288 clocked by CLK  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            core/px/mem/RAM_reg_bram_0/ADDRBWRADDR[8]
+                            (rising edge-triggered cell RAMB36E2 clocked by CLK  {rise@0.000ns fall@2.500ns period=5.000ns})
   Path Group:             CLK
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            5.000ns  (CLK rise@5.000ns - CLK rise@0.000ns)
-  Data Path Delay:        1.615ns  (logic 0.346ns (21.424%)  route 1.269ns (78.576%))
+  Data Path Delay:        1.624ns  (logic 0.346ns (21.305%)  route 1.278ns (78.695%))
   Logic Levels:           5  (LUT2=3 LUT3=1 LUT5=1)
-  Clock Path Skew:        0.036ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.064ns = ( 5.064 - 5.000 ) 
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.041ns = ( 5.041 - 5.000 ) 
     Source Clock Delay      (SCD):    0.028ns
     Clock Pessimism Removal (CPR):    0.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
@@ -225,7 +225,7 @@ Slack (MET) :             2.905ns  (required time - arrival time)
   -------------------------------------------------------------------    -------------------
                          (clock CLK rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  CLK (IN)
-                         net (fo=1103, unset)         0.028     0.028    core/mx/CLK
+                         net (fo=1110, unset)         0.028     0.028    core/mx/CLK
                          FDRE                                         r  core/mx/beat_valid_reg/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_FDRE_C_Q)         0.077     0.105 f  core/mx/beat_valid_reg/Q
@@ -235,27 +235,27 @@ Slack (MET) :             2.905ns  (required time - arrival time)
                          LUT2 (Prop_LUT2_I0_O)        0.038     0.512 f  core/mx/RDY_put_INST_0/O
                          net (fo=1, unplaced)         0.197     0.709    core/merge_ready
                          LUT2 (Prop_LUT2_I1_O)        0.038     0.747 f  core/px_i_2/O
-                         net (fo=889, unplaced)       0.332     1.079    core/px/mem/EN_get
-                         LUT3 (Prop_LUT3_I1_O)        0.070     1.149 r  core/px/mem/RAM_reg_uram_0_i_13/O
-                         net (fo=10, unplaced)        0.230     1.379    core/px/mem/inQ_valid_reg
-                         LUT5 (Prop_LUT5_I0_O)        0.070     1.449 r  core/px/mem/RAM_reg_uram_0_i_8/O
-                         net (fo=1, unplaced)         0.194     1.643    core/px/mem/mem$ADDRB[3]
-                         URAM288                                      r  core/px/mem/RAM_reg_uram_0/ADDR_A[3]
+                         net (fo=891, unplaced)       0.332     1.079    core/px/mem/EN_get
+                         LUT3 (Prop_LUT3_I1_O)        0.070     1.149 r  core/px/mem/RAM_reg_bram_3_i_13/O
+                         net (fo=15, unplaced)        0.240     1.389    core/px/mem/inQ_valid_reg
+                         LUT5 (Prop_LUT5_I0_O)        0.070     1.459 r  core/px/mem/RAM_reg_bram_3_i_8/O
+                         net (fo=4, unplaced)         0.193     1.652    core/px/mem/mem$ADDRB[3]
+                         RAMB36E2                                     r  core/px/mem/RAM_reg_bram_0/ADDRBWRADDR[8]
   -------------------------------------------------------------------    -------------------
 
                          (clock CLK rise edge)        5.000     5.000 r  
                                                       0.000     5.000 r  CLK (IN)
-                         net (fo=1103, unset)         0.064     5.064    core/px/mem/CLK
-                         URAM288                                      r  core/px/mem/RAM_reg_uram_0/CLK
-                         clock pessimism              0.000     5.064    
-                         clock uncertainty           -0.035     5.029    
-                         URAM288 (Setup_URAM288_CLK_ADDR_A[3])
-                                                     -0.481     4.548    core/px/mem/RAM_reg_uram_0
+                         net (fo=1110, unset)         0.041     5.041    core/px/mem/CLK
+                         RAMB36E2                                     r  core/px/mem/RAM_reg_bram_0/CLKBWRCLK
+                         clock pessimism              0.000     5.041    
+                         clock uncertainty           -0.035     5.006    
+                         RAMB36E2 (Setup_RAMB36E2_CLKBWRCLK_ADDRBWRADDR[8])
+                                                     -0.306     4.700    core/px/mem/RAM_reg_bram_0
   -------------------------------------------------------------------
-                         required time                          4.548    
-                         arrival time                          -1.643    
+                         required time                          4.700    
+                         arrival time                          -1.652    
   -------------------------------------------------------------------
-                         slack                                  2.905    
+                         slack                                  3.048    
 
 
 
@@ -263,18 +263,18 @@ Slack (MET) :             2.905ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.074ns  (arrival time - required time)
-  Source:                 core/px/inQ_data_reg[4]/C
+Slack (MET) :             0.046ns  (arrival time - required time)
+  Source:                 core/px/inQ_data_reg[11]/C
                             (rising edge-triggered cell FDRE clocked by CLK  {rise@0.000ns fall@2.500ns period=5.000ns})
-  Destination:            core/px/mem/RAM_reg_uram_0/DIN_B[36]
-                            (rising edge-triggered cell URAM288 clocked by CLK  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            core/px/mem/RAM_reg_bram_2/DINADIN[7]
+                            (rising edge-triggered cell RAMB36E2 clocked by CLK  {rise@0.000ns fall@2.500ns period=5.000ns})
   Path Group:             CLK
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (CLK rise@0.000ns - CLK rise@0.000ns)
-  Data Path Delay:        0.079ns  (logic 0.038ns (48.101%)  route 0.041ns (51.899%))
+  Data Path Delay:        0.082ns  (logic 0.038ns (46.341%)  route 0.044ns (53.659%))
   Logic Levels:           0  
-  Clock Path Skew:        0.045ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    0.057ns
+  Clock Path Skew:        0.041ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.053ns
     Source Clock Delay      (SCD):    0.012ns
     Clock Pessimism Removal (CPR):    -0.000ns
 
@@ -282,26 +282,26 @@ Slack (MET) :             0.074ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
                          (clock CLK rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  CLK (IN)
-                         net (fo=1103, unset)         0.012     0.012    core/px/CLK
-                         FDRE                                         r  core/px/inQ_data_reg[4]/C
+                         net (fo=1110, unset)         0.012     0.012    core/px/CLK
+                         FDRE                                         r  core/px/inQ_data_reg[11]/C
   -------------------------------------------------------------------    -------------------
-                         FDRE (Prop_FDRE_C_Q)         0.038     0.050 r  core/px/inQ_data_reg[4]/Q
-                         net (fo=2, unplaced)         0.041     0.091    core/px/mem/coax_3_reg[39][4]
-                         URAM288                                      r  core/px/mem/RAM_reg_uram_0/DIN_B[36]
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.050 r  core/px/inQ_data_reg[11]/Q
+                         net (fo=2, unplaced)         0.044     0.094    core/px/mem/RAM_reg_bram_3_0[11]
+                         RAMB36E2                                     r  core/px/mem/RAM_reg_bram_2/DINADIN[7]
   -------------------------------------------------------------------    -------------------
 
                          (clock CLK rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  CLK (IN)
-                         net (fo=1103, unset)         0.057     0.057    core/px/mem/CLK
-                         URAM288                                      r  core/px/mem/RAM_reg_uram_0/CLK
-                         clock pessimism              0.000     0.057    
-                         URAM288 (Hold_URAM288_CLK_DIN_B[36])
-                                                     -0.040     0.017    core/px/mem/RAM_reg_uram_0
+                         net (fo=1110, unset)         0.053     0.053    core/px/mem/CLK
+                         RAMB36E2                                     r  core/px/mem/RAM_reg_bram_2/CLKARDCLK
+                         clock pessimism              0.000     0.053    
+                         RAMB36E2 (Hold_RAMB36E2_CLKARDCLK_DINADIN[7])
+                                                     -0.005     0.048    core/px/mem/RAM_reg_bram_2
   -------------------------------------------------------------------
-                         required time                         -0.017    
-                         arrival time                           0.091    
+                         required time                         -0.048    
+                         arrival time                           0.094    
   -------------------------------------------------------------------
-                         slack                                  0.074    
+                         slack                                  0.046    
 
 
 
@@ -314,10 +314,10 @@ Waveform(ns):       { 0.000 2.500 }
 Period(ns):         5.000
 Sources:            { CLK }
 
-Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
-Min Period        n/a     URAM288/CLK  n/a            2.000         5.000       3.000                core/px/mem/RAM_reg_uram_0/CLK
-Low Pulse Width   Slow    URAM288/CLK  n/a            0.700         2.500       1.800                core/px/mem/RAM_reg_uram_0/CLK
-High Pulse Width  Slow    URAM288/CLK  n/a            0.700         2.500       1.800                core/px/mem/RAM_reg_uram_0/CLK
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.569         5.000       3.431                core/px/mem/RAM_reg_bram_0/CLKARDCLK
+Low Pulse Width   Slow    RAMB36E2/CLKARDCLK  n/a            0.542         2.500       1.958                core/px/mem/RAM_reg_bram_0/CLKARDCLK
+High Pulse Width  Slow    RAMB36E2/CLKARDCLK  n/a            0.542         2.500       1.958                core/px/mem/RAM_reg_bram_0/CLKARDCLK
 
 
 
