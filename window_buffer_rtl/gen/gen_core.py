@@ -607,7 +607,11 @@ def gen_hardware(k, p, ic, d):
     src.append("    rule rl_drive (rg_running && core.put_ready && rg_lfsr_init);")
     src.append("        lfsr.next;")
     src.append("        // XOR-fold the LFSR value across IN_WIDTH to get distinct element bits")
-    src.append("        Bit#(IN_WIDTH) strip = rg_lfsr_ext ^ zeroExtend(lfsr.value);")
+    in_w = p * d
+    if in_w <= 32:
+        src.append("        Bit#(IN_WIDTH) strip = rg_lfsr_ext ^ truncate(lfsr.value);")
+    else:
+        src.append("        Bit#(IN_WIDTH) strip = rg_lfsr_ext ^ zeroExtend(lfsr.value);")
     src.append("        rg_lfsr_ext <= strip;")
     src.append("        core.put(strip);")
     src.append("    endrule")
@@ -615,7 +619,11 @@ def gen_hardware(k, p, ic, d):
     src.append("    rule rl_sink (rg_running);")
     src.append("        let result <- core.get_beat;")
     src.append("        match {.data, .vmask} = result;")
-    src.append("        Bit#(4) sig = truncate(vmask);")
+    # vmask is Bit#(P_MAX); need Bit#(4) for sig seed
+    if p >= 4:
+        src.append("        Bit#(4) sig = truncate(vmask);")
+    else:
+        src.append("        Bit#(4) sig = zeroExtend(vmask);")
     src.append("        for (Integer i = 0; i < P_MAX; i = i + 1) begin")
     src.append("            Bit#(4) chunk = truncate(data[i] >> fromInteger(i * 4));")
     src.append("            sig = sig ^ chunk;")

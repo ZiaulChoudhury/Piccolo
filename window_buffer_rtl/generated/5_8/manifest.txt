@@ -1,0 +1,2 @@
+K_MAX=5 P_MAX=8 IC_MAX=1024 D=8
+top=mkHardware

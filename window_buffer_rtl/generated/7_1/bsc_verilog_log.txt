@@ -1,0 +1,75 @@
+checking package dependencies
+compiling ./merger.bsv
+code generation for mkMerge starts
+Warning: "merger.bsv", line 27, column 8: (G0036)
+  Rule "start" will appear to fire before "clean" when both fire in the same
+  clock cycle, affecting:
+    calls to
+      rg_started.write vs. rg_started.write
+      rg_cx.write vs. rg_cx.write
+      rg_fill.write vs. rg_fill.write
+      rg_band0.write vs. rg_band0.write
+Verilog file created: mkMerge.v
+compiling ./linebuffer.bsv
+code generation for mkLine starts
+Warning: "linebuffer.bsv", line 23, column 8: (G0010)
+  Rule "rl_fill_rmw_wr" was treated as more urgent than
+  "rl_first_sweep". Conflicts:
+    "rl_fill_rmw_wr" cannot fire before "rl_first_sweep":
+      calls to
+	mem.a_put vs. mem.a_put
+	rg_filling.write vs. rg_filling.read
+	rg_col.write vs. rg_col.read
+    "rl_first_sweep" cannot fire before "rl_fill_rmw_wr":
+      calls to mem.a_put vs. mem.a_put
+Warning: "linebuffer.bsv", line 23, column 8: (G0010)
+  Rule "rl_fill_first" was treated as more urgent than
+  "rl_ss_combine". Conflicts:
+    "rl_fill_first" cannot fire before "rl_ss_combine":
+      calls to mem.a_put vs. mem.a_put
+    "rl_ss_combine" cannot fire before "rl_fill_first":
+      calls to mem.a_put vs. mem.a_put
+Warning: "linebuffer.bsv", line 23, column 8: (G0010)
+  Rule "rl_first_sweep" was treated as more urgent than
+  "rl_ss_combine". Conflicts:
+    "rl_first_sweep" cannot fire before "rl_ss_combine":
+      calls to
+	mem.a_put vs. mem.a_put
+	outQ.enq vs. outQ.notFull
+	outQ.enq vs. outQ.enq
+	fl_out.write vs. fl_out.read
+    "rl_ss_combine" cannot fire before "rl_first_sweep":
+      calls to
+	mem.a_put vs. mem.a_put
+	outQ.enq vs. outQ.notFull
+	outQ.enq vs. outQ.enq
+	fl_out.write vs. fl_out.read
+Warning: "linebuffer.bsv", line 23, column 8: (G0036)
+  Rule "start" will appear to fire before "clean" when both fire in the same
+  clock cycle, affecting:
+    calls to
+      rg_started.write vs. rg_started.write
+      rg_fill_stored.write vs. rg_fill_stored.write
+      rg_filling.write vs. rg_filling.write
+      rg_first_sweep.write vs. rg_first_sweep.write
+      rg_col.write vs. rg_col.write
+      rg_rd_pend.write vs. rg_rd_pend.write
+      rg_fill_rd_pend.write vs. rg_fill_rd_pend.write
+Verilog file created: mkLine.v
+Warning: "linebuffer.bsv", line 7, column 8: (T0157)
+  Package `Vector' is imported but not used
+compiling ./Core.bsv
+code generation for mkCore starts
+Verilog file created: mkCore.v
+Warning: "Core.bsv", line 4, column 8: (T0157)
+  Package `FIFOF' is imported but not used
+Warning: "Core.bsv", line 5, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+compiling Hardware.bsv
+code generation for mkHardware starts
+Verilog file created: mkHardware.v
+Warning: "Hardware.bsv", line 6, column 8: (T0157)
+  Package `FIFOF' is imported but not used
+Warning: "Hardware.bsv", line 7, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+All packages are up to date.
