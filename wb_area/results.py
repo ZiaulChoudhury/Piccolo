@@ -62,7 +62,8 @@ def row(k, p):
         if core[c] != line[c] + merge[c] + glue[c]:
             sys.exit(f"{k}_{p}: {c} of wb_core is not mkLine + mkMerge + glue")
     if core["URAM"]:
-        sys.exit(f"{k}_{p}: the memory went to URAM")
+        r["status"] = "FAIL: the overlap memory went to UltraRAM"
+        return r
     r.update(LUT=core["Total LUTs"], LUTRAM=core["LUTRAMs"], SRL=core["SRLs"], FF=core["FFs"],
              RAMB36=core["RAMB36"], RAMB18=core["RAMB18"],
              BRAM36_equiv=core["RAMB36"] + core["RAMB18"] / 2, DSP=core["DSP Blocks"],

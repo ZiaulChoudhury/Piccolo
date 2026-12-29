@@ -9,7 +9,9 @@ foreach f [split [string trim [read $fp]] "\n"] { read_verilog $dir/$f }
 close $fp
 read_xdc $dir/constraints.xdc
 
-synth_design -top wb_synth_top -part $part -mode out_of_context
+# Without -max_uram 0 Vivado puts the 64-bit overlap memory of K = 9 in an UltraRAM,
+# which cannot be compared with the block RAM of the other entries.
+synth_design -top wb_synth_top -part $part -mode out_of_context -max_uram 0
 file mkdir $dir/reports
 # By default Vivado leaves out instances with fewer than 50 cells.
 report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file $dir/reports/utilization_hier.rpt

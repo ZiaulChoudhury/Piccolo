@@ -15,7 +15,7 @@ ENTRIES = 3_4 5_4 7_4 9_4 3_16 5_16 7_16 9_16 3_64 5_64 7_64 9_64 3_256 5_256 7_
 entry:
 	@test -n "$(K)" -a -n "$(P)" || { echo "usage: make entry K=5 P=16"; exit 2; }
 	$(if $(filter 3_4,$(K)_$(P)),./soc_validate.sh)
-	$(PYTHON) flow.py $(K) $(P); rc=$$?; $(PYTHON) results.py; exit $$rc
+	$(PYTHON) flow.py $(K) $(P); rc=$$?; $(PYTHON) results.py || rc=1; exit $$rc
 
 # A failed entry does not stop the others. Its row says why.
 all:
