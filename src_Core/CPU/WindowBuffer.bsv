@@ -1,8 +1,8 @@
 // Copyright (c) 2026 — Near_Mem-class window FU for Piccolo
 // Stage2 box: mkLine + mkMerge behind win.cfg / win.get / win.stat / win.start
-//             C2_dstart only: non-blocking D$ stream on rg_nb_stream.
-//             Drain mode is a single site (fn_drain_vector) selected at build
-//             time by WIN_DRAIN_MODE=scalar|vector (default scalar).
+//             win.start retires at once; its D$ stream runs on rg_nb_stream.
+//             Software reads the windows with win.get, 32 bits at a time.
+//             W, K and P come from the generated params.bsvh.
 //
 // Note: Piccolo MMU_Cache D$ is strictly 1-outstanding. "Outstanding" on the
 // FU side means prefetch into this strip buf while a prior beat is in flight
@@ -22,21 +22,12 @@ import ISA_Decls  :: *;
 
 import linebuffer :: *;
 import merger     :: *;
-`ifdef WIN_DRAIN_VECTOR
-import WinVecConsumer :: *;
-`endif
 #include "params.bsvh"
 
 // 64b DRAM beats needed to carry REPL pixels (zero-padded to MEMIN in HW).
 #define STRIP_BEATS ((REPL + 7) / 8)
 
-// Cycles between strip puts. Barrel shifters move data every cycle but
-// valid tokens only on handshake, so any downstream stall corrupts data.
-#ifndef LPACE
-#define LPACE (SHIFT + 2)
-#endif
-
-// Small slack between production and the selected drain consumer.
+// Small slack between window production and win.get.
 #ifndef DRAIN_Q
 #define DRAIN_Q 16
 #endif
@@ -69,21 +60,11 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Line  px <- mkLine;
    Merge mx <- mkMerge;
 
-   // Single site for drain-mode choice (win.cfg could drive this later).
-   function Bool fn_drain_vector;
-`ifdef WIN_DRAIN_VECTOR
-      return True;
-`else
-      return False;
-`endif
-   endfunction
-
    Reg #(WinState)  rg_state     <- mkReg (WIN_IDLE);
    Reg #(Bit #(32)) rg_stat_sel  <- mkReg (0);
    Reg #(WordXL)    rg_result    <- mkReg (0);
 
    Reg #(Bool)      rg_cfg_done  <- mkReg (False);
-   Reg #(Bit #(32)) rg_put_count <- mkReg (0);
    Reg #(Bit #(32)) rg_win_count <- mkReg (0);
 
    // Non-blocking win.start D$ stream
@@ -99,9 +80,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bit #(3))                 rg_n       <- mkReg (0);
    Vector #(4, Reg #(Bit #(64)))  rg_s       <- replicateM (mkRegU);
 
-`ifndef WIN_DRAIN_VECTOR
    FIFOF #(Bit #(OutBits)) drainQ <- mkSizedFIFOF (DRAIN_Q);
-`endif
 
    Reg #(Bit #(OutBits)) rg_pend[32];
    for (Integer i = 0; i < 32; i = i + 1)
@@ -109,7 +88,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bit #(6))    rg_pend_n <- mkReg (0);
    Reg #(Bit #(6))    rg_pend_i <- mkReg (0);
    Reg #(UInt #(16))  rg_init_cols <- mkReg (0);
-   // Pace puts: BARRELR SHIFT+1 pipe; gap SHIFT+2.
+   // Counts down LPACE idle cycles after each strip put (LPACE is in params.bsvh).
    Reg #(Bit #(5))    rg_lpace     <- mkReg (0);
 
    // Assemble STRIP_BEATS×64b into one MEMIN put (P>8).
@@ -139,43 +118,18 @@ module mkWindowBuffer (WindowBuffer_IFC);
    Reg #(Bool)   dw_valid  <- mkDWire (False);
    Reg #(WordXL) dw_result <- mkDWire (?);
 
-`ifdef WIN_DRAIN_VECTOR
-   WinVecConsumer_IFC vec_cons <- mkWinVecConsumer;
-`endif
-
    function Bool fn_get_ready;
-`ifdef WIN_DRAIN_VECTOR
-      return False;
-`else
       return rg_ser_valid || drainQ.notEmpty;
-`endif
-   endfunction
-
-   function Bool fn_drain_ready;
-`ifdef WIN_DRAIN_VECTOR
-      return (rg_pend_n != 0);
-`else
-      return rg_ser_valid || drainQ.notEmpty;
-`endif
    endfunction
 
    function Action fa_strip_put (Bit #(64) data);
       action
 #if (STRIP_BEATS <= 1)
-#  if (MEMIN <= 32)
+#  if (MEMIN <= 64)
 	 px.put (truncate (data));
-#  elif (MEMIN <= 48)
-	 Bit #(32) lo = truncate (data);
-	 Bit #(32) hi = truncate (data >> 32);
-	 Bit #(MEMIN) strip = { hi [15:0], lo };
-	 px.put (strip);
 #  else
 	 px.put (zeroExtend (data));
 #  endif
-	 rg_put_count <= rg_put_count + 1;
-	 if ((rg_put_count & 32'h7f) == 0)
-	    $display ("%0d: WindowBuffer: put#%0d (stream probe)",
-		      cur_cycle, rg_put_count + 1);
 #else
 	 Bit #(10) shamt = { rg_strip_n, 6'b0 };  // strip index × 64
 	 Bit #(MEMIN) acc = rg_strip_acc | (zeroExtend (data) << shamt);
@@ -183,10 +137,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    px.put (acc);
 	    rg_strip_acc <= 0;
 	    rg_strip_n   <= 0;
-	    rg_put_count <= rg_put_count + 1;
-	    if ((rg_put_count & 32'h7f) == 0)
-	       $display ("%0d: WindowBuffer: put#%0d (stream probe)",
-			 cur_cycle, rg_put_count + 1);
 	 end
 	 else begin
 	    rg_strip_acc <= acc;
@@ -211,8 +161,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_lpace     <= 0;
 	 rg_beat_xor  <= 0;
 	 rg_perf_frozen <= False;
-	 $display ("%0d: WindowBuffer: launch start count=%0d feed_closing=%0d",
-		   cur_cycle, v2, rg_feed_closing);
 	 if (v2 == 0) begin
 	    rg_result       <= 0;
 	    rg_state        <= WIN_DONE;
@@ -248,7 +196,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 mx.clear_state;
 	 px.clear_perf;
 	 mx.clear_perf;
-	 rg_put_count    <= 0;
 	 rg_win_count    <= 0;
 	 rg_cfg_done     <= False;
 	 rg_pend_n       <= 0;
@@ -265,9 +212,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 rg_perf_frozen     <= False;
 	 rg_nb_stream    <= False;
 	 rg_beat_xor     <= 0;
-`ifndef WIN_DRAIN_VECTOR
 	 drainQ.clear;
-`endif
       endaction
    endfunction
 
@@ -287,14 +232,12 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	       rg_ser_phase <= ph + 1;
 	 end
 	 else begin
-`ifndef WIN_DRAIN_VECTOR
 	    let w = drainQ.first;
 	    drainQ.deq;
 	    rdata = truncate (w);
 	    rg_ser_win   <= w;
-	    rg_ser_valid <= True;
+	    rg_ser_valid <= (nchunk > 1);
 	    rg_ser_phase <= 1;
-`endif
 	 end
 	 return rdata;
       endactionvalue
@@ -305,8 +248,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
       mx.put (d);
    endrule
 
-   // Paper contract: first (IMG-K+1) beats emit REPL1=P-K+1 windows (FILL);
-   // later beats emit REPL2=P (STEADY). P<K always emits REPL per beat.
+   // Number of valid windows in each merge beat. P >= K: the first strip has
+   // no rows above it, so its IMG-K+1 beats hold P-K+1 windows each; beats of
+   // later strips hold P. P < K: every beat holds P windows.
    rule rl_drain_merge (rg_pend_n == 0);
       let beat <- mx.get_beat;
       Bit #(6) n;
@@ -326,7 +270,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_pend_i <= 0;
    endrule
 
-`ifndef WIN_DRAIN_VECTOR
    rule rl_flush_pend (rg_pend_n != 0 && drainQ.notFull);
       let w = rg_pend[rg_pend_i];
       drainQ.enq (w);
@@ -334,21 +277,10 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_pend_n <= rg_pend_n - 1;
       rg_win_count <= rg_win_count + 1;
    endrule
-`else
-   rule rl_vec_drain (rg_pend_n != 0 && vec_cons.accept);
-      Vector #(REPL, Bit #(OutBits)) beat = newVector;
-      for (Integer i = 0; i < REPL; i = i + 1)
-	 beat[i] = rg_pend[i];
-      vec_cons.put_beat (beat, rg_pend_n);
-      rg_win_count <= rg_win_count + zeroExtend (rg_pend_n);
-      rg_pend_n <= 0;
-      rg_pend_i <= 0;
-   endrule
-`endif
 
    // Freeze once line+merge have produced the last beat into rg_pend.
-   // Do not wait for the drain consumer to empty rg_pend / drainQ, so a
-   // slow consumer cannot inflate busy/idle past end of production.
+   // Do not wait for software to empty rg_pend / drainQ, so slow win.get
+   // code cannot inflate busy/idle past end of production.
    rule rl_drain_probe;
       dw_fu_drained <= px.drained && mx.drained;
    endrule
@@ -358,8 +290,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
       mx.freeze_perf;
       rg_feed_closing <= False;
       rg_perf_frozen  <= True;
-      $display ("%0d: WindowBuffer: freeze puts=%0d nb=%0d",
-		cur_cycle, rg_put_count, rg_nb_stream);
    endrule
 
    rule rl_cfg_reset (rg_state == WIN_CFG_RESET);
@@ -374,8 +304,6 @@ module mkWindowBuffer (WindowBuffer_IFC);
    rule rl_cfg_done (rg_state == WIN_CFG_WAIT && rg_cfg_done);
       rg_result <= 0;
       rg_state  <= WIN_DONE;
-      $display ("%0d: WindowBuffer: cfg done IMG=%0d K=%0d P=%0d MEMIN=%0d drain_vector=%0d",
-		cur_cycle, IMG, KERNL, REPL, MEMIN, fn_drain_vector ? 1 : 0);
    endrule
 
    // True when this 64b beat completes a MEMIN strip and needs px.put.
@@ -473,13 +401,12 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 st = 0;
       end
       else if (sel == 9) begin
-	 // Unused: summation is not part of the window buffer.
+	 // Unused selector.
 	 st = 0;
       end
       else if (sel == 10) begin
-	 // bit 0: a window is ready to drain (selected mode's queue/pending)
-	 if (fn_drain_ready) st = st | 1;
-	 if (fn_get_ready)  st = st | 2;
+	 // bits 0 and 1: win.get will not stall; bits 31:8: windows produced
+	 if (fn_get_ready) st = st | 3;
 	 st = st | (rg_win_count << 8);
       end
       else if (sel == 11) begin

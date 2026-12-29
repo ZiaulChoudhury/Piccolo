@@ -299,7 +299,7 @@ typedef enum {  OP_Stage2_ALU         // Pass-through (non mem, M, FD, AMO)
 `endif
 
 `ifdef ISA_WIN
-	      , OP_Stage2_WIN      // Window FU: win.cfg / put / get / stat
+	      , OP_Stage2_WIN      // Window FU: win.cfg / get / stat / start
 `endif
    } Op_Stage2
 deriving (Eq, Bits, FShow);

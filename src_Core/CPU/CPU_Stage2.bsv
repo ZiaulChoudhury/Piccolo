@@ -145,8 +145,8 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    Reg #(WordXL)    rg_win_mem_addr   <- mkRegU;
    Reg #(Bool)      rg_issue_win      <- mkReg (False);
    Reg #(Bool)      rg_win_req_sent   <- mkReg (False);
-   // rl_pipe only pulses these; separate rules issue wbuf.req / dcache.req
-   // so those methods are not inlined into rl_pipe (G0004).
+   // enq_win sets rg_issue_win; the next win_mem_tick issues wbuf.req.
+   // win_mem_tick also moves D$ beats to the window buffer.
 `endif
 
    // ----------------
@@ -458,7 +458,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 `endif
 
 `ifdef ISA_WIN
-      // This stage is doing a window FU op (win.cfg/put/get/stat)
+      // This stage is doing a window FU op (win.cfg/get/stat/start)
       else if (rg_stage2.op_stage2 == OP_Stage2_WIN) begin
 	 // Do not retire on leftover WIN_DONE valid from the previous insn.
 	 let ostatus = ((! rg_win_req_sent || (! wbuf.valid))
@@ -467,7 +467,7 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
 	 let result = wbuf.word;
 
 	 let data_to_stage3 = data_to_stage3_base;
-	 // put/cfg may use rd=x0; still fine to mark valid
+	 // cfg/start use rd=x0; still fine to mark valid
 	 data_to_stage3.rd_valid = (ostatus == OSTATUS_PIPE);
 	 data_to_stage3.rd_val   = result;
 
