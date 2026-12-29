@@ -1,0 +1,2 @@
+PASS structure: memory 16 x 2048, beat 4608 bits, registers mkLine 525, mkMerge 4620
+FAIL [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/3_64/free/obj'
