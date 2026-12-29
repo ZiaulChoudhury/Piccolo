@@ -1,0 +1,4 @@
+design=baseline
+TB_CFG W=32 H=32 K=5 P=8 loop_over=0 s1=0 s2=4 s3=8 s4=4 fill_sweeps=0 bands=4 exp_in=128 exp_beats=112 exp_wins=784
+TB_RESULT W=32 H=32 K=5 P=8 in_offered=240 in_accepted=128 T_total=524 T_active=112 T_warmup=31 T_fill=0 T_lat=31 T_refill=57 T_other=324 II_min=4 II_max=4 II_sum=432 II_n=108 refill_first=19 refill_max=19 wins=784 peak_wins=896 line_busy=352 line_idle=172 merge_busy=512 merge_idle=12 T_tail=284 t_start=1 t_last_in=240 t_first_out=32 t_end=524 rtl_ok=1
+REF_CHECK checked=784 mismatches=0 PASS
