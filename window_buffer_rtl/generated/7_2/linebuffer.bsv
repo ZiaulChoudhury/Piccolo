@@ -1,231 +1,134 @@
 package linebuffer;
-// mkLine for K_MAX=7 P_MAX=2 IC_MAX=1024 D=8.  Configurable mode.
+// mkLine: overlap memory and aggregate formation.
+//
+// One pipeline stage. put issues the memory read for the current column and
+// registers the strip next to it. get sees the memory output, forms the
+// aggregate combinationally, and writes the updated overlap back.
+//
+// The overlap word keeps the newest row in its top element, directly below
+// the incoming strip, so {strip, overlap} is always contiguous in rows. The
+// first sweep, the fill sweeps and steady state all use this one datapath.
 
-import FIFOF::*;
-import SpecialFIFOs::*;
-import BRAMCore::*;
+import Vector   :: *;
+import BRAMCore :: *;
 #include "params.bsvh"
 
+typedef Bit#(D_BITS) Elem;
+
+typedef struct {
+   Vector#(AGG_ELEMS, Elem) rows;    // rows[0] is the top row of lane 0
+   Bit#(P_BITS)             lanes;   // lanes 0 .. lanes-1 hold complete windows
+   Bool                     emit;    // this column completes a beat
+} Aggregate deriving (Bits);
+
+// True if bit i of the generation-time mask is set.
+function Bool fn_in_mask (Integer mask, Integer i) = (mod (div (mask, 2 ** i), 2) == 1);
+
 interface Line;
-    method Action put(Bit#(IN_WIDTH) strip, Bit#(P_BITS) nvalid);
-    method Bool   put_ready;
-    method ActionValue#(Tuple2#(Bit#(AGG_WIDTH), Bit#(P_BITS))) get;
-    method Bool   get_ready;
-    method Action configure(Bit#(IC_BITS) ic, Bit#(K_BITS) rt_k, Bit#(P_BITS) rt_p);
-    method Action start;
-    method Action clean;
-    method Bool   drained;
+   // Load the configuration, drop anything in flight, begin a frame.
+   method Action start (Bit#(K_BITS) k, Bit#(P_BITS) p, Bit#(IC_BITS) ic);
+   // One strip. nrows is the number of rows of the strip inside the image.
+   method Action put (Vector#(P_MAX, Elem) strip, Bit#(P_BITS) nrows);
+   (* always_ready *)
+   method Bool in_ready;
+   method ActionValue#(Aggregate) get;
+   (* always_ready *)
+   method Bool idle;
 endinterface
 
 (* synthesize *)
-module mkLine(Line);
-    BRAM_DUAL_PORT#(Bit#(IC_BITS), Bit#(OVL_WIDTH)) mem <-
-        mkBRAMCore2(IC_MAX, False);  // non-pipelined: read data available next cycle
+module mkLine (Line);
+   BRAM_DUAL_PORT#(Bit#(COL_BITS), Vector#(OVL_ELEMS, Elem)) mem
+      <- mkBRAMCore2 (IC_MAX, False);
 
-    // Input skid buffer (depth 1)
-    Reg#(Bool)           rg_in_valid  <- mkReg(False);
-    Reg#(Bit#(IN_WIDTH)) rg_in_strip  <- mkRegU;
-    Reg#(Bit#(P_BITS))   rg_in_nvalid <- mkRegU;
+#if FIXED_MODE
+   Bit#(S_BITS)   km1      = fromInteger (K_MAX - 1);
+   Bit#(P_BITS)   p        = fromInteger (P_MAX);
+   Bit#(COL_BITS) last_col = fromInteger (IC_MAX - 1);
+#else
+   Reg#(Bit#(S_BITS))   km1      <- mkRegU;
+   Reg#(Bit#(P_BITS))   p        <- mkRegU;    // a power of two, so one-hot
+   Reg#(Bit#(COL_BITS)) last_col <- mkRegU;
+#endif
 
-    // Output pipeline FIFO (depth-1 for II=1)
-    // Output FIFO (depth-2 for pipeline decoupling)
-    FIFOF#(Tuple2#(Bit#(AGG_WIDTH), Bit#(P_BITS))) outQ <- mkFIFOF;
+   Reg#(Bool)           running <- mkReg (False);
+   Reg#(Bit#(COL_BITS)) col     <- mkRegU;
+   Reg#(Bit#(S_BITS))   stored  <- mkRegU;     // rows held per column, at most K-1
 
-    // Configuration
-    Reg#(Bit#(IC_BITS))   rg_ic      <- mkReg(0);
-    Reg#(Bit#(K_BITS))    rg_k       <- mkReg(0);
-    Reg#(Bit#(P_BITS))    rg_p       <- mkReg(0);
-    Reg#(Bool)            rg_started <- mkReg(False);
+   // Stage 1, aligned with the memory output. Ports: 0 get, 1 put, 2 start.
+   Array#(Reg#(Bool))            s1_valid  <- mkCReg (3, False);
+   Reg#(Vector#(P_MAX, Elem))    s1_strip  <- mkRegU;
+   Reg#(Bit#(COL_BITS))          s1_col    <- mkRegU;
+   Reg#(Bit#(S_BITS))            s1_stored <- mkRegU;
+   Reg#(Bit#(P_BITS))            s1_lanes  <- mkRegU;
+   Reg#(Bool)                    s1_emit   <- mkRegU;
 
-    // Phase
-    Reg#(Bit#(FILL_BITS)) rg_fill_stored <- mkReg(0);  // rows stored so far
-    Reg#(Bit#(FILL_BITS)) rg_fill_need   <- mkReg(0);  // K-1
-    Reg#(Bool)            rg_filling      <- mkReg(True);
-    Reg#(Bool)            rg_first_sweep  <- mkReg(True);
+   method Action start (Bit#(K_BITS) k, Bit#(P_BITS) p_in, Bit#(IC_BITS) ic);
+#if FIXED_MODE
+#else
+      km1      <= truncate (k - 1);
+      p        <= p_in;
+      last_col <= truncate (ic - 1);
+#endif
+      running     <= True;
+      col         <= 0;
+      stored      <= 0;
+      s1_valid[2] <= False;
+   endmethod
 
-    Reg#(Bit#(IC_BITS))   rg_col <- mkReg(0);
+   method Action put (Vector#(P_MAX, Elem) strip, Bit#(P_BITS) nrows)
+         if (running && ! s1_valid[1]);
+      // Rows available in the aggregate are stored + nrows. Lane j needs
+      // rows j .. j+K-1, so the complete lanes are 0 .. stored+nrows-K.
+      Int#(CALC_BITS) n = unpack (zeroExtend (stored)) + unpack (zeroExtend (nrows))
+                          - unpack (zeroExtend (km1));
+      Bit#(CALC_BITS) sum = zeroExtend (stored) + zeroExtend (p);
 
-    // BRAM read latency register
-    Reg#(Bool)            rg_rd_pend   <- mkReg(False);
-    Reg#(Bit#(IN_WIDTH))  rg_rd_strip  <- mkRegU;
-    Reg#(Bit#(IC_BITS))   rg_rd_col    <- mkRegU;
-    Reg#(Bit#(P_BITS))    rg_rd_nvalid <- mkRegU;
-    Reg#(Bool)            rg_rd_emit   <- mkRegU;
+      mem.b.put (False, col, ?);
+      s1_valid[1] <= True;
+      s1_strip    <= strip;
+      s1_col      <= col;
+      s1_stored   <= stored;
+      s1_lanes    <= (n > 0) ? truncate (pack (n)) : 0;
+      s1_emit     <= (n > 0) && (col >= zeroExtend (km1));
 
-    // Drained: simple occupancy tracking
-    Reg#(Bool)            rg_has_in    <- mkReg(False);  // input register occupied
+      if (col == last_col) begin
+         col    <= 0;
+         stored <= (sum >= zeroExtend (km1)) ? km1 : truncate (sum);
+      end
+      else
+         col <= col + 1;
+   endmethod
 
-    Bit#(IC_BITS) last_col = rg_ic - 1;
-    Bit#(16) km1_bits = (zeroExtend(rg_k) - 1) * fromInteger(D_BITS);
-    Bit#(16) p_bits_sh = zeroExtend(rg_p) * fromInteger(D_BITS);
+   method Bool in_ready = running && ! s1_valid[1];
 
-    // ---- READ STAGE: issue BRAM read (fill sweeps > 0 or steady state) ----
-    // Fires when: started, not in first fill sweep, have input, no pending read,
-    //              and either output is free (for emit) or we're in fill (no emit needed)
-    Bool can_read = rg_started && !rg_rd_pend && rg_has_in &&
-                    !(rg_filling && rg_fill_stored == 0) &&  // not first fill sweep
-                    !rg_first_sweep;  // not first sweep (P>=K uses rl_first_sweep)
-    Bool will_emit = !rg_filling;  // non-fill reads produce output
+   method ActionValue#(Aggregate) get if (s1_valid[0]);
+      Vector#(AGG_ELEMS, Elem) agg = append (mem.b.read, s1_strip);
+      s1_valid[0] <= False;
 
-    rule rl_read (can_read);
-        let strip = rg_in_strip;
-        let nv    = rg_in_nvalid;
-        rg_has_in <= False;
-        mem.b.put(False, rg_col, ?);
-        rg_rd_strip  <= strip;
-        rg_rd_col    <= rg_col;
-        rg_rd_nvalid <= nv;
-        rg_rd_emit   <= will_emit;
-        rg_rd_pend   <= True;
-        if (rg_col == last_col)
-            rg_col <= 0;
-        else
-            rg_col <= rg_col + 1;
-    endrule
+      // Updated overlap: drop the P oldest elements.
+      Vector#(OVL_ELEMS, Elem) ovl = newVector;
+      for (Integer m = 0; m < OVL_ELEMS; m = m + 1) begin
+         ovl[m] = agg[m + P_MAX];
+         for (Integer i = 0; 2 ** i < P_MAX; i = i + 1)
+            if (p[i] == 1)
+               ovl[m] = agg[m + 2 ** i];
+      end
+      mem.a.put (True, s1_col, ovl);
 
-    // ---- COMBINE STAGE ----
-    // Handles both steady state and fill RMW.
-    // For fill: forms aggregate in AGG_WIDTH to capture all F*P rows,
-    //           emits if this is the final fill sweep, writes back last K-1.
-    rule rl_combine (rg_rd_pend);
-        let old_ovl = mem.b.read();
-        rg_rd_pend <= False;
-        let rd_strip = rg_rd_strip;
-        let rd_col = rg_rd_col;
-        let rd_nvalid = rg_rd_nvalid;
-        let rd_emit = rg_rd_emit;
+      // Bring the oldest stored row to element 0. ALIGN_MASK lists the values
+      // of stored that can occur in a sweep that emits.
+      Vector#(AGG_ELEMS, Elem) rows = agg;
+      for (Integer e = 0; e < AGG_ELEMS; e = e + 1)
+         for (Integer s = 0; s < K_MAX - 1; s = s + 1)
+            if (fn_in_mask (ALIGN_MASK, s) && (K_MAX - 1 - s + e < AGG_ELEMS))
+               if (s1_stored == fromInteger (s))
+                  rows[e] = agg[K_MAX - 1 - s + e];
 
-        // Always form the aggregate in AGG_WIDTH
-        // For steady state: overlap + strip shifted by (K-1)*D
-        // For fill: old_overlap + strip shifted by fill_stored*D
-        Bit#(16) shift_amt = rd_emit ? km1_bits :
-                             (zeroExtend(rg_fill_stored) * fromInteger(D_BITS));
-        Bit#(AGG_WIDTH) agg = zeroExtend(old_ovl);
-        Bit#(AGG_WIDTH) strip_shifted = zeroExtend(rd_strip) << shift_amt;
-        agg = agg | strip_shifted;
+      return Aggregate { rows: rows, lanes: s1_lanes, emit: s1_emit };
+   endmethod
 
-        // Check if this fill sweep completes K-1 rows WITH waste
-        // fill_completing is True only when F*P > K-1 (there is waste),
-        // in which case the last fill sweep also emits partial windows.
-        Bit#(16) total_after = zeroExtend(rg_fill_stored) + zeroExtend(rg_p);
-        Bool has_waste = total_after > zeroExtend(rg_fill_need);
-        Bool fill_completing = rg_filling && has_waste &&
-            (total_after >= zeroExtend(rg_fill_need));
-        Bool should_emit = rd_emit || fill_completing;
-
-        if (should_emit)
-            outQ.enq(tuple2(agg, rd_nvalid));
-
-        // Write back overlap
-        if (rd_emit || fill_completing) begin
-            // Extract last K-1 from aggregate.
-            // Steady state: total = K-1+P elements, remove bottom P.
-            // Fill transition: total = fill_stored+P elements, remove bottom (fill_stored+P-(K-1)).
-            Bit#(16) ovl_shift = rd_emit ? p_bits_sh :
-                ((zeroExtend(rg_fill_stored) + zeroExtend(rg_p) - zeroExtend(rg_fill_need)) * fromInteger(D_BITS));
-            Bit#(AGG_WIDTH) agg_sh = agg >> ovl_shift;
-            Bit#(OVL_WIDTH) new_ovl = truncate(agg_sh);
-            mem.a.put(True, rd_col, new_ovl);
-        end
-        else begin
-            // Fill RMW (not yet complete): write back as OVL_WIDTH OR
-            Bit#(OVL_WIDTH) new_ovl = truncate(agg);
-            mem.a.put(True, rd_col, new_ovl);
-        end
-
-        // Update fill state at end of sweep
-        if (rg_filling && rd_col == last_col) begin
-            Bit#(FILL_BITS) ns = rg_fill_stored + zeroExtend(rg_p);
-            rg_fill_stored <= ns;
-            if (ns >= rg_fill_need)
-                rg_filling <= False;
-        end
-    endrule
-
-    // ---- FIRST FILL SWEEP: write strip to overlap at correct offset ----
-    // Positions strip at [0..P-1] so overlap accumulates rows from row 0.
-    rule rl_fill_first (rg_started && rg_filling && rg_fill_stored == 0 &&
-                        !rg_rd_pend && rg_has_in);
-        let strip = rg_in_strip;
-        rg_has_in <= False;
-        Bit#(OVL_WIDTH) ovl = zeroExtend(strip);
-        mem.a.put(True, rg_col, ovl);
-        if (rg_col == last_col) begin
-            rg_col <= 0;
-            Bit#(FILL_BITS) ns = rg_fill_stored + zeroExtend(rg_p);
-            rg_fill_stored <= ns;
-            if (ns >= rg_fill_need)
-                rg_filling <= False;
-        end
-        else
-            rg_col <= rg_col + 1;
-    endrule
-
-    // ---- FIRST SWEEP (P >= K): forward strip, store overlap ----
-    rule rl_first_sweep (rg_started && !rg_filling && rg_first_sweep &&
-                         rg_has_in && outQ.notFull && !rg_rd_pend);
-        let strip = rg_in_strip;
-        let nv    = rg_in_nvalid;
-        rg_has_in <= False;
-        Bit#(AGG_WIDTH) agg = zeroExtend(strip);
-        outQ.enq(tuple2(agg, nv));
-        // Store overlap: last K-1 elements
-        Bit#(16) osh = (zeroExtend(rg_p) - zeroExtend(rg_k) + 1) * fromInteger(D_BITS);
-        Bit#(IN_WIDTH) sr = strip >> osh;
-        Bit#(OVL_WIDTH) ovl = zeroExtend(sr);
-        mem.a.put(True, rg_col, ovl);
-        if (rg_col == last_col) begin
-            rg_col <= 0;
-            rg_first_sweep <= False;
-        end
-        else
-            rg_col <= rg_col + 1;
-    endrule
-
-    method Action put(Bit#(IN_WIDTH) strip, Bit#(P_BITS) nvalid) if (!rg_has_in);
-        rg_in_strip  <= strip;
-        rg_in_nvalid <= nvalid;
-        rg_has_in    <= True;
-    endmethod
-    method Bool put_ready = !rg_has_in;
-
-    method ActionValue#(Tuple2#(Bit#(AGG_WIDTH), Bit#(P_BITS))) get if (outQ.notEmpty);
-        let v = outQ.first; outQ.deq;
-        return v;
-    endmethod
-    method Bool get_ready = outQ.notEmpty;
-
-    method Action configure(Bit#(IC_BITS) ic, Bit#(K_BITS) rt_k, Bit#(P_BITS) rt_p);
-        rg_ic <= ic;
-        rg_k  <= rt_k;
-        rg_p  <= rt_p;
-        rg_fill_need <= zeroExtend(rt_k - 1);
-    endmethod
-
-    method Action start;
-        rg_started     <= True;
-        rg_col         <= 0;
-        rg_fill_stored <= 0;
-        Bit#(16) p16 = zeroExtend(rg_p);
-        Bit#(16) k16 = zeroExtend(rg_k);
-        rg_first_sweep <= (p16 >= k16);
-        rg_filling     <= (p16 < k16);
-        rg_has_in      <= False;
-        rg_rd_pend     <= False;
-        outQ.clear;
-    endmethod
-
-    method Action clean;
-        rg_started     <= False;
-        rg_col         <= 0;
-        rg_fill_stored <= 0;
-        rg_first_sweep <= True;
-        rg_filling     <= True;
-        rg_has_in      <= False;
-        rg_rd_pend     <= False;
-        outQ.clear;
-    endmethod
-
-    method Bool drained = !rg_has_in && !rg_rd_pend && !outQ.notEmpty;
+   method Bool idle = ! s1_valid[0];
 endmodule
+
 endpackage

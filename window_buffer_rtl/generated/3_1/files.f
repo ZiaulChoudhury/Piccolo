@@ -1,7 +1,5 @@
 BRAM2.v
-FIFO2.v
+mkMerge.v
+mkLine.v
 mkCore.v
 mkHardware.v
-mkLine.v
-mkMerge.v
-SizedFIFO.v

@@ -1,140 +1,85 @@
 package merger;
-// mkMerge for K_MAX=3 P_MAX=8 D=8.  Configurable mode.
+// mkMerge: column extraction and window assembly.
+//
+// P_MAX window registers of K_MAX*K_MAX elements. Each accepted aggregate
+// shifts every window by one column of K elements and inserts the new column.
+// The output is presented directly from these registers: while a beat waits,
+// put is not ready and the registers hold. There is no output queue.
+//
+// Layout of a lane for runtime K: element e holds column e/K counted from the
+// right, row e%K counted from the top. Elements K*K and above are undefined.
 
-import FIFOF::*;
-import SpecialFIFOs::*;
-import Vector::*;
+import Vector     :: *;
+import linebuffer :: *;
 #include "params.bsvh"
 
-typedef Bit#(D_BITS) Elem;
+typedef Vector#(WIN_ELEMS, Elem) Window;
 
 interface Merge;
-    method Action put(Bit#(AGG_WIDTH) agg, Bit#(P_BITS) nvalid);
-    method Bool   put_ready;
-    method ActionValue#(Tuple3#(Vector#(P_MAX, Bit#(WIN_BITS)),
-                                 Bit#(P_MAX),
-                                 Bit#(P_BITS))) get_beat;
-    method Bool   get_ready;
-    method Action configure(Bit#(K_BITS) rt_k, Bit#(P_BITS) rt_p,
-                            Bit#(IC_BITS) ic, Bit#(P_BITS) first_lanes);
-    method Action start;
-    method Action clean;
-    method Bool   drained;
+   method Action start (Bit#(K_BITS) k);
+   method Action put (Aggregate a);
+   (* always_ready *)
+   method Bool out_valid;
+   (* always_ready *)
+   method Vector#(P_MAX, Window) out_windows;
+   (* always_ready *)
+   method Bit#(P_MAX) out_mask;
+   method Action out_deq;
 endinterface
 
 (* synthesize *)
-module mkMerge(Merge);
-    Reg#(Bit#(K_BITS))  rg_k      <- mkReg(0);
-    Reg#(Bit#(P_BITS))  rg_p      <- mkReg(0);
-    Reg#(Bit#(IC_BITS)) rg_ic     <- mkReg(0);
-    Reg#(Bit#(P_BITS))  rg_first  <- mkReg(0);
-    Reg#(Bool)          rg_started <- mkReg(False);
+module mkMerge (Merge);
+#if FIXED_MODE
+   Bit#(K_BITS) k = fromInteger (K_MAX);
+#else
+   Reg#(Bit#(K_BITS)) k <- mkRegU;
+#endif
 
-    Reg#(Bit#(IC_BITS)) rg_cx    <- mkReg(0);
-    Reg#(Bit#(K_BITS))  rg_fill  <- mkReg(0);
-    Reg#(Bool)          rg_band0 <- mkReg(True);
+   Vector#(P_MAX, Reg#(Window)) win   <- replicateM (mkRegU);
+   Reg#(Bit#(P_BITS))           lanes <- mkRegU;
+   // Ports: 0 out_deq, 1 put, 2 start.
+   Array#(Reg#(Bool))           valid <- mkCReg (3, False);
 
-    // Window registers (not reset — datapath)
-    Vector#(P_MAX, Reg#(Bit#(WIN_BITS))) coax <- replicateM(mkRegU);
+   method Action start (Bit#(K_BITS) k_in);
+#if FIXED_MODE
+#else
+      k <= k_in;
+#endif
+      valid[2] <= False;
+   endmethod
 
-    // Input pipeline FIFO (depth-1 for II=1)
-    FIFOF#(Tuple2#(Bit#(AGG_WIDTH), Bit#(P_BITS))) q_in <- mkPipelineFIFOF;
+   method Action put (Aggregate a) if (! valid[1]);
+      for (Integer i = 0; i < P_MAX; i = i + 1) begin
+         Window w = win[i];
+         Window n = newVector;
+         for (Integer e = 0; e < WIN_ELEMS; e = e + 1) begin
+            n[e] = (e < K_MAX) ? a.rows[i + e] : w[e - K_MAX];
+            // Smaller K: only the K*K elements that K defines need a choice.
+            for (Integer kk = 3; kk < K_MAX; kk = kk + 2)
+               if ((FIXED_MODE == 0) && (e < kk * kk))
+                  if (k == fromInteger (kk))
+                     n[e] = (e < kk) ? a.rows[i + e] : w[e - kk];
+         end
+         win[i] <= n;
+      end
+      lanes    <= a.lanes;
+      valid[1] <= a.emit;
+   endmethod
 
-    // Output pipeline register (depth-1 for II=1)
-    // Stores vmask, nvalid, and a snapshot of the window registers.
-    FIFOF#(Tuple3#(Vector#(P_MAX, Bit#(WIN_BITS)), Bit#(P_MAX), Bit#(P_BITS))) outQ <- mkPipelineFIFOF;
+   method Bool out_valid = valid[0];
 
-    Bit#(IC_BITS) last_col = rg_ic - 1;
-    Bit#(K_BITS)  iter     = rg_k - 1;
+   method Vector#(P_MAX, Window) out_windows = readVReg (win);
 
-    // Column shift in bits: K * D (runtime)
-    Bit#(SH_BITS) col_shift = zeroExtend(rg_k) * fromInteger(D_BITS);
+   method Bit#(P_MAX) out_mask;
+      Bit#(P_MAX) m = 0;
+      for (Integer i = 0; i < P_MAX; i = i + 1)
+         m[i] = pack (lanes > fromInteger (i));
+      return m;
+   endmethod
 
-    rule rl_process (rg_started && q_in.notEmpty &&
-                     (rg_fill < iter || outQ.notFull));
-        match {.agg, .nv} = q_in.first; q_in.deq;
-        Vector#(AGG_ELEMS, Elem) elems = unpack(agg);
-
-        // Build new window values for all lanes
-        Vector#(P_MAX, Bit#(WIN_BITS)) new_coax = newVector;
-        for (Integer i = 0; i < P_MAX; i = i + 1) begin
-            Vector#(K_MAX, Bit#(D_BITS)) col_v = replicate(0);
-            col_v[0] = (fromInteger(0) < rg_k) ? pack(elems[i+0]) : 0;
-            col_v[1] = (fromInteger(1) < rg_k) ? pack(elems[i+1]) : 0;
-            col_v[2] = (fromInteger(2) < rg_k) ? pack(elems[i+2]) : 0;
-            Bit#(COL_BITS) col = pack(col_v);
-
-            Bit#(WIN_BITS) shifted = coax[i] << col_shift;
-            Bit#(WIN_BITS) new_win = shifted | zeroExtend(col);
-            new_coax[i] = new_win;
-            coax[i] <= new_win;
-        end
-
-        Bool do_emit = (rg_fill >= iter);
-        Bool end_sweep = (rg_cx == last_col);
-
-        if (do_emit) begin
-            Bit#(P_MAX) vmask = 0;
-            Bit#(P_BITS) lanes = rg_band0 ? rg_first : rg_p;
-            for (Integer i = 0; i < P_MAX; i = i + 1) begin
-                Bool geom_ok = (fromInteger(i) < lanes);
-                Bool partial_ok = (fromInteger(i) < nv);
-                vmask[i] = pack(geom_ok && partial_ok);
-            end
-            outQ.enq(tuple3(new_coax, vmask, nv));
-        end
-
-        if (end_sweep)
-            rg_fill <= 0;
-        else if (!do_emit)
-            rg_fill <= rg_fill + 1;
-
-        if (end_sweep) begin
-            rg_cx <= 0;
-            if (rg_band0) rg_band0 <= False;
-        end
-        else
-            rg_cx <= rg_cx + 1;
-    endrule
-
-    method Action put(Bit#(AGG_WIDTH) agg, Bit#(P_BITS) nvalid) if (q_in.notFull);
-        q_in.enq(tuple2(agg, nvalid));
-    endmethod
-    method Bool put_ready = q_in.notFull;
-
-    method ActionValue#(Tuple3#(Vector#(P_MAX, Bit#(WIN_BITS)),
-                                 Bit#(P_MAX), Bit#(P_BITS))) get_beat if (outQ.notEmpty);
-        let v = outQ.first; outQ.deq;
-        return v;
-    endmethod
-    method Bool get_ready = outQ.notEmpty;
-
-    method Action configure(Bit#(K_BITS) rt_k, Bit#(P_BITS) rt_p,
-                            Bit#(IC_BITS) ic, Bit#(P_BITS) first_lanes);
-        rg_k     <= rt_k;
-        rg_p     <= rt_p;
-        rg_ic    <= ic;
-        rg_first <= first_lanes;
-    endmethod
-
-    method Action start;
-        rg_started    <= True;
-        rg_cx         <= 0;
-        rg_fill       <= 0;
-        rg_band0      <= True;
-        q_in.clear;
-        outQ.clear;
-    endmethod
-
-    method Action clean;
-        rg_started    <= False;
-        rg_cx         <= 0;
-        rg_fill       <= 0;
-        rg_band0      <= True;
-        q_in.clear;
-        outQ.clear;
-    endmethod
-
-    method Bool drained = !q_in.notEmpty && !outQ.notEmpty;
+   method Action out_deq if (valid[0]);
+      valid[0] <= False;
+   endmethod
 endmodule
+
 endpackage

@@ -1,13 +1,7 @@
 build/
+__pycache__/
 *.bo
-*.bi
 *.ba
-*.so
-*.o
-exe_sim
-dump.txt
-.Xil/
-vivado*.jou
-vivado*.log
-vivado_featurestore.json
 *.sched
+.Xil/
+vivado*
