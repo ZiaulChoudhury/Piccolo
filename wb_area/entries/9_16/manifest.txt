@@ -1,0 +1,12 @@
+K=9 P=16 W=2048
+mkLine.v, mkMerge.v, BRAM2.v: compiled with the bsc flags of the Piccolo build
+SHA-256:
+635f911e76968ae0dfb7f17acb166342723d3bf4c35a698aff270678401acf2c  constraints.xdc
+15b7e5b05b82a00286ec5fe4733347d1f0d4a6eeda3ee3bbd534747e5d8a47ce  files.f
+a225a0b61131b233b8c0bf3d668c62f60d91d0a705d275f587c00fa6214cb1f1  rtl/BRAM2.v
+593b00db9ef7a988e7c31baeed8dab8be0cc67b7e729bfc3d2dce9a718e0b064  rtl/mkLine.v
+5634f2ee1ba1d798c8930f40de1dd595e74c87fa26067a46d3d7f552b7faee4f  rtl/mkMerge.v
+430f447425dfd8399aca286c53c2b262a0276236423c7bf666c6994ce7bb3e8d  rtl/wb_synth_top.v
+9db682a1fa7456f273a9d9a03e97866d6f2c35af3bc11a3049b6f0baa5466779  src/linebuffer.bsv
+0df73676fd00a4aaa40abb0413832cd8eeed05d3644c863f0fb38416995cd537  src/merger.bsv
+a5d2a25ce8694cf42f7a863661341b4157cf6a09948bc924219ded3954e98231  src/params.bsvh
