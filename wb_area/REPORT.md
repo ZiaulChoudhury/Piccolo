@@ -26,8 +26,8 @@ unless `results.csv` says so.
 | 7 | 16 | 103 | 1385 | 3.0 | 87 | 141 | 13 | 1244 | 3.243 | standalone test | PASS |
 | 9 | 16 | 103 | 1881 | 4.0 | 87 | 141 | 13 | 1740 | 3.235 | standalone test | PASS |
 | 3 | 64 | 297 | 2125 | 1.0 | 281 | 529 | 13 | 1596 | 3.206 | standalone test | PASS |
-| 5 | 64 |  |  |  |  |  |  |  |  |  | not run |
-| 7 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/7_64/free/obj' |
+| 5 | 64 | 296 | 3260 | 2.0 | 280 | 528 | 13 | 2732 | 3.194 | standalone test | PASS |
+| 7 | 64 |  |  |  |  |  |  |  |  |  | not run |
 | 9 | 64 | 304 | 5725 | 4.0 | 288 | 529 | 13 | 5196 | 3.18 | standalone test | PASS |
 | 3 | 256 | 1081 | 8281 | 1.0 | 1065 | 2077 | 13 | 6204 | 3.145 | standalone test | PASS |
 | 5 | 256 | 1080 | 12488 | 2.0 | 1064 | 2076 | 13 | 10412 | 3.133 | standalone test | PASS |
