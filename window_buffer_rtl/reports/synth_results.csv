@@ -15,3 +15,4 @@ K,P,LUTs,FFs,BRAM_Tile,RAMB36,RAMB18,DSP,Status,Time_s
 9,2,|,|,Tile,2,0,0,PASS,67
 9,8,|,|,Tile,2,0,0,PASS,85
 9,64,|,|,Tile,2,0,0,PASS,505
+3,512,|,|,Tile,0,1,0,PASS,558

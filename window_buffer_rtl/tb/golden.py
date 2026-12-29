@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Golden model for the cleaned window-buffer core.
 
-Reuses the same pixel function and window layout as tb_line_merge_suite.py.
 Checks every byte of every output window against the reference.
+Requires ALL (W-K+1)*(H-K+1) windows — no fill waste.
+Checks the lane valid mask on every beat.
 
 Usage:
     python3.11 golden.py <dump.txt> W H K P [--pmax PMAX] [--winbits WINBITS]
@@ -17,50 +18,78 @@ def pix(r, c):
 
 
 def check_dump(path, w, h, k, p, pmax, winbits):
-    """Compare every window with the reference. Returns (checked, mismatches)."""
+    """Compare every window and mask against reference.
+    Returns (checked, mismatches, mask_errors)."""
     img = [bytes(pix(r, c) for c in range(w)) for r in range(h)]
     cols = [bytes(img[r][c] for r in range(h)) for c in range(w)]
-    # Reference: for each output column c, for each row r, the window is
-    # K elements from K columns (rightmost to leftmost), each top to bottom.
-    # Lowest bytes = rightmost column.
     n = k * k
     ncol = w - k + 1
+    nrow = h - k + 1
+    # Reference windows: ref[c][r] = bytes for window at (r, c)
     ref = {}
     for c in range(ncol):
         ref[c] = []
-        for r in range(h - k + 1):
+        for r in range(nrow):
             win = b""
-            for j in range(k):  # j=0: rightmost column (c+k-1), j=k-1: leftmost (c)
+            for j in range(k):
                 col_idx = c + k - 1 - j
-                win += cols[col_idx][r:r+k]
+                win += cols[col_idx][r:r + k]
             ref[c].append(win)
 
-    # Count bands and expected beats
     fill_sweeps = 0 if p >= k else -(-( k - 1) // p)
-    fill_waste = fill_sweeps * p - (k - 1) if p < k else 0
     nbands = -(-h // p)
-    lines = open(path).read().split()
     beat_bytes = pmax * (winbits // 8)
 
+    lines = open(path).read().strip().split("\n")
+
     mism = 0
+    mask_err = 0
     checked = 0
-    row = fill_waste  # skip wasted rows from fill
+    row = 0  # output row (always starts at 0 — no fill waste)
 
     for b in range(nbands):
         if b < fill_sweeps:
-            continue  # fill sweeps produce no output
+            continue
+        # Compute expected valid lanes
         if b == fill_sweeps and p >= k:
-            lanes = p - k + 1  # first band has fewer lanes
+            lanes = p - k + 1
         else:
-            lanes = p  # all P lanes valid after fill
-        lanes = min(lanes, h - k + 1 - row)
+            lanes = p
+        # Clip to remaining output rows
+        lanes = min(lanes, nrow - row)
+        if lanes <= 0:
+            break
+
         for c in range(ncol):
             beat_idx = (b - fill_sweeps) * ncol + c
             if beat_idx >= len(lines):
                 mism += 1
                 continue
-            data = int(lines[beat_idx], 16).to_bytes(beat_bytes, "little")
+
+            # Parse dump line: "<beat_hex> <vmask_hex> <nvalid_hex>"
+            parts = lines[beat_idx].split()
+            if len(parts) < 1:
+                mism += 1
+                continue
+            data = int(parts[0], 16).to_bytes(beat_bytes, "little")
+            vmask = int(parts[1], 16) if len(parts) > 1 else 0
+            nvalid = int(parts[2], 16) if len(parts) > 2 else p
+
+            # Check mask
+            for j in range(pmax):
+                bit_set = (vmask >> j) & 1
+                # Lane j should be valid if j < lanes AND row+j < nrow
+                expected_valid = 1 if (j < lanes and row + j < nrow) else 0
+                if bit_set != expected_valid:
+                    mask_err += 1
+                    if mask_err <= 3:
+                        print("MASK_ERR beat=%d lane=%d got=%d expected=%d row=%d" %
+                              (beat_idx, j, bit_set, expected_valid, row + j))
+
+            # Check window data for valid lanes
             for j in range(lanes):
+                if row + j >= nrow:
+                    break
                 win_start = j * (winbits // 8)
                 win_end = win_start + n
                 got = data[win_start:win_end]
@@ -69,16 +98,25 @@ def check_dump(path, w, h, k, p, pmax, winbits):
                 if got != expected:
                     mism += 1
                     if mism <= 5:
-                        print("MISMATCH beat=%d lane=%d col=%d row=%d" % (beat_idx, j, c, row+j))
+                        print("MISMATCH beat=%d lane=%d col=%d row=%d" %
+                              (beat_idx, j, c, row + j))
                         print("  got:      %s" % got.hex())
                         print("  expected: %s" % expected.hex())
         row += lanes
 
-    if row != h - k + 1:
-        print("ROW COUNT MISMATCH: got %d expected %d" % (row, h - k + 1))
+    if row != nrow:
+        print("ROW COUNT MISMATCH: got %d expected %d" % (row, nrow))
         mism += 1
 
-    return checked, mism
+    # Check total beat count
+    expected_beats = (nbands - fill_sweeps) * ncol
+    if len(lines) != expected_beats:
+        print("BEAT COUNT: got %d expected %d" % (len(lines), expected_beats))
+        # Extra beats are an error
+        if len(lines) > expected_beats:
+            mism += len(lines) - expected_beats
+
+    return checked, mism, mask_err
 
 
 def main():
@@ -94,18 +132,18 @@ def main():
     i = 6
     while i < len(sys.argv):
         if sys.argv[i] == "--pmax":
-            pmax = int(sys.argv[i+1]); i += 2
+            pmax = int(sys.argv[i + 1]); i += 2
         elif sys.argv[i] == "--winbits":
-            winbits = int(sys.argv[i+1]); i += 2
+            winbits = int(sys.argv[i + 1]); i += 2
         else:
             i += 1
 
-    checked, mism = check_dump(path, w, h, k, p, pmax, winbits)
-    if mism == 0:
-        print("PASS checked=%d windows" % checked)
+    checked, mism, mask_err = check_dump(path, w, h, k, p, pmax, winbits)
+    if mism == 0 and mask_err == 0:
+        print("PASS checked=%d windows, mask_ok" % checked)
     else:
-        print("FAIL checked=%d mismatches=%d" % (checked, mism))
-    sys.exit(0 if mism == 0 else 1)
+        print("FAIL checked=%d mismatches=%d mask_errors=%d" % (checked, mism, mask_err))
+    sys.exit(0 if (mism == 0 and mask_err == 0) else 1)
 
 
 if __name__ == "__main__":
