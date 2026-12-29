@@ -22,7 +22,7 @@ unless `results.csv` says so.
 | 7 | 4 | 96 | 618 | 3.0 | 80 | 46 | 13 | 572 | 3.044 | standalone test | PASS |
 | 9 | 4 | 53 | 922 | 4.0 | 37 | 46 | 13 | 876 | 3.048 | standalone test | PASS |
 | 3 | 16 | 101 | 585 | 1.0 | 85 | 141 | 13 | 444 | 3.266 | standalone test | PASS |
-| 5 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 5 | 16 | 101 | 953 | 2.0 | 85 | 141 | 13 | 812 | 3.253 | standalone test | PASS |
 | 7 | 16 |  |  |  |  |  |  |  |  |  | not run |
 | 9 | 16 | 103 | 1881 | 4.0 | 87 | 141 | 13 | 1740 | 3.235 | standalone test | PASS |
 | 3 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/3_64/free/obj' |

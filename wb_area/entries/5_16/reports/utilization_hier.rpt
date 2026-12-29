@@ -1,0 +1,87 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
+| Date         : Tue Dec 29 21:28:17 2026
+| Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file /wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/entries/5_16/reports/utilization_hier.rpt
+| Design       : wb_synth_top
+| Device       : xcvu9p-flga2104-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------+-----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|        Instance        |            Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------------+-----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| wb_synth_top           |                       (top) |        863 |        863 |       0 |    0 | 1266 |      2 |      0 |    0 |          0 |
+|   (wb_synth_top)       |                       (top) |        118 |        118 |       0 |    0 |  197 |      0 |      0 |    0 |          0 |
+|   core                 |                     wb_core |        101 |        101 |       0 |    0 |  953 |      2 |      0 |    0 |          0 |
+|     (core)             |                     wb_core |          3 |          3 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     mx                 |                     mkMerge |         13 |         13 |       0 |    0 |  812 |      0 |      0 |    0 |          0 |
+|     px                 |                      mkLine |         85 |         85 |       0 |    0 |  141 |      2 |      0 |    0 |          0 |
+|       (px)             |                      mkLine |         60 |         60 |       0 |    0 |  141 |      0 |      0 |    0 |          0 |
+|       mem              |                       BRAM2 |         25 |         25 |       0 |    0 |    0 |      2 |      0 |    0 |          0 |
+|   lanes[0].parity      |                    xor_tree |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[0].parity)  |                    xor_tree |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_32 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[10].parity     |                  xor_tree_0 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[10].parity) |                  xor_tree_0 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_31 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[11].parity     |                  xor_tree_1 |         41 |         41 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[11].parity) |                  xor_tree_1 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_30 |          2 |          2 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[12].parity     |                  xor_tree_2 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[12].parity) |                  xor_tree_2 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_29 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[13].parity     |                  xor_tree_3 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[13].parity) |                  xor_tree_3 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_28 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[14].parity     |                  xor_tree_4 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[14].parity) |                  xor_tree_4 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_27 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[15].parity     |                  xor_tree_5 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[15].parity) |                  xor_tree_5 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_26 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[1].parity      |                  xor_tree_6 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[1].parity)  |                  xor_tree_6 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_25 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[2].parity      |                  xor_tree_7 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[2].parity)  |                  xor_tree_7 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_24 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[3].parity      |                  xor_tree_8 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[3].parity)  |                  xor_tree_8 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_23 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[4].parity      |                  xor_tree_9 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[4].parity)  |                  xor_tree_9 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_22 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[5].parity      |                 xor_tree_10 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[5].parity)  |                 xor_tree_10 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_21 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[6].parity      |                 xor_tree_11 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[6].parity)  |                 xor_tree_11 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_20 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[7].parity      |                 xor_tree_12 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[7].parity)  |                 xor_tree_12 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_19 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[8].parity      |                 xor_tree_13 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[8].parity)  |                 xor_tree_13 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          | xor_tree__parameterized0_18 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   lanes[9].parity      |                 xor_tree_14 |         40 |         40 |       0 |    0 |    7 |      0 |      0 |    0 |          0 |
+|     (lanes[9].parity)  |                 xor_tree_14 |         39 |         39 |       0 |    0 |    6 |      0 |      0 |    0 |          0 |
+|     more.next          |    xor_tree__parameterized0 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   sig0                 |    xor_tree__parameterized1 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   sig1                 | xor_tree__parameterized1_15 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   sig2                 | xor_tree__parameterized1_16 |          1 |          1 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
+|   sig3                 | xor_tree__parameterized1_17 |          0 |          0 |       0 |    0 |    1 |      0 |      0 |    0 |          0 |
++------------------------+-----------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+
