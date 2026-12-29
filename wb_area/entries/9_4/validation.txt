@@ -1,0 +1,4 @@
+PASS structure: memory 64 x 2048, beat 2592 bits, registers mkLine 46, mkMerge 2604
+PASS standalone free-running: sweeps=4 frames=2 beats=8160 windows=32640 compared=32640 cycles_per_beat=1 idle_between_bands=8
+PASS standalone random stalls: sweeps=4 frames=2 beats=8160 windows=32640 compared=32640
+PASS wrapper: cycles=12000 beats=7866 unknown=0 toggles=3896,3942,4022,3949, 32 independent input bits
