@@ -39,7 +39,7 @@ or 9, P is a power of two from 2 to 512, I_c = 1024 and D = 8. Results are in
 make test && python3.11 tb/smoke_hw.py --fixed
 make fixed-verilog JOBS=5
 python3.11 synth/run_synth.py --fixed 3_2 5_2 7_2 9_2 -j 4    some points
-python3.11 synth/run_synth.py --fixed -j 2 --timeout 240      all points, minutes per run
+python3.11 synth/run_synth.py --fixed -j 1 --timeout 240      all points, minutes per run
 python3.11 reports/make_fixed_report.py
 ```
 
@@ -47,7 +47,8 @@ python3.11 reports/make_fixed_report.py
 - A failed build removes its manifest, so it cannot be synthesized, and fails the target.
 - The CSV always has 36 rows. A point without a finished run has empty values and the
   reason in `status`.
-- P = 512 needs about 20 GB of memory per Vivado run.
+- Peak memory of one Vivado run: 12 GB for `9_64`, 17 GB for `9_128` and `3_512`, 29 GB
+  for `9_256`. Run the P = 512 points one at a time.
 
 ## How it works
 
