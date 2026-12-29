@@ -1,0 +1,3 @@
+PASS structure: memory 32 x 2048, beat 12800 bits, registers mkLine 525, mkMerge 12812
+PASS standalone free-running: sweeps=2 frames=2 beats=8176 windows=506912 compared=1984 cycles_per_beat=1 idle_between_bands=4
+FAIL [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/5_64/stall/obj'
