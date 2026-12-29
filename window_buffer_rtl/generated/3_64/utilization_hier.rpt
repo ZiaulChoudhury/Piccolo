@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
-| Date         : Tue Dec 29 17:04:13 2026
+| Date         : Tue Dec 29 18:02:36 2026
 | Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
-| Command      : report_utilization -hierarchical -file generated/3_64/utilization_hier.rpt
+| Command      : report_utilization -hierarchical -file utilization_hier.rpt
 | Design       : mkHardware
 | Device       : xcvu9p-flga2104-2L-e
 | Speed File   : -2L
@@ -19,17 +19,16 @@ Table of Contents
 1. Utilization by Hierarchy
 ---------------------------
 
-+----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
-|    Instance    |  Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
-+----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
-| mkHardware     |   (top) |      14750 |      14750 |       0 |    0 | 12041 |      0 |      1 |    0 |          0 |
-|   (mkHardware) |   (top) |        163 |        163 |       0 |    0 |   538 |      0 |      0 |    0 |          0 |
-|   core         |  mkCore |      14587 |      14587 |       0 |    0 | 11503 |      0 |      1 |    0 |          0 |
-|     mg         | mkMerge |      11501 |      11501 |       0 |    0 |  9378 |      0 |      0 |    0 |          0 |
-|     ln         |  mkLine |       3080 |       3080 |       0 |    0 |  2125 |      0 |      1 |    0 |          0 |
-|       (ln)     |  mkLine |       1822 |       1822 |       0 |    0 |  1061 |      0 |      0 |    0 |          0 |
-|       mem      |   BRAM2 |        180 |        180 |       0 |    0 |     0 |      0 |      1 |    0 |          0 |
-|       outQ     |   FIFO2 |       1078 |       1078 |       0 |    0 |  1064 |      0 |      0 |    0 |          0 |
-+----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
++----------------+---------+------------+------------+---------+------+------+--------+--------+------+------------+
+|    Instance    |  Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------+---------+------------+------------+---------+------+------+--------+--------+------+------------+
+| mkHardware     |   (top) |       1741 |       1741 |       0 |    0 | 3020 |      0 |      1 |    0 |          0 |
+|   (mkHardware) |   (top) |       1315 |       1315 |       0 |    0 |  863 |      0 |      0 |    0 |          0 |
+|   core         |  mkCore |        426 |        426 |       0 |    0 | 2157 |      0 |      1 |    0 |          0 |
+|     mg         | mkMerge |         58 |         58 |       0 |    0 | 1592 |      0 |      0 |    0 |          0 |
+|     ln         |  mkLine |        366 |        366 |       0 |    0 |  565 |      0 |      1 |    0 |          0 |
+|       (ln)     |  mkLine |        302 |        302 |       0 |    0 |  565 |      0 |      0 |    0 |          0 |
+|       mem      |   BRAM2 |         64 |         64 |       0 |    0 |    0 |      0 |      1 |    0 |          0 |
++----------------+---------+------------+------------+---------+------+------+--------+--------+------+------------+
 
 

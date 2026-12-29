@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
-| Date         : Tue Dec 29 17:11:40 2026
+| Date         : Tue Dec 29 18:03:57 2026
 | Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
-| Command      : report_utilization -hierarchical -file generated/5_64/utilization_hier.rpt
+| Command      : report_utilization -hierarchical -file utilization_hier.rpt
 | Design       : mkHardware
 | Device       : xcvu9p-flga2104-2L-e
 | Speed File   : -2L
@@ -22,14 +22,13 @@ Table of Contents
 +----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
 |    Instance    |  Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
 +----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
-| mkHardware     |   (top) |      43215 |      43215 |       0 |    0 | 27376 |      1 |      0 |    0 |          0 |
-|   (mkHardware) |   (top) |         48 |         48 |       0 |    0 |   539 |      0 |      0 |    0 |          0 |
-|   core         |  mkCore |      43167 |      43167 |       0 |    0 | 26837 |      1 |      0 |    0 |          0 |
-|     mg         | mkMerge |      39816 |      39816 |       0 |    0 | 24684 |      0 |      0 |    0 |          0 |
-|     ln         |  mkLine |       3346 |       3346 |       0 |    0 |  2153 |      1 |      0 |    0 |          0 |
-|       (ln)     |  mkLine |       1945 |       1945 |       0 |    0 |  1062 |      0 |      0 |    0 |          0 |
-|       mem      |   BRAM2 |        217 |        217 |       0 |    0 |     0 |      1 |      0 |    0 |          0 |
-|       outQ     |   FIFO2 |       1184 |       1184 |       0 |    0 |  1091 |      0 |      0 |    0 |          0 |
+| mkHardware     |   (top) |       5791 |       5791 |       0 |    0 | 11022 |      1 |      0 |    0 |          0 |
+|   (mkHardware) |   (top) |       2979 |       2979 |       0 |    0 |  1120 |      0 |      0 |    0 |          0 |
+|   core         |  mkCore |       2812 |       2812 |       0 |    0 |  9902 |      1 |      0 |    0 |          0 |
+|     mg         | mkMerge |       2122 |       2122 |       0 |    0 |  9334 |      0 |      0 |    0 |          0 |
+|     ln         |  mkLine |        688 |        688 |       0 |    0 |   568 |      1 |      0 |    0 |          0 |
+|       (ln)     |  mkLine |        547 |        547 |       0 |    0 |   568 |      0 |      0 |    0 |          0 |
+|       mem      |   BRAM2 |        141 |        141 |       0 |    0 |     0 |      1 |      0 |    0 |          0 |
 +----------------+---------+------------+------------+---------+------+-------+--------+--------+------+------------+
 
 

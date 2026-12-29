@@ -81,8 +81,9 @@ identical registers of overlapping windows. Evidence:
   same pixel are driven by one register. Lane 0 element 2, lane 1 element 1 and lane 2
   element 0 are all driven by `win_2_reg`.
 
-With several runtime K values the packing of a lane depends on K, the registers have
-different next values, and nearly all of them remain. No `dont_touch` is used.
+With several runtime K values the packing of a lane depends on K, so fewer registers
+have the same next value. The effect fades as `K_MAX` grows: see the K=5 rows, which
+are partly merged, against the K=7 and K=9 rows. No `dont_touch` is used.
 
 ## Structural checks
 

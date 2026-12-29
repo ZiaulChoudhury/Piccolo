@@ -27,8 +27,8 @@
 
 - **Vivado merges overlapping windows when only one K is possible.** That is the case
   for `K_MAX = 3` and for fixed mode. Those rows have about `K*(P+K-1)*D` window
-  flip-flops, the others about `P*K*K*D`. Do not read the K=3 rows as a like-for-like
-  comparison with K = 5, 7 and 9 in configurable mode.
+  flip-flops. In configurable mode K=5 is partly merged, and K=7 and K=9 stay close to
+  `P*K*K*D`. Flip-flop growth with K in configurable mode is therefore not like for like.
 - `start` is needed before every frame. The original kept its state between frames.
 - `out_mask` and masked lanes are only meaningful while `out_valid` is high.
 - The first XOR stage of `mkHardware` takes the window registers directly instead of a

@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
-| Date         : Tue Dec 29 17:04:13 2026
+| Date         : Tue Dec 29 18:02:35 2026
 | Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
-| Command      : report_utilization -file generated/3_64/utilization.rpt
+| Command      : report_utilization -file utilization.rpt
 | Design       : mkHardware
 | Device       : xcvu9p-flga2104-2L-e
 | Speed File   : -2L
@@ -32,21 +32,21 @@ Table of Contents
 1. CLB Logic
 ------------
 
-+-------------------------+-------+-------+------------+-----------+-------+
-|        Site Type        |  Used | Fixed | Prohibited | Available | Util% |
-+-------------------------+-------+-------+------------+-----------+-------+
-| CLB LUTs*               | 14750 |     0 |          0 |   1182240 |  1.25 |
-|   LUT as Logic          | 14750 |     0 |          0 |   1182240 |  1.25 |
-|   LUT as Memory         |     0 |     0 |          0 |    591840 |  0.00 |
-| CLB Registers           | 12041 |     0 |          0 |   2364480 |  0.51 |
-|   Register as Flip Flop | 12041 |     0 |          0 |   2364480 |  0.51 |
-|   Register as Latch     |     0 |     0 |          0 |   2364480 |  0.00 |
-| CARRY8                  |    31 |     0 |          0 |    147780 |  0.02 |
-| F7 Muxes                |   137 |     0 |          0 |    591120 |  0.02 |
-| F8 Muxes                |    48 |     0 |          0 |    295560 |  0.02 |
-| F9 Muxes                |     0 |     0 |          0 |    147780 |  0.00 |
-| Unique Control Sets     |    18 |       |          0 |    295560 | <0.01 |
-+-------------------------+-------+-------+------------+-----------+-------+
++-------------------------+------+-------+------------+-----------+-------+
+|        Site Type        | Used | Fixed | Prohibited | Available | Util% |
++-------------------------+------+-------+------------+-----------+-------+
+| CLB LUTs*               | 1741 |     0 |          0 |   1182240 |  0.15 |
+|   LUT as Logic          | 1741 |     0 |          0 |   1182240 |  0.15 |
+|   LUT as Memory         |    0 |     0 |          0 |    591840 |  0.00 |
+| CLB Registers           | 3020 |     0 |          0 |   2364480 |  0.13 |
+|   Register as Flip Flop | 3020 |     0 |          0 |   2364480 |  0.13 |
+|   Register as Latch     |    0 |     0 |          0 |   2364480 |  0.00 |
+| CARRY8                  |    1 |     0 |          0 |    147780 | <0.01 |
+| F7 Muxes                |    0 |     0 |          0 |    591120 |  0.00 |
+| F8 Muxes                |    0 |     0 |          0 |    295560 |  0.00 |
+| F9 Muxes                |    0 |     0 |          0 |    147780 |  0.00 |
+| Unique Control Sets     |   11 |       |          0 |    295560 | <0.01 |
++-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
 Warning! For any ECO changes, please run place_design if there are unplaced instances
@@ -67,8 +67,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
-| 290   |          Yes |         Set |            - |
-| 11751 |          Yes |       Reset |            - |
+| 261   |          Yes |         Set |            - |
+| 2759  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -168,22 +168,20 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 8. Primitives
 -------------
 
-+----------+-------+---------------------+
-| Ref Name |  Used | Functional Category |
-+----------+-------+---------------------+
-| FDRE     | 11751 |            Register |
-| LUT6     | 11737 |                 CLB |
-| LUT4     |  1200 |                 CLB |
-| LUT3     |  1128 |                 CLB |
-| LUT5     |  1054 |                 CLB |
-| LUT2     |   370 |                 CLB |
-| FDSE     |   290 |            Register |
-| MUXF7    |   137 |                 CLB |
-| MUXF8    |    48 |                 CLB |
-| CARRY8   |    31 |                 CLB |
-| LUT1     |     6 |                 CLB |
-| RAMB18E2 |     1 |            BLOCKRAM |
-+----------+-------+---------------------+
++----------+------+---------------------+
+| Ref Name | Used | Functional Category |
++----------+------+---------------------+
+| FDRE     | 2759 |            Register |
+| LUT6     |  991 |                 CLB |
+| LUT4     |  529 |                 CLB |
+| LUT2     |  355 |                 CLB |
+| LUT3     |  320 |                 CLB |
+| FDSE     |  261 |            Register |
+| LUT5     |   53 |                 CLB |
+| LUT1     |    5 |                 CLB |
+| RAMB18E2 |    1 |            BLOCKRAM |
+| CARRY8   |    1 |                 CLB |
++----------+------+---------------------+
 
 
 9. Black Boxes

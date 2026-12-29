@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
-| Date         : Tue Dec 29 17:06:28 2026
+| Date         : Tue Dec 29 17:59:43 2026
 | Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
-| Command      : report_utilization -file generated/5_2/utilization.rpt
+| Command      : report_utilization -file utilization.rpt
 | Design       : mkHardware
 | Device       : xcvu9p-flga2104-2L-e
 | Speed File   : -2L
@@ -35,17 +35,17 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| CLB LUTs*               | 1510 |     0 |          0 |   1182240 |  0.13 |
-|   LUT as Logic          | 1510 |     0 |          0 |   1182240 |  0.13 |
+| CLB LUTs*               |  311 |     0 |          0 |   1182240 |  0.03 |
+|   LUT as Logic          |  311 |     0 |          0 |   1182240 |  0.03 |
 |   LUT as Memory         |    0 |     0 |          0 |    591840 |  0.00 |
-| CLB Registers           | 1116 |     0 |          0 |   2364480 |  0.05 |
-|   Register as Flip Flop | 1116 |     0 |          0 |   2364480 |  0.05 |
+| CLB Registers           |  531 |     0 |          0 |   2364480 |  0.02 |
+|   Register as Flip Flop |  531 |     0 |          0 |   2364480 |  0.02 |
 |   Register as Latch     |    0 |     0 |          0 |   2364480 |  0.00 |
-| CARRY8                  |    0 |     0 |          0 |    147780 |  0.00 |
+| CARRY8                  |    1 |     0 |          0 |    147780 | <0.01 |
 | F7 Muxes                |    0 |     0 |          0 |    591120 |  0.00 |
 | F8 Muxes                |    0 |     0 |          0 |    295560 |  0.00 |
 | F9 Muxes                |    0 |     0 |          0 |    147780 |  0.00 |
-| Unique Control Sets     |   19 |       |          0 |    295560 | <0.01 |
+| Unique Control Sets     |   11 |       |          0 |    295560 | <0.01 |
 +-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
@@ -67,8 +67,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
-| 235   |          Yes |         Set |            - |
-| 881   |          Yes |       Reset |            - |
+| 37    |          Yes |         Set |            - |
+| 494   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -171,15 +171,16 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     |  881 |            Register |
-| LUT6     |  665 |                 CLB |
-| LUT5     |  552 |                 CLB |
-| LUT3     |  384 |                 CLB |
-| FDSE     |  235 |            Register |
-| LUT4     |  137 |                 CLB |
-| LUT2     |   38 |                 CLB |
+| FDRE     |  494 |            Register |
+| LUT5     |  120 |                 CLB |
+| LUT6     |   93 |                 CLB |
+| LUT3     |   74 |                 CLB |
+| LUT2     |   69 |                 CLB |
+| FDSE     |   37 |            Register |
+| LUT4     |   17 |                 CLB |
 | LUT1     |    5 |                 CLB |
 | RAMB36E2 |    1 |            BLOCKRAM |
+| CARRY8   |    1 |                 CLB |
 +----------+------+---------------------+
 
 

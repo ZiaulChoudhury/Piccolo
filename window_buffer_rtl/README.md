@@ -114,7 +114,8 @@ The original column is counted from Verilog built from the unmodified
 `FIXED=1`), the same pixel in overlapping windows has the same next value, and
 Vivado merges those registers to `K*(P+K-1)*D` bits. See
 `reports/build_checks.md`. Compare K values within one mode with this in mind: in
-configurable mode the K=3 rows are merged and the K>=5 rows are not.
+configurable mode the K=3 rows are fully merged, the K=5 rows partly, and the K=7 and
+K=9 rows hardly at all.
 
 ## Realignment
 
