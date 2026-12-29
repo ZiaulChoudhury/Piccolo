@@ -767,7 +767,17 @@ module mkCPU_Stage2 #(Bit #(4)         verbosity,
    method Action enq (Data_Stage1_to_Stage2 x);
       rg_stage2 <= x;
       fa_enq_core (x);
-      fa_dmem_from (x);
+`ifndef ISA_WIN
+      // Every instruction comes through here, and only these access the D$.
+      // With ISA_WIN, the CPU calls enq for these only (see enq_no_dmem).
+      if (   (x.op_stage2 == OP_Stage2_LD)
+	  || (x.op_stage2 == OP_Stage2_ST)
+`ifdef ISA_A
+	  || (x.op_stage2 == OP_Stage2_AMO)
+`endif
+	  )
+`endif
+	 fa_dmem_from (x);
 
       if (verbosity > 1)
 	 $display ("    CPU_Stage2.enq (Data_Stage1_to_Stage2) ", fshow (x));

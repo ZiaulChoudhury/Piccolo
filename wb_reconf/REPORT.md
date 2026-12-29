@@ -142,14 +142,16 @@ Yes. `builds/reconf/reports/runtime_registers.txt` lists them from the synthesiz
 
 ## Differences from the brief
 
-1. **Stock core.** The core of this branch does not work with `ISA_WIN` off: 45 of the 67 ISA tests
-   pass, and some of the others hang. In commit `ec5b906`, `enq` in `CPU_Stage2.bsv` lost the
-   condition that only loads, stores and atomics go to the data cache. With
-   `ISA_WIN` on, `enq` is only called for those, so the fault does not show. The brief does not allow
-   CPU changes, so the stock build uses the `src_Core` files of the first commit, `7b5a885`, which are
-   identical to upstream Piccolo. In a scratch copy, putting the condition back made all 67 tests
-   pass with `ISA_WIN=0`. **The fault is still in this branch**, so `make ISA_WIN=0` alone gives a
-   broken core.
+1. **Stock core.** When the three cores were built, the core of this branch did not work with
+   `ISA_WIN` off: 45 of the 67 ISA tests passed, and some of the others hung. In commit `ec5b906`,
+   `enq` in `CPU_Stage2.bsv` lost the condition that only loads, stores and atomics go to the data
+   cache. With `ISA_WIN` on, `enq` is only called for those, so the fault did not show. The brief does
+   not allow CPU changes, so the stock build uses the `src_Core` files of the first commit, `7b5a885`,
+   which are identical to upstream Piccolo.
+
+   The fault was fixed afterwards, on request, in `CPU_Stage2.bsv`. `make ISA_WIN=0` now passes all 67
+   tests. The results above are not affected: stock is still the original core, and the other two
+   builds give the same Verilog with the fix, file by file (`isa_win_off.txt`).
 2. **Fixed build.** The `WindowBuffer.bsv` of `4e07120` does not compile for K = 9: its 4-bit chunk
    counter cannot count 21 chunks. It now has 5 bits when a window needs them. For smaller windows
    nothing changes: the Verilog for `wb_area/entries/3_4` is the same as before, apart from serial

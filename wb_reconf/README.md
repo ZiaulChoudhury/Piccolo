@@ -81,4 +81,5 @@ restores them; `run.py` does so by itself.
 | `builds/<build>/rtl/` | Verilog of `mkCore` and everything below it, as simulated |
 | `builds/<build>/manifest.txt` | SHA-256 of those files |
 | `builds/<build>/validation.txt` | Log of the tests |
+| `isa_win_off.txt` | Check of the current sources with `ISA_WIN=0`, after the fix in `CPU_Stage2.bsv` |
 | `builds/<build>/synthesis.txt`, `reports/` | Synthesis settings and Vivado reports |

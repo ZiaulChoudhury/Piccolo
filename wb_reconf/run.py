@@ -30,8 +30,7 @@ PART = "xcvu9p-flga2104-2L-e"
 XDC = "create_clock -period 10.000 -name CLK [get_ports CLK]\n"
 KEEP = '(* keep_hierarchy = "yes" *) '
 # Stock Piccolo is src_Core of the first commit of this repository, which is upstream
-# Piccolo unchanged. The current CPU_Stage2.bsv does not work with ISA_WIN off: its enq
-# sends a data-cache request for every instruction. See REPORT.md.
+# Piccolo unchanged. The CPU files changed since then. See REPORT.md.
 STOCK_COMMIT = "7b5a885"
 BUILDS = {
     "stock": ["ISA_WIN=0"],
