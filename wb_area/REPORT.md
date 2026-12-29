@@ -27,7 +27,7 @@ unless `results.csv` says so.
 | 9 | 16 | 103 | 1881 | 4.0 | 87 | 141 | 13 | 1740 | 3.235 | standalone test | PASS |
 | 3 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/3_64/free/obj' |
 | 5 | 64 |  |  |  |  |  |  |  |  |  | not run |
-| 7 | 64 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/7_64/free/obj' |
 | 9 | 64 |  |  |  |  |  |  |  |  |  | not run |
 | 3 | 256 |  |  |  |  |  |  |  |  |  | not run |
 | 5 | 256 |  |  |  |  |  |  |  |  |  | not run |
