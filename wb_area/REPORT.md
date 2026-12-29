@@ -22,15 +22,15 @@ unless `results.csv` says so.
 | 7 | 4 | 96 | 618 | 3.0 | 80 | 46 | 13 | 572 | 3.044 | standalone test | PASS |
 | 9 | 4 | 53 | 922 | 4.0 | 37 | 46 | 13 | 876 | 3.048 | standalone test | PASS |
 | 3 | 16 | 101 | 585 | 1.0 | 85 | 141 | 13 | 444 | 3.266 | standalone test | PASS |
-| 5 | 16 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/5_16/free/obj' |
-| 7 | 16 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/7_16/free/obj' |
+| 5 | 16 |  |  |  |  |  |  |  |  |  | not run |
+| 7 | 16 |  |  |  |  |  |  |  |  |  | not run |
 | 9 | 16 | 103 | 1881 | 4.0 | 87 | 141 | 13 | 1740 | 3.235 | standalone test | PASS |
 | 3 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/3_64/free/obj' |
 | 5 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/5_64/stall/obj' |
 | 7 | 64 |  |  |  |  |  |  |  |  |  | FAIL: [Errno 39] Directory not empty: '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_area/wb_area/build/7_64/free/obj' |
 | 9 | 64 | 304 | 5725 | 4.0 | 288 | 529 | 13 | 5196 | 3.18 | standalone test | PASS |
 | 3 | 256 | 1081 | 8281 | 1.0 | 1065 | 2077 | 13 | 6204 | 3.145 | standalone test | PASS |
-| 5 | 256 |  |  |  |  |  |  |  |  |  | not run |
+| 5 | 256 | 1080 | 12488 | 2.0 | 1064 | 2076 | 13 | 10412 | 3.133 | standalone test | PASS |
 | 7 | 256 |  |  |  |  |  |  |  |  |  | not run |
 | 9 | 256 |  |  |  |  |  |  |  |  |  | not run |
 <!-- end of results -->
