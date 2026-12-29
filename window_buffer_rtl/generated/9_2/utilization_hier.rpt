@@ -1,0 +1,34 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
+| Date         : Tue Dec 29 15:57:11 2026
+| Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_utilization -hierarchical -file generated/9_2/utilization_hier.rpt
+| Design       : mkHardware
+| Device       : xcvu9p-flga2104-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------+--------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|    Instance    | Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------+--------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| mkHardware     |  (top) |        663 |        663 |       0 |    0 | 248 |      2 |      0 |    0 |          0 |
+|   (mkHardware) |  (top) |         27 |         27 |       0 |    0 |  71 |      0 |      0 |    0 |          0 |
+|   core         | mkCore |        636 |        636 |       0 |    0 | 177 |      2 |      0 |    0 |          0 |
+|     ln         | mkLine |        592 |        592 |       0 |    0 | 128 |      2 |      0 |    0 |          0 |
+|       (ln)     | mkLine |         57 |         57 |       0 |    0 | 110 |      0 |      0 |    0 |          0 |
+|       mem      |  BRAM2 |        408 |        408 |       0 |    0 |   0 |      2 |      0 |    0 |          0 |
+|       outQ     |  FIFO2 |        127 |        127 |       0 |    0 |  18 |      0 |      0 |    0 |          0 |
++----------------+--------+------------+------------+---------+------+-----+--------+--------+------+------------+
+
+

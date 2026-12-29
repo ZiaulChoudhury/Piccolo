@@ -1,0 +1,17 @@
+K,P,LUTs,FFs,BRAM_Tile,RAMB36,RAMB18,DSP,Status,Time_s
+3,1,|,|,Tile,0,1,0,PASS,65
+3,2,|,|,Tile,0,1,0,PASS,65
+3,8,|,|,Tile,0,1,0,PASS,76
+3,64,|,|,Tile,0,1,0,PASS,96
+5,1,|,|,Tile,1,0,0,PASS,65
+5,2,|,|,Tile,1,0,0,PASS,66
+5,8,|,|,Tile,1,0,0,PASS,77
+5,64,|,|,Tile,1,0,0,PASS,194
+7,1,|,|,Tile,1,1,0,PASS,66
+7,2,|,|,Tile,1,1,0,PASS,67
+7,8,|,|,Tile,1,1,0,PASS,80
+7,64,|,|,Tile,1,1,0,PASS,296
+9,1,|,|,Tile,2,0,0,PASS,66
+9,2,|,|,Tile,2,0,0,PASS,67
+9,8,|,|,Tile,2,0,0,PASS,85
+9,64,|,|,Tile,2,0,0,PASS,505

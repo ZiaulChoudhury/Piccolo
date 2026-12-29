@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
+| Date         : Tue Dec 29 15:40:52 2026
+| Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_utilization -hierarchical -file generated/5_1/utilization_hier.rpt
+| Design       : mkHardware
+| Device       : xcvu9p-flga2104-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------+--------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|    Instance    | Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------+--------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| mkHardware     |  (top) |        266 |        266 |       0 |    0 | 187 |      1 |      0 |    0 |          0 |
+|   (mkHardware) |  (top) |         22 |         22 |       0 |    0 |  61 |      0 |      0 |    0 |          0 |
+|   core         | mkCore |        244 |        244 |       0 |    0 | 126 |      1 |      0 |    0 |          0 |
+|     ln         | mkLine |        214 |        214 |       0 |    0 |  93 |      1 |      0 |    0 |          0 |
+|       (ln)     | mkLine |         67 |         67 |       0 |    0 |  83 |      0 |      0 |    0 |          0 |
+|       outQ     |  FIFO2 |        122 |        122 |       0 |    0 |  10 |      0 |      0 |    0 |          0 |
++----------------+--------+------------+------------+---------+------+-----+--------+--------+------+------------+
+
+

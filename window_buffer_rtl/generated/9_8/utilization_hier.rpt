@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
+| Date         : Tue Dec 29 15:58:37 2026
+| Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_utilization -hierarchical -file generated/9_8/utilization_hier.rpt
+| Design       : mkHardware
+| Device       : xcvu9p-flga2104-2L-e
+| Speed File   : -2L
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------+-----------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|    Instance    |         Module        | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------+-----------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| mkHardware     |                 (top) |       1527 |       1527 |       0 |    0 | 506 |      2 |      0 |    0 |          0 |
+|   (mkHardware) |                 (top) |         43 |         43 |       0 |    0 |  89 |      0 |      0 |    0 |          0 |
+|   core         |                mkCore |       1484 |       1484 |       0 |    0 | 417 |      2 |      0 |    0 |          0 |
+|     mg         |               mkMerge |       1200 |       1200 |       0 |    0 | 162 |      0 |      0 |    0 |          0 |
+|       (mg)     |               mkMerge |       1102 |       1102 |       0 |    0 |  88 |      0 |      0 |    0 |          0 |
+|       outQ     | FIFO2__parameterized0 |         98 |         98 |       0 |    0 |  74 |      0 |      0 |    0 |          0 |
+|     ln         |                mkLine |        280 |        280 |       0 |    0 | 255 |      2 |      0 |    0 |          0 |
+|       (ln)     |                mkLine |         21 |         21 |       0 |    0 | 189 |      0 |      0 |    0 |          0 |
+|       mem      |                 BRAM2 |        100 |        100 |       0 |    0 |   0 |      2 |      0 |    0 |          0 |
+|       outQ     |                 FIFO2 |        159 |        159 |       0 |    0 |  66 |      0 |      0 |    0 |          0 |
++----------------+-----------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+
+
