@@ -5,14 +5,15 @@ out-of-context synthesis only. No place-and-route and no power analysis.
 
 UltraRAM is switched off (`synth_design ... -max_uram 0`). With the default setting
 Vivado put the 64-bit overlap memory of (9,4) in one UltraRAM and used no block RAM,
-which cannot be compared with the block RAM of the other entries.
+which cannot be compared with the block RAM of the other entries. (3,4), (5,4) and
+(7,4) were synthesized before the setting was added. Repeating them with it gave the
+same hierarchical utilization, row by row, and the same WNS.
 
 ## Results
 
 LUT, FF and BRAM are the `wb_core` row of the hierarchical report: `mkLine`,
 `mkMerge`, and the few LUTs that connect them. The stimulus source and the output
-reduction around `wb_core` are not included. No entry uses LUTRAM, SRL or DSP
-unless `results.csv` says so.
+reduction around `wb_core` are not included. No entry uses LUTRAM, SRL or DSP.
 
 <!-- results -->
 | K | P | LUT | FF | BRAM36 | mkLine LUT | mkLine FF | mkMerge LUT | mkMerge FF | WNS (ns) | Validated in | Status |
@@ -44,12 +45,23 @@ source and the output reduction. It is not a routed result.
   Neighbouring windows share most of their pixels, so many of those registers
   always hold the same value, and Vivado keeps one copy. K*(P+K-1)*8 bits
   remain, plus an 11-bit column counter and a valid bit. For (3,4): 144 + 12 = 156.
+  All 16 entries match K*(P+K-1)*8 + 12 exactly.
 - **`mkLine` flip-flops.** The strip register (P*8 bits), the 11-bit column
   counter, the sweep counter (1 or 2 bits) and a valid bit. For (3,4): 32 + 13 = 45.
+  At P = 64 and P = 256 there are 3-4 and 15-16 more. In (3,64), where the cells
+  were listed, they are copies of the sweep bit that Vivado made for fan-out.
 - **BRAM.** The overlap memory is (K-1)*8 bits by 2048 words. It depends on K and
   the width only, not on P.
-- **`mkLine` LUTs** are mostly the 2-to-1 selection between the first emitting
-  sweep, when fewer than K-1 rows are held, and later sweeps.
+- **LUT.** From P = 16 up, the total is 4*P plus 37 to 60. The 4*P part is the 2-to-1
+  selection between the first emitting sweep, when fewer than K-1 rows are held, and
+  later sweeps: P*8 bits, two per LUT. K has almost no effect. `mkMerge` needs 13 LUTs
+  in every entry, because cutting out the columns is wiring.
+- **P = 4.** (5,4) and (9,4) need no such selection, because K-1 is a multiple of P;
+  (5,4) is therefore smaller than (3,4). (7,4) is the largest of the four, at 96 LUTs: it
+  selects 64 bits, and the choice depends on a 2-bit sweep counter. How Vivado mapped it
+  was not examined further.
+
+For a fixed K, neither LUT nor FF ever falls as P grows, and BRAM does not change with P.
 
 ## Cleanup
 
@@ -127,5 +139,8 @@ The other entries are validated standalone, as listed in `README.md`.
 ## Limits
 
 - Only (3,4) was run inside Piccolo.
+- For P = 64 and 256 the standalone test compares the first and last 4 beats of each
+  output sweep and counts all beats. It does not compare the beats in between.
 - The CPU wrapper counts the windows of a beat in 6 bits, so it cannot serve
   P = 64 or 256. This was so before and does not affect the measured modules.
+- Nothing in the brief was left undone.
