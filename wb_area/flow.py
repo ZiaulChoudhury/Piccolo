@@ -70,7 +70,7 @@ def code(path):
 def compile_rtl(src, work, k, p, stall):
     """Compile the generated sources and the testbench to Verilog."""
     shutil.rmtree(work, ignore_errors=True)
-    work.mkdir(parents=True)
+    work.mkdir(parents=True, exist_ok=True)
     for f in src.iterdir():
         shutil.copyfile(f, work / f.name)
     shutil.copyfile(HERE / "tb" / "TbLineMerge.bsv", work / "TbLineMerge.bsv")
@@ -100,7 +100,7 @@ def simulate(work, rtl, k, p, stall):
     if "TIMEOUT" in out:
         errors.insert(0, "timeout")
     (work / "tb.log").unlink()
-    shutil.rmtree(work / "obj")
+    shutil.rmtree(work / "obj", ignore_errors=True)     # NFS may still hold a file
     line = (f"{'FAIL' if errors else 'PASS'} standalone "
             f"{'random stalls' if stall else 'free-running'}: {summary}")
     if errors:
@@ -132,7 +132,7 @@ def inspect(rtl, k, p):
 def smoke(entry, work):
     """Simulate the wrapped top in xsim, where unwritten state is X."""
     shutil.rmtree(work, ignore_errors=True)
-    work.mkdir(parents=True)
+    work.mkdir(parents=True, exist_ok=True)
     files = [entry / f for f in (entry / "files.f").read_text().split()]
     sh(["xvlog", "-d", "BSV_NO_INITIAL_BLOCKS", *files, HERE / "tb" / "smoke_top.v"], work)
     sh(["xelab", "smoke_top", "-s", "smoke"], work)
@@ -228,7 +228,7 @@ def run(k, p, soc, synth):
         t = time.time()
         d = build / "synth"
         shutil.rmtree(d, ignore_errors=True)
-        d.mkdir(parents=True)
+        d.mkdir(parents=True, exist_ok=True)
         out = sh(["vivado", "-mode", "batch", "-nojournal", "-nolog", "-source", HERE / "synth.tcl",
                   "-tclargs", entry, PART], d, d / "vivado.txt", timeout=6 * 3600)
         if "SYNTH_DONE" not in out:
