@@ -1,0 +1,43 @@
+OK  K=3 P=4 no fault
+      free-running:  passes
+      random stalls: passes
+OK  K=3 P=4 one overlap bit wrong in the last column
+      free-running:  caught, frame 0 sweep 1 column 2047 lane 0: wrong window
+      random stalls: caught, frame 0 sweep 1 column 2047 lane 0: wrong window
+OK  K=3 P=4 overlap FIFO one column short
+      free-running:  caught, frame 0 sweep 1 column 2 lane 0: wrong window
+      random stalls: caught, frame 0 sweep 1 column 2 lane 0: wrong window
+OK  K=3 P=4 overlap word read one column late
+      free-running:  caught, frame 0 sweep 1 column 2 lane 0: wrong window
+      random stalls: caught, frame 0 sweep 1 column 2 lane 0: wrong window
+OK  K=3 P=4 first beat of a band one column early
+      free-running:  caught, frame 0: 4094 beats, expected 4092
+      random stalls: caught, frame 0: 4094 beats, expected 4092
+OK  K=3 P=4 waiting beat overwritten (needs a stall)
+      free-running:  passes
+      random stalls: caught, frame 0: 2164 beats, expected 4092
+OK  K=3 P=4 waiting strip overwritten (needs a stall)
+      free-running:  passes
+      random stalls: caught, frame 0: 2275 beats, expected 4092
+OK  K=7 P=4 no fault
+      free-running:  passes
+      random stalls: passes
+OK  K=7 P=4 one overlap bit wrong in the last column
+      free-running:  caught, frame 0 sweep 2 column 2047 lane 0: wrong window
+      random stalls: caught, frame 0 sweep 2 column 2047 lane 0: wrong window
+OK  K=7 P=4 overlap FIFO one column short
+      free-running:  caught, frame 0: 0 beats, expected 4084
+      random stalls: caught, frame 0: 0 beats, expected 4084
+OK  K=7 P=4 overlap word read one column late
+      free-running:  caught, frame 0 sweep 1 column 6 lane 0: wrong window
+      random stalls: caught, frame 0 sweep 1 column 6 lane 0: wrong window
+OK  K=7 P=4 first beat of a band one column early
+      free-running:  caught, frame 0: 4086 beats, expected 4084
+      random stalls: caught, frame 0: 4086 beats, expected 4084
+OK  K=7 P=4 waiting beat overwritten (needs a stall)
+      free-running:  passes
+      random stalls: caught, frame 0: 2090 beats, expected 4084
+OK  K=7 P=4 waiting strip overwritten (needs a stall)
+      free-running:  passes
+      random stalls: caught, frame 0: 2223 beats, expected 4084
+PASS: every planted fault is caught, and the real Verilog passes

@@ -64,7 +64,8 @@ module mkTbLineMerge ();
       st   <= 2;
    endrule
 
-   // The values the CPU wrapper passes.
+   // Called as the CPU wrapper does. The arguments are unused inputs of both
+   // modules, so their values do not matter.
    rule rl_configure (st == 2);
       px.configure (IMG, 0, 0, 0, 0, KERNL - 1);
       mx.configure (KERNL, KERNL - 1, fromInteger ((2 ** KERNL) - 1), 0, 0, IMG);

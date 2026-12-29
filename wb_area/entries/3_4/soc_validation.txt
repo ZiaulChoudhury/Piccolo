@@ -15,6 +15,14 @@ QUICK: strips=4096 of 4096 beats=4092 of 4092 wins=12276 complete=1 extra=0 time
 STAT: line busy=4109 idle=417060 stall=416728 merge busy=4106 idle=417063
 window_poc_quick: GOLDEN FAIL
 
+--- how mkWindowBuffer.v of this build joins mkLine (px) and mkMerge (mx)
+  mkMerge mx(.CLK(CLK),
+  mkLine px(.CLK(CLK),
+  assign CAN_FIRE_RL_rl_line_to_merge = mx$RDY_put && px$RDY_get ;
+  assign mx$put_datas = px$get ;
+  assign mx$EN_put = CAN_FIRE_RL_rl_line_to_merge ;
+  assign px$EN_get = CAN_FIRE_RL_rl_line_to_merge ;
+
 --- SHA-256 of the sources and of the Verilog that ran
 9eb8f9daf027a5067c80b2246ec0806b3f579ca3bdf014b08256b0600566968c  params.bsvh
 9db682a1fa7456f273a9d9a03e97866d6f2c35af3bc11a3049b6f0baa5466779  linebuffer.bsv

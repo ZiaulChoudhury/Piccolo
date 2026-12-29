@@ -52,7 +52,10 @@ done
 
 for f in mkLine.v mkMerge.v; do cp "$SOC/Verilog_RTL/$f" "$HERE/build/soc_rtl/"; done
 cp "$REPO/src_bsc_lib_RTL/BRAM2.v" "$HERE/build/soc_rtl/"
-{ echo; echo "--- SHA-256 of the sources and of the Verilog that ran"
+{ echo; echo "--- how mkWindowBuffer.v of this build joins mkLine (px) and mkMerge (mx)"
+  grep -E '^  mk(Line px|Merge mx)\(|CAN_FIRE_RL_rl_line_to_merge = |assign (px[$]EN_get|mx[$]EN_put|mx[$]put_datas) = ' \
+     "$SOC/Verilog_RTL/mkWindowBuffer.v"
+  echo; echo "--- SHA-256 of the sources and of the Verilog that ran"
   (cd "$ENTRY/src" && sha256sum params.bsvh linebuffer.bsv merger.bsv)
   (cd "$HERE/build/soc_rtl" && sha256sum BRAM2.v mkLine.v mkMerge.v); echo; } >> "$LOG"
 

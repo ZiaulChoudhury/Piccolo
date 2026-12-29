@@ -1,0 +1,11 @@
+window_poc_drain.c inside Piccolo with the old buffer snapshots and the changed WindowBuffer.bsv
+
+--- WINDOW_LB=lb_16x16_k3_p4
+rules that can never fire: 0
+FRAME: n=1 got=196 nwin=196 pix_fail=0 win_count=196 mkLine=112/19955 mkMerge=120/19947 sel9=0 sel10=50176
+window_poc_drain: GOLDEN PASS 196/196 windows
+
+--- WINDOW_LB=lb_16x16_k3_p8
+rules that can never fire: 0
+FRAME: n=1 got=196 nwin=196 pix_fail=0 win_count=196 mkLine=48/19038 mkMerge=60/19026 sel9=0 sel10=50176
+window_poc_drain: GOLDEN PASS 196/196 windows
