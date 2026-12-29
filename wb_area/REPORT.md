@@ -3,6 +3,10 @@
 Vivado 2027.1, part `xcvu9p-flga2104-2L-e`, 200 MHz clock constraint (5.000 ns),
 out-of-context synthesis only. No place-and-route and no power analysis.
 
+UltraRAM is switched off (`synth_design ... -max_uram 0`). With the default setting
+Vivado put the 64-bit overlap memory of (9,4) in one UltraRAM and used no block RAM,
+which cannot be compared with the block RAM of the other entries.
+
 ## Results
 
 LUT, FF and BRAM are the `wb_core` row of the hierarchical report: `mkLine`,
