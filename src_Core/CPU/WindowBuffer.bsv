@@ -46,6 +46,13 @@ import WinVecConsumer :: *;
 #endif
 #endif
 
+// Counts the 32-bit chunks of a window: ceil(WIN/4), at most 15 in 4 bits.
+#if (WIN > 60)
+#define PHASEBITS 5
+#else
+#define PHASEBITS 4
+#endif
+
 // Small slack between production and the selected drain consumer.
 #ifndef DRAIN_Q
 #define DRAIN_Q 16
@@ -128,7 +135,7 @@ module mkWindowBuffer (WindowBuffer_IFC);
 
    Reg #(Bool)         rg_ser_valid <- mkReg (False);
    Reg #(Bit #(OutBits)) rg_ser_win <- mkReg (0);
-   Reg #(Bit #(4))     rg_ser_phase <- mkReg (0);
+   Reg #(Bit #(PHASEBITS)) rg_ser_phase <- mkReg (0);
 
    // After last stream put: keep counting while line/merge drain outputs,
    // then freeze idle/busy so post-feed software time is not included.
@@ -162,6 +169,44 @@ module mkWindowBuffer (WindowBuffer_IFC);
    PulseWire        pw_line_stall   <- mkPulseWire;
    PulseWire        pw_perf_clear   <- mkPulseWireOR;
    PulseWire        pw_perf_freeze  <- mkPulseWire;
+
+#ifdef WB_RECONF
+   // The runtime settings, written by a valid win.cfg (rl_cfg_do). Everything
+   // that depends on K or W is derived from these two registers.
+   Reg #(Bit #(4))  rg_k <- mkReg (3);
+   Reg #(Bit #(12)) rg_w <- mkReg (IMG);
+   Bit #(COLBITS) last_col = truncate (rg_w - 1);
+
+   (* fire_when_enabled, no_implicit_conditions *)
+   rule rl_settings;
+      px.configure (rg_k, last_col);
+      mx.configure (rg_k, last_col);
+   endrule
+
+   // Compared at full width, so that no upper operand bit is ignored.
+   function Bool fn_cfg_valid (WordXL k, WordXL w);
+      return ((k == 3) || (k == 5) || (k == 7) || (k == 9)) && (w > k) && (w <= IMG);
+   endfunction
+
+   // A lane holds element (column x, row y) at x*9+y for every K. Software reads
+   // it at byte x*K+y, with zeros after the last element.
+   function Bit #(OutBits) fn_pack_window (Bit #(OutBits) lane);
+      Vector #(WIN, Bit #(B)) e = unpack (lane);
+      Vector #(WIN, Bit #(B)) w = newVector;
+      for (Integer i = 0; i < WIN; i = i + 1) begin
+	 function Bit #(B) pick (Integer k);
+	    return (i < k * k) ? e[(i / k) * KERNL + mod (i, k)] : 0;
+	 endfunction
+	 case (rg_k)
+	    3:       w[i] = pick (3);
+	    5:       w[i] = pick (5);
+	    7:       w[i] = pick (7);
+	    default: w[i] = pick (9);
+	 endcase
+      end
+      return pack (w);
+   endfunction
+#endif
 
    // Sticky valid while WIN_DONE (same pattern as MBox STATE_MUL2).
    Reg #(Bool)   dw_valid  <- mkDWire (False);
@@ -260,12 +305,21 @@ module mkWindowBuffer (WindowBuffer_IFC);
 
    function Action fa_configure;
       action
+#ifdef WB_RECONF
+	 // The buffer was emptied in the previous cycle. An invalid setting still
+	 // starts a new frame, with the current K and W.
+	 if (fn_cfg_valid (rg_stall_v1, rg_stall_v2)) begin
+	    rg_k <= truncate (rg_stall_v1);
+	    rg_w <= truncate (rg_stall_v2);
+	 end
+#else
 #if (REPL < KERNL)
 	 px.configure (IMG, 1, 1, REPLPADD - KERNL + 1, REPLPADD - KERNL + 1, KERNL - 1);
 #else
 	 px.configure (IMG, 0, 0, REPL - KERNL + 1, REPLPADD - KERNL + 1, KERNL - 1);
 #endif
 	 mx.configure (KERNL, KERNL - 1, fromInteger ((2 ** KERNL) - 1), 0, 0, IMG);
+#endif
 	 pw_perf_clear.send;
 	 rg_cfg_done <= True;
       endaction
@@ -302,12 +356,21 @@ module mkWindowBuffer (WindowBuffer_IFC);
    function ActionValue #(Bit #(32)) fav_take_get_chunk;
       actionvalue
 	 Bit #(32) rdata = 0;
-	 Integer nchunk = (WIN + 3) / 4;
+#ifdef WB_RECONF
+	 Bit #(PHASEBITS) nchunk = case (rg_k)
+				      3:       3;
+				      5:       7;
+				      7:       13;
+				      default: 21;
+				   endcase;
+#else
+	 Bit #(PHASEBITS) nchunk = fromInteger ((WIN + 3) / 4);
+#endif
 	 if (rg_ser_valid) begin
-	    Bit #(4) ph = rg_ser_phase;
-	    Bit #(9) sh = { zeroExtend (ph), 5'b0 };  // ph * 32
+	    Bit #(PHASEBITS) ph = rg_ser_phase;
+	    Bit #(TAdd #(PHASEBITS, 5)) sh = { ph, 5'b0 };  // ph * 32
 	    rdata = truncate (rg_ser_win >> sh);
-	    if (ph + 1 >= fromInteger (nchunk)) begin
+	    if (ph + 1 >= nchunk) begin
 	       rg_ser_valid <= False;
 	       rg_ser_phase <= 0;
 	    end
@@ -316,7 +379,11 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	 end
 	 else begin
 `ifndef WIN_DRAIN_VECTOR
+#ifdef WB_RECONF
+	    let w = fn_pack_window (drainQ.first);
+#else
 	    let w = drainQ.first;
+#endif
 	    drainQ.deq;
 	    rdata = truncate (w);
 	    rg_ser_win   <= w;
@@ -370,8 +437,14 @@ module mkWindowBuffer (WindowBuffer_IFC);
    rule rl_drain_merge (rg_pend_n == 0);
       let beat <- mx.get_beat;
       Bit #(6) n;
+#ifdef WB_RECONF
+      // The first W-K+1 beats: P-K+1 windows each.
+      if (pack (rg_init_cols) <= zeroExtend (last_col - zeroExtend (rg_k - 1))) begin
+	 n = REPL + 1 - zeroExtend (rg_k);
+#else
       if (rg_init_cols < fromInteger (IMG - KERNL + 1)) begin
 	 n = fromInteger (FIRST_LANES);
+#endif
 	 rg_init_cols <= rg_init_cols + 1;
       end
       else
@@ -431,7 +504,11 @@ module mkWindowBuffer (WindowBuffer_IFC);
       rg_result <= 0;
       rg_state  <= WIN_DONE;
       $display ("%0d: WindowBuffer: cfg done IMG=%0d K=%0d P=%0d MEMIN=%0d drain_vector=%0d",
+#ifdef WB_RECONF
+		cur_cycle, rg_w, rg_k, REPL, MEMIN, fn_drain_vector ? 1 : 0);
+#else
 		cur_cycle, IMG, KERNL, REPL, MEMIN, fn_drain_vector ? 1 : 0);
+#endif
    endrule
 
    // True when this 64b beat completes a MEMIN strip and needs px.put.
@@ -575,7 +652,15 @@ module mkWindowBuffer (WindowBuffer_IFC);
       if (f3 == f3_WIN_CFG)
 	 // Do not sample stream-inflight here (G0095). Stall one cycle, then
 	 // cfg when the previous stream is idle.
+#ifdef WB_RECONF
+      begin
+	 rg_stall_v1 <= v1;   // K
+	 rg_stall_v2 <= v2;   // W
 	 rg_state <= WIN_CFG_STALL;
+      end
+#else
+	 rg_state <= WIN_CFG_STALL;
+#endif
       else if (f3 == f3_WIN_START) begin
 	 // Stall in WIN_START_STALL until the previous stream is idle, then
 	 // launch. Always take this path so req() does not read inflight state.

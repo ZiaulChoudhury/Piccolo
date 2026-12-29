@@ -38,6 +38,15 @@ static inline void __win_cfg(int k, int p, int width)
     __asm__ volatile (".insn r 0x0B, 0, 0, x0, x0, x0" ::: "memory");
 }
 
+/* Buffers with runtime K and W (wb_reconf): K in rs1, W in rs2. Valid if K is 3,
+ * 5, 7 or 9 and K+1 <= W <= 2048. Otherwise the buffer is still reset for a new
+ * frame and keeps its K and W, which is also what __win_cfg does (x0, x0). */
+static inline void __win_cfg_kw(unsigned k, unsigned w)
+{
+    __asm__ volatile (".insn r 0x0B, 0, 0, x0, %0, %1"
+                      : : "r"(k), "r"(w) : "memory");
+}
+
 static inline unsigned __win_stat_sel(unsigned sel)
 {
     unsigned st;
@@ -82,6 +91,14 @@ static inline void __win_start(const void *base, unsigned count)
 {
     __asm__ volatile (".insn r 0x0B, 5, 0, x0, %0, %1"
                       : : "r"(base), "r"(count) : "memory");
+}
+
+/* The next 32 bits of the current window. A window has ceil(K*K/4) of them. */
+static inline uint32_t __win_get_chunk(void)
+{
+    uint32_t w;
+    __asm__ volatile (".insn r 0x0B, 2, 0, %0, x0, x0" : "=r"(w));
+    return w;
 }
 
 static inline void __win_get(void *dst, int p)

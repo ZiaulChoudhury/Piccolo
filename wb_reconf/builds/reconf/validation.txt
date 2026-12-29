@@ -1,0 +1,153 @@
+reconf: make WINDOW_LB=../wb_reconf/src LPACE=0
+bsc reports no rule that can never fire
+
+--- standalone, free-running
+  frame  0: K=3 W=  16 sweeps=3 beats=  42 windows compared=  644 wrong=0 cycles per beat=1 idle between bands=2
+  frame  1: K=5 W=  16 sweeps=3 beats=  36 windows compared=  528 wrong=0 cycles per beat=1 idle between bands=4
+  frame  2: K=7 W=  16 sweeps=3 beats=  30 windows compared=  420 wrong=0 cycles per beat=1 idle between bands=6
+  frame  3: K=9 W=  16 sweeps=3 beats=  24 windows compared=  320 wrong=0 cycles per beat=1 idle between bands=8
+  frame  4: K=9 W= 100 sweeps=3 beats= 276 windows compared= 3680 wrong=0 cycles per beat=1 idle between bands=8
+  frame  5: K=7 W= 100 sweeps=3 beats= 282 windows compared= 3948 wrong=0 cycles per beat=1 idle between bands=6
+  frame  6: K=5 W= 100 sweeps=3 beats= 288 windows compared= 4224 wrong=0 cycles per beat=1 idle between bands=4
+  frame  7: K=3 W= 100 sweeps=3 beats= 294 windows compared= 4508 wrong=0 cycles per beat=1 idle between bands=2
+  frame  8: K=3 W=2048 sweeps=2 beats=4092 windows compared=61380 wrong=0 cycles per beat=1 idle between bands=2
+  frame  9: K=9 W=2048 sweeps=2 beats=4080 windows compared=48960 wrong=0 cycles per beat=1 idle between bands=8
+  frame 10: K=5 W=2048 sweeps=2 beats=4088 windows compared=57232 wrong=0 cycles per beat=1 idle between bands=4
+  frame 11: K=7 W=2048 sweeps=2 beats=4084 windows compared=53092 wrong=0 cycles per beat=1 idle between bands=6
+  frame 12: K=9 W=  33 sweeps=3 beats=  75 windows compared= 1000 wrong=0 cycles per beat=1 idle between bands=8
+  frame 13: K=3 W=  33 sweeps=3 beats=  93 windows compared= 1426 wrong=0 cycles per beat=1 idle between bands=2
+  frame 14: K=7 W=  33 sweeps=3 beats=  81 windows compared= 1134 wrong=0 cycles per beat=1 idle between bands=6
+  frame 15: K=5 W=  33 sweeps=3 beats=  87 windows compared= 1276 wrong=0 cycles per beat=1 idle between bands=4
+  frame 16: K=5 W=   6 sweeps=3 beats=   6 windows compared=   88 wrong=0 cycles per beat=1 idle between bands=4
+  frame 17: K=9 W=  10 sweeps=3 beats=   6 windows compared=   80 wrong=0 cycles per beat=1 idle between bands=8
+  frame 18: K=3 W=   4 sweeps=3 beats=   6 windows compared=   92 wrong=0 cycles per beat=1 idle between bands=2
+  frame 19: K=7 W=   8 sweeps=3 beats=   6 windows compared=   84 wrong=0 cycles per beat=1 idle between bands=6
+  frame 20: K=3 W=  16 sweeps=3+5 columns beats=  45 windows compared=  692 wrong=0 cycles per beat=1 idle between bands=2
+  frame 21: K=9 W=2047 sweeps=2+1000 columns beats=5070 windows compared=64808 wrong=0 cycles per beat=1 idle between bands=8
+  frame 22: K=9 W=  16 sweeps=1+11 columns beats=  11 windows compared=  112 wrong=0 cycles per beat=1 idle between bands=8
+  frame 23: K=5 W=  40 sweeps=2+2 columns beats=  72 windows compared= 1008 wrong=0 cycles per beat=1 idle between bands=4
+  frame 24: K=7 W=  20 sweeps=2 beats=  28 windows compared=  364 wrong=0 cycles per beat=1 idle between bands=6
+
+--- standalone, random pauses on input and output
+  frame  0: K=3 W=  16 sweeps=3 beats=  42 windows compared=  644 wrong=0
+  frame  1: K=5 W=  16 sweeps=3 beats=  36 windows compared=  528 wrong=0
+  frame  2: K=7 W=  16 sweeps=3 beats=  30 windows compared=  420 wrong=0
+  frame  3: K=9 W=  16 sweeps=3 beats=  24 windows compared=  320 wrong=0
+  frame  4: K=9 W= 100 sweeps=3 beats= 276 windows compared= 3680 wrong=0
+  frame  5: K=7 W= 100 sweeps=3 beats= 282 windows compared= 3948 wrong=0
+  frame  6: K=5 W= 100 sweeps=3 beats= 288 windows compared= 4224 wrong=0
+  frame  7: K=3 W= 100 sweeps=3 beats= 294 windows compared= 4508 wrong=0
+  frame  8: K=3 W=2048 sweeps=2 beats=4092 windows compared=61380 wrong=0
+  frame  9: K=9 W=2048 sweeps=2 beats=4080 windows compared=48960 wrong=0
+  frame 10: K=5 W=2048 sweeps=2 beats=4088 windows compared=57232 wrong=0
+  frame 11: K=7 W=2048 sweeps=2 beats=4084 windows compared=53092 wrong=0
+  frame 12: K=9 W=  33 sweeps=3 beats=  75 windows compared= 1000 wrong=0
+  frame 13: K=3 W=  33 sweeps=3 beats=  93 windows compared= 1426 wrong=0
+  frame 14: K=7 W=  33 sweeps=3 beats=  81 windows compared= 1134 wrong=0
+  frame 15: K=5 W=  33 sweeps=3 beats=  87 windows compared= 1276 wrong=0
+  frame 16: K=5 W=   6 sweeps=3 beats=   6 windows compared=   88 wrong=0
+  frame 17: K=9 W=  10 sweeps=3 beats=   6 windows compared=   80 wrong=0
+  frame 18: K=3 W=   4 sweeps=3 beats=   6 windows compared=   92 wrong=0
+  frame 19: K=7 W=   8 sweeps=3 beats=   6 windows compared=   84 wrong=0
+  frame 20: K=3 W=  16 sweeps=3+5 columns beats=  45 windows compared=  692 wrong=0
+  frame 21: K=9 W=2047 sweeps=2+1000 columns beats=5070 windows compared=64808 wrong=0
+  frame 22: K=9 W=  16 sweeps=1+11 columns beats=  11 windows compared=  112 wrong=0
+  frame 23: K=5 W=  40 sweeps=2+2 columns beats=  72 windows compared= 1008 wrong=0
+  frame 24: K=7 W=  20 sweeps=2 beats=  28 windows compared=  364 wrong=0
+standalone: mkLine.v and mkMerge.v are byte for byte those of the SoC build
+
+--- runtime switching: must print RECONF PASS
+FRAME 0: old cfg 0,0 -> K=3 W=2048 sweeps=1 windows=28644/28644 compared=56 bad=0
+FRAME 0: strips=2048/2048 beats=2046/2046 counted=28644 complete=1 extra=0 timeout=0 ok
+FRAME 1: cfg 3,128 -> K=3 W=128 sweeps=2 windows=3780/3780 compared=120 bad=0
+FRAME 1: strips=256/256 beats=252/252 counted=3780 complete=1 extra=0 timeout=0 ok
+FRAME 2: cfg 9,100 -> K=9 W=100 sweeps=2 windows=2208/2208 compared=96 bad=0
+FRAME 2: strips=200/200 beats=184/184 counted=2208 complete=1 extra=0 timeout=0 ok
+FRAME 3: cfg 5,64 -> K=5 W=64 sweeps=3 windows=2640/2640 compared=2640 bad=0
+FRAME 3: strips=192/192 beats=180/180 counted=2640 complete=1 extra=0 timeout=0 ok
+FRAME 4: cfg 7,20 -> K=7 W=20 sweeps=3 windows=588/588 compared=588 bad=0
+FRAME 4: strips=60/60 beats=42/42 counted=588 complete=1 extra=0 timeout=0 ok
+FRAME 5: cfg 3,16 -> K=3 W=16 sweeps=3 windows=644/644 compared=644 bad=0
+FRAME 5: strips=48/48 beats=42/42 counted=644 complete=1 extra=0 timeout=0 ok
+FRAME 6: cfg 9,16 -> K=9 W=16 sweeps=3 windows=320/320 compared=320 bad=0
+FRAME 6: strips=48/48 beats=24/24 counted=320 complete=1 extra=0 timeout=0 ok
+FRAME 7: cfg 3,4 -> K=3 W=4 sweeps=2 windows=60/60 compared=60 bad=0
+FRAME 7: strips=8/8 beats=4/4 counted=60 complete=1 extra=0 timeout=0 ok
+FRAME 8: cfg 9,10 -> K=9 W=10 sweeps=2 windows=48/48 compared=48 bad=0
+FRAME 8: strips=20/20 beats=4/4 counted=48 complete=1 extra=0 timeout=0 ok
+FRAME 9: cfg 5,40 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 9: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 10: cfg 4,64 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 10: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 11: cfg 7,4 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 11: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 12: cfg 9,4096 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 12: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 13: old cfg 0,0 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 13: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 14: cfg 9,9 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 14: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 15: cfg 7,2049 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 15: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 16: cfg 65543,64 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 16: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 17: cfg 7,65600 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 17: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 18: cfg 7,33 -> K=7 W=33 sweeps=2 windows=702/702 compared=702 bad=0
+FRAME 18: strips=66/66 beats=54/54 counted=702 complete=1 extra=0 timeout=0 ok
+19 of 19 frames correct
+RECONF PASS
+
+--- one wrong pixel: must print RECONF FAIL
+FRAME 0: old cfg 0,0 -> K=3 W=2048 sweeps=1 windows=28644/28644 compared=56 bad=0
+FRAME 0: strips=2048/2048 beats=2046/2046 counted=28644 complete=1 extra=0 timeout=0 ok
+FRAME 1: cfg 3,128 -> K=3 W=128 sweeps=2 windows=3780/3780 compared=120 bad=0
+FRAME 1: strips=256/256 beats=252/252 counted=3780 complete=1 extra=0 timeout=0 ok
+FRAME 2: cfg 9,100 -> K=9 W=100 sweeps=2 windows=2208/2208 compared=96 bad=0
+FRAME 2: strips=200/200 beats=184/184 counted=2208 complete=1 extra=0 timeout=0 ok
+FRAME 3: cfg 5,64 -> K=5 W=64 sweeps=3 windows=2640/2640 compared=2640 bad=0
+FRAME 3: strips=192/192 beats=180/180 counted=2640 complete=1 extra=0 timeout=0 ok
+FRAME 4: cfg 7,20 -> K=7 W=20 sweeps=3 windows=588/588 compared=588 bad=0
+FRAME 4: strips=60/60 beats=42/42 counted=588 complete=1 extra=0 timeout=0 ok
+FRAME 5: cfg 3,16 -> K=3 W=16 sweeps=3 windows=644/644 compared=644 bad=0
+FRAME 5: strips=48/48 beats=42/42 counted=644 complete=1 extra=0 timeout=0 ok
+FRAME 6: cfg 9,16 -> K=9 W=16 sweeps=3 windows=320/320 compared=320 bad=0
+FRAME 6: strips=48/48 beats=24/24 counted=320 complete=1 extra=0 timeout=0 ok
+FRAME 7: cfg 3,4 -> K=3 W=4 sweeps=2 windows=60/60 compared=60 bad=0
+FRAME 7: strips=8/8 beats=4/4 counted=60 complete=1 extra=0 timeout=0 ok
+FRAME 8: cfg 9,10 -> K=9 W=10 sweeps=2 windows=48/48 compared=48 bad=0
+FRAME 8: strips=20/20 beats=4/4 counted=48 complete=1 extra=0 timeout=0 ok
+FRAME 9: cfg 5,40 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 9: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 10: cfg 4,64 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 10: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 11: cfg 7,4 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 11: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 12: cfg 9,4096 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 12: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 13: old cfg 0,0 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 13: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 14: cfg 9,9 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 14: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 15: cfg 7,2049 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 15: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 16: cfg 65543,64 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 16: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+FRAME 17: cfg 7,65600 -> K=5 W=40 sweeps=2 windows=1008/1008 compared=1008 bad=0
+FRAME 17: strips=80/80 beats=72/72 counted=1008 complete=1 extra=0 timeout=0 ok
+MISMATCH frame=18 sweep=1 col=26 lane=15
+FRAME 18: cfg 7,33 -> K=7 W=33 sweeps=2 windows=702/702 compared=702 bad=1
+FRAME 18: strips=66/66 beats=54/54 counted=702 complete=1 extra=0 timeout=0 WRONG
+18 of 19 frames correct
+RECONF FAIL
+
+--- K=9 W=2048: must print RECONF PASS
+FRAME 0: cfg 9,2048 -> K=9 W=2048 sweeps=2 windows=48960/48960 compared=96 bad=0
+FRAME 0: strips=4096/4096 beats=4080/4080 counted=48960 complete=1 extra=0 timeout=0 ok
+1 of 1 frames correct
+RECONF PASS
+
+--- standard ISA tests: 67 of 67 pass
+rv32mi-p-breakpoint rv32mi-p-csr rv32mi-p-illegal rv32mi-p-ma_addr rv32mi-p-ma_fetch rv32mi-p-mcsr rv32mi-p-sbreak rv32mi-p-scall rv32mi-p-shamt rv32ua-p-amoadd_w rv32ua-p-amoand_w rv32ua-p-amomax_w rv32ua-p-amomaxu_w rv32ua-p-amomin_w rv32ua-p-amominu_w rv32ua-p-amoor_w rv32ua-p-amoswap_w rv32ua-p-amoxor_w rv32ua-p-lrsc rv32uc-p-rvc rv32ui-p-add rv32ui-p-addi rv32ui-p-and rv32ui-p-andi rv32ui-p-auipc rv32ui-p-beq rv32ui-p-bge rv32ui-p-bgeu rv32ui-p-blt rv32ui-p-bltu rv32ui-p-bne rv32ui-p-fence_i rv32ui-p-jal rv32ui-p-jalr rv32ui-p-lb rv32ui-p-lbu rv32ui-p-lh rv32ui-p-lhu rv32ui-p-lui rv32ui-p-lw rv32ui-p-or rv32ui-p-ori rv32ui-p-sb rv32ui-p-sh rv32ui-p-simple rv32ui-p-sll rv32ui-p-slli rv32ui-p-slt rv32ui-p-slti rv32ui-p-sltiu rv32ui-p-sltu rv32ui-p-sra rv32ui-p-srai rv32ui-p-srl rv32ui-p-srli rv32ui-p-sub rv32ui-p-sw rv32ui-p-xor rv32ui-p-xori rv32um-p-div rv32um-p-divu rv32um-p-mul rv32um-p-mulh rv32um-p-mulhsu rv32um-p-mulhu rv32um-p-rem rv32um-p-remu
+
+VALIDATION PASS

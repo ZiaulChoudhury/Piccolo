@@ -1,0 +1,141 @@
+WARNING: [Synth 8-12590] RAM ("BRAM2__parameterized0:/RAM_reg") requires 1 URAMs to implement. This exceeds the maximum allowed (-max_uram 0) set by user. Choosing BRAM instead of URAM
+WARNING: [Synth 8-12590] RAM ("BRAM2__parameterized1:/RAM_reg") requires 1 URAMs to implement. This exceeds the maximum allowed (-max_uram 0) set by user. Choosing BRAM instead of URAM
+WARNING: [Synth 8-12590] RAM ("px/mem/RAM_reg") requires 1 URAMs to implement. This exceeds the maximum allowed (-max_uram 0) set by user. Choosing BRAM instead of URAM
+WARNING: [Synth 8-13373] Removed Macro Instance : stage2_mbox/SEXT_rg_v1__03_MUL_0_CONCAT_rg_v2_09___d113__0/SEXT_rg_v1__03_MUL_0_CONCAT_rg_v2_09___d113, of type : DSP48E2 in constant propagation
+WARNING: [Synth 8-3917] design mkCore has port RDY_set_verbosity driven by constant 1
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[0] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[10] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[11] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[12] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[13] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[14] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[15] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[16] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[17] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[18] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[19] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[1] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[20] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[21] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[22] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[23] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[24] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[25] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[26] driven by constant 1
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[27] driven by constant 1
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[28] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[29] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[2] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[30] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[31] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[32] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[33] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[34] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[35] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[36] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[37] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[38] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[39] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[3] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[40] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[41] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[42] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[43] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[44] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[45] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[46] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[47] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[48] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[49] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[4] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[50] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[51] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[52] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[53] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[54] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[55] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[56] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[57] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[58] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[59] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[5] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[60] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[61] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[62] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[63] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[6] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[7] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[8] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_base[9] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[32] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[33] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[34] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[35] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[36] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[37] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[38] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[39] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[40] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[41] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[42] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[43] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[44] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[45] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[46] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[47] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[48] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[49] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[50] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[51] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[52] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[53] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[54] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[55] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[56] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[57] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[58] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[59] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[60] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[61] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[62] driven by constant 0
+WARNING: [Synth 8-3917] design mkCore__GCB1 has port m_plic_addr_lim[63] driven by constant 0
+WARNING: [Synth 8-3917] design mkMMU_Cache has port RDY_set_verbosity driven by constant 1
+WARNING: [Synth 8-3917] design mkMMU_Cache has port RDY_tlb_flush driven by constant 1
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [wb_reconf/build/synth_reconf/mkNear_Mem.v:1411]
+WARNING: [Synth 8-6014] Unused sequential element DOA_R2_reg was removed.  [wb_reconf/build/synth_reconf/BRAM2.v:96]
+WARNING: [Synth 8-6014] Unused sequential element DOB_R2_reg was removed.  [wb_reconf/build/synth_reconf/BRAM2.v:109]
+WARNING: [Synth 8-6014] Unused sequential element cfg_logdelay_reg was removed.  [wb_reconf/build/synth_reconf/mkCPU.v:4438]
+WARNING: [Synth 8-6014] Unused sequential element cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkCPU.v:4440]
+WARNING: [Synth 8-6014] Unused sequential element cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkCSR_RegFile.v:1362]
+WARNING: [Synth 8-6014] Unused sequential element cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkMMU_Cache.v:2053]
+WARNING: [Synth 8-6014] Unused sequential element cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkNear_Mem.v:1555]
+WARNING: [Synth 8-6014] Unused sequential element cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkNear_Mem_IO_AXI4.v:886]
+WARNING: [Synth 8-6014] Unused sequential element cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkRISCV_MBox.v:568]
+WARNING: [Synth 8-6014] Unused sequential element fabric_cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkFabric_2x3.v:4328]
+WARNING: [Synth 8-6014] Unused sequential element m_cfg_verbosity_reg was removed.  [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:5230]
+WARNING: [Synth 8-6014] Unused sequential element m_rg_addr_lim_reg was removed.  [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:25053]
+WARNING: [Synth 8-6014] Unused sequential element m_vrg_source_busy_0_reg was removed.  [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:24747]
+WARNING: [Synth 8-6014] Unused sequential element mem/RAM_reg was removed. 
+WARNING: [Synth 8-6014] Unused sequential element ram_state_and_ctag_cset/RAM_reg was removed. 
+WARNING: [Synth 8-6014] Unused sequential element ram_word64_set/RAM_reg was removed. 
+WARNING: [Synth 8-6014] Unused sequential element rg_addr_lim_reg was removed.  [wb_reconf/build/synth_reconf/mkNear_Mem_IO_AXI4.v:1023]
+WARNING: [Synth 8-6014] Unused sequential element rg_csr_pc_reg was removed.  [wb_reconf/build/synth_reconf/mkCPU.v:5944]
+WARNING: [Synth 8-6014] Unused sequential element rg_dcsr_reg was removed.  [wb_reconf/build/synth_reconf/mkCSR_RegFile.v:1881]
+WARNING: [Synth 8-6014] Unused sequential element rg_dpc_reg was removed.  [wb_reconf/build/synth_reconf/mkCSR_RegFile.v:1882]
+WARNING: [Synth 8-6014] Unused sequential element rg_dscratch0_reg was removed.  [wb_reconf/build/synth_reconf/mkCSR_RegFile.v:1884]
+WARNING: [Synth 8-6014] Unused sequential element rg_dscratch1_reg was removed.  [wb_reconf/build/synth_reconf/mkCSR_RegFile.v:1886]
+WARNING: [Synth 8-6014] Unused sequential element rg_lower_word32_full_reg was removed.  [wb_reconf/build/synth_reconf/mkMMU_Cache.v:3526]
+WARNING: [Synth 8-6014] Unused sequential element rg_lower_word32_reg was removed.  [wb_reconf/build/synth_reconf/mkMMU_Cache.v:3556]
+WARNING: [Synth 8-6014] Unused sequential element rg_pte_pa_reg was removed.  [wb_reconf/build/synth_reconf/mkMMU_Cache.v:3560]
+WARNING: [Synth 8-6014] Unused sequential element rg_put_count_reg was removed.  [wb_reconf/build/synth_reconf/mkWindowBuffer.v:894]
+WARNING: [Synth 8-6014] Unused sequential element rg_start_CPI_cycles_reg was removed.  [wb_reconf/build/synth_reconf/mkCPU.v:4445]
+WARNING: [Synth 8-6014] Unused sequential element rg_start_CPI_instrs_reg was removed.  [wb_reconf/build/synth_reconf/mkCPU.v:4448]
+WARNING: [Synth 8-6014] Unused sequential element stage2_rg_win_mem_addr_reg was removed.  [wb_reconf/build/synth_reconf/mkCPU.v:5964]
+WARNING: [Synth 8-7129] Port CLK in module mkSoC_Map is either unconnected or has no load [wb_reconf/build/synth_reconf/mkSoC_Map.v:57]
+WARNING: [Synth 8-7129] Port EN_set_verbosity in module mkPLIC_16_2_7 is either unconnected or has no load [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:97]
+WARNING: [Synth 8-7129] Port EN_show_PLIC_state in module mkPLIC_16_2_7 is either unconnected or has no load [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:97]
+WARNING: [Synth 8-7129] Port RST_N in module mkSoC_Map is either unconnected or has no load [wb_reconf/build/synth_reconf/mkSoC_Map.v:57]
+WARNING: [Synth 8-7129] Port set_addr_map_addr_lim in module mkNear_Mem_IO_AXI4 is either unconnected or has no load [wb_reconf/build/synth_reconf/mkNear_Mem_IO_AXI4.v:80]
+WARNING: [Synth 8-7129] Port set_addr_map_addr_lim in module mkPLIC_16_2_7 is either unconnected or has no load [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:97]
+WARNING: [Synth 8-7129] Port set_verbosity_verbosity in module mkPLIC_16_2_7 is either unconnected or has no load [wb_reconf/build/synth_reconf/mkPLIC_16_2_7.v:97]
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "CLK" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew

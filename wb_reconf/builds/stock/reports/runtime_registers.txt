@@ -1,0 +1,2 @@
+rg_k: 0 flip-flops after synthesis
+rg_w: 0 flip-flops after synthesis

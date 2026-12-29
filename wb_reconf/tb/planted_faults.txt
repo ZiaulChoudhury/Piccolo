@@ -1,0 +1,10 @@
+OK  no fault: passes
+OK  K = 7 aligned as K = 5: frame 2 K=7 W=16 sweep 1 column 6 lane 0: wrong window
+OK  first sweep aligned as a later one: frame 0 K=3 W=16 sweep 0 column 2 lane 0: wrong window
+OK  first sweep not restarted for a new frame: frame 1 K=5 W=16 sweep 0 column 4 lane 0: wrong window
+OK  sweep one column short when W = 2048: frame 8 K=3 W=2048 sweep 0 column 2047 lane 0: wrong window
+OK  beats start one column early for K = 9: frame 3 K=9 W=16: 27 beats, expected 24
+OK  last lane reads one grid row too high: frame 0 K=3 W=16 sweep 1 column 2 lane 15: wrong window
+OK  mkMerge column counter not cleared: frame 21 K=9 W=2047: 5075 beats, expected 5070
+OK  mkLine column counter not cleared: frame 21 K=9 W=2047 sweep 0 column 2042 lane 0: wrong window
+PASS: every planted fault is caught, and the real design passes

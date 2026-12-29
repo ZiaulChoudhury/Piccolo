@@ -1,0 +1,35 @@
+rg_k: 6 flip-flops after synthesis
+  cpu/stage2_wbuf/rg_k_reg[0]                        FDSE  D driven by a constant: no  loads: 124
+  cpu/stage2_wbuf/rg_k_reg[1]                        FDSE  D driven by a constant: no  loads: 303
+  cpu/stage2_wbuf/rg_k_reg[1]_rep                    FDSE  D driven by a constant: no  loads: 87
+  cpu/stage2_wbuf/rg_k_reg[1]_rep__0                 FDSE  D driven by a constant: no  loads: 87
+  cpu/stage2_wbuf/rg_k_reg[2]                        FDRE  D driven by a constant: no  loads: 137
+  cpu/stage2_wbuf/rg_k_reg[3]                        FDRE  D driven by a constant: no  loads: 120
+  registers and memories that depend on it (input pins):
+       1  cpu/stage2_wbuf/mx/beat_valid
+     176  cpu/stage2_wbuf/mx/grid_*
+      16  cpu/stage2_wbuf/rg_init_cols
+       5  cpu/stage2_wbuf/rg_pend_n
+       8  cpu/stage2_wbuf/rg_result
+       7  cpu/stage2_wbuf/rg_ser_phase
+       1  cpu/stage2_wbuf/rg_ser_valid
+     624  cpu/stage2_wbuf/rg_ser_win
+rg_w: 11 flip-flops after synthesis
+  cpu/stage2_wbuf/rg_w_reg[0]                        FDRE  D driven by a constant: no  loads: 11
+  cpu/stage2_wbuf/rg_w_reg[1]                        FDRE  D driven by a constant: no  loads: 10
+  cpu/stage2_wbuf/rg_w_reg[2]                        FDRE  D driven by a constant: no  loads: 7
+  cpu/stage2_wbuf/rg_w_reg[3]                        FDRE  D driven by a constant: no  loads: 7
+  cpu/stage2_wbuf/rg_w_reg[4]                        FDRE  D driven by a constant: no  loads: 8
+  cpu/stage2_wbuf/rg_w_reg[5]                        FDRE  D driven by a constant: no  loads: 8
+  cpu/stage2_wbuf/rg_w_reg[6]                        FDRE  D driven by a constant: no  loads: 9
+  cpu/stage2_wbuf/rg_w_reg[7]                        FDRE  D driven by a constant: no  loads: 8
+  cpu/stage2_wbuf/rg_w_reg[8]                        FDRE  D driven by a constant: no  loads: 6
+  cpu/stage2_wbuf/rg_w_reg[9]                        FDRE  D driven by a constant: no  loads: 6
+  cpu/stage2_wbuf/rg_w_reg[10]                       FDRE  D driven by a constant: no  loads: 3
+  registers and memories that depend on it (input pins):
+      11  cpu/stage2_wbuf/mx/cx
+      11  cpu/stage2_wbuf/px/cx
+       2  cpu/stage2_wbuf/px/first
+      45  cpu/stage2_wbuf/px/mem/RAM
+      16  cpu/stage2_wbuf/rg_init_cols
+       5  cpu/stage2_wbuf/rg_pend_n

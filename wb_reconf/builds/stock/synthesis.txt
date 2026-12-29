@@ -1,0 +1,4 @@
+Vivado v2027.1.0, xcvu9p-flga2104-2L-e, top mkCore, out of context, -max_uram 0
+create_clock -period 10.000 -name CLK [get_ports CLK]
+Added after bsc, nothing else changed:
+  nothing

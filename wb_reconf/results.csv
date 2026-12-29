@@ -1,0 +1,16 @@
+build,part,LUT,LUTRAM,FF,BRAM36,BRAM18,DSP,WNS_ns,status
+stock,Line buffer,0,0,0,0,0,0,,PASS
+stock,Merge unit,0,0,0,0,0,0,,PASS
+stock,Wrapper and integration,0,0,0,0,0,0,,PASS
+stock,Rest of core,11982,190,6202,2,0,15,,PASS
+stock,Total,11982,190,6202,2,0,15,1.484,PASS
+fixed,Line buffer,92,0,141,4,0,0,,PASS
+fixed,Merge unit,13,0,1740,0,0,0,,PASS
+fixed,Wrapper and integration,5690,372,12809,0,0,0,,PASS
+fixed,Rest of core,11982,190,6202,2,0,15,,PASS
+fixed,Total,17777,562,20892,6,0,15,1.846,PASS
+reconf,Line buffer,352,0,142,4,0,0,,PASS
+reconf,Merge unit,23,0,1740,0,0,0,,PASS
+reconf,Wrapper and integration,6152,372,12827,0,0,0,,PASS
+reconf,Rest of core,11982,190,6202,2,0,15,,PASS
+reconf,Total,18509,562,20911,6,0,15,1.846,PASS
