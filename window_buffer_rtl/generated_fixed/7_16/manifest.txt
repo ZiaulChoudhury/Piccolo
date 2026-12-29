@@ -1,0 +1,16 @@
+K_MAX=7
+P_MAX=16
+IC_MAX=1024
+D=8
+mode=fixed
+top=mkHardware
+core_instance=core
+line_instance=core/ln
+merge_instance=core/mg
+clock=CLK
+reset=RST_N
+reset_polarity=active_low
+memory_instance=core/ln/mem
+memory_width=48
+memory_depth=1024
+window_register_bits=6272

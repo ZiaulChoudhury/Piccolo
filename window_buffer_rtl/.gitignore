@@ -5,3 +5,9 @@ __pycache__/
 *.sched
 .Xil/
 vivado*
+# Fixed-mode sweep: keep manifests and reports, and full Verilog for two points only.
+generated_fixed/*/*
+!generated_fixed/*/manifest.txt
+!generated_fixed/*/*.rpt
+!generated_fixed/3_8/*
+!generated_fixed/9_64/*

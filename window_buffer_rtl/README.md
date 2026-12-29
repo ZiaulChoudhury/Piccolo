@@ -5,11 +5,14 @@ Extracted from `window_poc/` on `tb-pipeline-ii` (`f026e85`). Nothing outside
 
 ```
 make verilog K=3 P=8 IC=1024 D=8 [FIXED=1]   one self-contained Verilog folder
-make all-verilog JOBS=4                      the 18 required configurations
+make all-verilog JOBS=4                      the 18 configurable-mode configurations
+make fixed-verilog JOBS=4                    the 36 fixed-mode configurations
 make test                                    functional tests (Bluesim)
 make smoke                                   mkHardware in xsim (needs Vivado)
 python3.11 synth/run_synth.py [3_8 ...]      Vivado synthesis, mkCore table
+python3.11 synth/run_synth.py --fixed [...]  the same for the fixed-mode sweep
 python3.11 reports/make_reports.py           rebuild the measured tables
+python3.11 reports/make_fixed_report.py      rebuild reports/fixed_sweep.md
 ```
 
 Needs `bsc` and Python 3.7+ (`PYTHON=` selects the interpreter).
@@ -23,7 +26,28 @@ Needs `bsc` and Python 3.7+ (`PYTHON=` selects the interpreter).
 | `tb/` | testbench, geometry-based checker, test plan, xsim smoke test |
 | `synth/` | Vivado script and report parser |
 | `reports/` | build, equivalence and PR reports |
-| `generated/<K>_<P>[_fixed]/` | generated BSV, Verilog, reports |
+| `generated/<K>_<P>[_fixed]/` | configurable-mode builds: BSV, Verilog, reports |
+| `generated_fixed/<K>_<P>/` | fixed-mode sweep: manifests and Vivado reports; Verilog only for `3_8` and `9_64` |
+
+## Fixed-mode sweep
+
+This is the sweep for the area comparison: K, P and I_c are constants. K is 3, 5, 7
+or 9, P is a power of two from 2 to 512, I_c = 1024 and D = 8. Results are in
+`reports/fixed_sweep.md` and `reports/synth_results_fixed.csv`.
+
+```
+make test && python3.11 tb/smoke_hw.py --fixed
+make fixed-verilog JOBS=5
+python3.11 synth/run_synth.py --fixed 3_2 5_2 7_2 9_2 -j 4    some points
+python3.11 synth/run_synth.py --fixed -j 2 --timeout 240      all points, minutes per run
+python3.11 reports/make_fixed_report.py
+```
+
+- Build the Verilog before synthesis. Only two folders have it in the repository.
+- A failed build removes its manifest, so it cannot be synthesized, and fails the target.
+- The CSV always has 36 rows. A point without a finished run has empty values and the
+  reason in `status`.
+- P = 512 needs about 20 GB of memory per Vivado run.
 
 ## How it works
 

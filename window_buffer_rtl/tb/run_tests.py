@@ -157,10 +157,12 @@ def plan():
     for k, p in ((9, 8), (9, 16), (7, 4), (5, 2)):
         t[f"reconfigure K_MAX={k} P_MAX={p}"] = (
             lambda k=k, p=p: run_core(f"r_{k}_{p}", k, p, 32, every_config(k, p, 32)))
-    for k, p in ((3, 8), (9, 8), (7, 4), (9, 1)):
+    for k, p in [(k, p) for k in gen_core.KS for p in (2, 4, 8, 16)] + [(9, 1)]:
         t[f"fixed K={k} P={p}"] = lambda k=k, p=p: run_core(
             f"f_{k}_{p}", k, p, 32, [Frame(k, p, 32, 3 * (k + p)),
                                      Frame(k, p, 32, 2 * (k + p) + 1, True, True)], True)
+    t["fixed full depth K=3 P=4 W=1024"] = lambda: run_core(
+        "f_depth", 3, 4, 1024, [Frame(3, 4, 1024, 8)], True)
     t["full depth K=3 P=4 W=1024"] = lambda: run_core("depth", 3, 4, 1024, [Frame(3, 4, 1024, 8)])
     t["checker self-test"] = lambda: (self_test(), [], None)
     return t

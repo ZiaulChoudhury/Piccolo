@@ -1,0 +1,21 @@
+// Written by gen/gen_core.py. Do not edit.
+#define D_BITS 8
+#define K_MAX 3
+#define P_MAX 8
+#define IC_MAX 1024
+#define FIXED_MODE 1
+#define OVL_ELEMS 2
+#define AGG_ELEMS 10
+#define WIN_ELEMS 9
+#define WIN_BITS 72
+#define COL_BITS 10
+#define IC_BITS 11
+#define P_BITS 4
+#define K_BITS 2
+#define S_BITS 2
+#define CALC_BITS 6
+#define ALIGN_MASK 5
+#define CA_BITS 128
+#define XOR1 2
+#define XOR1_BITS 72
+#define XOR3 1
