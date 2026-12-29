@@ -93,10 +93,12 @@ module mkTbLineMerge ();
 
    rule rl_sink (st == 3 && ! stall_out);
       let beat <- mx.get_beat;
+      $fwrite (fd, "O %0d %0d", frame, cyc);
+      // Lane by lane: Verilator prints at most 8192 bits per argument.
       if (TB_CHECK_ALL != 0 || ocol < 4 || ocol >= NCOL - 4)
-         $fwrite (fd, "O %0d %0d %h\n", frame, cyc, pack (beat));
-      else
-         $fwrite (fd, "O %0d %0d -\n", frame, cyc);
+         for (Integer i = 0; i < REPL; i = i + 1)
+            $fwrite (fd, " %h", beat[i]);
+      $fwrite (fd, "\n");
       ocol  <= (ocol == NCOL - 1) ? 0 : ocol + 1;
    endrule
 

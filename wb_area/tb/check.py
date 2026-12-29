@@ -54,7 +54,7 @@ def check(log, k, p, w, stall):
         if t[0] == "I":
             ins.setdefault(int(t[1]), []).append(int(t[2]))
         elif t[0] == "O":
-            outs.setdefault(int(t[1]), []).append((int(t[2]), t[3]))
+            outs.setdefault(int(t[1]), []).append((int(t[2]), t[3:]))
         else:
             ended = True
     errors = [] if ended else ["simulation did not finish"]
@@ -69,16 +69,15 @@ def check(log, k, p, w, stall):
             continue
         cols = [bytes(pix(r + 37 * f, c) for r in range(sweeps * p)) for c in range(w)]
         for (s, c, top, lanes), (_, data) in zip(exp, got):
-            if data == "-":
+            if not data:
                 if check_all or c < k + 3 or c >= w - 4:
                     errors.append(f"frame {f} sweep {s} column {c}: beat not logged")
                 continue
-            # Lowest bytes: newest column, top row first.
-            raw = int(data, 16).to_bytes(k * k * p, "little")
             for j in range(lanes):
                 compared += 1
                 want = b"".join(cols[c - x][top + j:top + j + k] for x in range(k))
-                if raw[j * k * k:(j + 1) * k * k] != want:
+                # Lowest bytes: newest column, top row first.
+                if int(data[j], 16) != int.from_bytes(want, "little"):
                     errors.append(f"frame {f} sweep {s} column {c} lane {j}: wrong window")
         for (ta, _), (tb, _), a, b in zip(got, got[1:], exp, exp[1:]):
             if a[0] == b[0]:
