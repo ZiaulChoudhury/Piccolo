@@ -27,7 +27,7 @@ All power numbers are Vivado estimates after place and route, not measurements o
 
 {{A}}
 
-The route reports show no routing errors. They list one net with explicit gaps in every build, out of all nets, which are counted as fully routed. The buffer builds have 4 of their block RAMs in the line buffer.
+The route reports show no routing errors. In every build they also list one net with explicit gaps, although all routable nets are counted as fully routed. The buffer builds have 4 of their block RAMs in the line buffer.
 
 **Baseline.** The repeated synthesis gives the numbers of `wb_reconf/REPORT.md` again:
 
