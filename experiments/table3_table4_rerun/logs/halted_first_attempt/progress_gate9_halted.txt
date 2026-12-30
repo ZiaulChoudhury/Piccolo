@@ -1,0 +1,3 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 16:38:55
+16 scalar: FRAME: n=1 got=196 nwin=196 pix_fail=0 win_count=196 mkLine=80/19050 mkMerge=107/19023 sel9=0 sel10=50176

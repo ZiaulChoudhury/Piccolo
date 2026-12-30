@@ -1,0 +1,123 @@
+================================================================
+Bluespec RISC-V standalone system simulation v1.2
+Copyright (c) 2017-2019 Bluespec, Inc. All Rights Reserved.
+================================================================
+INFO: watch_tohost = 1, tohost_addr = 0x800018c0
+c_trygetchar: end of file
+1: TOP.mkTop_HW_Side.soc_top.boot_rom_axi4_deburster::AXI4_Deburster.rl_reset
+1: TOP.mkTop_HW_Side.soc_top.mem0_controller_axi4_deburster::AXI4_Deburster.rl_reset
+2:TOP.mkTop_HW_Side.soc_top.rl_reset_start_initial ...
+3: Core.rl_cpu_hart0_reset_from_soc_start
+================================================================
+CPU: Bluespec  RISC-V  Piccolo  v3.0 (RV32)
+Copyright (c) 2016-2020 Bluespec, Inc. All Rights Reserved.
+================================================================
+135: TOP.mkTop_HW_Side.soc_top.core.cpu.rl_reset_complete: restart at PC = 0x1000
+137: Core.rl_cpu_hart0_reset_complete
+137: Near_Mem_IO_AXI4.set_addr_map: addr_base 0x2000000 addr_lim 0x200c000
+Window_Accel (mkLine+mkMerge): map 0xc0002000 .. 0xc0003000  IMG=128 K=3 P=8 MEMIN=80
+138:TOP.mkTop_HW_Side.soc_top.rl_reset_complete_initial
+138: Mem_Controller.set_addr_map: addr_base 0x80000000 addr_lim 0x90000000
+c_trygetchar: end of file
+c_trygetchar: end of file
+c_trygetchar: end of file
+ROOF_BEGIN: mode=C4_INSTR img=128 nbeats=2048 nwin=15876
+199382: WindowBuffer: cfg done IMG=128 K=3 P=8 MEMIN=80
+329366: WindowBuffer: launch start count=2048 feed_closing=0
+329420: WindowBuffer: put#1 (stream probe)
+332331: WindowBuffer: put#129 (stream probe)
+334200: WindowBuffer: put#257 (stream probe)
+336288: WindowBuffer: put#385 (stream probe)
+338160: WindowBuffer: put#513 (stream probe)
+341669: WindowBuffer: put#641 (stream probe)
+344405: WindowBuffer: put#769 (stream probe)
+347486: WindowBuffer: put#897 (stream probe)
+350366: WindowBuffer: put#1025 (stream probe)
+352574: WindowBuffer: put#1153 (stream probe)
+354662: WindowBuffer: put#1281 (stream probe)
+356750: WindowBuffer: put#1409 (stream probe)
+358622: WindowBuffer: put#1537 (stream probe)
+360773: WindowBuffer: put#1665 (stream probe)
+362861: WindowBuffer: put#1793 (stream probe)
+364949: WindowBuffer: put#1921 (stream probe)
+366831: WindowBuffer: freeze puts=2048 nb=0
+799123: WindowBuffer: cfg done IMG=128 K=3 P=8 MEMIN=80
+799361: WindowBuffer: launch start count=2048 feed_closing=0
+799407: WindowBuffer: put#1 (stream probe)
+802087: WindowBuffer: put#129 (stream probe)
+803956: WindowBuffer: put#257 (stream probe)
+806044: WindowBuffer: put#385 (stream probe)
+807916: WindowBuffer: put#513 (stream probe)
+811425: WindowBuffer: put#641 (stream probe)
+814161: WindowBuffer: put#769 (stream probe)
+817242: WindowBuffer: put#897 (stream probe)
+820122: WindowBuffer: put#1025 (stream probe)
+822330: WindowBuffer: put#1153 (stream probe)
+824418: WindowBuffer: put#1281 (stream probe)
+826506: WindowBuffer: put#1409 (stream probe)
+828378: WindowBuffer: put#1537 (stream probe)
+830529: WindowBuffer: put#1665 (stream probe)
+832617: WindowBuffer: put#1793 (stream probe)
+834705: WindowBuffer: put#1921 (stream probe)
+836587: WindowBuffer: freeze puts=2048 nb=0
+1268594: WindowBuffer: cfg done IMG=128 K=3 P=8 MEMIN=80
+1268796: WindowBuffer: launch start count=2048 feed_closing=0
+1268842: WindowBuffer: put#1 (stream probe)
+1271522: WindowBuffer: put#129 (stream probe)
+1273391: WindowBuffer: put#257 (stream probe)
+1275479: WindowBuffer: put#385 (stream probe)
+1277351: WindowBuffer: put#513 (stream probe)
+1280860: WindowBuffer: put#641 (stream probe)
+1283596: WindowBuffer: put#769 (stream probe)
+1286677: WindowBuffer: put#897 (stream probe)
+1289557: WindowBuffer: put#1025 (stream probe)
+1291765: WindowBuffer: put#1153 (stream probe)
+1293853: WindowBuffer: put#1281 (stream probe)
+1295941: WindowBuffer: put#1409 (stream probe)
+1297813: WindowBuffer: put#1537 (stream probe)
+1299964: WindowBuffer: put#1665 (stream probe)
+1302052: WindowBuffer: put#1793 (stream probe)
+1304140: WindowBuffer: put#1921 (stream probe)
+1306022: WindowBuffer: freeze puts=2048 nb=0
+1738025: WindowBuffer: cfg done IMG=128 K=3 P=8 MEMIN=80
+1738226: WindowBuffer: launch start count=2048 feed_closing=0
+1738272: WindowBuffer: put#1 (stream probe)
+1739713: WindowBuffer: put#129 (stream probe)
+1741089: WindowBuffer: put#257 (stream probe)
+1742465: WindowBuffer: put#385 (stream probe)
+1743841: WindowBuffer: put#513 (stream probe)
+1745217: WindowBuffer: put#641 (stream probe)
+1746593: WindowBuffer: put#769 (stream probe)
+1747969: WindowBuffer: put#897 (stream probe)
+1749345: WindowBuffer: put#1025 (stream probe)
+1750721: WindowBuffer: put#1153 (stream probe)
+1752097: WindowBuffer: put#1281 (stream probe)
+1753473: WindowBuffer: put#1409 (stream probe)
+1754849: WindowBuffer: put#1537 (stream probe)
+1756225: WindowBuffer: put#1665 (stream probe)
+1757601: WindowBuffer: put#1793 (stream probe)
+1758977: WindowBuffer: put#1921 (stream probe)
+1760372: WindowBuffer: freeze puts=2048 nb=0
+2106399: WindowBuffer: cfg done IMG=128 K=3 P=8 MEMIN=80
+C4_TS: t0=256828 pack1=329105 iss1=329355 ret1=329388 pack2=452810 frz1=366867 dr1=799087 iss2=799350 ret2=799364 pack3=922566 frz2=836623 dr2=1268584 iss3=1268785 ret3=1268799 pack4=1392001 frz3=1306058 dr3=1738015 iss4=1738215 ret4=1738229 frz4=1760380 dr4=2106389 t1=2106389
+C4_F1: P=72277 start_occ=33 FU=37512 drain=317613 drain/8=39701+5/8 n=15876 frozen_at_ret=0 puts=2048 wins=15876 mkLine=6016/31598 mkMerge=8192/29422 fu_xor=271605808 cpu_xor=271605808 pack_next=123422 wait_after_pack=0 pack_while_fu=37479 pack_after_frz=85943 F_proj=77213+5/8
+C4_F2: P=123422 start_occ=14 FU=37273 drain=317544 drain/8=39693+0/8 n=15876 frozen_at_ret=0 puts=2048 wins=15876 mkLine=6016/31268 mkMerge=8192/29092 fu_xor=271605808 cpu_xor=271605808 pack_next=123202 wait_after_pack=0 pack_while_fu=37259 pack_after_frz=85943 F_proj=76966+0/8
+C4_F3: P=123202 start_occ=14 FU=37273 drain=317544 drain/8=39693+0/8 n=15876 frozen_at_ret=0 puts=2048 wins=15876 mkLine=6016/31268 mkMerge=8192/29092 fu_xor=271605808 cpu_xor=271605808 pack_next=123202 wait_after_pack=0 pack_while_fu=37259 pack_after_frz=85943 F_proj=76966+0/8
+C4_F4: P=123202 start_occ=14 FU=22165 drain=317544 drain/8=39693+0/8 n=15876 frozen_at_ret=0 puts=2048 wins=15876 mkLine=6016/16188 mkMerge=8192/14012 fu_xor=271605808 cpu_xor=271605808 F_proj=61858+0/8
+C4_GATE1: checks=4 cost_cyc=454 (rdcycle around outstanding-fetch test)
+C4_MEAS: T_4_meas=1849561 (full scalar drain; drain occupies CPU)
+C4_PROJ: T_4_proj=503961+0/8 O_4_proj=231145+5/8 (F_n = FU_n + drain_n/8; drain/8 is an 8-wide consumer)
+C4_GOLDEN: frame=1 n=15876 nwin=15876 golden=PASS
+C4_GOLDEN: frame=2 n=15876 nwin=15876 golden=PASS
+C4_GOLDEN: frame=3 n=15876 nwin=15876 golden=PASS
+C4_GOLDEN: frame=4 n=15876 nwin=15876 golden=PASS
+C4_ISOLATE: frame2_vs_frame1 mism=0 (pack of later frames must not change earlier sums)
+C4_ISOLATE: frame3_vs_frame1 mism=0 (pack of later frames must not change earlier sums)
+C4_ISOLATE: frame4_vs_frame1 mism=0 (pack of later frames must not change earlier sums)
+C4_GATES: G1=PASS G2=PASS(WIN_START_STALL) G3=PASS G4=PASS G5=PASS
+ROOF: mode=C4_INSTR img=128 warm=0 cycles=1849561 golden=PASS mkLine=0/170 mkMerge=0/176
+6313776: Mem_Controller.rl_process_wr_req: addr 0x800018c0 (<tohost>) data 0x1
+PASS
+6313777: TOP.mkTop_HW_Side:.rl_terminate: soc_top status is 0x1 (= 0d1)
+Simulation speed: 6313776 cycles, 34660952572 nsecs  = 182158 cycles/sec
+- Verilog_RTL/mkTop_HW_Side_edited.v:363: Verilog $finish

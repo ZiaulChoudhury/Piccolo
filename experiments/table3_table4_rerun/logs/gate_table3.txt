@@ -1,0 +1,12 @@
+26b8400 Merge pull request #1 from ZiaulChoudhury/E8
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkAXI4_Accel.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkAXI4_Deburster_A.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkBarrelL.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkBarrelR.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkBoot_ROM.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCPU.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCSR_MIE.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCSR_MIP.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCSR_RegFile.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCore.v
+GATE_RUN_DONE table3 16:33:26

@@ -1,0 +1,1440 @@
+================================================================
+Bluespec RISC-V standalone system simulation v1.2
+Copyright (c) 2017-2019 Bluespec, Inc. All Rights Reserved.
+================================================================
+INFO: watch_tohost = 1, tohost_addr = 0x800010d8
+c_trygetchar: end of file
+1: TOP.mkTop_HW_Side.soc_top.boot_rom_axi4_deburster::AXI4_Deburster.rl_reset
+1: TOP.mkTop_HW_Side.soc_top.mem0_controller_axi4_deburster::AXI4_Deburster.rl_reset
+2:TOP.mkTop_HW_Side.soc_top.rl_reset_start_initial ...
+3: Core.rl_cpu_hart0_reset_from_soc_start
+================================================================
+CPU: Bluespec  RISC-V  Piccolo  v3.0 (RV32)
+Copyright (c) 2016-2020 Bluespec, Inc. All Rights Reserved.
+================================================================
+135: TOP.mkTop_HW_Side.soc_top.core.cpu.rl_reset_complete: restart at PC = 0x1000
+137: Core.rl_cpu_hart0_reset_complete
+137: Near_Mem_IO_AXI4.set_addr_map: addr_base 0x2000000 addr_lim 0x200c000
+Window_Accel (mkLine+mkMerge): map 0xc0002000 .. 0xc0003000  IMG=128 K=3 P=16 MEMIN=144
+138:TOP.mkTop_HW_Side.soc_top.rl_reset_complete_initial
+138: Mem_Controller.set_addr_map: addr_base 0x80000000 addr_lim 0x90000000
+c_trygetchar: end of file
+c_trygetchar: end of file
+c_trygetchar: end of file
+ROOF_BEGIN: mode=C4_STRESS img=128 nbeats=2048 nwin=15876
+199487: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+270627: WindowBuffer: launch start count=2048 feed_closing=0
+270634: WindowBuffer: put#1 (stream probe)
+275538: WindowBuffer: put#129 (stream probe)
+279678: WindowBuffer: put#257 (stream probe)
+283932: WindowBuffer: put#385 (stream probe)
+288459: WindowBuffer: put#513 (stream probe)
+294116: WindowBuffer: put#641 (stream probe)
+299263: WindowBuffer: put#769 (stream probe)
+304682: WindowBuffer: put#897 (stream probe)
+309397: WindowBuffer: freeze puts=1024 nb=0
+767727: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+1742676: WindowBuffer: launch start count=2048 feed_closing=0
+1742689: WindowBuffer: put#1 (stream probe)
+1747877: WindowBuffer: put#129 (stream probe)
+1752017: WindowBuffer: put#257 (stream probe)
+1756641: WindowBuffer: put#385 (stream probe)
+1761266: WindowBuffer: put#513 (stream probe)
+1766632: WindowBuffer: put#641 (stream probe)
+1771701: WindowBuffer: put#769 (stream probe)
+1777042: WindowBuffer: put#897 (stream probe)
+1781696: WindowBuffer: freeze puts=1024 nb=0
+2239748: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+3213261: WindowBuffer: launch start count=2048 feed_closing=0
+3213312: WindowBuffer: put#1 (stream probe)
+3218500: WindowBuffer: put#129 (stream probe)
+3222640: WindowBuffer: put#257 (stream probe)
+3227264: WindowBuffer: put#385 (stream probe)
+3231889: WindowBuffer: put#513 (stream probe)
+3237255: WindowBuffer: put#641 (stream probe)
+3242324: WindowBuffer: put#769 (stream probe)
+3247665: WindowBuffer: put#897 (stream probe)
+3252319: WindowBuffer: freeze puts=1024 nb=0
+3710322: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+4685291: WindowBuffer: launch start count=2048 feed_closing=0
+4685304: WindowBuffer: put#1 (stream probe)
+4688185: WindowBuffer: put#129 (stream probe)
+4691022: WindowBuffer: put#257 (stream probe)
+4693861: WindowBuffer: put#385 (stream probe)
+4696697: WindowBuffer: put#513 (stream probe)
+4699534: WindowBuffer: put#641 (stream probe)
+4702373: WindowBuffer: put#769 (stream probe)
+4705209: WindowBuffer: put#897 (stream probe)
+4708081: WindowBuffer: freeze puts=1024 nb=0
+5085897: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+6131630: WindowBuffer: launch start count=2048 feed_closing=0
+6131643: WindowBuffer: put#1 (stream probe)
+6136831: WindowBuffer: put#129 (stream probe)
+6140971: WindowBuffer: put#257 (stream probe)
+6145595: WindowBuffer: put#385 (stream probe)
+6150220: WindowBuffer: put#513 (stream probe)
+6155586: WindowBuffer: put#641 (stream probe)
+6160655: WindowBuffer: put#769 (stream probe)
+6165996: WindowBuffer: put#897 (stream probe)
+6170650: WindowBuffer: freeze puts=1024 nb=0
+6628657: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+7603307: WindowBuffer: launch start count=2048 feed_closing=0
+7603320: WindowBuffer: put#1 (stream probe)
+7608508: WindowBuffer: put#129 (stream probe)
+7612648: WindowBuffer: put#257 (stream probe)
+7617272: WindowBuffer: put#385 (stream probe)
+7621897: WindowBuffer: put#513 (stream probe)
+7627263: WindowBuffer: put#641 (stream probe)
+7632332: WindowBuffer: put#769 (stream probe)
+7637673: WindowBuffer: put#897 (stream probe)
+7642327: WindowBuffer: freeze puts=1024 nb=0
+8100379: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+9073892: WindowBuffer: launch start count=2048 feed_closing=0
+9073943: WindowBuffer: put#1 (stream probe)
+9079131: WindowBuffer: put#129 (stream probe)
+9083271: WindowBuffer: put#257 (stream probe)
+9087895: WindowBuffer: put#385 (stream probe)
+9092520: WindowBuffer: put#513 (stream probe)
+9097886: WindowBuffer: put#641 (stream probe)
+9102955: WindowBuffer: put#769 (stream probe)
+9108296: WindowBuffer: put#897 (stream probe)
+9112950: WindowBuffer: freeze puts=1024 nb=0
+9570953: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+10545922: WindowBuffer: launch start count=2048 feed_closing=0
+10545935: WindowBuffer: put#1 (stream probe)
+10548821: WindowBuffer: put#129 (stream probe)
+10551658: WindowBuffer: put#257 (stream probe)
+10554497: WindowBuffer: put#385 (stream probe)
+10557333: WindowBuffer: put#513 (stream probe)
+10560170: WindowBuffer: put#641 (stream probe)
+10563009: WindowBuffer: put#769 (stream probe)
+10565845: WindowBuffer: put#897 (stream probe)
+10568717: WindowBuffer: freeze puts=1024 nb=0
+10946533: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+11992266: WindowBuffer: launch start count=2048 feed_closing=0
+11992279: WindowBuffer: put#1 (stream probe)
+11997467: WindowBuffer: put#129 (stream probe)
+12001607: WindowBuffer: put#257 (stream probe)
+12006231: WindowBuffer: put#385 (stream probe)
+12010856: WindowBuffer: put#513 (stream probe)
+12016222: WindowBuffer: put#641 (stream probe)
+12021291: WindowBuffer: put#769 (stream probe)
+12026632: WindowBuffer: put#897 (stream probe)
+12031286: WindowBuffer: freeze puts=1024 nb=0
+12489293: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+13463943: WindowBuffer: launch start count=2048 feed_closing=0
+13463956: WindowBuffer: put#1 (stream probe)
+13469144: WindowBuffer: put#129 (stream probe)
+13473284: WindowBuffer: put#257 (stream probe)
+13477908: WindowBuffer: put#385 (stream probe)
+13482533: WindowBuffer: put#513 (stream probe)
+13487899: WindowBuffer: put#641 (stream probe)
+13492968: WindowBuffer: put#769 (stream probe)
+13498309: WindowBuffer: put#897 (stream probe)
+13502963: WindowBuffer: freeze puts=1024 nb=0
+13961015: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+14934528: WindowBuffer: launch start count=2048 feed_closing=0
+14934579: WindowBuffer: put#1 (stream probe)
+14939767: WindowBuffer: put#129 (stream probe)
+14943907: WindowBuffer: put#257 (stream probe)
+14948531: WindowBuffer: put#385 (stream probe)
+14953156: WindowBuffer: put#513 (stream probe)
+14958522: WindowBuffer: put#641 (stream probe)
+14963591: WindowBuffer: put#769 (stream probe)
+14968932: WindowBuffer: put#897 (stream probe)
+14973586: WindowBuffer: freeze puts=1024 nb=0
+15431589: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+16406558: WindowBuffer: launch start count=2048 feed_closing=0
+16406571: WindowBuffer: put#1 (stream probe)
+16409457: WindowBuffer: put#129 (stream probe)
+16412294: WindowBuffer: put#257 (stream probe)
+16415133: WindowBuffer: put#385 (stream probe)
+16417969: WindowBuffer: put#513 (stream probe)
+16420806: WindowBuffer: put#641 (stream probe)
+16423645: WindowBuffer: put#769 (stream probe)
+16426481: WindowBuffer: put#897 (stream probe)
+16429353: WindowBuffer: freeze puts=1024 nb=0
+16807169: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+17852902: WindowBuffer: launch start count=2048 feed_closing=0
+17852915: WindowBuffer: put#1 (stream probe)
+17858103: WindowBuffer: put#129 (stream probe)
+17862243: WindowBuffer: put#257 (stream probe)
+17866867: WindowBuffer: put#385 (stream probe)
+17871492: WindowBuffer: put#513 (stream probe)
+17876858: WindowBuffer: put#641 (stream probe)
+17881927: WindowBuffer: put#769 (stream probe)
+17887268: WindowBuffer: put#897 (stream probe)
+17891922: WindowBuffer: freeze puts=1024 nb=0
+18349929: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+19324579: WindowBuffer: launch start count=2048 feed_closing=0
+19324592: WindowBuffer: put#1 (stream probe)
+19329780: WindowBuffer: put#129 (stream probe)
+19333920: WindowBuffer: put#257 (stream probe)
+19338544: WindowBuffer: put#385 (stream probe)
+19343169: WindowBuffer: put#513 (stream probe)
+19348535: WindowBuffer: put#641 (stream probe)
+19353604: WindowBuffer: put#769 (stream probe)
+19358945: WindowBuffer: put#897 (stream probe)
+19363599: WindowBuffer: freeze puts=1024 nb=0
+19821651: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+20795164: WindowBuffer: launch start count=2048 feed_closing=0
+20795215: WindowBuffer: put#1 (stream probe)
+20800403: WindowBuffer: put#129 (stream probe)
+20804543: WindowBuffer: put#257 (stream probe)
+20809167: WindowBuffer: put#385 (stream probe)
+20813792: WindowBuffer: put#513 (stream probe)
+20819158: WindowBuffer: put#641 (stream probe)
+20824227: WindowBuffer: put#769 (stream probe)
+20829568: WindowBuffer: put#897 (stream probe)
+20834222: WindowBuffer: freeze puts=1024 nb=0
+21292225: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+22267194: WindowBuffer: launch start count=2048 feed_closing=0
+22267207: WindowBuffer: put#1 (stream probe)
+22270093: WindowBuffer: put#129 (stream probe)
+22272930: WindowBuffer: put#257 (stream probe)
+22275769: WindowBuffer: put#385 (stream probe)
+22278605: WindowBuffer: put#513 (stream probe)
+22281442: WindowBuffer: put#641 (stream probe)
+22284281: WindowBuffer: put#769 (stream probe)
+22287117: WindowBuffer: put#897 (stream probe)
+22289989: WindowBuffer: freeze puts=1024 nb=0
+22667805: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+23713538: WindowBuffer: launch start count=2048 feed_closing=0
+23713551: WindowBuffer: put#1 (stream probe)
+23718739: WindowBuffer: put#129 (stream probe)
+23722879: WindowBuffer: put#257 (stream probe)
+23727503: WindowBuffer: put#385 (stream probe)
+23732128: WindowBuffer: put#513 (stream probe)
+23737494: WindowBuffer: put#641 (stream probe)
+23742563: WindowBuffer: put#769 (stream probe)
+23747904: WindowBuffer: put#897 (stream probe)
+23752558: WindowBuffer: freeze puts=1024 nb=0
+24210565: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+25185215: WindowBuffer: launch start count=2048 feed_closing=0
+25185228: WindowBuffer: put#1 (stream probe)
+25190416: WindowBuffer: put#129 (stream probe)
+25194556: WindowBuffer: put#257 (stream probe)
+25199180: WindowBuffer: put#385 (stream probe)
+25203805: WindowBuffer: put#513 (stream probe)
+25209171: WindowBuffer: put#641 (stream probe)
+25214240: WindowBuffer: put#769 (stream probe)
+25219581: WindowBuffer: put#897 (stream probe)
+25224235: WindowBuffer: freeze puts=1024 nb=0
+25682287: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+26655800: WindowBuffer: launch start count=2048 feed_closing=0
+26655851: WindowBuffer: put#1 (stream probe)
+26661039: WindowBuffer: put#129 (stream probe)
+26665179: WindowBuffer: put#257 (stream probe)
+26669803: WindowBuffer: put#385 (stream probe)
+26674428: WindowBuffer: put#513 (stream probe)
+26679794: WindowBuffer: put#641 (stream probe)
+26684863: WindowBuffer: put#769 (stream probe)
+26690204: WindowBuffer: put#897 (stream probe)
+26694858: WindowBuffer: freeze puts=1024 nb=0
+27152861: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+28127830: WindowBuffer: launch start count=2048 feed_closing=0
+28127843: WindowBuffer: put#1 (stream probe)
+28130729: WindowBuffer: put#129 (stream probe)
+28133566: WindowBuffer: put#257 (stream probe)
+28136405: WindowBuffer: put#385 (stream probe)
+28139241: WindowBuffer: put#513 (stream probe)
+28142078: WindowBuffer: put#641 (stream probe)
+28144917: WindowBuffer: put#769 (stream probe)
+28147753: WindowBuffer: put#897 (stream probe)
+28150625: WindowBuffer: freeze puts=1024 nb=0
+28528441: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+29574174: WindowBuffer: launch start count=2048 feed_closing=0
+29574187: WindowBuffer: put#1 (stream probe)
+29579375: WindowBuffer: put#129 (stream probe)
+29583515: WindowBuffer: put#257 (stream probe)
+29588139: WindowBuffer: put#385 (stream probe)
+29592764: WindowBuffer: put#513 (stream probe)
+29598130: WindowBuffer: put#641 (stream probe)
+29603199: WindowBuffer: put#769 (stream probe)
+29608540: WindowBuffer: put#897 (stream probe)
+29613194: WindowBuffer: freeze puts=1024 nb=0
+30071201: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+31045851: WindowBuffer: launch start count=2048 feed_closing=0
+31045864: WindowBuffer: put#1 (stream probe)
+31051052: WindowBuffer: put#129 (stream probe)
+31055192: WindowBuffer: put#257 (stream probe)
+31059816: WindowBuffer: put#385 (stream probe)
+31064441: WindowBuffer: put#513 (stream probe)
+31069807: WindowBuffer: put#641 (stream probe)
+31074876: WindowBuffer: put#769 (stream probe)
+31080217: WindowBuffer: put#897 (stream probe)
+31084871: WindowBuffer: freeze puts=1024 nb=0
+31542923: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+32516436: WindowBuffer: launch start count=2048 feed_closing=0
+32516487: WindowBuffer: put#1 (stream probe)
+32521675: WindowBuffer: put#129 (stream probe)
+32525815: WindowBuffer: put#257 (stream probe)
+32530439: WindowBuffer: put#385 (stream probe)
+32535064: WindowBuffer: put#513 (stream probe)
+32540430: WindowBuffer: put#641 (stream probe)
+32545499: WindowBuffer: put#769 (stream probe)
+32550840: WindowBuffer: put#897 (stream probe)
+32555494: WindowBuffer: freeze puts=1024 nb=0
+33013497: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+33988466: WindowBuffer: launch start count=2048 feed_closing=0
+33988479: WindowBuffer: put#1 (stream probe)
+33991365: WindowBuffer: put#129 (stream probe)
+33994202: WindowBuffer: put#257 (stream probe)
+33997041: WindowBuffer: put#385 (stream probe)
+33999877: WindowBuffer: put#513 (stream probe)
+34002714: WindowBuffer: put#641 (stream probe)
+34005553: WindowBuffer: put#769 (stream probe)
+34008389: WindowBuffer: put#897 (stream probe)
+34011261: WindowBuffer: freeze puts=1024 nb=0
+34389077: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+35434810: WindowBuffer: launch start count=2048 feed_closing=0
+35434823: WindowBuffer: put#1 (stream probe)
+35440011: WindowBuffer: put#129 (stream probe)
+35444151: WindowBuffer: put#257 (stream probe)
+35448775: WindowBuffer: put#385 (stream probe)
+35453400: WindowBuffer: put#513 (stream probe)
+35458766: WindowBuffer: put#641 (stream probe)
+35463835: WindowBuffer: put#769 (stream probe)
+35469176: WindowBuffer: put#897 (stream probe)
+35473830: WindowBuffer: freeze puts=1024 nb=0
+35931837: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+36906487: WindowBuffer: launch start count=2048 feed_closing=0
+36906500: WindowBuffer: put#1 (stream probe)
+36911688: WindowBuffer: put#129 (stream probe)
+36915828: WindowBuffer: put#257 (stream probe)
+36920452: WindowBuffer: put#385 (stream probe)
+36925077: WindowBuffer: put#513 (stream probe)
+36930443: WindowBuffer: put#641 (stream probe)
+36935512: WindowBuffer: put#769 (stream probe)
+36940853: WindowBuffer: put#897 (stream probe)
+36945507: WindowBuffer: freeze puts=1024 nb=0
+37403559: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+38377072: WindowBuffer: launch start count=2048 feed_closing=0
+38377123: WindowBuffer: put#1 (stream probe)
+38382311: WindowBuffer: put#129 (stream probe)
+38386451: WindowBuffer: put#257 (stream probe)
+38391075: WindowBuffer: put#385 (stream probe)
+38395700: WindowBuffer: put#513 (stream probe)
+38401066: WindowBuffer: put#641 (stream probe)
+38406135: WindowBuffer: put#769 (stream probe)
+38411476: WindowBuffer: put#897 (stream probe)
+38416130: WindowBuffer: freeze puts=1024 nb=0
+38874133: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+39849102: WindowBuffer: launch start count=2048 feed_closing=0
+39849115: WindowBuffer: put#1 (stream probe)
+39852001: WindowBuffer: put#129 (stream probe)
+39854838: WindowBuffer: put#257 (stream probe)
+39857677: WindowBuffer: put#385 (stream probe)
+39860513: WindowBuffer: put#513 (stream probe)
+39863350: WindowBuffer: put#641 (stream probe)
+39866189: WindowBuffer: put#769 (stream probe)
+39869025: WindowBuffer: put#897 (stream probe)
+39871897: WindowBuffer: freeze puts=1024 nb=0
+40249713: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+41295446: WindowBuffer: launch start count=2048 feed_closing=0
+41295459: WindowBuffer: put#1 (stream probe)
+41300647: WindowBuffer: put#129 (stream probe)
+41304787: WindowBuffer: put#257 (stream probe)
+41309411: WindowBuffer: put#385 (stream probe)
+41314036: WindowBuffer: put#513 (stream probe)
+41319402: WindowBuffer: put#641 (stream probe)
+41324471: WindowBuffer: put#769 (stream probe)
+41329812: WindowBuffer: put#897 (stream probe)
+41334466: WindowBuffer: freeze puts=1024 nb=0
+41792473: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+42767123: WindowBuffer: launch start count=2048 feed_closing=0
+42767136: WindowBuffer: put#1 (stream probe)
+42772324: WindowBuffer: put#129 (stream probe)
+42776464: WindowBuffer: put#257 (stream probe)
+42781088: WindowBuffer: put#385 (stream probe)
+42785713: WindowBuffer: put#513 (stream probe)
+42791079: WindowBuffer: put#641 (stream probe)
+42796148: WindowBuffer: put#769 (stream probe)
+42801489: WindowBuffer: put#897 (stream probe)
+42806143: WindowBuffer: freeze puts=1024 nb=0
+43264195: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+44237708: WindowBuffer: launch start count=2048 feed_closing=0
+44237759: WindowBuffer: put#1 (stream probe)
+44242947: WindowBuffer: put#129 (stream probe)
+44247087: WindowBuffer: put#257 (stream probe)
+44251711: WindowBuffer: put#385 (stream probe)
+44256336: WindowBuffer: put#513 (stream probe)
+44261702: WindowBuffer: put#641 (stream probe)
+44266771: WindowBuffer: put#769 (stream probe)
+44272112: WindowBuffer: put#897 (stream probe)
+44276766: WindowBuffer: freeze puts=1024 nb=0
+44734769: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+45709738: WindowBuffer: launch start count=2048 feed_closing=0
+45709751: WindowBuffer: put#1 (stream probe)
+45712637: WindowBuffer: put#129 (stream probe)
+45715474: WindowBuffer: put#257 (stream probe)
+45718313: WindowBuffer: put#385 (stream probe)
+45721149: WindowBuffer: put#513 (stream probe)
+45723986: WindowBuffer: put#641 (stream probe)
+45726825: WindowBuffer: put#769 (stream probe)
+45729661: WindowBuffer: put#897 (stream probe)
+45732533: WindowBuffer: freeze puts=1024 nb=0
+46110349: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+47156082: WindowBuffer: launch start count=2048 feed_closing=0
+47156095: WindowBuffer: put#1 (stream probe)
+47161283: WindowBuffer: put#129 (stream probe)
+47165423: WindowBuffer: put#257 (stream probe)
+47170047: WindowBuffer: put#385 (stream probe)
+47174672: WindowBuffer: put#513 (stream probe)
+47180038: WindowBuffer: put#641 (stream probe)
+47185107: WindowBuffer: put#769 (stream probe)
+47190448: WindowBuffer: put#897 (stream probe)
+47195102: WindowBuffer: freeze puts=1024 nb=0
+47653109: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+48627759: WindowBuffer: launch start count=2048 feed_closing=0
+48627772: WindowBuffer: put#1 (stream probe)
+48632960: WindowBuffer: put#129 (stream probe)
+48637100: WindowBuffer: put#257 (stream probe)
+48641724: WindowBuffer: put#385 (stream probe)
+48646349: WindowBuffer: put#513 (stream probe)
+48651715: WindowBuffer: put#641 (stream probe)
+48656784: WindowBuffer: put#769 (stream probe)
+48662125: WindowBuffer: put#897 (stream probe)
+48666779: WindowBuffer: freeze puts=1024 nb=0
+49124831: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+50098344: WindowBuffer: launch start count=2048 feed_closing=0
+50098395: WindowBuffer: put#1 (stream probe)
+50103583: WindowBuffer: put#129 (stream probe)
+50107723: WindowBuffer: put#257 (stream probe)
+50112347: WindowBuffer: put#385 (stream probe)
+50116972: WindowBuffer: put#513 (stream probe)
+50122338: WindowBuffer: put#641 (stream probe)
+50127407: WindowBuffer: put#769 (stream probe)
+50132748: WindowBuffer: put#897 (stream probe)
+50137402: WindowBuffer: freeze puts=1024 nb=0
+50595405: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+51570374: WindowBuffer: launch start count=2048 feed_closing=0
+51570387: WindowBuffer: put#1 (stream probe)
+51573273: WindowBuffer: put#129 (stream probe)
+51576110: WindowBuffer: put#257 (stream probe)
+51578949: WindowBuffer: put#385 (stream probe)
+51581785: WindowBuffer: put#513 (stream probe)
+51584622: WindowBuffer: put#641 (stream probe)
+51587461: WindowBuffer: put#769 (stream probe)
+51590297: WindowBuffer: put#897 (stream probe)
+51593169: WindowBuffer: freeze puts=1024 nb=0
+51970985: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+53016718: WindowBuffer: launch start count=2048 feed_closing=0
+53016731: WindowBuffer: put#1 (stream probe)
+53021919: WindowBuffer: put#129 (stream probe)
+53026059: WindowBuffer: put#257 (stream probe)
+53030683: WindowBuffer: put#385 (stream probe)
+53035308: WindowBuffer: put#513 (stream probe)
+53040674: WindowBuffer: put#641 (stream probe)
+53045743: WindowBuffer: put#769 (stream probe)
+53051084: WindowBuffer: put#897 (stream probe)
+53055738: WindowBuffer: freeze puts=1024 nb=0
+53513745: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+54488395: WindowBuffer: launch start count=2048 feed_closing=0
+54488408: WindowBuffer: put#1 (stream probe)
+54493596: WindowBuffer: put#129 (stream probe)
+54497736: WindowBuffer: put#257 (stream probe)
+54502360: WindowBuffer: put#385 (stream probe)
+54506985: WindowBuffer: put#513 (stream probe)
+54512351: WindowBuffer: put#641 (stream probe)
+54517420: WindowBuffer: put#769 (stream probe)
+54522761: WindowBuffer: put#897 (stream probe)
+54527415: WindowBuffer: freeze puts=1024 nb=0
+54985467: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+55958980: WindowBuffer: launch start count=2048 feed_closing=0
+55959031: WindowBuffer: put#1 (stream probe)
+55964219: WindowBuffer: put#129 (stream probe)
+55968359: WindowBuffer: put#257 (stream probe)
+55972983: WindowBuffer: put#385 (stream probe)
+55977608: WindowBuffer: put#513 (stream probe)
+55982974: WindowBuffer: put#641 (stream probe)
+55988043: WindowBuffer: put#769 (stream probe)
+55993384: WindowBuffer: put#897 (stream probe)
+55998038: WindowBuffer: freeze puts=1024 nb=0
+56456041: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+57431010: WindowBuffer: launch start count=2048 feed_closing=0
+57431023: WindowBuffer: put#1 (stream probe)
+57433909: WindowBuffer: put#129 (stream probe)
+57436746: WindowBuffer: put#257 (stream probe)
+57439585: WindowBuffer: put#385 (stream probe)
+57442421: WindowBuffer: put#513 (stream probe)
+57445258: WindowBuffer: put#641 (stream probe)
+57448097: WindowBuffer: put#769 (stream probe)
+57450933: WindowBuffer: put#897 (stream probe)
+57453805: WindowBuffer: freeze puts=1024 nb=0
+57831621: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+58877354: WindowBuffer: launch start count=2048 feed_closing=0
+58877367: WindowBuffer: put#1 (stream probe)
+58882555: WindowBuffer: put#129 (stream probe)
+58886695: WindowBuffer: put#257 (stream probe)
+58891319: WindowBuffer: put#385 (stream probe)
+58895944: WindowBuffer: put#513 (stream probe)
+58901310: WindowBuffer: put#641 (stream probe)
+58906379: WindowBuffer: put#769 (stream probe)
+58911720: WindowBuffer: put#897 (stream probe)
+58916374: WindowBuffer: freeze puts=1024 nb=0
+59374381: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+60349031: WindowBuffer: launch start count=2048 feed_closing=0
+60349044: WindowBuffer: put#1 (stream probe)
+60354232: WindowBuffer: put#129 (stream probe)
+60358372: WindowBuffer: put#257 (stream probe)
+60362996: WindowBuffer: put#385 (stream probe)
+60367621: WindowBuffer: put#513 (stream probe)
+60372987: WindowBuffer: put#641 (stream probe)
+60378056: WindowBuffer: put#769 (stream probe)
+60383397: WindowBuffer: put#897 (stream probe)
+60388051: WindowBuffer: freeze puts=1024 nb=0
+60846103: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+61819616: WindowBuffer: launch start count=2048 feed_closing=0
+61819667: WindowBuffer: put#1 (stream probe)
+61824855: WindowBuffer: put#129 (stream probe)
+61828995: WindowBuffer: put#257 (stream probe)
+61833619: WindowBuffer: put#385 (stream probe)
+61838244: WindowBuffer: put#513 (stream probe)
+61843610: WindowBuffer: put#641 (stream probe)
+61848679: WindowBuffer: put#769 (stream probe)
+61854020: WindowBuffer: put#897 (stream probe)
+61858674: WindowBuffer: freeze puts=1024 nb=0
+62316677: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+63291646: WindowBuffer: launch start count=2048 feed_closing=0
+63291659: WindowBuffer: put#1 (stream probe)
+63294545: WindowBuffer: put#129 (stream probe)
+63297382: WindowBuffer: put#257 (stream probe)
+63300221: WindowBuffer: put#385 (stream probe)
+63303057: WindowBuffer: put#513 (stream probe)
+63305894: WindowBuffer: put#641 (stream probe)
+63308733: WindowBuffer: put#769 (stream probe)
+63311569: WindowBuffer: put#897 (stream probe)
+63314441: WindowBuffer: freeze puts=1024 nb=0
+63692257: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+64737990: WindowBuffer: launch start count=2048 feed_closing=0
+64738003: WindowBuffer: put#1 (stream probe)
+64743191: WindowBuffer: put#129 (stream probe)
+64747331: WindowBuffer: put#257 (stream probe)
+64751955: WindowBuffer: put#385 (stream probe)
+64756580: WindowBuffer: put#513 (stream probe)
+64761946: WindowBuffer: put#641 (stream probe)
+64767015: WindowBuffer: put#769 (stream probe)
+64772356: WindowBuffer: put#897 (stream probe)
+64777010: WindowBuffer: freeze puts=1024 nb=0
+65235017: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+66209667: WindowBuffer: launch start count=2048 feed_closing=0
+66209680: WindowBuffer: put#1 (stream probe)
+66214868: WindowBuffer: put#129 (stream probe)
+66219008: WindowBuffer: put#257 (stream probe)
+66223632: WindowBuffer: put#385 (stream probe)
+66228257: WindowBuffer: put#513 (stream probe)
+66233623: WindowBuffer: put#641 (stream probe)
+66238692: WindowBuffer: put#769 (stream probe)
+66244033: WindowBuffer: put#897 (stream probe)
+66248687: WindowBuffer: freeze puts=1024 nb=0
+66706739: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+67680252: WindowBuffer: launch start count=2048 feed_closing=0
+67680303: WindowBuffer: put#1 (stream probe)
+67685491: WindowBuffer: put#129 (stream probe)
+67689631: WindowBuffer: put#257 (stream probe)
+67694255: WindowBuffer: put#385 (stream probe)
+67698880: WindowBuffer: put#513 (stream probe)
+67704246: WindowBuffer: put#641 (stream probe)
+67709315: WindowBuffer: put#769 (stream probe)
+67714656: WindowBuffer: put#897 (stream probe)
+67719310: WindowBuffer: freeze puts=1024 nb=0
+68177313: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+69152282: WindowBuffer: launch start count=2048 feed_closing=0
+69152295: WindowBuffer: put#1 (stream probe)
+69155181: WindowBuffer: put#129 (stream probe)
+69158018: WindowBuffer: put#257 (stream probe)
+69160857: WindowBuffer: put#385 (stream probe)
+69163693: WindowBuffer: put#513 (stream probe)
+69166530: WindowBuffer: put#641 (stream probe)
+69169369: WindowBuffer: put#769 (stream probe)
+69172205: WindowBuffer: put#897 (stream probe)
+69175077: WindowBuffer: freeze puts=1024 nb=0
+69552893: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+70598626: WindowBuffer: launch start count=2048 feed_closing=0
+70598639: WindowBuffer: put#1 (stream probe)
+70603827: WindowBuffer: put#129 (stream probe)
+70607967: WindowBuffer: put#257 (stream probe)
+70612591: WindowBuffer: put#385 (stream probe)
+70617216: WindowBuffer: put#513 (stream probe)
+70622582: WindowBuffer: put#641 (stream probe)
+70627651: WindowBuffer: put#769 (stream probe)
+70632992: WindowBuffer: put#897 (stream probe)
+70637646: WindowBuffer: freeze puts=1024 nb=0
+71095653: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+72070303: WindowBuffer: launch start count=2048 feed_closing=0
+72070316: WindowBuffer: put#1 (stream probe)
+72075504: WindowBuffer: put#129 (stream probe)
+72079644: WindowBuffer: put#257 (stream probe)
+72084268: WindowBuffer: put#385 (stream probe)
+72088893: WindowBuffer: put#513 (stream probe)
+72094259: WindowBuffer: put#641 (stream probe)
+72099328: WindowBuffer: put#769 (stream probe)
+72104669: WindowBuffer: put#897 (stream probe)
+72109323: WindowBuffer: freeze puts=1024 nb=0
+72567375: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+73540888: WindowBuffer: launch start count=2048 feed_closing=0
+73540939: WindowBuffer: put#1 (stream probe)
+73546127: WindowBuffer: put#129 (stream probe)
+73550267: WindowBuffer: put#257 (stream probe)
+73554891: WindowBuffer: put#385 (stream probe)
+73559516: WindowBuffer: put#513 (stream probe)
+73564882: WindowBuffer: put#641 (stream probe)
+73569951: WindowBuffer: put#769 (stream probe)
+73575292: WindowBuffer: put#897 (stream probe)
+73579946: WindowBuffer: freeze puts=1024 nb=0
+74037949: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+75012918: WindowBuffer: launch start count=2048 feed_closing=0
+75012931: WindowBuffer: put#1 (stream probe)
+75015817: WindowBuffer: put#129 (stream probe)
+75018654: WindowBuffer: put#257 (stream probe)
+75021493: WindowBuffer: put#385 (stream probe)
+75024329: WindowBuffer: put#513 (stream probe)
+75027166: WindowBuffer: put#641 (stream probe)
+75030005: WindowBuffer: put#769 (stream probe)
+75032841: WindowBuffer: put#897 (stream probe)
+75035713: WindowBuffer: freeze puts=1024 nb=0
+75413529: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+76459262: WindowBuffer: launch start count=2048 feed_closing=0
+76459275: WindowBuffer: put#1 (stream probe)
+76464463: WindowBuffer: put#129 (stream probe)
+76468603: WindowBuffer: put#257 (stream probe)
+76473227: WindowBuffer: put#385 (stream probe)
+76477852: WindowBuffer: put#513 (stream probe)
+76483218: WindowBuffer: put#641 (stream probe)
+76488287: WindowBuffer: put#769 (stream probe)
+76493628: WindowBuffer: put#897 (stream probe)
+76498282: WindowBuffer: freeze puts=1024 nb=0
+76956289: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+77930939: WindowBuffer: launch start count=2048 feed_closing=0
+77930952: WindowBuffer: put#1 (stream probe)
+77936140: WindowBuffer: put#129 (stream probe)
+77940280: WindowBuffer: put#257 (stream probe)
+77944904: WindowBuffer: put#385 (stream probe)
+77949529: WindowBuffer: put#513 (stream probe)
+77954895: WindowBuffer: put#641 (stream probe)
+77959964: WindowBuffer: put#769 (stream probe)
+77965305: WindowBuffer: put#897 (stream probe)
+77969959: WindowBuffer: freeze puts=1024 nb=0
+78428011: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+79401524: WindowBuffer: launch start count=2048 feed_closing=0
+79401575: WindowBuffer: put#1 (stream probe)
+79406763: WindowBuffer: put#129 (stream probe)
+79410903: WindowBuffer: put#257 (stream probe)
+79415527: WindowBuffer: put#385 (stream probe)
+79420152: WindowBuffer: put#513 (stream probe)
+79425518: WindowBuffer: put#641 (stream probe)
+79430587: WindowBuffer: put#769 (stream probe)
+79435928: WindowBuffer: put#897 (stream probe)
+79440582: WindowBuffer: freeze puts=1024 nb=0
+79898585: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+80873554: WindowBuffer: launch start count=2048 feed_closing=0
+80873567: WindowBuffer: put#1 (stream probe)
+80876453: WindowBuffer: put#129 (stream probe)
+80879290: WindowBuffer: put#257 (stream probe)
+80882129: WindowBuffer: put#385 (stream probe)
+80884965: WindowBuffer: put#513 (stream probe)
+80887802: WindowBuffer: put#641 (stream probe)
+80890641: WindowBuffer: put#769 (stream probe)
+80893477: WindowBuffer: put#897 (stream probe)
+80896349: WindowBuffer: freeze puts=1024 nb=0
+81274165: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+82319898: WindowBuffer: launch start count=2048 feed_closing=0
+82319911: WindowBuffer: put#1 (stream probe)
+82325099: WindowBuffer: put#129 (stream probe)
+82329239: WindowBuffer: put#257 (stream probe)
+82333863: WindowBuffer: put#385 (stream probe)
+82338488: WindowBuffer: put#513 (stream probe)
+82343854: WindowBuffer: put#641 (stream probe)
+82348923: WindowBuffer: put#769 (stream probe)
+82354264: WindowBuffer: put#897 (stream probe)
+82358918: WindowBuffer: freeze puts=1024 nb=0
+82816925: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+83791575: WindowBuffer: launch start count=2048 feed_closing=0
+83791588: WindowBuffer: put#1 (stream probe)
+83796776: WindowBuffer: put#129 (stream probe)
+83800916: WindowBuffer: put#257 (stream probe)
+83805540: WindowBuffer: put#385 (stream probe)
+83810165: WindowBuffer: put#513 (stream probe)
+83815531: WindowBuffer: put#641 (stream probe)
+83820600: WindowBuffer: put#769 (stream probe)
+83825941: WindowBuffer: put#897 (stream probe)
+83830595: WindowBuffer: freeze puts=1024 nb=0
+84288647: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+85262160: WindowBuffer: launch start count=2048 feed_closing=0
+85262211: WindowBuffer: put#1 (stream probe)
+85267399: WindowBuffer: put#129 (stream probe)
+85271539: WindowBuffer: put#257 (stream probe)
+85276163: WindowBuffer: put#385 (stream probe)
+85280788: WindowBuffer: put#513 (stream probe)
+85286154: WindowBuffer: put#641 (stream probe)
+85291223: WindowBuffer: put#769 (stream probe)
+85296564: WindowBuffer: put#897 (stream probe)
+85301218: WindowBuffer: freeze puts=1024 nb=0
+85759221: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+86734190: WindowBuffer: launch start count=2048 feed_closing=0
+86734203: WindowBuffer: put#1 (stream probe)
+86737089: WindowBuffer: put#129 (stream probe)
+86739926: WindowBuffer: put#257 (stream probe)
+86742765: WindowBuffer: put#385 (stream probe)
+86745601: WindowBuffer: put#513 (stream probe)
+86748438: WindowBuffer: put#641 (stream probe)
+86751277: WindowBuffer: put#769 (stream probe)
+86754113: WindowBuffer: put#897 (stream probe)
+86756985: WindowBuffer: freeze puts=1024 nb=0
+87134801: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+88180534: WindowBuffer: launch start count=2048 feed_closing=0
+88180547: WindowBuffer: put#1 (stream probe)
+88185735: WindowBuffer: put#129 (stream probe)
+88189875: WindowBuffer: put#257 (stream probe)
+88194499: WindowBuffer: put#385 (stream probe)
+88199124: WindowBuffer: put#513 (stream probe)
+88204490: WindowBuffer: put#641 (stream probe)
+88209559: WindowBuffer: put#769 (stream probe)
+88214900: WindowBuffer: put#897 (stream probe)
+88219554: WindowBuffer: freeze puts=1024 nb=0
+88677561: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+89652211: WindowBuffer: launch start count=2048 feed_closing=0
+89652224: WindowBuffer: put#1 (stream probe)
+89657412: WindowBuffer: put#129 (stream probe)
+89661552: WindowBuffer: put#257 (stream probe)
+89666176: WindowBuffer: put#385 (stream probe)
+89670801: WindowBuffer: put#513 (stream probe)
+89676167: WindowBuffer: put#641 (stream probe)
+89681236: WindowBuffer: put#769 (stream probe)
+89686577: WindowBuffer: put#897 (stream probe)
+89691231: WindowBuffer: freeze puts=1024 nb=0
+90149283: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+91122796: WindowBuffer: launch start count=2048 feed_closing=0
+91122847: WindowBuffer: put#1 (stream probe)
+91128035: WindowBuffer: put#129 (stream probe)
+91132175: WindowBuffer: put#257 (stream probe)
+91136799: WindowBuffer: put#385 (stream probe)
+91141424: WindowBuffer: put#513 (stream probe)
+91146790: WindowBuffer: put#641 (stream probe)
+91151859: WindowBuffer: put#769 (stream probe)
+91157200: WindowBuffer: put#897 (stream probe)
+91161854: WindowBuffer: freeze puts=1024 nb=0
+91619857: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+92594826: WindowBuffer: launch start count=2048 feed_closing=0
+92594839: WindowBuffer: put#1 (stream probe)
+92597725: WindowBuffer: put#129 (stream probe)
+92600562: WindowBuffer: put#257 (stream probe)
+92603401: WindowBuffer: put#385 (stream probe)
+92606237: WindowBuffer: put#513 (stream probe)
+92609074: WindowBuffer: put#641 (stream probe)
+92611913: WindowBuffer: put#769 (stream probe)
+92614749: WindowBuffer: put#897 (stream probe)
+92617621: WindowBuffer: freeze puts=1024 nb=0
+92995437: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+94041170: WindowBuffer: launch start count=2048 feed_closing=0
+94041183: WindowBuffer: put#1 (stream probe)
+94046371: WindowBuffer: put#129 (stream probe)
+94050511: WindowBuffer: put#257 (stream probe)
+94055135: WindowBuffer: put#385 (stream probe)
+94059760: WindowBuffer: put#513 (stream probe)
+94065126: WindowBuffer: put#641 (stream probe)
+94070195: WindowBuffer: put#769 (stream probe)
+94075536: WindowBuffer: put#897 (stream probe)
+94080190: WindowBuffer: freeze puts=1024 nb=0
+94538197: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+95512847: WindowBuffer: launch start count=2048 feed_closing=0
+95512860: WindowBuffer: put#1 (stream probe)
+95518048: WindowBuffer: put#129 (stream probe)
+95522188: WindowBuffer: put#257 (stream probe)
+95526812: WindowBuffer: put#385 (stream probe)
+95531437: WindowBuffer: put#513 (stream probe)
+95536803: WindowBuffer: put#641 (stream probe)
+95541872: WindowBuffer: put#769 (stream probe)
+95547213: WindowBuffer: put#897 (stream probe)
+95551867: WindowBuffer: freeze puts=1024 nb=0
+96009919: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+96983432: WindowBuffer: launch start count=2048 feed_closing=0
+96983483: WindowBuffer: put#1 (stream probe)
+96988671: WindowBuffer: put#129 (stream probe)
+96992811: WindowBuffer: put#257 (stream probe)
+96997435: WindowBuffer: put#385 (stream probe)
+97002060: WindowBuffer: put#513 (stream probe)
+97007426: WindowBuffer: put#641 (stream probe)
+97012495: WindowBuffer: put#769 (stream probe)
+97017836: WindowBuffer: put#897 (stream probe)
+97022490: WindowBuffer: freeze puts=1024 nb=0
+97480493: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+98455462: WindowBuffer: launch start count=2048 feed_closing=0
+98455475: WindowBuffer: put#1 (stream probe)
+98458361: WindowBuffer: put#129 (stream probe)
+98461198: WindowBuffer: put#257 (stream probe)
+98464037: WindowBuffer: put#385 (stream probe)
+98466873: WindowBuffer: put#513 (stream probe)
+98469710: WindowBuffer: put#641 (stream probe)
+98472549: WindowBuffer: put#769 (stream probe)
+98475385: WindowBuffer: put#897 (stream probe)
+98478257: WindowBuffer: freeze puts=1024 nb=0
+98856073: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+99901806: WindowBuffer: launch start count=2048 feed_closing=0
+99901819: WindowBuffer: put#1 (stream probe)
+99907007: WindowBuffer: put#129 (stream probe)
+99911147: WindowBuffer: put#257 (stream probe)
+99915771: WindowBuffer: put#385 (stream probe)
+99920396: WindowBuffer: put#513 (stream probe)
+99925762: WindowBuffer: put#641 (stream probe)
+99930831: WindowBuffer: put#769 (stream probe)
+99936172: WindowBuffer: put#897 (stream probe)
+99940826: WindowBuffer: freeze puts=1024 nb=0
+100398833: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+101373483: WindowBuffer: launch start count=2048 feed_closing=0
+101373496: WindowBuffer: put#1 (stream probe)
+101378684: WindowBuffer: put#129 (stream probe)
+101382824: WindowBuffer: put#257 (stream probe)
+101387448: WindowBuffer: put#385 (stream probe)
+101392073: WindowBuffer: put#513 (stream probe)
+101397439: WindowBuffer: put#641 (stream probe)
+101402508: WindowBuffer: put#769 (stream probe)
+101407849: WindowBuffer: put#897 (stream probe)
+101412503: WindowBuffer: freeze puts=1024 nb=0
+101870555: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+102844068: WindowBuffer: launch start count=2048 feed_closing=0
+102844119: WindowBuffer: put#1 (stream probe)
+102849307: WindowBuffer: put#129 (stream probe)
+102853447: WindowBuffer: put#257 (stream probe)
+102858071: WindowBuffer: put#385 (stream probe)
+102862696: WindowBuffer: put#513 (stream probe)
+102868062: WindowBuffer: put#641 (stream probe)
+102873131: WindowBuffer: put#769 (stream probe)
+102878472: WindowBuffer: put#897 (stream probe)
+102883126: WindowBuffer: freeze puts=1024 nb=0
+103341129: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+104316098: WindowBuffer: launch start count=2048 feed_closing=0
+104316111: WindowBuffer: put#1 (stream probe)
+104318997: WindowBuffer: put#129 (stream probe)
+104321834: WindowBuffer: put#257 (stream probe)
+104324673: WindowBuffer: put#385 (stream probe)
+104327509: WindowBuffer: put#513 (stream probe)
+104330346: WindowBuffer: put#641 (stream probe)
+104333185: WindowBuffer: put#769 (stream probe)
+104336021: WindowBuffer: put#897 (stream probe)
+104338893: WindowBuffer: freeze puts=1024 nb=0
+104716709: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+105762442: WindowBuffer: launch start count=2048 feed_closing=0
+105762455: WindowBuffer: put#1 (stream probe)
+105767643: WindowBuffer: put#129 (stream probe)
+105771783: WindowBuffer: put#257 (stream probe)
+105776407: WindowBuffer: put#385 (stream probe)
+105781032: WindowBuffer: put#513 (stream probe)
+105786398: WindowBuffer: put#641 (stream probe)
+105791467: WindowBuffer: put#769 (stream probe)
+105796808: WindowBuffer: put#897 (stream probe)
+105801462: WindowBuffer: freeze puts=1024 nb=0
+106259469: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+107234119: WindowBuffer: launch start count=2048 feed_closing=0
+107234132: WindowBuffer: put#1 (stream probe)
+107239320: WindowBuffer: put#129 (stream probe)
+107243460: WindowBuffer: put#257 (stream probe)
+107248084: WindowBuffer: put#385 (stream probe)
+107252709: WindowBuffer: put#513 (stream probe)
+107258075: WindowBuffer: put#641 (stream probe)
+107263144: WindowBuffer: put#769 (stream probe)
+107268485: WindowBuffer: put#897 (stream probe)
+107273139: WindowBuffer: freeze puts=1024 nb=0
+107731191: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+108704704: WindowBuffer: launch start count=2048 feed_closing=0
+108704755: WindowBuffer: put#1 (stream probe)
+108709943: WindowBuffer: put#129 (stream probe)
+108714083: WindowBuffer: put#257 (stream probe)
+108718707: WindowBuffer: put#385 (stream probe)
+108723332: WindowBuffer: put#513 (stream probe)
+108728698: WindowBuffer: put#641 (stream probe)
+108733767: WindowBuffer: put#769 (stream probe)
+108739108: WindowBuffer: put#897 (stream probe)
+108743762: WindowBuffer: freeze puts=1024 nb=0
+109201765: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+110176734: WindowBuffer: launch start count=2048 feed_closing=0
+110176747: WindowBuffer: put#1 (stream probe)
+110179633: WindowBuffer: put#129 (stream probe)
+110182470: WindowBuffer: put#257 (stream probe)
+110185309: WindowBuffer: put#385 (stream probe)
+110188145: WindowBuffer: put#513 (stream probe)
+110190982: WindowBuffer: put#641 (stream probe)
+110193821: WindowBuffer: put#769 (stream probe)
+110196657: WindowBuffer: put#897 (stream probe)
+110199529: WindowBuffer: freeze puts=1024 nb=0
+110577345: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+111623078: WindowBuffer: launch start count=2048 feed_closing=0
+111623091: WindowBuffer: put#1 (stream probe)
+111628279: WindowBuffer: put#129 (stream probe)
+111632419: WindowBuffer: put#257 (stream probe)
+111637043: WindowBuffer: put#385 (stream probe)
+111641668: WindowBuffer: put#513 (stream probe)
+111647034: WindowBuffer: put#641 (stream probe)
+111652103: WindowBuffer: put#769 (stream probe)
+111657444: WindowBuffer: put#897 (stream probe)
+111662098: WindowBuffer: freeze puts=1024 nb=0
+112120105: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+113094755: WindowBuffer: launch start count=2048 feed_closing=0
+113094768: WindowBuffer: put#1 (stream probe)
+113099956: WindowBuffer: put#129 (stream probe)
+113104096: WindowBuffer: put#257 (stream probe)
+113108720: WindowBuffer: put#385 (stream probe)
+113113345: WindowBuffer: put#513 (stream probe)
+113118711: WindowBuffer: put#641 (stream probe)
+113123780: WindowBuffer: put#769 (stream probe)
+113129121: WindowBuffer: put#897 (stream probe)
+113133775: WindowBuffer: freeze puts=1024 nb=0
+113591827: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+114565340: WindowBuffer: launch start count=2048 feed_closing=0
+114565391: WindowBuffer: put#1 (stream probe)
+114570579: WindowBuffer: put#129 (stream probe)
+114574719: WindowBuffer: put#257 (stream probe)
+114579343: WindowBuffer: put#385 (stream probe)
+114583968: WindowBuffer: put#513 (stream probe)
+114589334: WindowBuffer: put#641 (stream probe)
+114594403: WindowBuffer: put#769 (stream probe)
+114599744: WindowBuffer: put#897 (stream probe)
+114604398: WindowBuffer: freeze puts=1024 nb=0
+115062401: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+116037370: WindowBuffer: launch start count=2048 feed_closing=0
+116037383: WindowBuffer: put#1 (stream probe)
+116040269: WindowBuffer: put#129 (stream probe)
+116043106: WindowBuffer: put#257 (stream probe)
+116045945: WindowBuffer: put#385 (stream probe)
+116048781: WindowBuffer: put#513 (stream probe)
+116051618: WindowBuffer: put#641 (stream probe)
+116054457: WindowBuffer: put#769 (stream probe)
+116057293: WindowBuffer: put#897 (stream probe)
+116060165: WindowBuffer: freeze puts=1024 nb=0
+116437981: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+117483714: WindowBuffer: launch start count=2048 feed_closing=0
+117483727: WindowBuffer: put#1 (stream probe)
+117488915: WindowBuffer: put#129 (stream probe)
+117493055: WindowBuffer: put#257 (stream probe)
+117497679: WindowBuffer: put#385 (stream probe)
+117502304: WindowBuffer: put#513 (stream probe)
+117507670: WindowBuffer: put#641 (stream probe)
+117512739: WindowBuffer: put#769 (stream probe)
+117518080: WindowBuffer: put#897 (stream probe)
+117522734: WindowBuffer: freeze puts=1024 nb=0
+117980741: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+118955391: WindowBuffer: launch start count=2048 feed_closing=0
+118955404: WindowBuffer: put#1 (stream probe)
+118960592: WindowBuffer: put#129 (stream probe)
+118964732: WindowBuffer: put#257 (stream probe)
+118969356: WindowBuffer: put#385 (stream probe)
+118973981: WindowBuffer: put#513 (stream probe)
+118979347: WindowBuffer: put#641 (stream probe)
+118984416: WindowBuffer: put#769 (stream probe)
+118989757: WindowBuffer: put#897 (stream probe)
+118994411: WindowBuffer: freeze puts=1024 nb=0
+119452463: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+120425976: WindowBuffer: launch start count=2048 feed_closing=0
+120426027: WindowBuffer: put#1 (stream probe)
+120431215: WindowBuffer: put#129 (stream probe)
+120435355: WindowBuffer: put#257 (stream probe)
+120439979: WindowBuffer: put#385 (stream probe)
+120444604: WindowBuffer: put#513 (stream probe)
+120449970: WindowBuffer: put#641 (stream probe)
+120455039: WindowBuffer: put#769 (stream probe)
+120460380: WindowBuffer: put#897 (stream probe)
+120465034: WindowBuffer: freeze puts=1024 nb=0
+120923037: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+121898006: WindowBuffer: launch start count=2048 feed_closing=0
+121898019: WindowBuffer: put#1 (stream probe)
+121900905: WindowBuffer: put#129 (stream probe)
+121903742: WindowBuffer: put#257 (stream probe)
+121906581: WindowBuffer: put#385 (stream probe)
+121909417: WindowBuffer: put#513 (stream probe)
+121912254: WindowBuffer: put#641 (stream probe)
+121915093: WindowBuffer: put#769 (stream probe)
+121917929: WindowBuffer: put#897 (stream probe)
+121920801: WindowBuffer: freeze puts=1024 nb=0
+122298617: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+123344350: WindowBuffer: launch start count=2048 feed_closing=0
+123344363: WindowBuffer: put#1 (stream probe)
+123349551: WindowBuffer: put#129 (stream probe)
+123353691: WindowBuffer: put#257 (stream probe)
+123358315: WindowBuffer: put#385 (stream probe)
+123362940: WindowBuffer: put#513 (stream probe)
+123368306: WindowBuffer: put#641 (stream probe)
+123373375: WindowBuffer: put#769 (stream probe)
+123378716: WindowBuffer: put#897 (stream probe)
+123383370: WindowBuffer: freeze puts=1024 nb=0
+123841377: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+124816027: WindowBuffer: launch start count=2048 feed_closing=0
+124816040: WindowBuffer: put#1 (stream probe)
+124821228: WindowBuffer: put#129 (stream probe)
+124825368: WindowBuffer: put#257 (stream probe)
+124829992: WindowBuffer: put#385 (stream probe)
+124834617: WindowBuffer: put#513 (stream probe)
+124839983: WindowBuffer: put#641 (stream probe)
+124845052: WindowBuffer: put#769 (stream probe)
+124850393: WindowBuffer: put#897 (stream probe)
+124855047: WindowBuffer: freeze puts=1024 nb=0
+125313099: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+126286612: WindowBuffer: launch start count=2048 feed_closing=0
+126286663: WindowBuffer: put#1 (stream probe)
+126291851: WindowBuffer: put#129 (stream probe)
+126295991: WindowBuffer: put#257 (stream probe)
+126300615: WindowBuffer: put#385 (stream probe)
+126305240: WindowBuffer: put#513 (stream probe)
+126310606: WindowBuffer: put#641 (stream probe)
+126315675: WindowBuffer: put#769 (stream probe)
+126321016: WindowBuffer: put#897 (stream probe)
+126325670: WindowBuffer: freeze puts=1024 nb=0
+126783673: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+127758642: WindowBuffer: launch start count=2048 feed_closing=0
+127758655: WindowBuffer: put#1 (stream probe)
+127761541: WindowBuffer: put#129 (stream probe)
+127764378: WindowBuffer: put#257 (stream probe)
+127767217: WindowBuffer: put#385 (stream probe)
+127770053: WindowBuffer: put#513 (stream probe)
+127772890: WindowBuffer: put#641 (stream probe)
+127775729: WindowBuffer: put#769 (stream probe)
+127778565: WindowBuffer: put#897 (stream probe)
+127781437: WindowBuffer: freeze puts=1024 nb=0
+128159253: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+129204986: WindowBuffer: launch start count=2048 feed_closing=0
+129204999: WindowBuffer: put#1 (stream probe)
+129210187: WindowBuffer: put#129 (stream probe)
+129214327: WindowBuffer: put#257 (stream probe)
+129218951: WindowBuffer: put#385 (stream probe)
+129223576: WindowBuffer: put#513 (stream probe)
+129228942: WindowBuffer: put#641 (stream probe)
+129234011: WindowBuffer: put#769 (stream probe)
+129239352: WindowBuffer: put#897 (stream probe)
+129244006: WindowBuffer: freeze puts=1024 nb=0
+129702013: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+130676663: WindowBuffer: launch start count=2048 feed_closing=0
+130676676: WindowBuffer: put#1 (stream probe)
+130681864: WindowBuffer: put#129 (stream probe)
+130686004: WindowBuffer: put#257 (stream probe)
+130690628: WindowBuffer: put#385 (stream probe)
+130695253: WindowBuffer: put#513 (stream probe)
+130700619: WindowBuffer: put#641 (stream probe)
+130705688: WindowBuffer: put#769 (stream probe)
+130711029: WindowBuffer: put#897 (stream probe)
+130715683: WindowBuffer: freeze puts=1024 nb=0
+131173735: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+132147248: WindowBuffer: launch start count=2048 feed_closing=0
+132147299: WindowBuffer: put#1 (stream probe)
+132152487: WindowBuffer: put#129 (stream probe)
+132156627: WindowBuffer: put#257 (stream probe)
+132161251: WindowBuffer: put#385 (stream probe)
+132165876: WindowBuffer: put#513 (stream probe)
+132171242: WindowBuffer: put#641 (stream probe)
+132176311: WindowBuffer: put#769 (stream probe)
+132181652: WindowBuffer: put#897 (stream probe)
+132186306: WindowBuffer: freeze puts=1024 nb=0
+132644309: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+133619278: WindowBuffer: launch start count=2048 feed_closing=0
+133619291: WindowBuffer: put#1 (stream probe)
+133622177: WindowBuffer: put#129 (stream probe)
+133625014: WindowBuffer: put#257 (stream probe)
+133627853: WindowBuffer: put#385 (stream probe)
+133630689: WindowBuffer: put#513 (stream probe)
+133633526: WindowBuffer: put#641 (stream probe)
+133636365: WindowBuffer: put#769 (stream probe)
+133639201: WindowBuffer: put#897 (stream probe)
+133642073: WindowBuffer: freeze puts=1024 nb=0
+134019889: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+135065622: WindowBuffer: launch start count=2048 feed_closing=0
+135065635: WindowBuffer: put#1 (stream probe)
+135070823: WindowBuffer: put#129 (stream probe)
+135074963: WindowBuffer: put#257 (stream probe)
+135079587: WindowBuffer: put#385 (stream probe)
+135084212: WindowBuffer: put#513 (stream probe)
+135089578: WindowBuffer: put#641 (stream probe)
+135094647: WindowBuffer: put#769 (stream probe)
+135099988: WindowBuffer: put#897 (stream probe)
+135104642: WindowBuffer: freeze puts=1024 nb=0
+135562649: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+136537299: WindowBuffer: launch start count=2048 feed_closing=0
+136537312: WindowBuffer: put#1 (stream probe)
+136542500: WindowBuffer: put#129 (stream probe)
+136546640: WindowBuffer: put#257 (stream probe)
+136551264: WindowBuffer: put#385 (stream probe)
+136555889: WindowBuffer: put#513 (stream probe)
+136561255: WindowBuffer: put#641 (stream probe)
+136566324: WindowBuffer: put#769 (stream probe)
+136571665: WindowBuffer: put#897 (stream probe)
+136576319: WindowBuffer: freeze puts=1024 nb=0
+137034371: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+138007884: WindowBuffer: launch start count=2048 feed_closing=0
+138007935: WindowBuffer: put#1 (stream probe)
+138013123: WindowBuffer: put#129 (stream probe)
+138017263: WindowBuffer: put#257 (stream probe)
+138021887: WindowBuffer: put#385 (stream probe)
+138026512: WindowBuffer: put#513 (stream probe)
+138031878: WindowBuffer: put#641 (stream probe)
+138036947: WindowBuffer: put#769 (stream probe)
+138042288: WindowBuffer: put#897 (stream probe)
+138046942: WindowBuffer: freeze puts=1024 nb=0
+138504945: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+139479914: WindowBuffer: launch start count=2048 feed_closing=0
+139479927: WindowBuffer: put#1 (stream probe)
+139482813: WindowBuffer: put#129 (stream probe)
+139485650: WindowBuffer: put#257 (stream probe)
+139488489: WindowBuffer: put#385 (stream probe)
+139491325: WindowBuffer: put#513 (stream probe)
+139494162: WindowBuffer: put#641 (stream probe)
+139497001: WindowBuffer: put#769 (stream probe)
+139499837: WindowBuffer: put#897 (stream probe)
+139502709: WindowBuffer: freeze puts=1024 nb=0
+139880525: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+140926258: WindowBuffer: launch start count=2048 feed_closing=0
+140926271: WindowBuffer: put#1 (stream probe)
+140931459: WindowBuffer: put#129 (stream probe)
+140935599: WindowBuffer: put#257 (stream probe)
+140940223: WindowBuffer: put#385 (stream probe)
+140944848: WindowBuffer: put#513 (stream probe)
+140950214: WindowBuffer: put#641 (stream probe)
+140955283: WindowBuffer: put#769 (stream probe)
+140960624: WindowBuffer: put#897 (stream probe)
+140965278: WindowBuffer: freeze puts=1024 nb=0
+141423285: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+142397935: WindowBuffer: launch start count=2048 feed_closing=0
+142397948: WindowBuffer: put#1 (stream probe)
+142403136: WindowBuffer: put#129 (stream probe)
+142407276: WindowBuffer: put#257 (stream probe)
+142411900: WindowBuffer: put#385 (stream probe)
+142416525: WindowBuffer: put#513 (stream probe)
+142421891: WindowBuffer: put#641 (stream probe)
+142426960: WindowBuffer: put#769 (stream probe)
+142432301: WindowBuffer: put#897 (stream probe)
+142436955: WindowBuffer: freeze puts=1024 nb=0
+142895007: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+143868520: WindowBuffer: launch start count=2048 feed_closing=0
+143868571: WindowBuffer: put#1 (stream probe)
+143873759: WindowBuffer: put#129 (stream probe)
+143877899: WindowBuffer: put#257 (stream probe)
+143882523: WindowBuffer: put#385 (stream probe)
+143887148: WindowBuffer: put#513 (stream probe)
+143892514: WindowBuffer: put#641 (stream probe)
+143897583: WindowBuffer: put#769 (stream probe)
+143902924: WindowBuffer: put#897 (stream probe)
+143907578: WindowBuffer: freeze puts=1024 nb=0
+144365581: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+145340550: WindowBuffer: launch start count=2048 feed_closing=0
+145340563: WindowBuffer: put#1 (stream probe)
+145343449: WindowBuffer: put#129 (stream probe)
+145346286: WindowBuffer: put#257 (stream probe)
+145349125: WindowBuffer: put#385 (stream probe)
+145351961: WindowBuffer: put#513 (stream probe)
+145354798: WindowBuffer: put#641 (stream probe)
+145357637: WindowBuffer: put#769 (stream probe)
+145360473: WindowBuffer: put#897 (stream probe)
+145363345: WindowBuffer: freeze puts=1024 nb=0
+145741161: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+146786894: WindowBuffer: launch start count=2048 feed_closing=0
+146786907: WindowBuffer: put#1 (stream probe)
+146792095: WindowBuffer: put#129 (stream probe)
+146796235: WindowBuffer: put#257 (stream probe)
+146800859: WindowBuffer: put#385 (stream probe)
+146805484: WindowBuffer: put#513 (stream probe)
+146810850: WindowBuffer: put#641 (stream probe)
+146815919: WindowBuffer: put#769 (stream probe)
+146821260: WindowBuffer: put#897 (stream probe)
+146825914: WindowBuffer: freeze puts=1024 nb=0
+147283921: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+148258571: WindowBuffer: launch start count=2048 feed_closing=0
+148258584: WindowBuffer: put#1 (stream probe)
+148263772: WindowBuffer: put#129 (stream probe)
+148267912: WindowBuffer: put#257 (stream probe)
+148272536: WindowBuffer: put#385 (stream probe)
+148277161: WindowBuffer: put#513 (stream probe)
+148282527: WindowBuffer: put#641 (stream probe)
+148287596: WindowBuffer: put#769 (stream probe)
+148292937: WindowBuffer: put#897 (stream probe)
+148297591: WindowBuffer: freeze puts=1024 nb=0
+148755643: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+149729156: WindowBuffer: launch start count=2048 feed_closing=0
+149729207: WindowBuffer: put#1 (stream probe)
+149734395: WindowBuffer: put#129 (stream probe)
+149738535: WindowBuffer: put#257 (stream probe)
+149743159: WindowBuffer: put#385 (stream probe)
+149747784: WindowBuffer: put#513 (stream probe)
+149753150: WindowBuffer: put#641 (stream probe)
+149758219: WindowBuffer: put#769 (stream probe)
+149763560: WindowBuffer: put#897 (stream probe)
+149768214: WindowBuffer: freeze puts=1024 nb=0
+150226217: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+151201186: WindowBuffer: launch start count=2048 feed_closing=0
+151201199: WindowBuffer: put#1 (stream probe)
+151204085: WindowBuffer: put#129 (stream probe)
+151206922: WindowBuffer: put#257 (stream probe)
+151209761: WindowBuffer: put#385 (stream probe)
+151212597: WindowBuffer: put#513 (stream probe)
+151215434: WindowBuffer: put#641 (stream probe)
+151218273: WindowBuffer: put#769 (stream probe)
+151221109: WindowBuffer: put#897 (stream probe)
+151223981: WindowBuffer: freeze puts=1024 nb=0
+151601797: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+152647530: WindowBuffer: launch start count=2048 feed_closing=0
+152647543: WindowBuffer: put#1 (stream probe)
+152652731: WindowBuffer: put#129 (stream probe)
+152656871: WindowBuffer: put#257 (stream probe)
+152661495: WindowBuffer: put#385 (stream probe)
+152666120: WindowBuffer: put#513 (stream probe)
+152671486: WindowBuffer: put#641 (stream probe)
+152676555: WindowBuffer: put#769 (stream probe)
+152681896: WindowBuffer: put#897 (stream probe)
+152686550: WindowBuffer: freeze puts=1024 nb=0
+153144557: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+154119207: WindowBuffer: launch start count=2048 feed_closing=0
+154119220: WindowBuffer: put#1 (stream probe)
+154124408: WindowBuffer: put#129 (stream probe)
+154128548: WindowBuffer: put#257 (stream probe)
+154133172: WindowBuffer: put#385 (stream probe)
+154137797: WindowBuffer: put#513 (stream probe)
+154143163: WindowBuffer: put#641 (stream probe)
+154148232: WindowBuffer: put#769 (stream probe)
+154153573: WindowBuffer: put#897 (stream probe)
+154158227: WindowBuffer: freeze puts=1024 nb=0
+154616279: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+155589792: WindowBuffer: launch start count=2048 feed_closing=0
+155589843: WindowBuffer: put#1 (stream probe)
+155595031: WindowBuffer: put#129 (stream probe)
+155599171: WindowBuffer: put#257 (stream probe)
+155603795: WindowBuffer: put#385 (stream probe)
+155608420: WindowBuffer: put#513 (stream probe)
+155613786: WindowBuffer: put#641 (stream probe)
+155618855: WindowBuffer: put#769 (stream probe)
+155624196: WindowBuffer: put#897 (stream probe)
+155628850: WindowBuffer: freeze puts=1024 nb=0
+156086853: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+157061822: WindowBuffer: launch start count=2048 feed_closing=0
+157061835: WindowBuffer: put#1 (stream probe)
+157064721: WindowBuffer: put#129 (stream probe)
+157067558: WindowBuffer: put#257 (stream probe)
+157070397: WindowBuffer: put#385 (stream probe)
+157073233: WindowBuffer: put#513 (stream probe)
+157076070: WindowBuffer: put#641 (stream probe)
+157078909: WindowBuffer: put#769 (stream probe)
+157081745: WindowBuffer: put#897 (stream probe)
+157084617: WindowBuffer: freeze puts=1024 nb=0
+157462433: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+158508166: WindowBuffer: launch start count=2048 feed_closing=0
+158508179: WindowBuffer: put#1 (stream probe)
+158513367: WindowBuffer: put#129 (stream probe)
+158517507: WindowBuffer: put#257 (stream probe)
+158522131: WindowBuffer: put#385 (stream probe)
+158526756: WindowBuffer: put#513 (stream probe)
+158532122: WindowBuffer: put#641 (stream probe)
+158537191: WindowBuffer: put#769 (stream probe)
+158542532: WindowBuffer: put#897 (stream probe)
+158547186: WindowBuffer: freeze puts=1024 nb=0
+159005193: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+159979843: WindowBuffer: launch start count=2048 feed_closing=0
+159979856: WindowBuffer: put#1 (stream probe)
+159985044: WindowBuffer: put#129 (stream probe)
+159989184: WindowBuffer: put#257 (stream probe)
+159993808: WindowBuffer: put#385 (stream probe)
+159998433: WindowBuffer: put#513 (stream probe)
+160003799: WindowBuffer: put#641 (stream probe)
+160008868: WindowBuffer: put#769 (stream probe)
+160014209: WindowBuffer: put#897 (stream probe)
+160018863: WindowBuffer: freeze puts=1024 nb=0
+160476915: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+161450428: WindowBuffer: launch start count=2048 feed_closing=0
+161450479: WindowBuffer: put#1 (stream probe)
+161455667: WindowBuffer: put#129 (stream probe)
+161459807: WindowBuffer: put#257 (stream probe)
+161464431: WindowBuffer: put#385 (stream probe)
+161469056: WindowBuffer: put#513 (stream probe)
+161474422: WindowBuffer: put#641 (stream probe)
+161479491: WindowBuffer: put#769 (stream probe)
+161484832: WindowBuffer: put#897 (stream probe)
+161489486: WindowBuffer: freeze puts=1024 nb=0
+161947489: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+162922458: WindowBuffer: launch start count=2048 feed_closing=0
+162922471: WindowBuffer: put#1 (stream probe)
+162925357: WindowBuffer: put#129 (stream probe)
+162928194: WindowBuffer: put#257 (stream probe)
+162931033: WindowBuffer: put#385 (stream probe)
+162933869: WindowBuffer: put#513 (stream probe)
+162936706: WindowBuffer: put#641 (stream probe)
+162939545: WindowBuffer: put#769 (stream probe)
+162942381: WindowBuffer: put#897 (stream probe)
+162945253: WindowBuffer: freeze puts=1024 nb=0
+163323069: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+164368802: WindowBuffer: launch start count=2048 feed_closing=0
+164368815: WindowBuffer: put#1 (stream probe)
+164374003: WindowBuffer: put#129 (stream probe)
+164378143: WindowBuffer: put#257 (stream probe)
+164382767: WindowBuffer: put#385 (stream probe)
+164387392: WindowBuffer: put#513 (stream probe)
+164392758: WindowBuffer: put#641 (stream probe)
+164397827: WindowBuffer: put#769 (stream probe)
+164403168: WindowBuffer: put#897 (stream probe)
+164407822: WindowBuffer: freeze puts=1024 nb=0
+164865829: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+165840479: WindowBuffer: launch start count=2048 feed_closing=0
+165840492: WindowBuffer: put#1 (stream probe)
+165845680: WindowBuffer: put#129 (stream probe)
+165849820: WindowBuffer: put#257 (stream probe)
+165854444: WindowBuffer: put#385 (stream probe)
+165859069: WindowBuffer: put#513 (stream probe)
+165864435: WindowBuffer: put#641 (stream probe)
+165869504: WindowBuffer: put#769 (stream probe)
+165874845: WindowBuffer: put#897 (stream probe)
+165879499: WindowBuffer: freeze puts=1024 nb=0
+166337551: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+167311064: WindowBuffer: launch start count=2048 feed_closing=0
+167311115: WindowBuffer: put#1 (stream probe)
+167316303: WindowBuffer: put#129 (stream probe)
+167320443: WindowBuffer: put#257 (stream probe)
+167325067: WindowBuffer: put#385 (stream probe)
+167329692: WindowBuffer: put#513 (stream probe)
+167335058: WindowBuffer: put#641 (stream probe)
+167340127: WindowBuffer: put#769 (stream probe)
+167345468: WindowBuffer: put#897 (stream probe)
+167350122: WindowBuffer: freeze puts=1024 nb=0
+167808125: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+168783094: WindowBuffer: launch start count=2048 feed_closing=0
+168783107: WindowBuffer: put#1 (stream probe)
+168785993: WindowBuffer: put#129 (stream probe)
+168788830: WindowBuffer: put#257 (stream probe)
+168791669: WindowBuffer: put#385 (stream probe)
+168794505: WindowBuffer: put#513 (stream probe)
+168797342: WindowBuffer: put#641 (stream probe)
+168800181: WindowBuffer: put#769 (stream probe)
+168803017: WindowBuffer: put#897 (stream probe)
+168805889: WindowBuffer: freeze puts=1024 nb=0
+169183705: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+170229438: WindowBuffer: launch start count=2048 feed_closing=0
+170229451: WindowBuffer: put#1 (stream probe)
+170234639: WindowBuffer: put#129 (stream probe)
+170238779: WindowBuffer: put#257 (stream probe)
+170243403: WindowBuffer: put#385 (stream probe)
+170248028: WindowBuffer: put#513 (stream probe)
+170253394: WindowBuffer: put#641 (stream probe)
+170258463: WindowBuffer: put#769 (stream probe)
+170263804: WindowBuffer: put#897 (stream probe)
+170268458: WindowBuffer: freeze puts=1024 nb=0
+170726465: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+171701115: WindowBuffer: launch start count=2048 feed_closing=0
+171701128: WindowBuffer: put#1 (stream probe)
+171706316: WindowBuffer: put#129 (stream probe)
+171710456: WindowBuffer: put#257 (stream probe)
+171715080: WindowBuffer: put#385 (stream probe)
+171719705: WindowBuffer: put#513 (stream probe)
+171725071: WindowBuffer: put#641 (stream probe)
+171730140: WindowBuffer: put#769 (stream probe)
+171735481: WindowBuffer: put#897 (stream probe)
+171740135: WindowBuffer: freeze puts=1024 nb=0
+172198187: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+173171700: WindowBuffer: launch start count=2048 feed_closing=0
+173171751: WindowBuffer: put#1 (stream probe)
+173176939: WindowBuffer: put#129 (stream probe)
+173181079: WindowBuffer: put#257 (stream probe)
+173185703: WindowBuffer: put#385 (stream probe)
+173190328: WindowBuffer: put#513 (stream probe)
+173195694: WindowBuffer: put#641 (stream probe)
+173200763: WindowBuffer: put#769 (stream probe)
+173206104: WindowBuffer: put#897 (stream probe)
+173210758: WindowBuffer: freeze puts=1024 nb=0
+173668761: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+174643730: WindowBuffer: launch start count=2048 feed_closing=0
+174643743: WindowBuffer: put#1 (stream probe)
+174646629: WindowBuffer: put#129 (stream probe)
+174649466: WindowBuffer: put#257 (stream probe)
+174652305: WindowBuffer: put#385 (stream probe)
+174655141: WindowBuffer: put#513 (stream probe)
+174657978: WindowBuffer: put#641 (stream probe)
+174660817: WindowBuffer: put#769 (stream probe)
+174663653: WindowBuffer: put#897 (stream probe)
+174666525: WindowBuffer: freeze puts=1024 nb=0
+175044341: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+176090074: WindowBuffer: launch start count=2048 feed_closing=0
+176090087: WindowBuffer: put#1 (stream probe)
+176095275: WindowBuffer: put#129 (stream probe)
+176099415: WindowBuffer: put#257 (stream probe)
+176104039: WindowBuffer: put#385 (stream probe)
+176108664: WindowBuffer: put#513 (stream probe)
+176114030: WindowBuffer: put#641 (stream probe)
+176119099: WindowBuffer: put#769 (stream probe)
+176124440: WindowBuffer: put#897 (stream probe)
+176129094: WindowBuffer: freeze puts=1024 nb=0
+176587101: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+177561751: WindowBuffer: launch start count=2048 feed_closing=0
+177561764: WindowBuffer: put#1 (stream probe)
+177566952: WindowBuffer: put#129 (stream probe)
+177571092: WindowBuffer: put#257 (stream probe)
+177575716: WindowBuffer: put#385 (stream probe)
+177580341: WindowBuffer: put#513 (stream probe)
+177585707: WindowBuffer: put#641 (stream probe)
+177590776: WindowBuffer: put#769 (stream probe)
+177596117: WindowBuffer: put#897 (stream probe)
+177600771: WindowBuffer: freeze puts=1024 nb=0
+178058823: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+179032336: WindowBuffer: launch start count=2048 feed_closing=0
+179032387: WindowBuffer: put#1 (stream probe)
+179037575: WindowBuffer: put#129 (stream probe)
+179041715: WindowBuffer: put#257 (stream probe)
+179046339: WindowBuffer: put#385 (stream probe)
+179050964: WindowBuffer: put#513 (stream probe)
+179056330: WindowBuffer: put#641 (stream probe)
+179061399: WindowBuffer: put#769 (stream probe)
+179066740: WindowBuffer: put#897 (stream probe)
+179071394: WindowBuffer: freeze puts=1024 nb=0
+179529397: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+180504366: WindowBuffer: launch start count=2048 feed_closing=0
+180504379: WindowBuffer: put#1 (stream probe)
+180507265: WindowBuffer: put#129 (stream probe)
+180510102: WindowBuffer: put#257 (stream probe)
+180512941: WindowBuffer: put#385 (stream probe)
+180515777: WindowBuffer: put#513 (stream probe)
+180518614: WindowBuffer: put#641 (stream probe)
+180521453: WindowBuffer: put#769 (stream probe)
+180524289: WindowBuffer: put#897 (stream probe)
+180527161: WindowBuffer: freeze puts=1024 nb=0
+180904977: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+181950710: WindowBuffer: launch start count=2048 feed_closing=0
+181950723: WindowBuffer: put#1 (stream probe)
+181955911: WindowBuffer: put#129 (stream probe)
+181960051: WindowBuffer: put#257 (stream probe)
+181964675: WindowBuffer: put#385 (stream probe)
+181969300: WindowBuffer: put#513 (stream probe)
+181974666: WindowBuffer: put#641 (stream probe)
+181979735: WindowBuffer: put#769 (stream probe)
+181985076: WindowBuffer: put#897 (stream probe)
+181989730: WindowBuffer: freeze puts=1024 nb=0
+182447737: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+183422387: WindowBuffer: launch start count=2048 feed_closing=0
+183422400: WindowBuffer: put#1 (stream probe)
+183427588: WindowBuffer: put#129 (stream probe)
+183431728: WindowBuffer: put#257 (stream probe)
+183436352: WindowBuffer: put#385 (stream probe)
+183440977: WindowBuffer: put#513 (stream probe)
+183446343: WindowBuffer: put#641 (stream probe)
+183451412: WindowBuffer: put#769 (stream probe)
+183456753: WindowBuffer: put#897 (stream probe)
+183461407: WindowBuffer: freeze puts=1024 nb=0
+183919459: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+184892972: WindowBuffer: launch start count=2048 feed_closing=0
+184893023: WindowBuffer: put#1 (stream probe)
+184898211: WindowBuffer: put#129 (stream probe)
+184902351: WindowBuffer: put#257 (stream probe)
+184906975: WindowBuffer: put#385 (stream probe)
+184911600: WindowBuffer: put#513 (stream probe)
+184916966: WindowBuffer: put#641 (stream probe)
+184922035: WindowBuffer: put#769 (stream probe)
+184927376: WindowBuffer: put#897 (stream probe)
+184932030: WindowBuffer: freeze puts=1024 nb=0
+185390033: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+186365002: WindowBuffer: launch start count=2048 feed_closing=0
+186365015: WindowBuffer: put#1 (stream probe)
+186367901: WindowBuffer: put#129 (stream probe)
+186370738: WindowBuffer: put#257 (stream probe)
+186373577: WindowBuffer: put#385 (stream probe)
+186376413: WindowBuffer: put#513 (stream probe)
+186379250: WindowBuffer: put#641 (stream probe)
+186382089: WindowBuffer: put#769 (stream probe)
+186384925: WindowBuffer: put#897 (stream probe)
+186387797: WindowBuffer: freeze puts=1024 nb=0
+186765613: WindowBuffer: cfg done IMG=128 K=3 P=16 MEMIN=144
+GATE3: seqs=32 frames=128 mismatches=0
+ROOF: mode=C4_STRESS img=128 warm=0 cycles=1 golden=PASS mkLine=0/975880 mkMerge=0/975907
+187743021: Mem_Controller.rl_process_wr_req: addr 0x800010d8 (<tohost>) data 0x1
+PASS
+187743022: TOP.mkTop_HW_Side:.rl_terminate: soc_top status is 0x1 (= 0d1)
+Simulation speed: 187743021 cycles, 1227552051987 nsecs  = 152940 cycles/sec
+- Verilog_RTL/mkTop_HW_Side_edited.v:363: Verilog $finish

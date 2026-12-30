@@ -1,0 +1,131 @@
+================================================================
+Bluespec RISC-V standalone system simulation v1.2
+Copyright (c) 2017-2019 Bluespec, Inc. All Rights Reserved.
+================================================================
+INFO: watch_tohost = 1, tohost_addr = 0x80013900
+c_trygetchar: end of file
+1: TOP.mkTop_HW_Side.soc_top.boot_rom_axi4_deburster::AXI4_Deburster.rl_reset
+1: TOP.mkTop_HW_Side.soc_top.mem0_controller_axi4_deburster::AXI4_Deburster.rl_reset
+2:TOP.mkTop_HW_Side.soc_top.rl_reset_start_initial ...
+3: Core.rl_cpu_hart0_reset_from_soc_start
+================================================================
+CPU: Bluespec  RISC-V  Piccolo  v3.0 (RV32)
+Copyright (c) 2016-2020 Bluespec, Inc. All Rights Reserved.
+================================================================
+135: TOP.mkTop_HW_Side.soc_top.core.cpu.rl_reset_complete: restart at PC = 0x1000
+137: Core.rl_cpu_hart0_reset_complete
+137: Near_Mem_IO_AXI4.set_addr_map: addr_base 0x2000000 addr_lim 0x200c000
+138:TOP.mkTop_HW_Side.soc_top.rl_reset_complete_initial
+138: Mem_Controller.set_addr_map: addr_base 0x80000000 addr_lim 0x90000000
+VECK_BEGIN img=16 k=3 p=8 nwin=196 nbeats=32 scalar -O3
+c_trygetchar: end of file
+c_trygetchar: end of file
+c_trygetchar: end of file
+KERN sobel impl naive cyc=7196 instret=6369 cpi_milli=1129 cyc_win=36
+KERN sobel impl opt cyc=7549 instret=6923 cpi_milli=1090 cyc_win=38
+KERN sobel impl vecfu_mem cyc=11285 instret=6684 cpi_milli=1688 cyc_win=57
+KERN sobel impl pack cyc=1197 instret=816 cpi_milli=1466 cyc_win=6
+271479: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+330846: WindowBuffer: launch start count=32 feed_closing=0
+330881: WindowBuffer: put#1 (stream probe)
+334516: WindowBuffer: freeze puts=32 nb=0
+KERN sobel impl wb_vec_drain cyc=4154 instret=2475 cpi_milli=1678 cyc_win=21
+KERN sobel stat lbusy=80 lidle=62953 lfull=0 mbusy=128 midle=62905 mwins=28 win_count=196
+339355: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+398956: WindowBuffer: launch start count=32 feed_closing=0
+398991: WindowBuffer: put#1 (stream probe)
+402526: WindowBuffer: freeze puts=32 nb=0
+KERN sobel impl wb_vec_e2e cyc=5220 instret=3289 cpi_milli=1587 cyc_win=26
+KERN sobel GOLDEN PASS checksum=26126
+KERN sobel verify PASS
+KERN census impl naive cyc=9005 instret=8388 cpi_milli=1073 cyc_win=45
+KERN census impl opt cyc=8973 instret=8306 cpi_milli=1080 cyc_win=45
+KERN census impl vecfu_mem cyc=8638 instret=4673 cpi_milli=1848 cyc_win=44
+KERN census impl pack cyc=1146 instret=816 cpi_milli=1404 cyc_win=5
+676723: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+736023: WindowBuffer: launch start count=32 feed_closing=0
+736057: WindowBuffer: put#1 (stream probe)
+737607: WindowBuffer: freeze puts=32 nb=0
+KERN census impl wb_vec_drain cyc=1776 instret=658 cpi_milli=2699 cyc_win=9
+KERN census stat lbusy=80 lidle=60800 lfull=0 mbusy=128 midle=60752 mwins=28 win_count=196
+741703: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+801117: WindowBuffer: launch start count=32 feed_closing=0
+801153: WindowBuffer: put#1 (stream probe)
+802619: WindowBuffer: freeze puts=32 nb=0
+KERN census impl wb_vec_e2e cyc=2723 instret=1472 cpi_milli=1849 cyc_win=13
+KERN census GOLDEN PASS checksum=17786
+KERN census verify PASS
+KERN erode impl naive cyc=7118 instret=5716 cpi_milli=1245 cyc_win=36
+KERN erode impl opt cyc=6680 instret=5596 cpi_milli=1193 cyc_win=34
+KERN erode impl vecfu_mem cyc=8875 instret=4673 cpi_milli=1899 cyc_win=45
+KERN erode impl pack cyc=1058 instret=816 cpi_milli=1296 cyc_win=5
+1071751: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+1131051: WindowBuffer: launch start count=32 feed_closing=0
+1131086: WindowBuffer: put#1 (stream probe)
+1132614: WindowBuffer: freeze puts=32 nb=0
+KERN erode impl wb_vec_drain cyc=1780 instret=658 cpi_milli=2705 cyc_win=9
+KERN erode stat lbusy=80 lidle=60779 lfull=0 mbusy=128 midle=60731 mwins=28 win_count=196
+1136695: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+1196109: WindowBuffer: launch start count=32 feed_closing=0
+1196145: WindowBuffer: put#1 (stream probe)
+1197656: WindowBuffer: freeze puts=32 nb=0
+KERN erode impl wb_vec_e2e cyc=2771 instret=1472 cpi_milli=1882 cyc_win=14
+KERN erode GOLDEN PASS checksum=4159
+KERN erode verify PASS
+KERN gauss impl naive cyc=5154 instret=4456 cpi_milli=1156 cyc_win=26
+KERN gauss impl opt cyc=5068 instret=4364 cpi_milli=1161 cyc_win=25
+KERN gauss impl vecfu_mem cyc=9003 instret=4869 cpi_milli=1849 cyc_win=45
+KERN gauss impl pack cyc=1058 instret=816 cpi_milli=1296 cyc_win=5
+1463416: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+1522783: WindowBuffer: launch start count=32 feed_closing=0
+1522814: WindowBuffer: put#1 (stream probe)
+1524525: WindowBuffer: freeze puts=32 nb=0
+KERN gauss impl wb_vec_drain cyc=1982 instret=854 cpi_milli=2320 cyc_win=10
+KERN gauss stat lbusy=80 lidle=61025 lfull=0 mbusy=128 midle=60977 mwins=28 win_count=196
+1528771: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+1588235: WindowBuffer: launch start count=32 feed_closing=0
+1588266: WindowBuffer: put#1 (stream probe)
+1589877: WindowBuffer: freeze puts=32 nb=0
+KERN gauss impl wb_vec_e2e cyc=2911 instret=1668 cpi_milli=1745 cyc_win=14
+KERN gauss GOLDEN PASS checksum=8587
+KERN gauss verify PASS
+KERN median impl naive cyc=16011 instret=14663 cpi_milli=1091 cyc_win=81
+KERN median impl opt cyc=16322 instret=14595 cpi_milli=1118 cyc_win=83
+KERN median impl vecfu_mem cyc=8806 instret=4673 cpi_milli=1884 cyc_win=44
+KERN median impl pack cyc=1174 instret=816 cpi_milli=1438 cyc_win=5
+1878357: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+1937657: WindowBuffer: launch start count=32 feed_closing=0
+1937695: WindowBuffer: put#1 (stream probe)
+1939228: WindowBuffer: freeze puts=32 nb=0
+KERN median impl wb_vec_drain cyc=1789 instret=658 cpi_milli=2718 cyc_win=9
+KERN median stat lbusy=80 lidle=60787 lfull=0 mbusy=128 midle=60739 mwins=28 win_count=196
+1943350: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+2002764: WindowBuffer: launch start count=32 feed_closing=0
+2002800: WindowBuffer: put#1 (stream probe)
+2004264: WindowBuffer: freeze puts=32 nb=0
+KERN median impl wb_vec_e2e cyc=2724 instret=1472 cpi_milli=1850 cyc_win=13
+KERN median GOLDEN PASS checksum=8689
+KERN median verify PASS
+KERN canny impl naive cyc=13333 instret=12419 cpi_milli=1073 cyc_win=68
+KERN canny impl opt cyc=13241 instret=12338 cpi_milli=1073 cyc_win=67
+KERN canny impl vecfu_mem cyc=15430 instret=10302 cpi_milli=1497 cyc_win=78
+KERN canny impl pack cyc=1058 instret=816 cpi_milli=1296 cyc_win=5
+2292985: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+2352285: WindowBuffer: launch start count=32 feed_closing=0
+2352320: WindowBuffer: put#1 (stream probe)
+2360590: WindowBuffer: freeze puts=32 nb=0
+KERN canny impl wb_vec_drain cyc=9475 instret=6606 cpi_milli=1434 cyc_win=48
+KERN canny stat lbusy=80 lidle=67521 lfull=0 mbusy=128 midle=67473 mwins=28 win_count=196
+2365764: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+2425228: WindowBuffer: launch start count=32 feed_closing=0
+2425259: WindowBuffer: put#1 (stream probe)
+2432904: WindowBuffer: freeze puts=32 nb=0
+KERN canny impl wb_vec_e2e cyc=9898 instret=7420 cpi_milli=1333 cyc_win=50
+KERN canny GOLDEN PASS checksum=3791
+KERN canny verify PASS
+window_poc_vec_kernels: PASS img=16 nwin=196
+2440618: Mem_Controller.rl_process_wr_req: addr 0x80013900 (<tohost>) data 0x1
+PASS
+2440619: TOP.mkTop_HW_Side:.rl_terminate: soc_top status is 0x1 (= 0d1)
+Simulation speed: 2440618 cycles, 13709562293 nsecs  = 178023 cycles/sec
+- Verilog_RTL/mkTop_HW_Side_edited.v:363: Verilog $finish

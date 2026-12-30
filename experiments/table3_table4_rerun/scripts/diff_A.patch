@@ -1,0 +1,72 @@
+--- a/window_poc/gen_lb_snapshot.py
++++ b/window_poc/gen_lb_snapshot.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env python3
+ """Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells.
+ 
+-  gen_lb_snapshot.py W K P            legacy snapshot in window_poc/lb_WxW_kK_pP
+-                                      (unchanged output for the SoC scripts)
++  gen_lb_snapshot.py W K P            snapshot in window_poc/lb_WxW_kK_pP with the
++                                      fixed (per-rule PulseWire) schedule
++  gen_lb_snapshot.py W K P --baseline legacy snapshot with the shared PulseWire
+   gen_lb_snapshot.py W K P --tb SCHED --height H --out DIR
+                                       snapshot for TbLineMerge.bsv with the
+                                       mkLine.configure settings in params.bsvh;
+@@ -322,7 +323,9 @@
+ 
+     PulseWire.send conflicts with itself, so a shared wire lets only one
+     stage fire per cycle. rl_perf_count still counts a cycle as busy when
+-    at least one stage fired."""
++    at least one stage fired. Idempotent: already-fixed source is returned."""
++    if "Bool any_active =" in src and "pw_active.send;" not in src:
++        return src
+     n = src.count("pw_active.send;")
+     if n == 0:
+         raise RuntimeError("no pw_active.send found")
+@@ -339,6 +342,18 @@
+     return src.replace("if (pw_active)", "if (any_active)")
+ 
+ 
++def unfix_schedule(src: str) -> str:
++    """Inverse of fix_schedule(): restore the legacy shared PulseWire so that
++    --tb baseline and --baseline still work after the template is fixed."""
++    if "Bool any_active =" not in src:
++        return src
++    src, c = re.subn(r"// One wire per pipeline rule:.*?Bool any_active = [^;]*;",
++                     "PulseWire pw_active <- mkPulseWire;", src, flags=re.S)
++    assert c == 1
++    src = re.sub(r"pw_active\[\d+\]\.send;", "pw_active.send;", src)
++    return src.replace("if (any_active)", "if (pw_active)")
++
++
+ def write_tb_params(out: Path, h: int, cfg: dict) -> None:
+     keys = dict(TB_HEIGHT=h, TB_LOOP=cfg["loop_over"], TB_S1=cfg["s1"], TB_S2=cfg["s2"],
+                 TB_S3=cfg["s3"], TB_S4=cfg["s4"], TB_FILL_SWEEPS=cfg["fill"],
+@@ -356,9 +371,13 @@
+     ap.add_argument("p", type=int)
+     ap.add_argument("--height", type=int)
+     ap.add_argument("--tb", choices=("fixed", "baseline"))
++    ap.add_argument("--baseline", action="store_true",
++                    help="SoC snapshot with the legacy shared pw_active")
+     ap.add_argument("--check", action="store_true")
+     ap.add_argument("--out", type=Path)
+     a = ap.parse_args()
++    if a.baseline and a.tb:
++        ap.error("--baseline cannot be combined with --tb")
+     img, k, p = a.img, a.k, a.p
+     h = a.height if a.height is not None else img
+ 
+@@ -378,10 +397,11 @@
+     name = f"lb_{img}x{h}_k{k}_p{p}"
+     out = a.out or ROOT / name
+     out.mkdir(parents=True, exist_ok=True)
+-    fix = fix_schedule if a.tb == "fixed" else (lambda s: s)
++    use_fix = (a.tb != "baseline") and (not a.baseline)
++    fix = fix_schedule if use_fix else unfix_schedule
+     for f in ("datatypes.bsv", "barrell.bsv", "barrelr.bsv", "linebuffer.bsv"):
+         src, dst = TEMPLATE / f, out / f
+-        if f == "linebuffer.bsv" and a.tb == "fixed":
++        if f == "linebuffer.bsv":
+             dst.write_text(fix(src.read_text()))
+         elif src.resolve() != dst.resolve():
+             shutil.copy2(src, dst)

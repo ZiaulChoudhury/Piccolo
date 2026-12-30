@@ -1,0 +1,57 @@
+--- a/window_poc/gen_lb_snapshot.py
++++ b/window_poc/gen_lb_snapshot.py
+@@ -2,6 +2,7 @@
+ """Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells."""
+ from __future__ import annotations
+ 
++import re
+ import shutil
+ import sys
+ from pathlib import Path
+@@ -214,6 +215,30 @@
+ """
+ 
+ 
++def fix_schedule(src: str) -> str:
++    """Give every pipeline rule its own activity PulseWire and OR them.
++
++    PulseWire.send conflicts with itself, so a shared wire lets only one
++    stage fire per cycle. rl_perf_count still counts a cycle as busy when
++    at least one stage fired. Idempotent: already-fixed source is returned."""
++    if "Bool any_active =" in src and "pw_active.send;" not in src:
++        return src
++    n = src.count("pw_active.send;")
++    if n == 0:
++        raise RuntimeError("no pw_active.send found")
++    for i in range(n):
++        src = src.replace("pw_active.send;", f"pw_active[{i}].send;", 1)
++    decl = (f"// One wire per pipeline rule: a shared PulseWire serializes the stages.\n"
++            f"PulseWire pw_active[{n}];\n"
++            f"for (Integer i = 0; i < {n}; i = i + 1)\n"
++            f"    pw_active[i] <- mkPulseWire;\n"
++            f"Bool any_active = " + " || ".join(f"pw_active[{i}]" for i in range(n)) + ";")
++    src, c = re.subn(r"PulseWire\s+pw_active\s*<-\s*mkPulseWire;", decl, src)
++    assert c == 1
++    assert "if (pw_active)" in src
++    return src.replace("if (pw_active)", "if (any_active)")
++
++
+ def main() -> int:
+     if len(sys.argv) != 4:
+         print(f"Usage: {sys.argv[0]} <IMG> <K> <P>")
+@@ -225,9 +250,13 @@
+     out = ROOT / name
+     out.mkdir(parents=True, exist_ok=True)
+     for f in ("datatypes.bsv", "barrell.bsv", "barrelr.bsv", "linebuffer.bsv"):
+-        shutil.copy2(TEMPLATE / f, out / f)
++        src, dst = TEMPLATE / f, out / f
++        if f == "linebuffer.bsv":
++            dst.write_text(fix_schedule(src.read_text()))
++        elif src.resolve() != dst.resolve():
++            shutil.copy2(src, dst)
+     write_params(out, img, k, p)
+-    (out / "merger.bsv").write_text(gen_merger(k, p))
++    (out / "merger.bsv").write_text(fix_schedule(gen_merger(k, p)))
+     print(f"✅ {name}  MEMIN={(p+k-1)*8}  REPL1={p-k+1}")
+     return 0
+ 

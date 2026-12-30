@@ -1,0 +1,12 @@
+ccf7e92 Add a memory-fed VecFU baseline so window-buffer gains can be attributed separately from the 9-lane ALU.
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkAXI4_Deburster_A.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkBarrelL.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkBarrelR.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkBoot_ROM.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCPU.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCSR_MIE.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCSR_MIP.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCSR_RegFile.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkCore.v
+ M builds/RV32ACIMU_Piccolo_verilator/Verilog_RTL/mkFabric_2x3.v
+GATE_RUN_DONE table4 16:37:34

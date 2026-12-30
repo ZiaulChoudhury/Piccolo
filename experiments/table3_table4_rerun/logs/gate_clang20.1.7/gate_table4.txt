@@ -1,0 +1,2 @@
+ccf7e92 Add a memory-fed VecFU baseline so window-buffer gains can be attributed separately from the 9-lane ALU.
+GATE_RUN_DONE table4 16:26:42

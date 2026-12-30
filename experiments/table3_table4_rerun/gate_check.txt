@@ -1,0 +1,17 @@
+Table 3 gate, 26b8400, 16x16 K=3 P=8
+ok   C_PREP: [1204, 'PASS']
+ok   C2_dstart, mkLine busy, mkMerge busy: [470, 'PASS', 80, 128]
+ok   C_sw: [8336, 'PASS']
+ok   C4 P: [1399, 1237, 1145, 931]
+ok   C4 drain: [4764, 4768, 4720, 5212]
+ok   C4_INSTR FU: [585, 553, 323, 283]
+ok   T_4_meas: 24848
+ok   C4_INSTR gates: G1=PASS G2=PASS(WIN_START_STALL) G3=PASS G4=PASS G5=PASS
+ok   T_4: 5650.5
+ok   S_4: 5.90
+Table 4 gate, ccf7e92, 16x16 K=3 P=8
+ok   median: [16153, 8842, 1916, 2788]
+ok   median lbusy, mbusy, win_count: [80, 128, 196]
+ok   kernels GOLDEN PASS, verify PASS: [6, 6]
+ok   all Section 10c 16x16 rows with equal cycles and instret: 24
+GATE PASS: 14 of 14 checks

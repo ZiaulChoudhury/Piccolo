@@ -1,0 +1,74 @@
+================================================================
+Bluespec RISC-V standalone system simulation v1.2
+Copyright (c) 2017-2019 Bluespec, Inc. All Rights Reserved.
+================================================================
+INFO: watch_tohost = 1, tohost_addr = 0x80001880
+c_trygetchar: end of file
+1: TOP.mkTop_HW_Side.soc_top.boot_rom_axi4_deburster::AXI4_Deburster.rl_reset
+1: TOP.mkTop_HW_Side.soc_top.mem0_controller_axi4_deburster::AXI4_Deburster.rl_reset
+2:TOP.mkTop_HW_Side.soc_top.rl_reset_start_initial ...
+3: Core.rl_cpu_hart0_reset_from_soc_start
+================================================================
+CPU: Bluespec  RISC-V  Piccolo  v3.0 (RV32)
+Copyright (c) 2016-2020 Bluespec, Inc. All Rights Reserved.
+================================================================
+135: TOP.mkTop_HW_Side.soc_top.core.cpu.rl_reset_complete: restart at PC = 0x1000
+137: Core.rl_cpu_hart0_reset_complete
+137: Near_Mem_IO_AXI4.set_addr_map: addr_base 0x2000000 addr_lim 0x200c000
+138:TOP.mkTop_HW_Side.soc_top.rl_reset_complete_initial
+138: Mem_Controller.set_addr_map: addr_base 0x80000000 addr_lim 0x90000000
+GENK_BEGIN img=16 k=3 p=8 nwin=196 nbeats=32 scalar -O3
+c_trygetchar: end of file
+c_trygetchar: end of file
+c_trygetchar: end of file
+KERN sobel impl naive cyc=7013 instret=6365 cpi_milli=1101 cyc_win=35
+KERN sobel impl opt cyc=7742 instret=6919 cpi_milli=1118 cyc_win=39
+KERN sobel impl pack cyc=1176 instret=812 cpi_milli=1448 cyc_win=6
+198083: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+256755: WindowBuffer: launch start count=32 feed_closing=0
+256790: WindowBuffer: put#1 (stream probe)
+267394: WindowBuffer: freeze puts=32 nb=0
+KERN sobel impl wb_drain cyc=12230 instret=10338 cpi_milli=1183 cyc_win=62
+KERN sobel stat lbusy=80 lidle=69227 lfull=0 mbusy=94 midle=69213 mwins=28 win_count=196
+273002: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+331824: WindowBuffer: launch start count=32 feed_closing=0
+331828: WindowBuffer: put#1 (stream probe)
+342223: WindowBuffer: freeze puts=32 nb=0
+KERN sobel impl wb_e2e cyc=13031 instret=11148 cpi_milli=1168 cyc_win=66
+KERN sobel verify PASS
+KERN census impl naive cyc=8960 instret=8382 cpi_milli=1068 cyc_win=45
+KERN census impl opt cyc=8974 instret=8276 cpi_milli=1084 cyc_win=45
+KERN census impl pack cyc=1150 instret=812 cpi_milli=1416 cyc_win=5
+543540: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+602181: WindowBuffer: launch start count=32 feed_closing=0
+602214: WindowBuffer: put#1 (stream probe)
+614328: WindowBuffer: freeze puts=32 nb=0
+KERN census impl wb_drain cyc=13968 instret=12294 cpi_milli=1136 cyc_win=71
+KERN census stat lbusy=80 lidle=70704 lfull=0 mbusy=92 midle=70692 mwins=28 win_count=196
+619831: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+678611: WindowBuffer: launch start count=32 feed_closing=0
+678615: WindowBuffer: put#1 (stream probe)
+690581: WindowBuffer: freeze puts=32 nb=0
+KERN census impl wb_e2e cyc=14813 instret=13104 cpi_milli=1130 cyc_win=75
+KERN census verify PASS
+KERN erode impl naive cyc=8892 instret=7735 cpi_milli=1149 cyc_win=45
+KERN erode impl opt cyc=8534 instret=7783 cpi_milli=1096 cyc_win=43
+KERN erode impl pack cyc=1170 instret=812 cpi_milli=1440 cyc_win=5
+891678: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+950319: WindowBuffer: launch start count=32 feed_closing=0
+950358: WindowBuffer: put#1 (stream probe)
+960040: WindowBuffer: freeze puts=32 nb=0
+KERN erode impl wb_drain cyc=11118 instret=9483 cpi_milli=1172 cyc_win=56
+KERN erode stat lbusy=78 lidle=68280 lfull=0 mbusy=91 midle=68267 mwins=28 win_count=196
+965136: WindowBuffer: cfg done IMG=16 K=3 P=8 MEMIN=80 drain_vector=0
+1023916: WindowBuffer: launch start count=32 feed_closing=0
+1023920: WindowBuffer: put#1 (stream probe)
+1033429: WindowBuffer: freeze puts=32 nb=0
+KERN erode impl wb_e2e cyc=11955 instret=10293 cpi_milli=1161 cyc_win=60
+KERN erode verify PASS
+window_poc_gen_kernels: PASS img=16 nwin=196
+1038246: Mem_Controller.rl_process_wr_req: addr 0x80001880 (<tohost>) data 0x1
+PASS
+1038247: TOP.mkTop_HW_Side:.rl_terminate: soc_top status is 0x1 (= 0d1)
+Simulation speed: 1038246 cycles, 5542388372 nsecs  = 187328 cycles/sec
+- Verilog_RTL/mkTop_HW_Side_edited.v:363: Verilog $finish

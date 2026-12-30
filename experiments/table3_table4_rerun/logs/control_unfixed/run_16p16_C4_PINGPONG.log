@@ -1,0 +1,64 @@
+================================================================
+Bluespec RISC-V standalone system simulation v1.2
+Copyright (c) 2017-2019 Bluespec, Inc. All Rights Reserved.
+================================================================
+INFO: watch_tohost = 1, tohost_addr = 0x800015c0
+c_trygetchar: end of file
+1: TOP.mkTop_HW_Side.soc_top.boot_rom_axi4_deburster::AXI4_Deburster.rl_reset
+1: TOP.mkTop_HW_Side.soc_top.mem0_controller_axi4_deburster::AXI4_Deburster.rl_reset
+2:TOP.mkTop_HW_Side.soc_top.rl_reset_start_initial ...
+3: Core.rl_cpu_hart0_reset_from_soc_start
+================================================================
+CPU: Bluespec  RISC-V  Piccolo  v3.0 (RV32)
+Copyright (c) 2016-2020 Bluespec, Inc. All Rights Reserved.
+================================================================
+135: TOP.mkTop_HW_Side.soc_top.core.cpu.rl_reset_complete: restart at PC = 0x1000
+137: Core.rl_cpu_hart0_reset_complete
+137: Near_Mem_IO_AXI4.set_addr_map: addr_base 0x2000000 addr_lim 0x200c000
+Window_Accel (mkLine+mkMerge): map 0xc0002000 .. 0xc0003000  IMG=16 K=3 P=16 MEMIN=144
+138:TOP.mkTop_HW_Side.soc_top.rl_reset_complete_initial
+138: Mem_Controller.set_addr_map: addr_base 0x80000000 addr_lim 0x90000000
+ROOF_BEGIN: mode=C4_PINGPONG img=16 nbeats=32 nwin=196
+3549: WindowBuffer: cfg done IMG=16 K=3 P=16 MEMIN=144
+c_trygetchar: end of file
+c_trygetchar: end of file
+c_trygetchar: end of file
+62449: WindowBuffer: launch start count=32 feed_closing=0
+62462: WindowBuffer: put#1 (stream probe)
+62997: WindowBuffer: freeze puts=16 nb=0
+68476: WindowBuffer: cfg done IMG=16 K=3 P=16 MEMIN=144
+68502: WindowBuffer: launch start count=32 feed_closing=0
+68515: WindowBuffer: put#1 (stream probe)
+68977: WindowBuffer: freeze puts=16 nb=0
+74400: WindowBuffer: cfg done IMG=16 K=3 P=16 MEMIN=144
+74426: WindowBuffer: launch start count=32 feed_closing=0
+74439: WindowBuffer: put#1 (stream probe)
+74692: WindowBuffer: freeze puts=16 nb=0
+80051: WindowBuffer: cfg done IMG=16 K=3 P=16 MEMIN=144
+80086: WindowBuffer: launch start count=32 feed_closing=0
+80101: WindowBuffer: put#1 (stream probe)
+80338: WindowBuffer: freeze puts=16 nb=0
+85603: WindowBuffer: cfg done IMG=16 K=3 P=16 MEMIN=144
+C4_TS: t0=60996 pack1=62316 iss1=62417 ret1=62452 pack2=63651 frz1=63668 dr1=68466 iss2=68493 ret2=68505 pack3=69594 frz2=69611 dr2=74390 iss3=74417 ret3=74429 pack4=75293 frz3=75310 dr3=80041 iss4=80077 ret4=80089 frz4=80347 dr4=85593 t1=85593
+C4_F1: P=1320 start_occ=35 FU=1251 drain=4764 drain/8=595+4/8 n=196 frozen_at_ret=0 puts=0 wins=0 mkLine=0/0 mkMerge=0/0 fu_xor=0 cpu_xor=0 pack_next=1199 wait_after_pack=17 pack_while_fu=1199 pack_after_frz=0 F_proj=1846+4/8
+C4_F2: P=1199 start_occ=12 FU=1118 drain=4768 drain/8=596+0/8 n=196 frozen_at_ret=0 puts=0 wins=0 mkLine=0/0 mkMerge=0/0 fu_xor=0 cpu_xor=0 pack_next=1089 wait_after_pack=17 pack_while_fu=1089 pack_after_frz=0 F_proj=1714+0/8
+C4_F3: P=1089 start_occ=12 FU=893 drain=4720 drain/8=590+0/8 n=196 frozen_at_ret=0 puts=0 wins=0 mkLine=0/0 mkMerge=0/0 fu_xor=0 cpu_xor=0 pack_next=864 wait_after_pack=17 pack_while_fu=864 pack_after_frz=0 F_proj=1483+0/8
+C4_F4: P=864 start_occ=12 FU=270 drain=5212 drain/8=651+4/8 n=196 frozen_at_ret=0 puts=0 wins=0 mkLine=0/0 mkMerge=0/0 fu_xor=0 cpu_xor=0 F_proj=921+4/8
+C4_GATE1: checks=4 cost_cyc=0 (rdcycle around outstanding-fetch test)
+C4_MEAS: T_4_meas=24597 (full scalar drain; drain occupies CPU)
+C4_INSIDE: cold-scrub + 4 packs + 4 win.start + 1 sel12-wait per frame after next pack + 4 scalar drains + win.cfg between frames (no sel12-in-pack, no counter clear/read, no checksum)
+C4_PROJ: omitted on timed ELF (FU would include pack-after-complete); use MODE_C4_INSTR FU times with this ELF's drain/8
+C4_GOLDEN: frame=1 n=196 nwin=196 golden=PASS
+C4_GOLDEN: frame=2 n=196 nwin=196 golden=PASS
+C4_GOLDEN: frame=3 n=196 nwin=196 golden=PASS
+C4_GOLDEN: frame=4 n=196 nwin=196 golden=PASS
+C4_ISOLATE: frame2_vs_frame1 mism=0 (pack of later frames must not change earlier sums)
+C4_ISOLATE: frame3_vs_frame1 mism=0 (pack of later frames must not change earlier sums)
+C4_ISOLATE: frame4_vs_frame1 mism=0 (pack of later frames must not change earlier sums)
+C4_GATES: G1=PASS G2=PASS(WIN_START_STALL) G3=PASS G4=see_C4_INSTR G5=see_C4_INSTR
+ROOF: mode=C4_PINGPONG img=16 warm=0 cycles=24597 golden=PASS mkLine=0/68 mkMerge=0/95
+159389: Mem_Controller.rl_process_wr_req: addr 0x800015c0 (<tohost>) data 0x1
+PASS
+159390: TOP.mkTop_HW_Side:.rl_terminate: soc_top status is 0x1 (= 0d1)
+Simulation speed: 159389 cycles, 1534494688 nsecs  = 103870 cycles/sec
+- Verilog_RTL/mkTop_HW_Side_edited.v:363: Verilog $finish

@@ -1,0 +1,9 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 17:31:55
+done lb_16x16_k3_p4 17:33:37
+done lb_16x16_k3_p8 17:33:37
+done lb_16x16_k3_p16 17:33:40
+done lb_128x128_k3_p8 17:34:51
+done lb_128x128_k3_p4 17:34:56
+done lb_128x128_k3_p16 17:35:12
+JOB_DONE rc=0 17:35:12

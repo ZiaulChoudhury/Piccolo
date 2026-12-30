@@ -1,0 +1,11 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 16:38:55
+=== Building lb_16x16_k3_p4 ===
+=== Running lb_16x16_k3_p4 MODE_C_PREP ===
+=== Running lb_16x16_k3_p4 MODE_C2_DSTART ===
+=== Running lb_16x16_k3_p4 MODE_C2_DSTART_DRAIN ===
+=== Running lb_16x16_k3_p4 MODE_C_SW ===
+=== Running lb_16x16_k3_p4 MODE_C4_PINGPONG ===
+=== Running lb_16x16_k3_p4 MODE_C4_INSTR ===
+=== Running lb_16x16_k3_p4 MODE_C4_STRESS ===
+=== Building lb_16x16_k3_p8 ===

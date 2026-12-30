@@ -1,0 +1,224 @@
+PASS  16 P=4 C_PREP: img, warm=0, golden
+PASS  16 P=4 C_PREP: configuration line
+PASS  16 P=4 C2_DSTART: img, warm=0, golden
+PASS  16 P=4 C2_DSTART: configuration line
+PASS  16 P=4 C2_DSTART_DRAIN: img, warm=0, golden
+PASS  16 P=4 C2_DSTART_DRAIN: configuration line
+PASS  16 P=4 C_SW: img, warm=0, golden
+PASS  16 P=4 C_SW: configuration line
+PASS  16 P=4 C4_PINGPONG: img, warm=0, golden
+PASS  16 P=4 C4_PINGPONG: configuration line
+PASS  16 P=4 C4_INSTR: img, warm=0, golden
+PASS  16 P=4 C4_INSTR: configuration line
+PASS  16 P=4 C4_STRESS: img, warm=0, golden
+PASS  16 P=4 C4_STRESS: configuration line
+PASS  16 P=4 C4_INSTR gates 1-5
+PASS  16 P=4 C4_PINGPONG gates 1-3
+PASS  16 P=4 C4 golden, 4 frames each
+PASS  16 P=4 puts=NSTRIPS, wins=NWIN, XOR equal
+PASS  16 P=4 stress 32 x 4 frames, no mismatch
+PASS  16 P=4 C_sw equals the unfixed value
+PASS  16 P=4 C_PREP equals the unfixed value
+PASS  16 P=8 C_PREP: img, warm=0, golden
+PASS  16 P=8 C_PREP: configuration line
+PASS  16 P=8 C2_DSTART: img, warm=0, golden
+PASS  16 P=8 C2_DSTART: configuration line
+PASS  16 P=8 C2_DSTART_DRAIN: img, warm=0, golden
+PASS  16 P=8 C2_DSTART_DRAIN: configuration line
+PASS  16 P=8 C_SW: img, warm=0, golden
+PASS  16 P=8 C_SW: configuration line
+PASS  16 P=8 C4_PINGPONG: img, warm=0, golden
+PASS  16 P=8 C4_PINGPONG: configuration line
+PASS  16 P=8 C4_INSTR: img, warm=0, golden
+PASS  16 P=8 C4_INSTR: configuration line
+PASS  16 P=8 C4_STRESS: img, warm=0, golden
+PASS  16 P=8 C4_STRESS: configuration line
+PASS  16 P=8 C4_INSTR gates 1-5
+PASS  16 P=8 C4_PINGPONG gates 1-3
+PASS  16 P=8 C4 golden, 4 frames each
+PASS  16 P=8 puts=NSTRIPS, wins=NWIN, XOR equal
+PASS  16 P=8 stress 32 x 4 frames, no mismatch
+PASS  16 P=8 C_sw equals the unfixed value
+PASS  16 P=8 C_PREP equals the unfixed value
+PASS  16 P=16 C_PREP: img, warm=0, golden
+PASS  16 P=16 C_PREP: configuration line
+PASS  16 P=16 C2_DSTART: img, warm=0, golden
+PASS  16 P=16 C2_DSTART: configuration line
+PASS  16 P=16 C2_DSTART_DRAIN: img, warm=0, golden
+PASS  16 P=16 C2_DSTART_DRAIN: configuration line
+PASS  16 P=16 C_SW: img, warm=0, golden
+PASS  16 P=16 C_SW: configuration line
+PASS  16 P=16 C4_PINGPONG: img, warm=0, golden
+PASS  16 P=16 C4_PINGPONG: configuration line
+PASS  16 P=16 C4_INSTR: img, warm=0, golden
+PASS  16 P=16 C4_INSTR: configuration line
+PASS  16 P=16 C4_STRESS: img, warm=0, golden
+PASS  16 P=16 C4_STRESS: configuration line
+PASS  16 P=16 C4_INSTR gates 1-5
+PASS  16 P=16 C4_PINGPONG gates 1-3
+PASS  16 P=16 C4 golden, 4 frames each
+PASS  16 P=16 puts=NSTRIPS, wins=NWIN, XOR equal
+PASS  16 P=16 stress 32 x 4 frames, no mismatch
+PASS  16 P=16 C_sw equals the unfixed value
+PASS  16 P=16 C_PREP equals the unfixed value
+PASS  128 P=4 C_PREP: img, warm=0, golden
+PASS  128 P=4 C_PREP: configuration line
+PASS  128 P=4 C2_DSTART: img, warm=0, golden
+PASS  128 P=4 C2_DSTART: configuration line
+PASS  128 P=4 C2_DSTART_DRAIN: img, warm=0, golden
+PASS  128 P=4 C2_DSTART_DRAIN: configuration line
+PASS  128 P=4 C_SW: img, warm=0, golden
+PASS  128 P=4 C_SW: configuration line
+PASS  128 P=4 C4_PINGPONG: img, warm=0, golden
+PASS  128 P=4 C4_PINGPONG: configuration line
+PASS  128 P=4 C4_INSTR: img, warm=0, golden
+PASS  128 P=4 C4_INSTR: configuration line
+PASS  128 P=4 C4_STRESS: img, warm=0, golden
+PASS  128 P=4 C4_STRESS: configuration line
+PASS  128 P=4 C4_INSTR gates 1-5
+PASS  128 P=4 C4_PINGPONG gates 1-3
+PASS  128 P=4 C4 golden, 4 frames each
+PASS  128 P=4 puts=NSTRIPS, wins=NWIN, XOR equal
+PASS  128 P=4 stress 32 x 4 frames, no mismatch
+PASS  128 P=4 C_sw equals the unfixed value
+PASS  128 P=4 C_PREP equals the unfixed value
+PASS  128 P=8 C_PREP: img, warm=0, golden
+PASS  128 P=8 C_PREP: configuration line
+PASS  128 P=8 C2_DSTART: img, warm=0, golden
+PASS  128 P=8 C2_DSTART: configuration line
+PASS  128 P=8 C2_DSTART_DRAIN: img, warm=0, golden
+PASS  128 P=8 C2_DSTART_DRAIN: configuration line
+PASS  128 P=8 C_SW: img, warm=0, golden
+PASS  128 P=8 C_SW: configuration line
+PASS  128 P=8 C4_PINGPONG: img, warm=0, golden
+PASS  128 P=8 C4_PINGPONG: configuration line
+PASS  128 P=8 C4_INSTR: img, warm=0, golden
+PASS  128 P=8 C4_INSTR: configuration line
+PASS  128 P=8 C4_STRESS: img, warm=0, golden
+PASS  128 P=8 C4_STRESS: configuration line
+PASS  128 P=8 C4_INSTR gates 1-5
+PASS  128 P=8 C4_PINGPONG gates 1-3
+PASS  128 P=8 C4 golden, 4 frames each
+PASS  128 P=8 puts=NSTRIPS, wins=NWIN, XOR equal
+PASS  128 P=8 stress 32 x 4 frames, no mismatch
+PASS  128 P=8 C_sw equals the unfixed value
+PASS  128 P=8 C_PREP equals the unfixed value
+PASS  128 P=16 C_PREP: img, warm=0, golden
+PASS  128 P=16 C_PREP: configuration line
+PASS  128 P=16 C2_DSTART: img, warm=0, golden
+PASS  128 P=16 C2_DSTART: configuration line
+PASS  128 P=16 C2_DSTART_DRAIN: img, warm=0, golden
+PASS  128 P=16 C2_DSTART_DRAIN: configuration line
+PASS  128 P=16 C_SW: img, warm=0, golden
+PASS  128 P=16 C_SW: configuration line
+PASS  128 P=16 C4_PINGPONG: img, warm=0, golden
+PASS  128 P=16 C4_PINGPONG: configuration line
+PASS  128 P=16 C4_INSTR: img, warm=0, golden
+PASS  128 P=16 C4_INSTR: configuration line
+PASS  128 P=16 C4_STRESS: img, warm=0, golden
+PASS  128 P=16 C4_STRESS: configuration line
+PASS  128 P=16 C4_INSTR gates 1-5
+PASS  128 P=16 C4_PINGPONG gates 1-3
+PASS  128 P=16 C4 golden, 4 frames each
+PASS  128 P=16 puts=NSTRIPS, wins=NWIN, XOR equal
+PASS  128 P=16 stress 32 x 4 frames, no mismatch
+PASS  128 P=16 C_sw equals the unfixed value
+PASS  128 P=16 C_PREP equals the unfixed value
+PASS  vec 16: PASS line
+PASS  vec 16: begin line
+PASS  vec 16 sobel: GOLDEN PASS, checksum, verify PASS
+PASS  vec 16 sobel: mwins, win_count
+PASS  vec 16 sobel naive equals the unfixed value
+PASS  vec 16 sobel vecfu_mem equals the unfixed value
+PASS  vec 16 sobel opt equals the unfixed gate run
+PASS  vec 16 sobel pack equals the unfixed gate run
+PASS  vec 16 census: GOLDEN PASS, checksum, verify PASS
+PASS  vec 16 census: mwins, win_count
+PASS  vec 16 census naive equals the unfixed value
+PASS  vec 16 census vecfu_mem equals the unfixed value
+PASS  vec 16 census opt equals the unfixed gate run
+PASS  vec 16 census pack equals the unfixed gate run
+PASS  vec 16 erode: GOLDEN PASS, checksum, verify PASS
+PASS  vec 16 erode: mwins, win_count
+PASS  vec 16 erode naive equals the unfixed value
+PASS  vec 16 erode vecfu_mem equals the unfixed value
+PASS  vec 16 erode opt equals the unfixed gate run
+PASS  vec 16 erode pack equals the unfixed gate run
+PASS  vec 16 gauss: GOLDEN PASS, checksum, verify PASS
+PASS  vec 16 gauss: mwins, win_count
+PASS  vec 16 gauss naive equals the unfixed value
+PASS  vec 16 gauss vecfu_mem equals the unfixed value
+PASS  vec 16 gauss opt equals the unfixed gate run
+PASS  vec 16 gauss pack equals the unfixed gate run
+PASS  vec 16 median: GOLDEN PASS, checksum, verify PASS
+PASS  vec 16 median: mwins, win_count
+PASS  vec 16 median naive equals the unfixed value
+PASS  vec 16 median vecfu_mem equals the unfixed value
+PASS  vec 16 median opt equals the unfixed gate run
+PASS  vec 16 median pack equals the unfixed gate run
+PASS  vec 16 canny: GOLDEN PASS, checksum, verify PASS
+PASS  vec 16 canny: mwins, win_count
+PASS  vec 16 canny naive equals the unfixed value
+PASS  vec 16 canny vecfu_mem equals the unfixed value
+PASS  vec 16 canny opt equals the unfixed gate run
+PASS  vec 16 canny pack equals the unfixed gate run
+PASS  gen 16: PASS line
+PASS  gen 16 sobel: verify PASS
+PASS  gen 16 sobel: mwins, win_count
+PASS  gen 16 sobel naive equals Section 9
+PASS  gen 16 sobel opt equals Section 9
+PASS  gen 16 sobel pack equals Section 9
+PASS  gen 16 census: verify PASS
+PASS  gen 16 census: mwins, win_count
+PASS  gen 16 census naive equals Section 9
+PASS  gen 16 census opt equals Section 9
+PASS  gen 16 census pack equals Section 9
+PASS  gen 16 erode: verify PASS
+PASS  gen 16 erode: mwins, win_count
+PASS  gen 16 erode naive equals Section 9
+PASS  gen 16 erode opt equals Section 9
+PASS  gen 16 erode pack equals Section 9
+PASS  vec 128: PASS line
+PASS  vec 128: begin line
+PASS  vec 128 sobel: GOLDEN PASS, checksum, verify PASS
+PASS  vec 128 sobel: mwins, win_count
+PASS  vec 128 sobel naive equals the unfixed value
+PASS  vec 128 sobel vecfu_mem equals the unfixed value
+PASS  vec 128 census: GOLDEN PASS, checksum, verify PASS
+PASS  vec 128 census: mwins, win_count
+PASS  vec 128 census naive equals the unfixed value
+PASS  vec 128 census vecfu_mem equals the unfixed value
+PASS  vec 128 erode: GOLDEN PASS, checksum, verify PASS
+PASS  vec 128 erode: mwins, win_count
+PASS  vec 128 erode naive equals the unfixed value
+PASS  vec 128 erode vecfu_mem equals the unfixed value
+PASS  vec 128 gauss: GOLDEN PASS, checksum, verify PASS
+PASS  vec 128 gauss: mwins, win_count
+PASS  vec 128 gauss naive equals the unfixed value
+PASS  vec 128 gauss vecfu_mem equals the unfixed value
+PASS  vec 128 median: GOLDEN PASS, checksum, verify PASS
+PASS  vec 128 median: mwins, win_count
+PASS  vec 128 median naive equals the unfixed value
+PASS  vec 128 median vecfu_mem equals the unfixed value
+PASS  vec 128 canny: GOLDEN PASS, checksum, verify PASS
+PASS  vec 128 canny: mwins, win_count
+PASS  vec 128 canny naive equals the unfixed value
+PASS  vec 128 canny vecfu_mem equals the unfixed value
+PASS  gen 128: PASS line
+PASS  gen 128 sobel: verify PASS
+PASS  gen 128 sobel: mwins, win_count
+PASS  gen 128 sobel naive equals Section 9
+PASS  gen 128 sobel opt equals Section 9
+PASS  gen 128 sobel pack equals Section 9
+PASS  gen 128 census: verify PASS
+PASS  gen 128 census: mwins, win_count
+PASS  gen 128 census naive equals Section 9
+PASS  gen 128 census opt equals Section 9
+PASS  gen 128 census pack equals Section 9
+PASS  gen 128 erode: verify PASS
+PASS  gen 128 erode: mwins, win_count
+PASS  gen 128 erode naive equals Section 9
+PASS  gen 128 erode opt equals Section 9
+PASS  gen 128 erode pack equals Section 9
+
+222 of 222 checks pass

@@ -1,0 +1,314 @@
+rm -r -f  *~  Makefile_*  symbol_table.txt  build_dir  obj_dir
+rm -r -f  exe_HW_sim*  *.log  *.vcd  *.hex  Logs/
+mkdir -p build_dir
+INFO: Verilog RTL generation ...
+bsc -u -elab -verilog  -vdir Verilog_RTL  -bdir build_dir  -info-dir build_dir  -D RV32 -D ISA_PRIV_M  -D ISA_PRIV_U -D ISA_I  -D ISA_M  -D ISA_A  -D ISA_C -D SHIFT_BARREL -D MULT_SYNTH -D Near_Mem_Caches -D FABRIC64  -keep-fires -aggressive-conditions -no-warn-action-shadowing -no-show-timestamps -check-assert -suppress-warnings G0020 +RTS -K128M -RTS  -show-range-conflict -D INCLUDE_ACCEL0 -D ISA_WIN -cpp -Xcpp -I../../window_poc/lb_16x16_k3_p8 -Xcpp -DLPACE=0  -p ../../window_poc/lb_16x16_k3_p8:../../src_Core/CPU:../../src_Core/ISA:../../src_Core/RegFiles:../../src_Core/Core:../../src_Core/Near_Mem_VM:../../src_Core/PLIC:../../src_Core/Near_Mem_IO:../../src_Core/Debug_Module:../../src_Core/BSV_Additional_Libs:../../src_Testbench/Top:../../src_Testbench/SoC:../../src_Testbench/Fabrics/AXI4:+  ../../src_Testbench/Top/Top_HW_Side.bsv
+checking package dependencies
+compiling ../../src_Core/BSV_Additional_Libs/Cur_Cycle.bsv
+compiling ../../src_Core/BSV_Additional_Libs/GetPut_Aux.bsv
+compiling ../../src_Core/ISA/ISA_Decls.bsv
+Warning: "../../src_Core/ISA/ISA_Decls.bsv", line 24, column 8: (T0157)
+  Package `DefaultValue' is imported but not used
+Warning: "../../src_Core/ISA/ISA_Decls.bsv", line 26, column 8: (T0157)
+  Package `BuildVector' is imported but not used
+compiling ../../src_Core/ISA/TV_Info.bsv
+Warning: "../../src_Core/ISA/TV_Info.bsv", line 17, column 8: (T0157)
+  Package `DefaultValue' is imported but not used
+compiling ../../src_Testbench/Top/C_Imports.bsv
+Foreign import file created: build_dir/c_start_timing.ba
+Foreign import file created: build_dir/c_end_timing.ba
+Foreign import file created: build_dir/c_trygetchar.ba
+Foreign import file created: build_dir/c_putchar.ba
+Foreign import file created: build_dir/c_get_symbol_val.ba
+Foreign import file created: build_dir/c_trace_file_open.ba
+Foreign import file created: build_dir/c_trace_file_load_byte_in_buffer.ba
+Foreign import file created: build_dir/c_trace_file_load_word64_in_buffer.ba
+Foreign import file created: build_dir/c_trace_file_write_buffer.ba
+Foreign import file created: build_dir/c_trace_file_close.ba
+Foreign import file created: build_dir/c_debug_client_connect.ba
+Foreign import file created: build_dir/c_debug_client_disconnect.ba
+Foreign import file created: build_dir/c_debug_client_request_recv.ba
+Foreign import file created: build_dir/c_debug_client_response_send.ba
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_start_timing.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_end_timing.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trygetchar.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_putchar.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_get_symbol_val.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_open.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_load_byte_in_buffer.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_load_word64_in_buffer.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_write_buffer.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_close.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_connect.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_disconnect.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_request_recv.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_response_send.{c,h}
+Warning: "../../src_Testbench/Top/C_Imports.bsv", line 19, column 8: (T0157)
+  Package `Vector' is imported but not used
+compiling ../../src_Testbench/SoC/External_Control.bsv
+compiling ../../src_Core/BSV_Additional_Libs/ByteLane.bsv
+compiling ../../src_Core/BSV_Additional_Libs/EdgeFIFOFs.bsv
+compiling ../../src_Core/BSV_Additional_Libs/Semi_FIFOF.bsv
+compiling ../../src_Testbench/Fabrics/AXI4/AXI4_Types.bsv
+compiling ../../src_Core/Core/Fabric_Defs.bsv
+compiling ../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv", line 14, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+compiling ../../src_Core/PLIC/PLIC.bsv
+Warning: "../../src_Core/PLIC/PLIC.bsv", line 33, column 8: (T0157)
+  Package `AXI4_Fabric' is imported but not used
+compiling ../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv", line 13, column 8: (T0157)
+  Package `Vector' is imported but not used
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv", line 15, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv", line 16, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+compiling ../../src_Testbench/SoC/SoC_Map.bsv
+code generation for mkSoC_Map starts
+Verilog file created: Verilog_RTL/mkSoC_Map.v
+Elaborated module file created: build_dir/mkSoC_Map.ba
+compiling ../../src_Testbench/SoC/Mem_Controller.bsv
+code generation for mkMem_Controller starts
+Warning: "../../src_Testbench/SoC/Mem_Controller.bsv", line 245, column 8: (G0010)
+  Rule "set_addr_map" was treated as more urgent than
+  "rl_miss_clean_req". Conflicts:
+    "set_addr_map" cannot fire before "rl_miss_clean_req":
+      calls to
+	rg_addr_base.write vs. rg_addr_base.read
+	rg_addr_lim.write vs. rg_addr_lim.read
+    "rl_miss_clean_req" cannot fire before "set_addr_map":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Testbench/SoC/Mem_Controller.bsv", line 245, column 8: (G0010)
+  Rule "rl_external_reset" was treated as more urgent than
+  "rl_miss_clean_req". Conflicts:
+    "rl_external_reset" cannot fire before "rl_miss_clean_req":
+      calls to
+	rg_state.write vs. rg_state.read
+	f_raw_mem_reqs_rv.port2__write vs. f_raw_mem_reqs_rv.port1__write
+	f_raw_mem_reqs_rv.port2__write vs. f_raw_mem_reqs_rv.port1__read
+    "rl_miss_clean_req" cannot fire before "rl_external_reset":
+      calls to rg_state.write vs. rg_state.read
+Verilog file created: Verilog_RTL/mkMem_Controller.v
+Elaborated module file created: build_dir/mkMem_Controller.ba
+Warning: "../../src_Testbench/SoC/Mem_Controller.bsv", line 77, column 8: (T0157)
+  Package `SoC_Map' is imported but not used
+compiling ../../src_Testbench/Top/Mem_Model.bsv
+code generation for mkMem_Model starts
+Verilog file created: Verilog_RTL/mkMem_Model.v
+Elaborated module file created: build_dir/mkMem_Model.ba
+Warning: "../../src_Testbench/Top/Mem_Model.bsv", line 13, column 9: (T0157)
+  Package `Vector' is imported but not used
+Warning: "../../src_Testbench/Top/Mem_Model.bsv", line 23, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+compiling ../../src_Testbench/SoC/SoC_Fabric.bsv
+code generation for mkFabric_AXI4 starts
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave" was treated as more urgent than
+  "fabric_rl_wr_xaction_master_to_slave_4". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave" cannot fire before "fabric_rl_wr_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+    "fabric_rl_wr_xaction_master_to_slave_4" cannot fire before "fabric_rl_wr_xaction_master_to_slave":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_1" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_5". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+    "fabric_rl_wr_xaction_master_to_slave_5" cannot fire before "fabric_rl_wr_xaction_master_to_slave_1":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_2" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_6". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_2" cannot fire before "fabric_rl_wr_xaction_master_to_slave_6":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+    "fabric_rl_wr_xaction_master_to_slave_6" cannot fire before "fabric_rl_wr_xaction_master_to_slave_2":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_3" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_7". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_3" cannot fire before "fabric_rl_wr_xaction_master_to_slave_7":
+      calls to
+	fabric_xactors_to_slaves_3_f_wr_addr.enq vs. fabric_xactors_to_slaves_3_f_wr_addr.enq
+	fabric_v_f_wr_mis_3.enq vs. fabric_v_f_wr_mis_3.enq
+    "fabric_rl_wr_xaction_master_to_slave_7" cannot fire before "fabric_rl_wr_xaction_master_to_slave_3":
+      calls to
+	fabric_xactors_to_slaves_3_f_wr_addr.enq vs. fabric_xactors_to_slaves_3_f_wr_addr.enq
+	fabric_v_f_wr_mis_3.enq vs. fabric_v_f_wr_mis_3.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_4" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_8". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_4" cannot fire before "fabric_rl_wr_xaction_master_to_slave_8":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+    "fabric_rl_wr_xaction_master_to_slave_8" cannot fire before "fabric_rl_wr_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_5" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_9". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_5" cannot fire before "fabric_rl_wr_xaction_master_to_slave_9":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+    "fabric_rl_wr_xaction_master_to_slave_9" cannot fire before "fabric_rl_wr_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_6" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_10". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_6" cannot fire before "fabric_rl_wr_xaction_master_to_slave_10":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+    "fabric_rl_wr_xaction_master_to_slave_10" cannot fire before "fabric_rl_wr_xaction_master_to_slave_6":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_7" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_11". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_7" cannot fire before "fabric_rl_wr_xaction_master_to_slave_11":
+      calls to
+	fabric_xactors_to_slaves_3_f_wr_addr.enq vs. fabric_xactors_to_slaves_3_f_wr_addr.enq
+	fabric_v_f_wr_mis_3.enq vs. fabric_v_f_wr_mis_3.enq
+    "fabric_rl_wr_xaction_master_to_slave_11" cannot fire before "fabric_rl_wr_xaction_master_to_slave_7":
+      calls to
+	fabric_xactors_to_slaves_3_f_wr_addr.enq vs. fabric_xactors_to_slaves_3_f_wr_addr.enq
+	fabric_v_f_wr_mis_3.enq vs. fabric_v_f_wr_mis_3.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_data" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_data_1". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_data" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data_1":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+	fabric_xactors_to_slaves_3_f_wr_data.enq vs. fabric_xactors_to_slaves_3_f_wr_data.enq
+    "fabric_rl_wr_xaction_master_to_slave_data_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+	fabric_xactors_to_slaves_3_f_wr_data.enq vs. fabric_xactors_to_slaves_3_f_wr_data.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_data_1" was treated as more
+  urgent than "fabric_rl_wr_xaction_master_to_slave_data_2". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_data_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data_2":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+	fabric_xactors_to_slaves_3_f_wr_data.enq vs. fabric_xactors_to_slaves_3_f_wr_data.enq
+    "fabric_rl_wr_xaction_master_to_slave_data_2" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data_1":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+	fabric_xactors_to_slaves_3_f_wr_data.enq vs. fabric_xactors_to_slaves_3_f_wr_data.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave" was treated as more urgent than
+  "fabric_rl_rd_xaction_master_to_slave_4". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave" cannot fire before "fabric_rl_rd_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+    "fabric_rl_rd_xaction_master_to_slave_4" cannot fire before "fabric_rl_rd_xaction_master_to_slave":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_1" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_5". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_1" cannot fire before "fabric_rl_rd_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+    "fabric_rl_rd_xaction_master_to_slave_5" cannot fire before "fabric_rl_rd_xaction_master_to_slave_1":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_2" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_6". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_2" cannot fire before "fabric_rl_rd_xaction_master_to_slave_6":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+    "fabric_rl_rd_xaction_master_to_slave_6" cannot fire before "fabric_rl_rd_xaction_master_to_slave_2":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_3" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_7". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_3" cannot fire before "fabric_rl_rd_xaction_master_to_slave_7":
+      calls to
+	fabric_xactors_to_slaves_3_f_rd_addr.enq vs. fabric_xactors_to_slaves_3_f_rd_addr.enq
+	fabric_v_f_rd_mis_3.enq vs. fabric_v_f_rd_mis_3.enq
+    "fabric_rl_rd_xaction_master_to_slave_7" cannot fire before "fabric_rl_rd_xaction_master_to_slave_3":
+      calls to
+	fabric_xactors_to_slaves_3_f_rd_addr.enq vs. fabric_xactors_to_slaves_3_f_rd_addr.enq
+	fabric_v_f_rd_mis_3.enq vs. fabric_v_f_rd_mis_3.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_4" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_8". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_4" cannot fire before "fabric_rl_rd_xaction_master_to_slave_8":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+    "fabric_rl_rd_xaction_master_to_slave_8" cannot fire before "fabric_rl_rd_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_5" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_9". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_5" cannot fire before "fabric_rl_rd_xaction_master_to_slave_9":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+    "fabric_rl_rd_xaction_master_to_slave_9" cannot fire before "fabric_rl_rd_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_6" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_10". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_6" cannot fire before "fabric_rl_rd_xaction_master_to_slave_10":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+    "fabric_rl_rd_xaction_master_to_slave_10" cannot fire before "fabric_rl_rd_xaction_master_to_slave_6":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_7" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_11". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_7" cannot fire before "fabric_rl_rd_xaction_master_to_slave_11":
+      calls to
+	fabric_xactors_to_slaves_3_f_rd_addr.enq vs. fabric_xactors_to_slaves_3_f_rd_addr.enq
+	fabric_v_f_rd_mis_3.enq vs. fabric_v_f_rd_mis_3.enq
+    "fabric_rl_rd_xaction_master_to_slave_11" cannot fire before "fabric_rl_rd_xaction_master_to_slave_7":
+      calls to
+	fabric_xactors_to_slaves_3_f_rd_addr.enq vs. fabric_xactors_to_slaves_3_f_rd_addr.enq
+	fabric_v_f_rd_mis_3.enq vs. fabric_v_f_rd_mis_3.enq
+Verilog file created: Verilog_RTL/mkFabric_AXI4.v
+Elaborated module file created: build_dir/mkFabric_AXI4.ba
+make: *** [../../builds/Resources/Include_verilator.mk:21: compile] Terminated

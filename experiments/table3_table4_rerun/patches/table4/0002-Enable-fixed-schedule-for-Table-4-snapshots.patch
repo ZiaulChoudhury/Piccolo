@@ -1,0 +1,392 @@
+From 69e6f100656128f28033809160f63440161e2095 Mon Sep 17 00:00:00 2001
+From: Ziaul Choudhury <Ziaul.Choudhury@amd.com>
+Date: Wed, 30 Dec 2026 16:38:35 +0530
+Subject: [PATCH 2/2] Enable fixed schedule for Table 4 snapshots
+
+---
+ window_poc/gen_lb_snapshot.py              | 30 ++++++++++++++++++----
+ window_poc/lb_128x128_k3_p8/linebuffer.bsv | 22 +++++++++-------
+ window_poc/lb_128x128_k3_p8/merger.bsv     | 18 ++++++++-----
+ window_poc/lb_16x16_k3_p8/linebuffer.bsv   | 22 +++++++++-------
+ window_poc/lb_16x16_k3_p8/merger.bsv       | 18 ++++++++-----
+ 5 files changed, 73 insertions(+), 37 deletions(-)
+
+diff --git a/window_poc/gen_lb_snapshot.py b/window_poc/gen_lb_snapshot.py
+index fac776c..2fbcda4 100644
+--- a/window_poc/gen_lb_snapshot.py
++++ b/window_poc/gen_lb_snapshot.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env python3
+ """Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells.
+ 
+-  gen_lb_snapshot.py W K P            legacy snapshot in window_poc/lb_WxW_kK_pP
+-                                      (unchanged output for the SoC scripts)
++  gen_lb_snapshot.py W K P            snapshot in window_poc/lb_WxW_kK_pP with the
++                                      fixed (per-rule PulseWire) schedule
++  gen_lb_snapshot.py W K P --baseline legacy snapshot with the shared PulseWire
+   gen_lb_snapshot.py W K P --tb SCHED --height H --out DIR
+                                       snapshot for TbLineMerge.bsv with the
+                                       mkLine.configure settings in params.bsvh;
+@@ -322,7 +323,9 @@ def fix_schedule(src: str) -> str:
+ 
+     PulseWire.send conflicts with itself, so a shared wire lets only one
+     stage fire per cycle. rl_perf_count still counts a cycle as busy when
+-    at least one stage fired."""
++    at least one stage fired. Idempotent: already-fixed source is returned."""
++    if "Bool any_active =" in src and "pw_active.send;" not in src:
++        return src
+     n = src.count("pw_active.send;")
+     if n == 0:
+         raise RuntimeError("no pw_active.send found")
+@@ -339,6 +342,18 @@ def fix_schedule(src: str) -> str:
+     return src.replace("if (pw_active)", "if (any_active)")
+ 
+ 
++def unfix_schedule(src: str) -> str:
++    """Inverse of fix_schedule(): restore the legacy shared PulseWire so that
++    --tb baseline and --baseline still work after the template is fixed."""
++    if "Bool any_active =" not in src:
++        return src
++    src, c = re.subn(r"// One wire per pipeline rule:.*?Bool any_active = [^;]*;",
++                     "PulseWire pw_active <- mkPulseWire;", src, flags=re.S)
++    assert c == 1
++    src = re.sub(r"pw_active\[\d+\]\.send;", "pw_active.send;", src)
++    return src.replace("if (any_active)", "if (pw_active)")
++
++
+ def write_tb_params(out: Path, h: int, cfg: dict) -> None:
+     keys = dict(TB_HEIGHT=h, TB_LOOP=cfg["loop_over"], TB_S1=cfg["s1"], TB_S2=cfg["s2"],
+                 TB_S3=cfg["s3"], TB_S4=cfg["s4"], TB_FILL_SWEEPS=cfg["fill"],
+@@ -356,9 +371,13 @@ def main() -> int:
+     ap.add_argument("p", type=int)
+     ap.add_argument("--height", type=int)
+     ap.add_argument("--tb", choices=("fixed", "baseline"))
++    ap.add_argument("--baseline", action="store_true",
++                    help="SoC snapshot with the legacy shared pw_active")
+     ap.add_argument("--check", action="store_true")
+     ap.add_argument("--out", type=Path)
+     a = ap.parse_args()
++    if a.baseline and a.tb:
++        ap.error("--baseline cannot be combined with --tb")
+     img, k, p = a.img, a.k, a.p
+     h = a.height if a.height is not None else img
+ 
+@@ -378,10 +397,11 @@ def main() -> int:
+     name = f"lb_{img}x{h}_k{k}_p{p}"
+     out = a.out or ROOT / name
+     out.mkdir(parents=True, exist_ok=True)
+-    fix = fix_schedule if a.tb == "fixed" else (lambda s: s)
++    use_fix = (a.tb != "baseline") and (not a.baseline)
++    fix = fix_schedule if use_fix else unfix_schedule
+     for f in ("datatypes.bsv", "barrell.bsv", "barrelr.bsv", "linebuffer.bsv"):
+         src, dst = TEMPLATE / f, out / f
+-        if f == "linebuffer.bsv" and a.tb == "fixed":
++        if f == "linebuffer.bsv":
+             dst.write_text(fix(src.read_text()))
+         elif src.resolve() != dst.resolve():
+             shutil.copy2(src, dst)
+diff --git a/window_poc/lb_128x128_k3_p8/linebuffer.bsv b/window_poc/lb_128x128_k3_p8/linebuffer.bsv
+index 8579594..950058a 100644
+--- a/window_poc/lb_128x128_k3_p8/linebuffer.bsv
++++ b/window_poc/lb_128x128_k3_p8/linebuffer.bsv
+@@ -55,7 +55,11 @@ Reg#(Bit#(32))         rg_idle       <- mkReg(0);
+ Reg#(Bit#(32))         rg_puts       <- mkReg(0);
+ Reg#(Bit#(32))         rg_gets       <- mkReg(0);
+ Reg#(Bit#(32))         rg_full_stall <- mkReg(0);
+-PulseWire              pw_active     <- mkPulseWire;
++// One wire per pipeline rule: a shared PulseWire serializes the stages.
++PulseWire pw_active[7];
++for (Integer i = 0; i < 7; i = i + 1)
++    pw_active[i] <- mkPulseWire;
++Bool any_active = pw_active[0] || pw_active[1] || pw_active[2] || pw_active[3] || pw_active[4] || pw_active[5] || pw_active[6];
+ 
+ // In/out counts per internal path; drained compares them. Plain registers so
+ // reading drained never constrains the load rules (FIFO notEmpty would).
+@@ -77,7 +81,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+ 	rule load_steady_state_overlap_enq (tag == 1 && cx0 >= image_width);	
+                         let d <- shift_right2.get;
+ 			mem.enq(unpack(truncate(d)));
+-			pw_active.send;
++			pw_active[0].send;
+ 			fl_sr2_out <= fl_sr2_out + 1;
+ 	endrule	
+ 
+@@ -94,7 +98,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                         Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);
+ 			shorOut0.enq(d3);
+ 			shift_right2.put(d3);
+-			pw_active.send;
++			pw_active[1].send;
+ 			fl_sl_out <= fl_sl_out + 1; fl_sr2_in <= fl_sr2_in + 1; fl_so_in <= fl_so_in + 1;
+ 	endrule
+ 	
+@@ -109,7 +113,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+         rule load_when_P_less_K_loop_over_is_1 (tag == 1);
+ 			let d = inQ.first; inQ.deq;
+ 			shift_left.put(unpack(zeroExtend(d)));
+-			pw_active.send;
++			pw_active[2].send;
+         		fl_take <= fl_take + 1; fl_sl_in <= fl_sl_in + 1;
+ 	endrule
+ 
+@@ -124,7 +128,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+ 			let d1 <- shift_right.get;
+ 			mem.enq(unpack(truncate(d1)));
+                         cx0 <= cx0 + 1;
+-			pw_active.send;
++			pw_active[3].send;
+ 			fl_sr_out <= fl_sr_out + 1;
+ 	endrule
+ 	
+@@ -150,7 +154,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                         end
+                         else
+                                 cx2 <= cx2 + 1;
+-			pw_active.send;
++			pw_active[4].send;
+         		fl_take <= fl_take + 1; fl_sr_in <= fl_sr_in + 1; fl_so_in <= fl_so_in + 1;
+ 	endrule
+ 
+@@ -183,7 +187,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                         end
+                         else
+                                 cx1 <= cx1 + 1;
+-			pw_active.send;
++			pw_active[5].send;
+         		fl_take <= fl_take + 1;
+ 	endrule
+ 
+@@ -211,14 +215,14 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                                 	tag <= 4;
+                         end
+                         	cx0 <= cx0 + 1;
+-			pw_active.send;
++			pw_active[6].send;
+         		fl_take <= fl_take + 1;
+ 	endrule
+ 
+ 	// Count busy vs idle once configured. (No fire_when_enabled: can
+ 	// CF with inQ.deq in the same cycle when also sampling notFull.)
+ 	rule rl_perf_count (rg_configured && rg_perf_enable);
+-		if (pw_active)
++		if (any_active)
+ 			rg_busy <= rg_busy + 1;
+ 		else
+ 			rg_idle <= rg_idle + 1;
+diff --git a/window_poc/lb_128x128_k3_p8/merger.bsv b/window_poc/lb_128x128_k3_p8/merger.bsv
+index 440fe61..f732954 100644
+--- a/window_poc/lb_128x128_k3_p8/merger.bsv
++++ b/window_poc/lb_128x128_k3_p8/merger.bsv
+@@ -39,7 +39,11 @@ Reg#(Bit#(32))   rg_busy       <- mkReg(0);
+ Reg#(Bit#(32))   rg_idle       <- mkReg(0);
+ Reg#(Bit#(32))   rg_puts       <- mkReg(0);
+ Reg#(Bit#(32))   rg_wins       <- mkReg(0);
+-PulseWire        pw_active     <- mkPulseWire;
++// One wire per pipeline rule: a shared PulseWire serializes the stages.
++PulseWire pw_active[5];
++for (Integer i = 0; i < 5; i = i + 1)
++    pw_active[i] <- mkPulseWire;
++Bool any_active = pw_active[0] || pw_active[1] || pw_active[2] || pw_active[3] || pw_active[4];
+ 
+ BARRELR barrel_shift <- mkBarrelR;
+ 
+@@ -68,7 +72,7 @@ rule _activate2;
+         lk[i] = pack(x);
+     end
+     qK.enq(lk);
+-    pw_active.send;
++    pw_active[0].send;
+ endrule
+ 
+ // Split fill vs emit so -aggressive-conditions cannot update coax/count
+@@ -88,7 +92,7 @@ rule _activate11_fill (count < extend(iter) && winQ.notFull);
+         Bit#(OutBits) y = z | zeroExtend(lk[i]);
+         coax[i] <= y;
+     end
+-    pw_active.send;
++    pw_active[1].send;
+ endrule
+ 
+ rule _activate11_emit (count >= extend(iter));
+@@ -109,23 +113,23 @@ rule _activate11_emit (count >= extend(iter));
+         beat[i] = y;
+     end
+     winQ.enq(beat);
+-    pw_active.send;
++    pw_active[2].send;
+ endrule
+ 
+ rule _Load2;
+     let d = q0.first; q0.deq;
+     q1.enq(unpack(d));
+-    pw_active.send;
++    pw_active[3].send;
+ endrule
+ 
+ rule _Load;
+     let d <- barrel_shift.get;
+     q0.enq(d);
+-    pw_active.send;
++    pw_active[4].send;
+ endrule
+ 
+ rule rl_perf_count (rg_configured && rg_perf_enable);
+-    if (pw_active)
++    if (any_active)
+         rg_busy <= rg_busy + 1;
+     else
+         rg_idle <= rg_idle + 1;
+diff --git a/window_poc/lb_16x16_k3_p8/linebuffer.bsv b/window_poc/lb_16x16_k3_p8/linebuffer.bsv
+index 8579594..950058a 100644
+--- a/window_poc/lb_16x16_k3_p8/linebuffer.bsv
++++ b/window_poc/lb_16x16_k3_p8/linebuffer.bsv
+@@ -55,7 +55,11 @@ Reg#(Bit#(32))         rg_idle       <- mkReg(0);
+ Reg#(Bit#(32))         rg_puts       <- mkReg(0);
+ Reg#(Bit#(32))         rg_gets       <- mkReg(0);
+ Reg#(Bit#(32))         rg_full_stall <- mkReg(0);
+-PulseWire              pw_active     <- mkPulseWire;
++// One wire per pipeline rule: a shared PulseWire serializes the stages.
++PulseWire pw_active[7];
++for (Integer i = 0; i < 7; i = i + 1)
++    pw_active[i] <- mkPulseWire;
++Bool any_active = pw_active[0] || pw_active[1] || pw_active[2] || pw_active[3] || pw_active[4] || pw_active[5] || pw_active[6];
+ 
+ // In/out counts per internal path; drained compares them. Plain registers so
+ // reading drained never constrains the load rules (FIFO notEmpty would).
+@@ -77,7 +81,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+ 	rule load_steady_state_overlap_enq (tag == 1 && cx0 >= image_width);	
+                         let d <- shift_right2.get;
+ 			mem.enq(unpack(truncate(d)));
+-			pw_active.send;
++			pw_active[0].send;
+ 			fl_sr2_out <= fl_sr2_out + 1;
+ 	endrule	
+ 
+@@ -94,7 +98,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                         Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);
+ 			shorOut0.enq(d3);
+ 			shift_right2.put(d3);
+-			pw_active.send;
++			pw_active[1].send;
+ 			fl_sl_out <= fl_sl_out + 1; fl_sr2_in <= fl_sr2_in + 1; fl_so_in <= fl_so_in + 1;
+ 	endrule
+ 	
+@@ -109,7 +113,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+         rule load_when_P_less_K_loop_over_is_1 (tag == 1);
+ 			let d = inQ.first; inQ.deq;
+ 			shift_left.put(unpack(zeroExtend(d)));
+-			pw_active.send;
++			pw_active[2].send;
+         		fl_take <= fl_take + 1; fl_sl_in <= fl_sl_in + 1;
+ 	endrule
+ 
+@@ -124,7 +128,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+ 			let d1 <- shift_right.get;
+ 			mem.enq(unpack(truncate(d1)));
+                         cx0 <= cx0 + 1;
+-			pw_active.send;
++			pw_active[3].send;
+ 			fl_sr_out <= fl_sr_out + 1;
+ 	endrule
+ 	
+@@ -150,7 +154,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                         end
+                         else
+                                 cx2 <= cx2 + 1;
+-			pw_active.send;
++			pw_active[4].send;
+         		fl_take <= fl_take + 1; fl_sr_in <= fl_sr_in + 1; fl_so_in <= fl_so_in + 1;
+ 	endrule
+ 
+@@ -183,7 +187,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                         end
+                         else
+                                 cx1 <= cx1 + 1;
+-			pw_active.send;
++			pw_active[5].send;
+         		fl_take <= fl_take + 1;
+ 	endrule
+ 
+@@ -211,14 +215,14 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
+                                 	tag <= 4;
+                         end
+                         	cx0 <= cx0 + 1;
+-			pw_active.send;
++			pw_active[6].send;
+         		fl_take <= fl_take + 1;
+ 	endrule
+ 
+ 	// Count busy vs idle once configured. (No fire_when_enabled: can
+ 	// CF with inQ.deq in the same cycle when also sampling notFull.)
+ 	rule rl_perf_count (rg_configured && rg_perf_enable);
+-		if (pw_active)
++		if (any_active)
+ 			rg_busy <= rg_busy + 1;
+ 		else
+ 			rg_idle <= rg_idle + 1;
+diff --git a/window_poc/lb_16x16_k3_p8/merger.bsv b/window_poc/lb_16x16_k3_p8/merger.bsv
+index 440fe61..f732954 100644
+--- a/window_poc/lb_16x16_k3_p8/merger.bsv
++++ b/window_poc/lb_16x16_k3_p8/merger.bsv
+@@ -39,7 +39,11 @@ Reg#(Bit#(32))   rg_busy       <- mkReg(0);
+ Reg#(Bit#(32))   rg_idle       <- mkReg(0);
+ Reg#(Bit#(32))   rg_puts       <- mkReg(0);
+ Reg#(Bit#(32))   rg_wins       <- mkReg(0);
+-PulseWire        pw_active     <- mkPulseWire;
++// One wire per pipeline rule: a shared PulseWire serializes the stages.
++PulseWire pw_active[5];
++for (Integer i = 0; i < 5; i = i + 1)
++    pw_active[i] <- mkPulseWire;
++Bool any_active = pw_active[0] || pw_active[1] || pw_active[2] || pw_active[3] || pw_active[4];
+ 
+ BARRELR barrel_shift <- mkBarrelR;
+ 
+@@ -68,7 +72,7 @@ rule _activate2;
+         lk[i] = pack(x);
+     end
+     qK.enq(lk);
+-    pw_active.send;
++    pw_active[0].send;
+ endrule
+ 
+ // Split fill vs emit so -aggressive-conditions cannot update coax/count
+@@ -88,7 +92,7 @@ rule _activate11_fill (count < extend(iter) && winQ.notFull);
+         Bit#(OutBits) y = z | zeroExtend(lk[i]);
+         coax[i] <= y;
+     end
+-    pw_active.send;
++    pw_active[1].send;
+ endrule
+ 
+ rule _activate11_emit (count >= extend(iter));
+@@ -109,23 +113,23 @@ rule _activate11_emit (count >= extend(iter));
+         beat[i] = y;
+     end
+     winQ.enq(beat);
+-    pw_active.send;
++    pw_active[2].send;
+ endrule
+ 
+ rule _Load2;
+     let d = q0.first; q0.deq;
+     q1.enq(unpack(d));
+-    pw_active.send;
++    pw_active[3].send;
+ endrule
+ 
+ rule _Load;
+     let d <- barrel_shift.get;
+     q0.enq(d);
+-    pw_active.send;
++    pw_active[4].send;
+ endrule
+ 
+ rule rl_perf_count (rg_configured && rg_perf_enable);
+-    if (pw_active)
++    if (any_active)
+         rg_busy <= rg_busy + 1;
+     else
+         rg_idle <= rg_idle + 1;
+-- 
+2.43.7
+

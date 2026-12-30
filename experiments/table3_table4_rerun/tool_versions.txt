@@ -1,0 +1,9 @@
+bsc: Bluespec Compiler, version 2026.01-49-g02eab086 (build 02eab086)
+Verilator 5.020 2024-01-01 rev UNKNOWN.REV
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+LLD 21.1.8 (https://github.com/conda-forge/llvmdev-feedstock 8fd8b0e42878a6b0dcc2daa64630b09bbc1ca1a4) (compatible with GNU linkers)
+Python 3.11.7
+g++ (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)
+GNU Make 4.2.1
+git version 2.43.7
+Linux 4.18.0-553.125.1.el8_10.x86_64

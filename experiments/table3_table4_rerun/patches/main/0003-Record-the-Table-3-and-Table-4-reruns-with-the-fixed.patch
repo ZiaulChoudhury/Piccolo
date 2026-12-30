@@ -1,0 +1,64 @@
+From f672617a0637d08d995afda266ca2721a9e4c21c Mon Sep 17 00:00:00 2001
+From: Ziaul Choudhury <Ziaul.Choudhury@amd.com>
+Date: Wed, 30 Dec 2026 17:36:25 +0530
+Subject: [PATCH 3/3] Record the Table 3 and Table 4 reruns with the fixed
+ schedule
+
+Co-authored-by: Grok Build <cursoragent@cursor.com>
+---
+ piccolo_experiments.md | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/piccolo_experiments.md b/piccolo_experiments.md
+index 0625e41..14291e0 100644
+--- a/piccolo_experiments.md
++++ b/piccolo_experiments.md
+@@ -1427,3 +1427,45 @@ This supersedes the "Scope" note of the `f026e85` entry above, which said that t
+ **Why they stay far above the standalone values (54 / 38 and 2,070 / 2,054).** The stages only overlap when strips arrive close together. In the SoC the D$ delivers a strip every 11 to 14 cycles at P=8, unless the buffer is stalled and strips queue up. The unfixed schedule needs 4 cycles per strip, so it already kept up with the D$. In the standalone testbench, with one strip offered every 4, 6, 8, 12, 13 or 14 cycles, the fixed and the unfixed buffer have the same total and busy cycles; they differ at one strip per cycle.
+ 
+ **A fault the fix exposed.** The wrapper requested one beat past the end of the stream, because `rg_dma_req` lags `rg_fetch_idx` by one cycle. At 128×128 scalar the extra beat was counted in the beat XOR (`XOR_FAIL`), although every window was correct. The same program passes with the unfixed schedule, where the timing hides it. `mem_req_valid` now also checks the beat count.
++
++## 13. Table 3 and Table 4 reruns with the fixed schedule (`2026-12-30`)
++
++Verilator RTL simulation, `LPACE=0`, K=3, clang 21.1.8 (the only release line that reproduces the unfixed cycle counts exactly). All golden, gate and stress checks pass.
++
++### Four-frame ping-pong, `window_poc_roofline.c`
++
++Base `26b8400`, branch `rerun/table3-pingpong-fixed`. `T_4` and `S_4` use the estimated vector drain `drain / P`.
++
++| P | 16×16 T_4 | 16×16 C_sw | 16×16 S_4 | 128×128 T_4 | 128×128 C_sw | 128×128 S_4 |
++|---:|---:|---:|---:|---:|---:|---:|
++| 4 | 9,054 | 8,456 | 3.74× | 707,923 | 654,292 | 3.70× |
++| 8 | 5,648 | 8,336 | 5.90× | 420,200 | 644,241 | 6.13× |
++| 16 | 5,073 | 8,360 | 6.59× | 379,918 | 640,089 | 6.74× |
++
++The same program files on the same tree without the fix:
++
++| IMG | P | T_4 in the paper | T_4 unfixed (control) | T_4 fixed | Fixed minus control | S_4 control | S_4 fixed |
++|---:|---:|---:|---:|---:|---:|---:|---:|
++| 16 | 4 | 9,066.25 | 9,066.25 | 9,054.25 | -12 | 3.73× | 3.74× |
++| 16 | 8 | 5,650.5 | 5,650.5 | 5,647.5 | -3 | 5.90× | 5.90× |
++| 16 | 16 | 5,115.75 | 5,076.75 | 5,072.75 | -4 | 6.59× | 6.59× |
++| 128 | 4 | 707,936 | 707,936 | 707,923 | -13 | 3.70× | 3.70× |
++| 128 | 8 | 420,200 | 420,200 | 420,200 | +0 | 6.13× | 6.13× |
++| 128 | 16 | 378,759 | 379,918 | 379,918 | +0 | 6.74× | 6.74× |
++
++The fix changes `T_4` by at most 13 cycles. The P=16 values differ from the paper on unfixed RTL too; the likely reason is that the original P=16 sweep used an uncommitted test program that ignored Gate 5.
++
++### Six 3×3 kernels, `window_poc_vec_kernels.c`, 128×128, P=8
++
++Base `ccf7e92` with `f026e85` cherry-picked, branch `rerun/table4-vecfu-fixed`. New / old.
++
++| Kernel | Mem-Fed vs Scalar `-O3` | WB+VecFU vs Scalar `-O3` | Drain-Only vs Mem-Fed | End-to-End vs Mem-Fed | [Supp.] Mem-Fed vs SW-Opt | [Supp.] WB+VecFU vs SW-Opt |
++|---|---:|---:|---:|---:|---:|---:|
++| 3×3 Median | 1.74× / 1.74× | 8.55× / 8.47× | 4.91× / 4.87× | 3.26× / 3.24× | 1.75× | 8.61× |
++| Census / LBP | 0.98× / 0.98× | 4.83× / 4.78× | 4.91× / 4.87× | 3.26× / 3.24× | 0.98× | 4.82× |
++| Erosion | 0.97× / 0.97× | 4.71× / 4.68× | 4.85× / 4.82× | 3.21× / 3.19× | 0.95× | 4.59× |
++| Gaussian | 0.54× / 0.54× | 2.50× / 2.46× | 4.65× / 4.58× | 3.17× / 3.13× | 0.54× | 2.49× |
++| Sobel | 0.60× / 0.60× | 1.77× / 1.77× | 2.98× / 2.96× | 2.40× / 2.39× | 0.65× | 1.93× |
++| Canny NMS | 0.83× / 0.83× | 1.45× / 1.45× | 1.75× / 1.75× | 1.59× / 1.59× | 0.83× | 1.45× |
++
++At 16×16 all ratios are unchanged to two decimals. Section 12 explains why the fix has so little effect in the SoC.
+-- 
+2.43.7
+

@@ -1,0 +1,13 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 16:57:08
+== fixed main + probe: rules never fire: 0
+2801946: OVERFETCH beat index 2048 of 2048, held strips 2
+XOR_FAIL frame=1 fu=473195572 cpu=271605808
+FEED: frame=1 puts=2048 wins=15876 fu_xor=473195572 cpu_xor=271605808
+FRAME: n=1 got=15876 nwin=15876 pix_fail=0 win_count=15876 mkLine=4104/1654833 mkMerge=2114/1656823 sel9=0 sel10=4064256
+window_poc_drain: GOLDEN FAIL fails=1 nwin=15876
+== fixed main + guard: rules never fire: 0
+FEED: frame=1 puts=2048 wins=15876 fu_xor=271605808 cpu_xor=271605808
+FRAME: n=1 got=15876 nwin=15876 pix_fail=0 win_count=15876 mkLine=4104/1654765 mkMerge=2114/1656755 sel9=0 sel10=4064256
+window_poc_drain: GOLDEN PASS 15876/15876 windows
+JOB_DONE rc=0 16:58:32

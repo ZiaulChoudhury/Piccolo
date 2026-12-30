@@ -1,0 +1,5 @@
+clang -cc1as: error: unknown target triple 'riscv32-unknown-unknown-elf', please use -triple or -arch
+error: unable to create target: 'No available targets are compatible with triple "riscv32-unknown-unknown-elf"'
+1 error generated.
+error: unable to create target: 'No available targets are compatible with triple "riscv32-unknown-unknown-elf"'
+1 error generated.

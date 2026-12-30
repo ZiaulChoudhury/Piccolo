@@ -1,0 +1,4 @@
+export WT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PICCOLO_CLANG="$(command -v clang)"
+export PICCOLO_ELF_TO_HEX="$WT_ROOT/elf_to_hex"
+unset PICCOLO_SIM PICCOLO_VERBOSITY PICCOLO_TARGET PICCOLO_MARCH PICCOLO_MABI PICCOLO_BUILD

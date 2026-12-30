@@ -1,0 +1,711 @@
+From da770d3a8b4e9c2b7751521618cb22e95cd48ca2 Mon Sep 17 00:00:00 2001
+From: Ziaul Choudhury <Ziaul.Choudhury@amd.com>
+Date: Wed, 30 Dec 2026 16:38:24 +0530
+Subject: [PATCH 1/2] Cherry-pick f026e85: pw_active fix in gen_lb_snapshot.py
+
+---
+ window_poc/TbLineMerge.bsv        | 239 ++++++++++++++++++++++++++++++
+ window_poc/gen_lb_snapshot.py     | 162 ++++++++++++++++++--
+ window_poc/run_tb_line_merge.sh   |  16 ++
+ window_poc/tb_line_merge_suite.py | 233 +++++++++++++++++++++++++++++
+ 4 files changed, 640 insertions(+), 10 deletions(-)
+ create mode 100644 window_poc/TbLineMerge.bsv
+ create mode 100755 window_poc/run_tb_line_merge.sh
+ create mode 100644 window_poc/tb_line_merge_suite.py
+
+diff --git a/window_poc/TbLineMerge.bsv b/window_poc/TbLineMerge.bsv
+new file mode 100644
+index 0000000..4608e80
+--- /dev/null
++++ b/window_poc/TbLineMerge.bsv
+@@ -0,0 +1,239 @@
++// Standalone mkLine + mkMerge pipeline TB (no CPU, no D$).
++// The driver offers one strip every cycle until the frame is in; the sink
++// accepts every output beat on the cycle it appears. Settings come from
++// `gen_lb_snapshot.py --tb`. Every output beat is written to dump.txt and
++// checked against the software reference in tb_line_merge_suite.py.
++
++package TbLineMerge;
++
++import Vector     :: *;
++import linebuffer :: *;
++import merger     :: *;
++#include "params.bsvh"
++
++#define WIDTH  IMG
++#define HEIGHT TB_HEIGHT
++#define NBAND  (((HEIGHT) + (REPL) - 1) / (REPL))
++#define NIN    ((NBAND) * (WIDTH))
++#define NFILL  ((TB_FILL_SWEEPS) * (WIDTH))
++#define NLINK  ((NIN) - (NFILL))
++#define NCOL   ((WIDTH) - (KERNL) + 1)
++#define NROW   ((HEIGHT) - (KERNL) + 1)
++#define NWIN   ((NROW) * (NCOL))
++#define NOUTB  (((NBAND) - (TB_FILL_SWEEPS)) * (NCOL))
++
++typedef TMul #(TMul #(KERNL, KERNL), 8) WinBits;
++
++(* synthesize *)
++module mkTbLineMerge ();
++
++   Line  px <- mkLine;
++   Merge mx <- mkMerge;
++
++   Reg #(File)       rg_fd       <- mkRegU;
++   Reg #(Bool)       rg_cfg      <- mkReg (False);
++   Reg #(Bool)       rg_done     <- mkReg (False);
++   Reg #(UInt #(32)) rg_drain    <- mkReg (0);
++   Reg #(UInt #(32)) rg_cyc      <- mkReg (0);
++
++   Reg #(UInt #(16)) rg_row      <- mkReg (0);
++   Reg #(UInt #(16)) rg_col      <- mkReg (0);
++   Reg #(UInt #(32)) rg_nin      <- mkReg (0);
++   Reg #(UInt #(32)) rg_offer    <- mkReg (0);
++   Reg #(UInt #(32)) rg_nlink    <- mkReg (0);
++
++   Reg #(UInt #(32)) rg_t_start  <- mkReg (0);
++   Reg #(UInt #(32)) rg_t_last   <- mkReg (0);
++   Reg #(UInt #(32)) rg_t_fill   <- mkReg (0);  // cycles spent offering fill-sweep strips
++   Reg #(UInt #(32)) rg_t_first  <- mkReg (0);
++   Reg #(UInt #(32)) rg_t_end    <- mkReg (0);
++   Reg #(Bool)       rg_seen_in  <- mkReg (False);
++   Reg #(Bool)       rg_seen_out <- mkReg (False);
++
++   Reg #(UInt #(16)) rg_wrow     <- mkReg (0);
++   Reg #(UInt #(16)) rg_wcol     <- mkReg (0);
++   Reg #(UInt #(16)) rg_lanes    <- mkReg (fromInteger (TB_FIRST_LANES));
++   Reg #(UInt #(32)) rg_t_active <- mkReg (0);
++   Reg #(UInt #(32)) rg_t_refill <- mkReg (0);
++   Reg #(UInt #(32)) rg_refill0  <- mkReg (0);
++   Reg #(Bool)       rg_band0    <- mkReg (True);
++   Reg #(UInt #(32)) rg_t_other  <- mkReg (0);
++   Reg #(UInt #(32)) rg_wins     <- mkReg (0);
++   Reg #(UInt #(32)) rg_peak     <- mkReg (0);
++   Reg #(UInt #(32)) rg_extra    <- mkReg (0);
++   Reg #(UInt #(32)) rg_ii_min   <- mkReg (0);
++   Reg #(UInt #(32)) rg_ii_max   <- mkReg (0);
++   Reg #(UInt #(32)) rg_ii_sum   <- mkReg (0);
++   Reg #(UInt #(32)) rg_ii_n     <- mkReg (0);
++   Reg #(UInt #(32)) rg_gap_max  <- mkReg (0);
++
++   // Perf counters sampled on the cycle after t_end, so they cover [t_start, t_end].
++   Reg #(Bit #(32))  rg_lbusy    <- mkReg (0);
++   Reg #(Bit #(32))  rg_lidle    <- mkReg (0);
++   Reg #(Bit #(32))  rg_mbusy    <- mkReg (0);
++   Reg #(Bit #(32))  rg_midle    <- mkReg (0);
++
++   // Asymmetric 8-bit pattern; mirrored in tb_line_merge_suite.py.
++   function Bit #(8) fn_pix (UInt #(16) r, UInt #(16) c);
++      Bit #(16) rr = pack (r);
++      Bit #(16) cc = pack (c);
++      Bit #(16) a = (rr << 4) + (rr << 1) + rr + (rr >> 3);
++      Bit #(16) b = (cc << 3) + (cc << 1) + cc + (cc >> 5);
++      return truncate (a ^ (b + (rr << 2)));
++   endfunction
++
++   function Bit #(MEMIN) fn_strip (UInt #(16) row0, UInt #(16) col);
++      Vector #(REPLPADD, Bit #(8)) v = replicate (0);
++      for (Integer i = 0; i < REPL; i = i + 1) begin
++	 UInt #(16) row = row0 + fromInteger (i);
++	 if (row < fromInteger (HEIGHT))
++	    v[i] = fn_pix (row, col);
++      end
++      return pack (v);
++   endfunction
++
++   rule rl_tick;
++      rg_cyc <= rg_cyc + 1;
++   endrule
++
++   rule rl_cfg (! rg_cfg);
++      let fd <- $fopen ("dump.txt", "w");
++      rg_fd <= fd;
++      px.configure (fromInteger (WIDTH), fromInteger (TB_LOOP),
++		    fromInteger (TB_S1), fromInteger (TB_S2),
++		    fromInteger (TB_S3), fromInteger (TB_S4));
++      mx.configure (fromInteger (KERNL), fromInteger (KERNL - 1),
++		    fromInteger ((2 ** KERNL) - 1), 0, 0, fromInteger (WIDTH));
++      px.clear_perf;
++      mx.clear_perf;
++      rg_cfg <= True;
++      $display ("TB_CFG W=%0d H=%0d K=%0d P=%0d loop_over=%0d s1=%0d s2=%0d s3=%0d s4=%0d fill_sweeps=%0d bands=%0d exp_in=%0d exp_beats=%0d exp_wins=%0d",
++		WIDTH, HEIGHT, KERNL, REPL, TB_LOOP, TB_S1, TB_S2, TB_S3, TB_S4,
++		TB_FILL_SWEEPS, NBAND, NIN, NOUTB, NWIN);
++   endrule
++
++   rule rl_line_to_merge (rg_cfg);
++      let d <- px.get;
++      mx.put (d);
++      rg_nlink <= rg_nlink + 1;
++   endrule
++
++   // One strip is offered on every cycle while input remains.
++   rule rl_offer (rg_cfg && (rg_nin < fromInteger (NIN)));
++      rg_offer <= rg_offer + 1;
++      if (rg_seen_in || px.put_ready) begin
++#if NFILL > 0
++	 if (rg_nin < fromInteger (NFILL))
++	    rg_t_fill <= rg_t_fill + 1;
++#endif
++      end
++   endrule
++
++   rule rl_drive (rg_cfg && (rg_nin < fromInteger (NIN)) && px.put_ready);
++      UInt #(32) t = rg_cyc;
++      px.put (fn_strip (rg_row, rg_col));
++      if (! rg_seen_in) begin
++	 rg_t_start <= t;
++	 rg_seen_in <= True;
++      end
++      rg_t_last <= t;
++      rg_nin    <= rg_nin + 1;
++      if (rg_col + 1 == fromInteger (WIDTH)) begin
++	 rg_col <= 0;
++	 rg_row <= rg_row + fromInteger (REPL);
++      end
++      else
++	 rg_col <= rg_col + 1;
++   endrule
++
++   rule rl_sink (rg_cfg);
++      let beat <- mx.get_beat;
++      Vector #(REPL, Bit #(WinBits)) d = newVector;
++      for (Integer i = 0; i < REPL; i = i + 1)
++	 d[i] = truncate (beat[i]);
++      $fwrite (rg_fd, "%h\n", pack (d));
++
++      if (rg_done)
++	 rg_extra <= rg_extra + 1;
++      else begin
++	 UInt #(32) t = rg_cyc;
++	 if (! rg_seen_out) begin
++	    rg_t_first  <= t;
++	    rg_seen_out <= True;
++	 end
++	 else begin
++	    UInt #(32) gap = t - rg_t_end;
++	    if (rg_wcol == 0) begin
++	       rg_t_refill <= rg_t_refill + gap - 1;
++	       if (rg_band0) rg_refill0 <= gap - 1;
++	       rg_band0 <= False;
++	       if (gap - 1 > rg_gap_max)
++		  rg_gap_max <= gap - 1;
++	    end
++	    else begin
++	       rg_t_other <= rg_t_other + gap - 1;
++	       rg_ii_sum  <= rg_ii_sum + gap;
++	       rg_ii_n    <= rg_ii_n + 1;
++	       if (rg_ii_n == 0 || gap < rg_ii_min) rg_ii_min <= gap;
++	       if (gap > rg_ii_max) rg_ii_max <= gap;
++	    end
++	 end
++	 rg_t_end    <= t;
++	 rg_t_active <= rg_t_active + 1;
++	 rg_peak     <= rg_peak + fromInteger (REPL);
++
++	 UInt #(16) left = fromInteger (NROW) - rg_wrow;
++	 rg_wins <= rg_wins + zeroExtend ((left < rg_lanes) ? left : rg_lanes);
++
++	 if (rg_wcol + 1 == fromInteger (NCOL)) begin
++	    rg_wcol  <= 0;
++	    rg_wrow  <= rg_wrow + rg_lanes;
++	    rg_lanes <= fromInteger (REPL);
++	 end
++	 else
++	    rg_wcol <= rg_wcol + 1;
++
++	 if (rg_t_active + 1 == fromInteger (NOUTB))
++	    rg_done <= True;
++      end
++   endrule
++
++   rule rl_drain (rg_done && rg_drain < 64);
++      if (rg_drain == 0) begin
++	 rg_lbusy <= px.busy_cycles;
++	 rg_lidle <= px.idle_cycles;
++	 rg_mbusy <= mx.busy_cycles;
++	 rg_midle <= mx.idle_cycles;
++      end
++      rg_drain <= rg_drain + 1;
++   endrule
++
++   rule rl_report (rg_drain == 64);
++      UInt #(32) t_total = rg_t_end - rg_t_start + 1;
++      UInt #(32) t_warm  = rg_t_first - rg_t_start;
++      UInt #(32) t_fill  = rg_t_fill;
++      Bool ok = (rg_wins == fromInteger (NWIN)) && (rg_nin == fromInteger (NIN))
++		&& (rg_nlink == fromInteger (NLINK)) && (rg_extra == 0)
++		&& (unpack (px.put_count) == rg_nin)
++		&& (unpack (mx.win_count) == rg_t_active)
++		&& (t_total == rg_t_active + t_warm + rg_t_refill + rg_t_other);
++      $display ("TB_RESULT W=%0d H=%0d K=%0d P=%0d in_offered=%0d in_accepted=%0d T_total=%0d T_active=%0d T_warmup=%0d T_fill=%0d T_lat=%0d T_refill=%0d T_other=%0d II_min=%0d II_max=%0d II_sum=%0d II_n=%0d refill_first=%0d refill_max=%0d wins=%0d peak_wins=%0d line_busy=%0d line_idle=%0d merge_busy=%0d merge_idle=%0d T_tail=%0d t_start=%0d t_last_in=%0d t_first_out=%0d t_end=%0d rtl_ok=%0d",
++		WIDTH, HEIGHT, KERNL, REPL, rg_offer, rg_nin,
++		t_total, rg_t_active, t_warm, t_fill, t_warm - t_fill, rg_t_refill, rg_t_other,
++		rg_ii_min, rg_ii_max, rg_ii_sum, rg_ii_n, rg_refill0, rg_gap_max,
++		rg_wins, rg_peak, rg_lbusy, rg_lidle, rg_mbusy, rg_midle,
++		rg_t_end - rg_t_last, rg_t_start, rg_t_last, rg_t_first, rg_t_end,
++		ok ? 1 : 0);
++      $fclose (rg_fd);
++      $finish (0);
++   endrule
++
++   rule rl_timeout (rg_cyc > fromInteger (NIN * 16 + 4096));
++      $display ("TB_TIMEOUT W=%0d H=%0d K=%0d P=%0d in_accepted=%0d link=%0d T_active=%0d",
++		WIDTH, HEIGHT, KERNL, REPL, rg_nin, rg_nlink, rg_t_active);
++      $finish (1);
++   endrule
++
++endmodule
++
++endpackage
+diff --git a/window_poc/gen_lb_snapshot.py b/window_poc/gen_lb_snapshot.py
+index 04dae09..fac776c 100644
+--- a/window_poc/gen_lb_snapshot.py
++++ b/window_poc/gen_lb_snapshot.py
+@@ -1,7 +1,19 @@
+ #!/usr/bin/env python3
+-"""Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells."""
++"""Generate Piccolo WINDOW_LB snapshot: params + Piccolo-IFC merger + shared shells.
++
++  gen_lb_snapshot.py W K P            legacy snapshot in window_poc/lb_WxW_kK_pP
++                                      (unchanged output for the SoC scripts)
++  gen_lb_snapshot.py W K P --tb SCHED --height H --out DIR
++                                      snapshot for TbLineMerge.bsv with the
++                                      mkLine.configure settings in params.bsvh;
++                                      SCHED is `fixed` or `baseline`.
++                                      Exit 3 if the RTL cannot support the case.
++  gen_lb_snapshot.py W K P --check    print the derived settings only
++"""
+ from __future__ import annotations
+ 
++import argparse
++import re
+ import shutil
+ import sys
+ from pathlib import Path
+@@ -231,22 +243,152 @@ endpackage
+ """
+ 
+ 
++# Limits read from lb_16x16_k3_p8/linebuffer.bsv, gen_merger() and write_params().
++BPP = 8
++SHIFT_BITS = 10
++WORDSIZE = 32          # mkLine overlap word
++OUTBITS = 256          # mkMerge window word
++WIDTH_MAX = (1 << 10) - 1   # image_width, cx0..cx2 are UInt#(10)
++MEM_DEPTH = 4096
++LOOP_MAX = (1 << 2) - 1     # loop_over, th are UInt#(2)
++MASK_MAX = 8                # mkMerge.configure mask m is Bit#(8)
++ITER_MAX = (1 << 4)         # iter = K-1 is UInt#(4)
++
++
++class Unsupported(ValueError):
++    pass
++
++
++def fill_sweeps_for(loop_over: int) -> int:
++    """Number of store-only sweeps mkLine performs for a given loop_over.
++    th is not advanced by the first sweep, so loop_over>=2 gives loop_over+1."""
++    if loop_over == 0:
++        return 0
++    return 1 if loop_over == 1 else loop_over + 1
++
++
++def tb_config(w: int, h: int, k: int, p: int) -> dict:
++    """Derive mkLine.configure(W, loop_over, s1, s2, s3, s4) from the RTL."""
++    o = k - 1
++    if p < 1 or k < 2:
++        raise Unsupported("need P>=1 and K>=2")
++    if w > WIDTH_MAX or w > MEM_DEPTH:
++        raise Unsupported(f"W={w} exceeds 10-bit mkLine width ({WIDTH_MAX})")
++    if w < k + 1 or h < k:
++        raise Unsupported("frame too small for K")
++    if k * k * BPP > OUTBITS:
++        raise Unsupported(f"window needs {k*k*BPP} bits > OutBits={OUTBITS}")
++    if o * BPP > WORDSIZE:
++        raise Unsupported(f"overlap needs {o*BPP} bits > WORDSIZE={WORDSIZE}")
++    if k > min(MASK_MAX, ITER_MAX):
++        raise Unsupported("K exceeds mkMerge.configure mask/iter width")
++    if max(p, o) >= (1 << SHIFT_BITS):
++        raise Unsupported("shift exceeds SHIFT width")
++    memin = (p + o) * BPP
++    narrow = (f"; also MEMIN={memin} < WORDSIZE={WORDSIZE} (truncate/zeroExtend in mkLine)"
++              if memin < WORDSIZE else "")
++
++    def check_width():
++        if narrow:
++            raise Unsupported(narrow[7:])
++
++    if p >= k:
++        check_width()
++        return dict(loop_over=0, s1=0, s2=p - k + 1, s3=p, s4=o, fill=0, first=p - k + 1)
++
++    need = -(-o // p)  # store-only sweeps before a strip completes a window
++    options = {fill_sweeps_for(l): l for l in range(1, LOOP_MAX + 1)}
++    if need not in options:
++        why = ("RTL does 1 sweep (loop_over=1) or loop_over+1 sweeps (loop_over>=2)"
++               if need <= max(options) else "loop_over/th are only 2 bits")
++        raise Unsupported(f"needs {need} fill sweeps; {why}{narrow}")
++    # s1 doubles after every concatenate sweep: offsets p, 2p, 4p, ...
++    for j in range(1, need):
++        if p << (j - 1) != j * p:
++            raise Unsupported(
++                f"needs {need} fill sweeps; s1 doubles so sweep {j} lands at "
++                f"offset {p << (j - 1)} instead of {j * p}")
++    if need * p != o:
++        raise Unsupported(f"{need} fill sweeps hold {need*p} rows != K-1={o}")
++    if h < need * p + 1:
++        raise Unsupported("frame shorter than fill sweeps")
++    check_width()
++    return dict(loop_over=options[need], s1=p, s2=p, s3=p, s4=need * p,
++                fill=need, first=p)
++
++
++def fix_schedule(src: str) -> str:
++    """Give every pipeline rule its own activity PulseWire and OR them.
++
++    PulseWire.send conflicts with itself, so a shared wire lets only one
++    stage fire per cycle. rl_perf_count still counts a cycle as busy when
++    at least one stage fired."""
++    n = src.count("pw_active.send;")
++    if n == 0:
++        raise RuntimeError("no pw_active.send found")
++    for i in range(n):
++        src = src.replace("pw_active.send;", f"pw_active[{i}].send;", 1)
++    decl = (f"// One wire per pipeline rule: a shared PulseWire serializes the stages.\n"
++            f"PulseWire pw_active[{n}];\n"
++            f"for (Integer i = 0; i < {n}; i = i + 1)\n"
++            f"    pw_active[i] <- mkPulseWire;\n"
++            f"Bool any_active = " + " || ".join(f"pw_active[{i}]" for i in range(n)) + ";")
++    src, c = re.subn(r"PulseWire\s+pw_active\s*<-\s*mkPulseWire;", decl, src)
++    assert c == 1
++    assert "if (pw_active)" in src
++    return src.replace("if (pw_active)", "if (any_active)")
++
++
++def write_tb_params(out: Path, h: int, cfg: dict) -> None:
++    keys = dict(TB_HEIGHT=h, TB_LOOP=cfg["loop_over"], TB_S1=cfg["s1"], TB_S2=cfg["s2"],
++                TB_S3=cfg["s3"], TB_S4=cfg["s4"], TB_FILL_SWEEPS=cfg["fill"],
++                TB_FIRST_LANES=cfg["first"])
++    with (out / "params.bsvh").open("a") as f:
++        f.write("// mkLine.configure settings and sweep layout for TbLineMerge.bsv\n")
++        for key, val in keys.items():
++            f.write(f"#define {key} {val}\n")
++
++
+ def main() -> int:
+-    if len(sys.argv) != 4:
+-        print(f"Usage: {sys.argv[0]} <IMG> <K> <P>")
+-        return 2
+-    img, k, p = map(int, sys.argv[1:])
+-    if (img - (k - 1)) % p != 0:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("img", type=int)
++    ap.add_argument("k", type=int)
++    ap.add_argument("p", type=int)
++    ap.add_argument("--height", type=int)
++    ap.add_argument("--tb", choices=("fixed", "baseline"))
++    ap.add_argument("--check", action="store_true")
++    ap.add_argument("--out", type=Path)
++    a = ap.parse_args()
++    img, k, p = a.img, a.k, a.p
++    h = a.height if a.height is not None else img
++
++    cfg = None
++    if a.tb or a.check:
++        try:
++            cfg = tb_config(img, h, k, p)
++        except Unsupported as e:
++            print(f"SKIP {e}")
++            return 3
++        if a.check:
++            print(" ".join(f"{key}={val}" for key, val in cfg.items()))
++            return 0
++    elif (img - (k - 1)) % p != 0:
+         print(f"WARN: (IMG-(K-1))%P = {(img - (k - 1)) % p} (paper still runs)")
+-    name = f"lb_{img}x{img}_k{k}_p{p}"
+-    out = ROOT / name
++
++    name = f"lb_{img}x{h}_k{k}_p{p}"
++    out = a.out or ROOT / name
+     out.mkdir(parents=True, exist_ok=True)
++    fix = fix_schedule if a.tb == "fixed" else (lambda s: s)
+     for f in ("datatypes.bsv", "barrell.bsv", "barrelr.bsv", "linebuffer.bsv"):
+         src, dst = TEMPLATE / f, out / f
+-        if src.resolve() != dst.resolve():
++        if f == "linebuffer.bsv" and a.tb == "fixed":
++            dst.write_text(fix(src.read_text()))
++        elif src.resolve() != dst.resolve():
+             shutil.copy2(src, dst)
+     write_params(out, img, k, p)
+-    (out / "merger.bsv").write_text(gen_merger(k, p))
++    if cfg:
++        write_tb_params(out, h, cfg)
++    (out / "merger.bsv").write_text(fix(gen_merger(k, p)))
+     print(f"✅ {name}  MEMIN={(p+k-1)*8}  REPL1={p-k+1}")
+     return 0
+ 
+diff --git a/window_poc/run_tb_line_merge.sh b/window_poc/run_tb_line_merge.sh
+new file mode 100755
+index 0000000..ba212c2
+--- /dev/null
++++ b/window_poc/run_tb_line_merge.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env bash
++# Standalone mkLine/mkMerge Bluesim suite (baseline and fixed schedules).
++# Usage:
++#   window_poc/run_tb_line_merge.sh                 # full suite -> tb_line_merge_ii/
++#   window_poc/run_tb_line_merge.sh W H K P         # one config -> tb_line_merge_ii/single/
++#   JOBS=4 window_poc/run_tb_line_merge.sh
++set -euo pipefail
++WP="$(cd "$(dirname "$0")" && pwd)"
++if [[ $# -ne 0 && $# -ne 4 ]]; then
++  echo "Usage: $0 [W H K P]" >&2
++  exit 2
++fi
++args=()
++if [[ -n "${JOBS:-}" ]]; then args=(-j "$JOBS"); fi
++export PYTHONDONTWRITEBYTECODE=1
++exec python3 "$WP/tb_line_merge_suite.py" ${args[@]+"${args[@]}"} "$@"
+diff --git a/window_poc/tb_line_merge_suite.py b/window_poc/tb_line_merge_suite.py
+new file mode 100644
+index 0000000..af9b235
+--- /dev/null
++++ b/window_poc/tb_line_merge_suite.py
+@@ -0,0 +1,233 @@
++#!/usr/bin/env python3
++"""Suite driver and software reference for run_tb_line_merge.sh.
++
++Every value written to the CSV is read from RTL simulation output (or is a
++ratio of two such values). Expected geometry here is used only for checking.
++"""
++from __future__ import annotations
++
++import argparse
++import csv
++import os
++import re
++import shutil
++import subprocess
++import sys
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++
++WP = Path(__file__).resolve().parent
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(WP))
++import gen_lb_snapshot as gen  # noqa: E402
++
++OUT = WP / "tb_line_merge_ii"
++BUILD = OUT / "build_dir"
++DESIGNS = ("baseline", "fixed")
++
++FIELDS = ["W", "H", "K", "P", "in_offered", "in_accepted", "T_total", "T_active",
++          "T_warmup", "T_fill", "T_lat", "T_refill", "T_other", "II_min", "II_max",
++          "II_sum", "II_n", "refill_first", "refill_max", "wins", "peak_wins", "line_busy", "line_idle",
++          "merge_busy", "merge_idle", "T_tail", "t_start", "t_last_in", "t_first_out", "t_end"]
++COLUMNS = (["design", "group", "W", "H", "K", "P", "mode", "fill_sweeps",
++            "T_total", "T_active", "efficiency", "T_warmup", "T_fill", "T_lat",
++            "T_refill", "T_other", "II", "II_min", "II_max", "refill_first", "refill_max",
++            "in_offered", "in_accepted"] + FIELDS[FIELDS.index("wins"):]
++           + ["mismatches", "status"])
++
++
++def suite():
++    """(group, W, H, K, P); points shared by several sweeps run once."""
++    cfgs = {}
++
++    def add(g, w, h, k, p):
++        cfgs.setdefault((w, h, k, p), []).append(g)
++
++    for k in (3, 5):
++        for p in (1, 2, 4, 8, 16):
++            add("P", 128, 128, k, p)
++    sizes = [(n, n) for n in (13, 14, 16, 32, 64, 128, 224, 256, 512)] + [(640, 480)]
++    for k in (3, 5):
++        for w, h in sizes:
++            add("size", w, h, k, 8)
++    for h in (128, 129, 130, 132, 135):
++        add("rem", 128, h, 3, 8)
++    return cfgs
++
++
++def pix(r, c):
++    a = (r << 4) + (r << 1) + r + (r >> 3)
++    b = (c << 3) + (c << 1) + c + (c >> 5)
++    return (a ^ (b + (r << 2))) & 0xFF
++
++
++def check_dump(path, w, h, k, p):
++    """Compare every window with the reference. Returns (checked, mismatches)."""
++    img = [bytes(pix(r, c) for c in range(w)) for r in range(h)]
++    # colwin[c][r] = pixels (r..r+k-1, c)
++    cols = [bytes(img[r][c] for r in range(h)) for c in range(w)]
++    # Lowest bytes hold the rightmost column.
++    ref = {c: [b"".join(cols[c + k - 1 - j][r:r + k] for j in range(k)) for r in range(h - k + 1)]
++           for c in range(w - k + 1)}
++    n = k * k
++    ncol = w - k + 1
++    bands = -(-h // p) - (0 if p >= k else -(-(k - 1) // p))
++    lines = path.read_text().split()
++    mism = abs(len(lines) - bands * ncol)
++    checked, row = 0, 0
++    for b in range(bands):
++        lanes = p - k + 1 if (b == 0 and p >= k) else p
++        lanes = min(lanes, h - k + 1 - row)
++        for c in range(ncol):
++            i = b * ncol + c
++            if i >= len(lines):
++                break
++            data = int(lines[i], 16).to_bytes(n * p, "little")
++            r = ref[c]
++            for j in range(lanes):
++                checked += 1
++                if data[j * n:(j + 1) * n] != r[row + j]:
++                    mism += 1
++        row += lanes
++    if row != h - k + 1:
++        mism += 1
++    return checked, mism
++
++
++def sh(cmd, cwd, log):
++    r = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
++    log.append(r.stdout)
++    return r.returncode == 0, r.stdout
++
++
++def build(d, sched=False):
++    flags = ["-show-schedule", "-info-dir", str(d)] if sched else []
++    common = ["-bdir", str(d), "-simdir", str(d), "-p", f"{WP}:%/Libraries"]
++    log = []
++    ok, _ = sh(["bsc", "-sim", "-u", "-g", "mkTbLineMerge", "-no-warn-action-shadowing", *flags,
++                *common, "-cpp", "-Xcpp", f"-I{d}", str(WP / "TbLineMerge.bsv")], d, log)
++    if ok and not sched:
++        ok, _ = sh(["bsc", "-sim", "-e", "mkTbLineMerge", "-o", "exe_sim", *common], d, log)
++    return ok, "".join(log)
++
++
++def generate(d, design, w, h, k, p):
++    shutil.rmtree(d, ignore_errors=True)
++    subprocess.run([sys.executable, str(WP / "gen_lb_snapshot.py"), str(w), str(k), str(p),
++                    "--height", str(h), "--tb", design, "--out", str(d)],
++                   check=True, stdout=subprocess.DEVNULL)
++
++
++def run_one(job):
++    design, group, (w, h, k, p) = job
++    cfg = gen.tb_config(w, h, k, p)
++    tag = f"{design}_{w}x{h}_k{k}_p{p}"
++    d = BUILD / tag
++    generate(d, design, w, h, k, p)
++    row = dict(design=design, group=group, W=w, H=h, K=k, P=p,
++               mode="P<K" if p < k else "P>=K", fill_sweeps=cfg["fill"])
++    ok, log = build(d)
++    text = ""
++    if ok:
++        ok, text = sh(["./exe_sim"], d, [])
++        text = "".join(l + "\n" for l in text.splitlines() if l.startswith("TB_"))
++    m = re.search(r"TB_RESULT (.*)", text)
++    if not (ok and m):
++        (OUT / "logs" / f"{tag}.txt").write_text((text or log))
++        row["status"] = "FAIL"
++        print(f"FAIL {tag}", flush=True)
++        return row
++    v = {a: int(b) for a, b in (kv.split("=") for kv in m.group(1).split())}
++    checked, mism = check_dump(d / "dump.txt", w, h, k, p)
++    good = (v["rtl_ok"] == 1 and mism == 0 and checked == v["wins"]
++            and v["T_total"] == v["T_active"] + v["T_warmup"] + v["T_refill"] + v["T_other"])
++    status = "PASS" if good else "FAIL"
++    (OUT / "logs" / f"{tag}.txt").write_text(
++        f"design={design}\n{text}REF_CHECK checked={checked} mismatches={mism} {status}\n")
++    row.update({f: v[f] for f in FIELDS if f in COLUMNS})
++    row.update(efficiency=f"{v['T_active'] / v['T_total']:.6f}",
++               II=f"{v['II_sum'] / v['II_n']:.3f}".rstrip("0").rstrip("."),
++               mismatches=mism, status=status)
++    print(f"{status} {tag:28s} T_total={v['T_total']} T_active={v['T_active']} "
++          f"II={v['II_min']}..{v['II_max']} other={v['T_other']}", flush=True)
++    shutil.rmtree(d, ignore_errors=True)
++    return row
++
++
++RELATIONS = (
++    ("mkMerge", "merger.bsv", [("_Load", "_Load2"), ("_Load2", "_activate2"),
++                               ("_activate2", "_activate11_emit")]),
++    ("mkLine", "linebuffer.bsv", [("load_steady_state", "load_steady_state_overlap_enq"),
++                                  ("load_when_P_more_K", "load_when_P_more_K_store_overlap")]),
++)
++
++
++def dump_schedules():
++    for design in DESIGNS:
++        for k, p in ((3, 8), (5, 4)):
++            d = BUILD / f"sched_{design}"
++            generate(d, design, 128, 128, k, p)
++            ok, log = build(d, sched=True)
++            if not ok:
++                sys.exit(log)
++            parts = re.findall(r"^Warning: [^\n]*G0010.*?(?=\n(?:Warning|Schedule|Elaborated))", log, re.S | re.M)
++            for mod, src, pairs in RELATIONS:
++                rel = [x for a, b in pairs for x in ("-show-rule-rel", "RL_" + a, "RL_" + b)]
++                _, out = sh(["bsc", "-sim", "-g", mod, "-no-warn-action-shadowing", *rel,
++                             "-bdir", str(d), "-simdir", str(d), "-p", "%/Libraries",
++                             "-cpp", "-Xcpp", f"-I{d}", str(d / src)], d, [])
++                parts.append(f"=== {mod} rule relations ===\n" + out)
++            for mod in ("mkMerge", "mkLine", "mkBarrelL", "mkBarrelR", "mkTbLineMerge"):
++                s = (d / f"{mod}.sched").read_text()
++                parts.append(f"=== {mod} ===\n" + s[s.index("Rule schedule"):])
++            (OUT / "sched" / f"{design}_k{k}_p{p}.txt").write_text(
++                "\n".join(parts).replace(str(d) + "/", "").replace(str(d), "."))
++            shutil.rmtree(d)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("cfg", nargs="*", type=int, help="optional single run: W H K P")
++    ap.add_argument("-j", type=int, default=max(1, (os.cpu_count() or 2) - 1))
++    a = ap.parse_args()
++    cfgs = {tuple(a.cfg): ["single"]} if a.cfg else suite()
++    global OUT, BUILD
++    if a.cfg:
++        OUT = OUT / "single"
++        BUILD = OUT / "build_dir"
++    for s in ("logs", "sched"):
++        shutil.rmtree(OUT / s, ignore_errors=True)
++        (OUT / s).mkdir(parents=True)
++    BUILD.mkdir(parents=True, exist_ok=True)
++
++    jobs, skipped = [], []
++    for cfg, groups in cfgs.items():
++        w, h, k, p = cfg
++        try:
++            gen.tb_config(w, h, k, p)
++        except gen.Unsupported as e:
++            skipped.append(dict(group="+".join(groups), W=w, H=h, K=k, P=p, reason=str(e)))
++            print(f"SKIP {w}x{h} k{k} p{p}: {e}")
++            continue
++        jobs += [(dsg, "+".join(groups), cfg) for dsg in DESIGNS]
++    with (OUT / "skipped.csv").open("w", newline="") as f:
++        wr = csv.DictWriter(f, ["group", "W", "H", "K", "P", "reason"], lineterminator="\n")
++        wr.writeheader()
++        wr.writerows(skipped)
++
++    if not a.cfg:
++        dump_schedules()
++    with ThreadPoolExecutor(a.j) as ex:
++        rows = list(ex.map(run_one, jobs))
++    with (OUT / "results.csv").open("w", newline="") as f:
++        wr = csv.DictWriter(f, COLUMNS, lineterminator="\n")
++        wr.writeheader()
++        wr.writerows(rows)
++    shutil.rmtree(BUILD, ignore_errors=True)
++    bad = sum(r["status"] != "PASS" for r in rows)
++    print(f"{len(rows) - bad}/{len(rows)} PASS, {len(skipped)} skipped -> {OUT / 'results.csv'}")
++    return 1 if bad else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+-- 
+2.43.7
+

@@ -1,0 +1,39 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 16:46:26
+=== Building lb_16x16_k3_p4 ===
+=== Running lb_16x16_k3_p4 MODE_C_PREP ===
+=== Running lb_16x16_k3_p4 MODE_C2_DSTART ===
+=== Running lb_16x16_k3_p4 MODE_C2_DSTART_DRAIN ===
+=== Running lb_16x16_k3_p4 MODE_C_SW ===
+=== Running lb_16x16_k3_p4 MODE_C4_PINGPONG ===
+=== Running lb_16x16_k3_p4 MODE_C4_INSTR ===
+=== Running lb_16x16_k3_p4 MODE_C4_STRESS ===
+=== Building lb_16x16_k3_p8 ===
+=== Running lb_16x16_k3_p8 MODE_C_PREP ===
+=== Running lb_16x16_k3_p8 MODE_C2_DSTART ===
+=== Running lb_16x16_k3_p8 MODE_C2_DSTART_DRAIN ===
+=== Running lb_16x16_k3_p8 MODE_C_SW ===
+=== Running lb_16x16_k3_p8 MODE_C4_PINGPONG ===
+=== Running lb_16x16_k3_p8 MODE_C4_INSTR ===
+=== Running lb_16x16_k3_p8 MODE_C4_STRESS ===
+=== Building lb_16x16_k3_p16 ===
+=== Running lb_16x16_k3_p16 MODE_C_PREP ===
+=== Running lb_16x16_k3_p16 MODE_C2_DSTART ===
+=== Running lb_16x16_k3_p16 MODE_C2_DSTART_DRAIN ===
+=== Running lb_16x16_k3_p16 MODE_C_SW ===
+=== Running lb_16x16_k3_p16 MODE_C4_PINGPONG ===
+=== Running lb_16x16_k3_p16 MODE_C4_INSTR ===
+=== Running lb_16x16_k3_p16 MODE_C4_STRESS ===
+=== Building lb_128x128_k3_p4 ===
+=== Running lb_128x128_k3_p4 MODE_C_PREP ===
+=== Running lb_128x128_k3_p4 MODE_C2_DSTART ===
+=== Running lb_128x128_k3_p4 MODE_C2_DSTART_DRAIN ===
+=== Running lb_128x128_k3_p4 MODE_C_SW ===
+=== Running lb_128x128_k3_p4 MODE_C4_PINGPONG ===
+=== Running lb_128x128_k3_p4 MODE_C4_INSTR ===
+=== Running lb_128x128_k3_p4 MODE_C4_STRESS ===
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 17:05:12
+=== Building lb_128x128_k3_p8 ===
+serial script ended after 128x128 P=4 17:14:15
+JOB_DONE rc=0 17:14:15

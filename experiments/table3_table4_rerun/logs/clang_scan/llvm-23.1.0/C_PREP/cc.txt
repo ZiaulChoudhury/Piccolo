@@ -1,0 +1,6 @@
+clang (LLVM option parsing): Unknown command line argument '-riscv-add-build-attributes'.  Try: 'clang (LLVM option parsing) --help'
+clang (LLVM option parsing): Did you mean '--memprof-ambiguous-attributes'?
+error: unable to create target: 'No available targets are compatible with triple "riscv32-unknown-unknown-elf"'
+1 error generated.
+error: unable to create target: 'No available targets are compatible with triple "riscv32-unknown-unknown-elf"'
+1 error generated.

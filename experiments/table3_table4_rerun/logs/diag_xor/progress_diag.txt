@@ -1,0 +1,8 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 16:55:22
+2919081: WindowBuffer: freeze puts=2048 nb=0
+FEED: frame=1 puts=2048 wins=15876 fu_xor=271605808 cpu_xor=271605808
+FRAME: n=1 got=15876 nwin=15876 pix_fail=0 win_count=15876 mkLine=6016/1654918 mkMerge=8192/1652742 sel9=0 sel10=4064256
+window_poc_drain: GOLDEN PASS 15876/15876 windows
+same program binary as the failing run
+JOB_DONE rc=0 16:56:45

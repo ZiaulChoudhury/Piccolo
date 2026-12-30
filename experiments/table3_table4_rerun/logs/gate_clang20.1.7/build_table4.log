@@ -1,0 +1,1002 @@
+rm -r -f  *~  Makefile_*  symbol_table.txt  build_dir  obj_dir
+rm -r -f  exe_HW_sim*  *.log  *.vcd  *.hex  Logs/
+mkdir -p build_dir
+INFO: Verilog RTL generation ...
+bsc -u -elab -verilog  -vdir Verilog_RTL  -bdir build_dir  -info-dir build_dir  -D RV32 -D ISA_PRIV_M  -D ISA_PRIV_U -D ISA_I  -D ISA_M  -D ISA_A  -D ISA_C -D SHIFT_BARREL -D MULT_SYNTH -D Near_Mem_Caches -D FABRIC64  -keep-fires -aggressive-conditions -no-warn-action-shadowing -no-show-timestamps -check-assert -suppress-warnings G0020 +RTS -K128M -RTS  -show-range-conflict -D ISA_WIN -cpp -Xcpp -I../../window_poc/lb_16x16_k3_p8 -Xcpp -DLPACE=0  -p ../../window_poc/lb_16x16_k3_p8:../../window_poc:../../src_Core/CPU:../../src_Core/ISA:../../src_Core/RegFiles:../../src_Core/Core:../../src_Core/Near_Mem_VM:../../src_Core/PLIC:../../src_Core/Near_Mem_IO:../../src_Core/Debug_Module:../../src_Core/BSV_Additional_Libs:../../src_Testbench/Top:../../src_Testbench/SoC:../../src_Testbench/Fabrics/AXI4:+  ../../src_Testbench/Top/Top_HW_Side.bsv
+checking package dependencies
+compiling ../../src_Core/BSV_Additional_Libs/Cur_Cycle.bsv
+compiling ../../src_Core/BSV_Additional_Libs/GetPut_Aux.bsv
+compiling ../../src_Core/ISA/ISA_Decls.bsv
+Warning: "../../src_Core/ISA/ISA_Decls.bsv", line 24, column 8: (T0157)
+  Package `DefaultValue' is imported but not used
+Warning: "../../src_Core/ISA/ISA_Decls.bsv", line 26, column 8: (T0157)
+  Package `BuildVector' is imported but not used
+compiling ../../src_Core/ISA/TV_Info.bsv
+Warning: "../../src_Core/ISA/TV_Info.bsv", line 17, column 8: (T0157)
+  Package `DefaultValue' is imported but not used
+compiling ../../src_Testbench/Top/C_Imports.bsv
+Foreign import file created: build_dir/c_start_timing.ba
+Foreign import file created: build_dir/c_end_timing.ba
+Foreign import file created: build_dir/c_trygetchar.ba
+Foreign import file created: build_dir/c_putchar.ba
+Foreign import file created: build_dir/c_get_symbol_val.ba
+Foreign import file created: build_dir/c_trace_file_open.ba
+Foreign import file created: build_dir/c_trace_file_load_byte_in_buffer.ba
+Foreign import file created: build_dir/c_trace_file_load_word64_in_buffer.ba
+Foreign import file created: build_dir/c_trace_file_write_buffer.ba
+Foreign import file created: build_dir/c_trace_file_close.ba
+Foreign import file created: build_dir/c_debug_client_connect.ba
+Foreign import file created: build_dir/c_debug_client_disconnect.ba
+Foreign import file created: build_dir/c_debug_client_request_recv.ba
+Foreign import file created: build_dir/c_debug_client_response_send.ba
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_start_timing.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_end_timing.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trygetchar.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_putchar.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_get_symbol_val.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_open.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_load_byte_in_buffer.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_load_word64_in_buffer.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_write_buffer.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_trace_file_close.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_connect.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_disconnect.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_request_recv.{c,h}
+VPI wrapper files created: Verilog_RTL/vpi_wrapper_c_debug_client_response_send.{c,h}
+Warning: "../../src_Testbench/Top/C_Imports.bsv", line 19, column 8: (T0157)
+  Package `Vector' is imported but not used
+compiling ../../src_Testbench/SoC/External_Control.bsv
+compiling ../../src_Core/BSV_Additional_Libs/ByteLane.bsv
+compiling ../../src_Core/BSV_Additional_Libs/EdgeFIFOFs.bsv
+compiling ../../src_Core/BSV_Additional_Libs/Semi_FIFOF.bsv
+compiling ../../src_Testbench/Fabrics/AXI4/AXI4_Types.bsv
+compiling ../../src_Core/Core/Fabric_Defs.bsv
+compiling ../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv", line 14, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+compiling ../../src_Core/PLIC/PLIC.bsv
+Warning: "../../src_Core/PLIC/PLIC.bsv", line 33, column 8: (T0157)
+  Package `AXI4_Fabric' is imported but not used
+compiling ../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv", line 13, column 8: (T0157)
+  Package `Vector' is imported but not used
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv", line 15, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Deburster.bsv", line 16, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+compiling ../../src_Testbench/SoC/SoC_Map.bsv
+code generation for mkSoC_Map starts
+Verilog file created: Verilog_RTL/mkSoC_Map.v
+Elaborated module file created: build_dir/mkSoC_Map.ba
+compiling ../../src_Testbench/SoC/Mem_Controller.bsv
+code generation for mkMem_Controller starts
+Warning: "../../src_Testbench/SoC/Mem_Controller.bsv", line 245, column 8: (G0010)
+  Rule "set_addr_map" was treated as more urgent than
+  "rl_miss_clean_req". Conflicts:
+    "set_addr_map" cannot fire before "rl_miss_clean_req":
+      calls to
+	rg_addr_base.write vs. rg_addr_base.read
+	rg_addr_lim.write vs. rg_addr_lim.read
+    "rl_miss_clean_req" cannot fire before "set_addr_map":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Testbench/SoC/Mem_Controller.bsv", line 245, column 8: (G0010)
+  Rule "rl_external_reset" was treated as more urgent than
+  "rl_miss_clean_req". Conflicts:
+    "rl_external_reset" cannot fire before "rl_miss_clean_req":
+      calls to
+	rg_state.write vs. rg_state.read
+	f_raw_mem_reqs_rv.port2__write vs. f_raw_mem_reqs_rv.port1__write
+	f_raw_mem_reqs_rv.port2__write vs. f_raw_mem_reqs_rv.port1__read
+    "rl_miss_clean_req" cannot fire before "rl_external_reset":
+      calls to rg_state.write vs. rg_state.read
+Verilog file created: Verilog_RTL/mkMem_Controller.v
+Elaborated module file created: build_dir/mkMem_Controller.ba
+Warning: "../../src_Testbench/SoC/Mem_Controller.bsv", line 77, column 8: (T0157)
+  Package `SoC_Map' is imported but not used
+compiling ../../src_Testbench/Top/Mem_Model.bsv
+code generation for mkMem_Model starts
+Verilog file created: Verilog_RTL/mkMem_Model.v
+Elaborated module file created: build_dir/mkMem_Model.ba
+Warning: "../../src_Testbench/Top/Mem_Model.bsv", line 13, column 9: (T0157)
+  Package `Vector' is imported but not used
+Warning: "../../src_Testbench/Top/Mem_Model.bsv", line 23, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+compiling ../../src_Testbench/SoC/SoC_Fabric.bsv
+code generation for mkFabric_AXI4 starts
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave" was treated as more urgent than
+  "fabric_rl_wr_xaction_master_to_slave_3". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave" cannot fire before "fabric_rl_wr_xaction_master_to_slave_3":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+    "fabric_rl_wr_xaction_master_to_slave_3" cannot fire before "fabric_rl_wr_xaction_master_to_slave":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_1" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_4". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+    "fabric_rl_wr_xaction_master_to_slave_4" cannot fire before "fabric_rl_wr_xaction_master_to_slave_1":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_2" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_5". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_2" cannot fire before "fabric_rl_wr_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+    "fabric_rl_wr_xaction_master_to_slave_5" cannot fire before "fabric_rl_wr_xaction_master_to_slave_2":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_data" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_data_1". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_data" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data_1":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+    "fabric_rl_wr_xaction_master_to_slave_data_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave" was treated as more urgent than
+  "fabric_rl_rd_xaction_master_to_slave_3". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave" cannot fire before "fabric_rl_rd_xaction_master_to_slave_3":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+    "fabric_rl_rd_xaction_master_to_slave_3" cannot fire before "fabric_rl_rd_xaction_master_to_slave":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_1" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_4". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_1" cannot fire before "fabric_rl_rd_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+    "fabric_rl_rd_xaction_master_to_slave_4" cannot fire before "fabric_rl_rd_xaction_master_to_slave_1":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+Warning: "../../src_Testbench/SoC/SoC_Fabric.bsv", line 37, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_2" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_5". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_2" cannot fire before "fabric_rl_rd_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+    "fabric_rl_rd_xaction_master_to_slave_5" cannot fire before "fabric_rl_rd_xaction_master_to_slave_2":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+Verilog file created: Verilog_RTL/mkFabric_AXI4.v
+Elaborated module file created: build_dir/mkFabric_AXI4.ba
+compiling ../../src_Core/Core/Core_IFC.bsv
+Warning: "../../src_Core/Core/Core_IFC.bsv", line 19, column 8: (T0157)
+  Package `GetPut' is imported but not used
+compiling ../../src_Testbench/SoC/Boot_ROM.bsv
+code generation for mkBoot_ROM starts
+Verilog file created: Verilog_RTL/mkBoot_ROM.v
+Elaborated module file created: build_dir/mkBoot_ROM.ba
+Warning: "../../src_Testbench/SoC/Boot_ROM.bsv", line 18, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+Warning: "../../src_Testbench/SoC/Boot_ROM.bsv", line 24, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+compiling ../../src_Testbench/SoC/UART_Model.bsv
+code generation for mkUART starts
+Verilog file created: Verilog_RTL/mkUART.v
+Elaborated module file created: build_dir/mkUART.ba
+Warning: "../../src_Testbench/SoC/UART_Model.bsv", line 34, column 9: (T0157)
+  Package `Vector' is imported but not used
+compiling ../../src_Core/CPU/CPU_IFC.bsv
+Warning: "../../src_Core/CPU/CPU_IFC.bsv", line 8, column 8: (T0157)
+  Package `GetPut' is imported but not used
+Warning: "../../src_Core/CPU/CPU_IFC.bsv", line 14, column 8: (T0157)
+  Package `ISA_Decls' is imported but not used
+compiling ../../src_Core/Core/Fabric_2x3.bsv
+code generation for mkFabric_2x3 starts
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv", line 227, column 15: (G0023)
+  The condition for rule `fabric_rl_wr_xaction_no_such_slave' is always false.
+  Removing...
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv", line 227, column 15: (G0023)
+  The condition for rule `fabric_rl_wr_xaction_no_such_slave_1' is always
+  false. Removing...
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv", line 350, column 15: (G0023)
+  The condition for rule `fabric_rl_rd_xaction_no_such_slave' is always false.
+  Removing...
+Warning: "../../src_Testbench/Fabrics/AXI4/AXI4_Fabric.bsv", line 350, column 15: (G0023)
+  The condition for rule `fabric_rl_rd_xaction_no_such_slave_1' is always
+  false. Removing...
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave" was treated as more urgent than
+  "fabric_rl_wr_xaction_master_to_slave_3". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave" cannot fire before "fabric_rl_wr_xaction_master_to_slave_3":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+    "fabric_rl_wr_xaction_master_to_slave_3" cannot fire before "fabric_rl_wr_xaction_master_to_slave":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_addr.enq vs. fabric_xactors_to_slaves_0_f_wr_addr.enq
+	fabric_v_f_wr_mis_0.enq vs. fabric_v_f_wr_mis_0.enq
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_1" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_4". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+    "fabric_rl_wr_xaction_master_to_slave_4" cannot fire before "fabric_rl_wr_xaction_master_to_slave_1":
+      calls to
+	fabric_xactors_to_slaves_1_f_wr_addr.enq vs. fabric_xactors_to_slaves_1_f_wr_addr.enq
+	fabric_v_f_wr_mis_1.enq vs. fabric_v_f_wr_mis_1.enq
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_2" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_5". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_2" cannot fire before "fabric_rl_wr_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+    "fabric_rl_wr_xaction_master_to_slave_5" cannot fire before "fabric_rl_wr_xaction_master_to_slave_2":
+      calls to
+	fabric_xactors_to_slaves_2_f_wr_addr.enq vs. fabric_xactors_to_slaves_2_f_wr_addr.enq
+	fabric_v_f_wr_mis_2.enq vs. fabric_v_f_wr_mis_2.enq
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_wr_xaction_master_to_slave_data" was treated as more urgent
+  than "fabric_rl_wr_xaction_master_to_slave_data_1". Conflicts:
+    "fabric_rl_wr_xaction_master_to_slave_data" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data_1":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+    "fabric_rl_wr_xaction_master_to_slave_data_1" cannot fire before "fabric_rl_wr_xaction_master_to_slave_data":
+      calls to
+	fabric_xactors_to_slaves_0_f_wr_data.enq vs. fabric_xactors_to_slaves_0_f_wr_data.enq
+	fabric_xactors_to_slaves_1_f_wr_data.enq vs. fabric_xactors_to_slaves_1_f_wr_data.enq
+	fabric_xactors_to_slaves_2_f_wr_data.enq vs. fabric_xactors_to_slaves_2_f_wr_data.enq
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave" was treated as more urgent than
+  "fabric_rl_rd_xaction_master_to_slave_3". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave" cannot fire before "fabric_rl_rd_xaction_master_to_slave_3":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+    "fabric_rl_rd_xaction_master_to_slave_3" cannot fire before "fabric_rl_rd_xaction_master_to_slave":
+      calls to
+	fabric_xactors_to_slaves_0_f_rd_addr.enq vs. fabric_xactors_to_slaves_0_f_rd_addr.enq
+	fabric_v_f_rd_mis_0.enq vs. fabric_v_f_rd_mis_0.enq
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_1" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_4". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_1" cannot fire before "fabric_rl_rd_xaction_master_to_slave_4":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+    "fabric_rl_rd_xaction_master_to_slave_4" cannot fire before "fabric_rl_rd_xaction_master_to_slave_1":
+      calls to
+	fabric_xactors_to_slaves_1_f_rd_addr.enq vs. fabric_xactors_to_slaves_1_f_rd_addr.enq
+	fabric_v_f_rd_mis_1.enq vs. fabric_v_f_rd_mis_1.enq
+Warning: "../../src_Core/Core/Fabric_2x3.bsv", line 60, column 8: (G0010)
+  Rule "fabric_rl_rd_xaction_master_to_slave_2" was treated as more urgent
+  than "fabric_rl_rd_xaction_master_to_slave_5". Conflicts:
+    "fabric_rl_rd_xaction_master_to_slave_2" cannot fire before "fabric_rl_rd_xaction_master_to_slave_5":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+    "fabric_rl_rd_xaction_master_to_slave_5" cannot fire before "fabric_rl_rd_xaction_master_to_slave_2":
+      calls to
+	fabric_xactors_to_slaves_2_f_rd_addr.enq vs. fabric_xactors_to_slaves_2_f_rd_addr.enq
+	fabric_v_f_rd_mis_2.enq vs. fabric_v_f_rd_mis_2.enq
+Verilog file created: Verilog_RTL/mkFabric_2x3.v
+Elaborated module file created: build_dir/mkFabric_2x3.ba
+compiling ../../src_Core/RegFiles/GPR_RegFile.bsv
+code generation for mkGPR_RegFile starts
+Verilog file created: Verilog_RTL/mkGPR_RegFile.v
+Elaborated module file created: build_dir/mkGPR_RegFile.ba
+Warning: "../../src_Core/RegFiles/GPR_RegFile.bsv", line 16, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+compiling ../../src_Core/Near_Mem_IO/Near_Mem_IO_AXI4.bsv
+code generation for mkNear_Mem_IO_AXI4 starts
+Warning: "../../src_Core/Near_Mem_IO/Near_Mem_IO_AXI4.bsv", line 99, column 8: (G0010)
+  Rule "rl_reset" was treated as more urgent than "rl_soft_reset". Conflicts:
+    "rl_reset" cannot fire before "rl_soft_reset":
+      calls to f_reset_reqs.deq vs. f_reset_reqs.notEmpty
+    "rl_soft_reset" cannot fire before "rl_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_IO/Near_Mem_IO_AXI4.bsv", line 99, column 8: (G0010)
+  Rule "rl_compare" was treated as more urgent than
+  "rl_process_wr_req". Conflicts:
+    "rl_compare" cannot fire before "rl_process_wr_req":
+      calls to rg_mtip.write vs. rg_mtip.read
+    "rl_process_wr_req" cannot fire before "rl_compare":
+      calls to
+	crg_time.port1__write vs. crg_time.port0__read
+	crg_time.port1__read vs. crg_time.port0__read
+	crg_timecmp.port1__write vs. crg_timecmp.port0__read
+	crg_timecmp.port1__read vs. crg_timecmp.port0__read
+Verilog file created: Verilog_RTL/mkNear_Mem_IO_AXI4.v
+Elaborated module file created: build_dir/mkNear_Mem_IO_AXI4.ba
+Warning: "../../src_Core/Near_Mem_IO/Near_Mem_IO_AXI4.bsv", line 56, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+Warning: "../../src_Core/Near_Mem_IO/Near_Mem_IO_AXI4.bsv", line 65, column 8: (T0157)
+  Package `AXI4_Fabric' is imported but not used
+compiling ../../src_Core/PLIC/PLIC_16_2_7.bsv
+code generation for mkPLIC_16_2_7 starts
+Verilog file created: Verilog_RTL/mkPLIC_16_2_7.v
+Elaborated module file created: build_dir/mkPLIC_16_2_7.ba
+compiling ../../src_Core/CPU/CPU_Globals.bsv
+Warning: "../../src_Core/CPU/CPU_Globals.bsv", line 24, column 8: (T0157)
+  Package `TV_Info' is imported but not used
+compiling ../../src_Core/Near_Mem_VM/Near_Mem_IFC.bsv
+Warning: "../../src_Core/Near_Mem_VM/Near_Mem_IFC.bsv", line 31, column 8: (T0157)
+  Package `Cur_Cycle' is imported but not used
+compiling ../../src_Core/CPU/CPU_Fetch_C.bsv
+Warning: "../../src_Core/CPU/CPU_Fetch_C.bsv", line 24, column 8: (T0157)
+  Package `ClientServer' is imported but not used
+compiling ../../src_Core/CPU/EX_ALU_functions.bsv
+Warning: "../../src_Core/CPU/EX_ALU_functions.bsv", line 20, column 8: (T0157)
+  Package `Vector' is imported but not used
+Warning: "../../src_Core/CPU/EX_ALU_functions.bsv", line 32, column 8: (T0157)
+  Package `TV_Info' is imported but not used
+compiling ../../src_Core/CPU/CPU_Decode_C.bsv
+compiling ../../src_Core/RegFiles/CSR_MSTATUS.bsv
+compiling ../../src_Core/RegFiles/CSR_MIP.bsv
+code generation for mkCSR_MIP starts
+Warning: "../../src_Core/RegFiles/CSR_MIP.bsv", line 76, column 8: (G0036)
+  Rule "reset" will appear to fire before "timer_interrupt_req" when both fire
+  in the same clock cycle, affecting:
+    calls to rg_mtip.write vs. rg_mtip.write
+Warning: "../../src_Core/RegFiles/CSR_MIP.bsv", line 76, column 8: (G0036)
+  Rule "reset" will appear to fire before "software_interrupt_req" when both
+  fire in the same clock cycle, affecting:
+    calls to rg_msip.write vs. rg_msip.write
+Warning: "../../src_Core/RegFiles/CSR_MIP.bsv", line 76, column 8: (G0036)
+  Rule "reset" will appear to fire before "s_external_interrupt_req" when both
+  fire in the same clock cycle, affecting:
+    calls to rg_seip.write vs. rg_seip.write
+Warning: "../../src_Core/RegFiles/CSR_MIP.bsv", line 76, column 8: (G0036)
+  Rule "mav_write" will appear to fire before "s_external_interrupt_req" when
+  both fire in the same clock cycle, affecting:
+    calls to rg_seip.write vs. rg_seip.write
+Warning: "../../src_Core/RegFiles/CSR_MIP.bsv", line 76, column 8: (G0036)
+  Rule "reset" will appear to fire before "m_external_interrupt_req" when both
+  fire in the same clock cycle, affecting:
+    calls to rg_meip.write vs. rg_meip.write
+Verilog file created: Verilog_RTL/mkCSR_MIP.v
+Elaborated module file created: build_dir/mkCSR_MIP.ba
+compiling ../../src_Core/RegFiles/CSR_MIE.bsv
+code generation for mkCSR_MIE starts
+Warning: "../../src_Core/RegFiles/CSR_MIE.bsv", line 64, column 8: (G0036)
+  Rule "reset" will appear to fire before "mav_write" when both fire in the
+  same clock cycle, affecting:
+    calls to rg_mie.write vs. rg_mie.write
+Verilog file created: Verilog_RTL/mkCSR_MIE.v
+Elaborated module file created: build_dir/mkCSR_MIE.ba
+compiling ../../src_Core/RegFiles/CSR_RegFile_MSU.bsv
+code generation for mkCSR_RegFile starts
+Warning: "../../src_Core/RegFiles/CSR_RegFile_MSU.bsv", line 299, column 8: (G0010)
+  Rule "mav_csr_write" was treated as more urgent than
+  "rl_reset_start". Conflicts:
+    "mav_csr_write" cannot fire before "rl_reset_start":
+      calls to
+	csr_mie.mav_write vs. csr_mie.reset
+	rw_minstret.wset vs. rw_minstret.wset
+    "rl_reset_start" cannot fire before "mav_csr_write":
+      calls to
+	csr_mip.reset vs. csr_mip.mav_write
+	rw_minstret.wset vs. rw_minstret.wset
+Warning: "../../src_Core/RegFiles/CSR_RegFile_MSU.bsv", line 299, column 8: (G0036)
+  Rule "nmi_req" will appear to fire before "rl_reset_start" when both fire in
+  the same clock cycle, affecting:
+    calls to rg_nmi.write vs. rg_nmi.write
+Verilog file created: Verilog_RTL/mkCSR_RegFile.v
+Elaborated module file created: build_dir/mkCSR_RegFile.ba
+Warning: "../../src_Core/RegFiles/CSR_RegFile_MSU.bsv", line 21, column 8: (T0157)
+  Package `RegFile' is imported but not used
+Warning: "../../src_Core/RegFiles/CSR_RegFile_MSU.bsv", line 22, column 8: (T0157)
+  Package `Vector' is imported but not used
+compiling ../../src_Core/RegFiles/CSR_RegFile.bsv
+compiling ../../src_Core/CPU/CPU_Stage1.bsv
+Warning: "../../src_Core/CPU/CPU_Stage1.bsv", line 25, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+Warning: "../../src_Core/CPU/CPU_Stage1.bsv", line 30, column 8: (T0157)
+  Package `Cur_Cycle' is imported but not used
+compiling ../../src_Core/CPU/CPU_Stage3.bsv
+Warning: "../../src_Core/CPU/CPU_Stage3.bsv", line 25, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+Warning: "../../src_Core/CPU/CPU_Stage3.bsv", line 33, column 8: (T0157)
+  Package `Cur_Cycle' is imported but not used
+compiling ../../src_Core/CPU/IntMulDiv.bsv
+code generation for mkIntMul_32 starts
+Verilog file created: Verilog_RTL/mkIntMul_32.v
+Elaborated module file created: build_dir/mkIntMul_32.ba
+code generation for mkIntMul_64 starts
+Verilog file created: Verilog_RTL/mkIntMul_64.v
+Elaborated module file created: build_dir/mkIntMul_64.ba
+compiling ../../src_Core/CPU/RISCV_MBox.bsv
+code generation for mkRISCV_MBox starts
+Verilog file created: Verilog_RTL/mkRISCV_MBox.v
+Elaborated module file created: build_dir/mkRISCV_MBox.ba
+Warning: "../../src_Core/CPU/RISCV_MBox.bsv", line 18, column 8: (T0157)
+  Package `Assert' is imported but not used
+Warning: "../../src_Core/CPU/RISCV_MBox.bsv", line 25, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+compiling ../../src_Core/CPU/WindowVecFU.bsv
+code generation for mkWindowVecFU starts
+Verilog file created: Verilog_RTL/mkWindowVecFU.v
+Elaborated module file created: build_dir/mkWindowVecFU.ba
+compiling ../../src_Core/BSV_Additional_Libs/CreditCounter.bsv
+compiling ../../src_Core/Near_Mem_VM/Cache_Decls_RV32.bsv
+compiling ../../src_Core/Near_Mem_VM/MMU_Cache.bsv
+code generation for mkMMU_Cache starts
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_probe_and_immed_rsp". Conflicts:
+    "rl_start_reset" cannot fire before "rl_probe_and_immed_rsp":
+      calls to
+	rg_state.write vs. rg_state.read
+	rg_lrsc_valid.write vs. rg_lrsc_valid.read
+    "rl_probe_and_immed_rsp" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "req" was treated as more urgent than
+  "rl_start_cache_refill". Conflicts:
+    "req" cannot fire before "rl_start_cache_refill":
+      calls to
+	rg_state.write vs. rg_state.read
+	ram_word64_set.b_put vs. ram_word64_set.b_put
+	rg_addr.write vs. rg_addr.read
+	rg_pa.write vs. rg_pa.read
+    "rl_start_cache_refill" cannot fire before "req":
+      calls to ram_word64_set.b_put vs. ram_word64_set.b_put
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_start_cache_refill". Conflicts:
+    "rl_start_reset" cannot fire before "rl_start_cache_refill":
+      calls to
+	rg_state.write vs. rg_state.read
+	master_xactor_f_rd_addr.clear vs. master_xactor_f_rd_addr.enq
+	ctr_wr_rsps_pending_crg.port2__write vs. ctr_wr_rsps_pending_crg.port1__read
+    "rl_start_cache_refill" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "req" was treated as more urgent than
+  "rl_cache_refill_rsps_loop". Conflicts:
+    "req" cannot fire before "rl_cache_refill_rsps_loop":
+      calls to
+	rg_state.write vs. rg_state.read
+	ram_word64_set.b_put vs. ram_word64_set.b_put
+	rg_op.write vs. rg_op.read
+	rg_amo_funct7.write vs. rg_amo_funct7.read
+	rg_addr.write vs. rg_addr.read
+	rg_pa.write vs. rg_pa.read
+    "rl_cache_refill_rsps_loop" cannot fire before "req":
+      calls to ram_word64_set.b_put vs. ram_word64_set.b_put
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_cache_refill_rsps_loop". Conflicts:
+    "rl_start_reset" cannot fire before "rl_cache_refill_rsps_loop":
+      calls to
+	rg_state.write vs. rg_state.read
+	master_xactor_f_rd_data.clear vs. master_xactor_f_rd_data.first
+	master_xactor_f_rd_data.clear vs. master_xactor_f_rd_data.deq
+    "rl_cache_refill_rsps_loop" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "req" was treated as more urgent than "rl_rereq". Conflicts:
+    "req" cannot fire before "rl_rereq":
+      calls to
+	rg_state.write vs. rg_state.read
+	ram_state_and_ctag_cset.b_put vs. ram_state_and_ctag_cset.b_put
+	ram_word64_set.b_put vs. ram_word64_set.b_put
+	rg_addr.write vs. rg_addr.read
+    "rl_rereq" cannot fire before "req":
+      calls to
+	ram_state_and_ctag_cset.b_put vs. ram_state_and_ctag_cset.b_put
+	ram_word64_set.b_put vs. ram_word64_set.b_put
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than "rl_rereq". Conflicts:
+    "rl_start_reset" cannot fire before "rl_rereq":
+      calls to rg_state.write vs. rg_state.read
+    "rl_rereq" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_io_read_req". Conflicts:
+    "rl_start_reset" cannot fire before "rl_io_read_req":
+      calls to
+	rg_state.write vs. rg_state.read
+	master_xactor_f_rd_addr.clear vs. master_xactor_f_rd_addr.enq
+	ctr_wr_rsps_pending_crg.port2__write vs. ctr_wr_rsps_pending_crg.port1__read
+    "rl_io_read_req" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_io_read_rsp". Conflicts:
+    "rl_start_reset" cannot fire before "rl_io_read_rsp":
+      calls to
+	rg_state.write vs. rg_state.read
+	master_xactor_f_rd_data.clear vs. master_xactor_f_rd_data.first
+	master_xactor_f_rd_data.clear vs. master_xactor_f_rd_data.deq
+    "rl_io_read_rsp" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_io_write_req". Conflicts:
+    "rl_start_reset" cannot fire before "rl_io_write_req":
+      calls to rg_state.write vs. rg_state.read
+    "rl_io_write_req" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_io_AMO_SC_req". Conflicts:
+    "rl_start_reset" cannot fire before "rl_io_AMO_SC_req":
+      calls to rg_state.write vs. rg_state.read
+    "rl_io_AMO_SC_req" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_io_AMO_op_req". Conflicts:
+    "rl_start_reset" cannot fire before "rl_io_AMO_op_req":
+      calls to
+	rg_state.write vs. rg_state.read
+	master_xactor_f_rd_addr.clear vs. master_xactor_f_rd_addr.enq
+    "rl_io_AMO_op_req" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/Near_Mem_VM/MMU_Cache.bsv", line 420, column 8: (G0010)
+  Rule "rl_start_reset" was treated as more urgent than
+  "rl_io_AMO_read_rsp". Conflicts:
+    "rl_start_reset" cannot fire before "rl_io_AMO_read_rsp":
+      calls to
+	rg_state.write vs. rg_state.read
+	master_xactor_f_rd_data.clear vs. master_xactor_f_rd_data.first
+	master_xactor_f_rd_data.clear vs. master_xactor_f_rd_data.deq
+    "rl_io_AMO_read_rsp" cannot fire before "rl_start_reset":
+      calls to rg_state.write vs. rg_state.read
+Verilog file created: Verilog_RTL/mkMMU_Cache.v
+Elaborated module file created: build_dir/mkMMU_Cache.ba
+compiling ../../src_Core/Near_Mem_VM/Near_Mem_Caches.bsv
+code generation for mkNear_Mem starts
+Warning: "../../src_Core/Near_Mem_VM/Near_Mem_Caches.bsv", line 73, column 8: (G0010)
+  Rule "server_fence_i_request_put" was treated as more urgent than
+  "rl_reset". Conflicts:
+    "server_fence_i_request_put" cannot fire before "rl_reset":
+      calls to
+	dcache.server_flush_request_put vs. dcache.server_reset_request_put
+	icache.server_flush_request_put vs. icache.server_reset_request_put
+    "rl_reset" cannot fire before "server_fence_i_request_put":
+      calls to
+	dcache.server_reset_request_put vs. dcache.server_flush_request_put
+	icache.server_reset_request_put vs. icache.server_flush_request_put
+Warning: "../../src_Core/Near_Mem_VM/Near_Mem_Caches.bsv", line 73, column 8: (G0010)
+  Rule "server_fence_request_put" was treated as more urgent than
+  "rl_reset". Conflicts:
+    "server_fence_request_put" cannot fire before "rl_reset":
+      calls to
+	dcache.server_flush_request_put vs. dcache.server_reset_request_put
+    "rl_reset" cannot fire before "server_fence_request_put":
+      calls to
+	dcache.server_reset_request_put vs. dcache.server_flush_request_put
+Verilog file created: Verilog_RTL/mkNear_Mem.v
+Elaborated module file created: build_dir/mkNear_Mem.ba
+Warning: "../../src_Core/Near_Mem_VM/Near_Mem_Caches.bsv", line 29, column 8: (T0157)
+  Package `Connectable' is imported but not used
+Warning: "../../src_Core/Near_Mem_VM/Near_Mem_Caches.bsv", line 44, column 8: (T0157)
+  Package `Fabric_Defs' is imported but not used
+compiling ../../window_poc/lb_16x16_k3_p8/datatypes.bsv
+compiling ../../window_poc/lb_16x16_k3_p8/barrelr.bsv
+code generation for mkBarrelR starts
+Verilog file created: Verilog_RTL/mkBarrelR.v
+Elaborated module file created: build_dir/mkBarrelR.ba
+Warning: "../../window_poc/lb_16x16_k3_p8/barrelr.bsv", line 2, column 8: (T0157)
+  Package `FIFO' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/barrelr.bsv", line 6, column 8: (T0157)
+  Package `Real' is imported but not used
+compiling ../../window_poc/lb_16x16_k3_p8/merger.bsv
+code generation for mkMerge starts
+Warning: "../../window_poc/lb_16x16_k3_p8/merger.bsv", line 28, column 8: (G0036)
+  Rule "configure" will appear to fire before "clear_state" when both fire in
+  the same clock cycle, affecting:
+    calls to rg_configured.write vs. rg_configured.write
+Warning: "../../window_poc/lb_16x16_k3_p8/merger.bsv", line 28, column 8: (G0036)
+  Rule "clear_perf" will appear to fire before "freeze_perf" when both fire in
+  the same clock cycle, affecting:
+    calls to rg_perf_enable.write vs. rg_perf_enable.write
+Verilog file created: Verilog_RTL/mkMerge.v
+Elaborated module file created: build_dir/mkMerge.ba
+Warning: "../../window_poc/lb_16x16_k3_p8/merger.bsv", line 2, column 8: (T0157)
+  Package `FixedPoint' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/merger.bsv", line 3, column 8: (T0157)
+  Package `FIFO' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/merger.bsv", line 7, column 8: (T0157)
+  Package `Real' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/merger.bsv", line 9, column 8: (T0157)
+  Package `BRAMFIFO' is imported but not used
+compiling ../../window_poc/lb_16x16_k3_p8/barrell.bsv
+code generation for mkBarrelL starts
+Verilog file created: Verilog_RTL/mkBarrelL.v
+Elaborated module file created: build_dir/mkBarrelL.ba
+Warning: "../../window_poc/lb_16x16_k3_p8/barrell.bsv", line 2, column 8: (T0157)
+  Package `FIFO' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/barrell.bsv", line 6, column 8: (T0157)
+  Package `Real' is imported but not used
+compiling ../../window_poc/lb_16x16_k3_p8/linebuffer.bsv
+code generation for mkLine starts
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 34, column 8: (G0010)
+  Rule "load_when_P_more_K_store_overlap" was treated as more urgent than
+  "load_when_P_less_K_loop_over_is_1". Conflicts:
+    "load_when_P_more_K_store_overlap" cannot fire before "load_when_P_less_K_loop_over_is_1":
+      calls to pw_active.wset vs. pw_active.wset
+    "load_when_P_less_K_loop_over_is_1" cannot fire before "load_when_P_more_K_store_overlap":
+      calls to pw_active.wset vs. pw_active.wset
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 34, column 8: (G0036)
+  Rule "configure" will appear to fire before "clean_line" when both fire in
+  the same clock cycle, affecting:
+    calls to
+      s1.write vs. s1.write
+      rg_configured.write vs. rg_configured.write
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 34, column 8: (G0036)
+  Rule "clear_perf" will appear to fire before "freeze_perf" when both fire in
+  the same clock cycle, affecting:
+    calls to rg_perf_enable.write vs. rg_perf_enable.write
+Verilog file created: Verilog_RTL/mkLine.v
+Elaborated module file created: build_dir/mkLine.ba
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 2, column 8: (T0157)
+  Package `FIFO' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 4, column 8: (T0157)
+  Package `datatypes' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 6, column 8: (T0157)
+  Package `Real' is imported but not used
+Warning: "../../window_poc/lb_16x16_k3_p8/linebuffer.bsv", line 7, column 8: (T0157)
+  Package `Vector' is imported but not used
+compiling ../../src_Core/CPU/WindowBuffer.bsv
+code generation for mkWindowBuffer starts
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 457, column 9: (G0096)
+  The rule `RL_rl_stat_snap' requires dynamic scheduling, which is not
+  supported by Bluesim. This is because the rule uses methods which have a
+  rule that executes between them in the static execution order of the
+  separately synthesized submodule. See entry #29 in the KPNS document for
+  more information and possible solutions.
+  The methods and the rules between them are as follows:
+    (px.clear_perf, px.put_ready)
+      RL_load_when_P_less_K, RL_rl_perf_count
+    (px.clear_perf, px.busy_cycles)
+      RL_rl_perf_count
+    (px.clear_perf, px.idle_cycles)
+      RL_rl_perf_count
+    (px.clear_perf, px.full_stall_cycles)
+      RL_rl_full_stall
+    (mx.clear_perf, mx.busy_cycles)
+      RL_rl_perf_count
+    (mx.clear_perf, mx.idle_cycles)
+      RL_rl_perf_count
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 384, column 9: (G0101)
+  The rules `RL_rl_stream_tick' and `RL_rl_stat_snap' require dynamic
+  scheduling, which is not supported by Bluesim. This is because the rules use
+  methods which have a rule that executes between them in the static execution
+  order of the separately synthesized submodule, but some pairs must execute
+  in one order and some pairs must execute in the opposite order. See entry
+  #30 in the KPNS document for more information and possible solutions.
+  The methods and the rules between them which must execute in the forward
+  direction are as follows:
+    (px.put, px.clear_perf)
+      RL_load_when_P_less_K, RL_rl_perf_count
+    (px.put_ready, px.clear_perf)
+      RL_load_when_P_less_K, RL_rl_perf_count
+  The methods and the rules between them which must execute in the reverse
+  direction are as follows:
+    (px.put, px.full_stall_cycles)
+      RL_rl_full_stall
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_freeze_after_feed" was treated as more urgent than
+  "rl_cfg_reset". Conflicts:
+    "rl_freeze_after_feed" cannot fire before "rl_cfg_reset":
+      calls to
+	px.freeze_perf vs. px.clear_perf
+	mx.freeze_perf vs. mx.clear_perf
+    "rl_cfg_reset" cannot fire before "rl_freeze_after_feed":
+      calls to
+	rg_put_count.write vs. rg_put_count.read
+	rg_feed_closing.write vs. rg_feed_closing.read
+	rg_nb_stream.write vs. rg_nb_stream.read
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_freeze_after_feed" was treated as more urgent than
+  "rl_stream_tick". Conflicts:
+    "rl_freeze_after_feed" cannot fire before "rl_stream_tick":
+      calls to
+	px.freeze_perf vs. px.put
+	px.freeze_perf vs. px.put_ready
+    "rl_stream_tick" cannot fire before "rl_freeze_after_feed":
+      calls to
+	rg_put_count.write vs. rg_put_count.read
+	rg_feed_closing.write vs. rg_feed_closing.read
+	rg_nb_stream.write vs. rg_nb_stream.read
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_stream_tick" was treated as more urgent than
+  "rl_stream_pace". Conflicts:
+    "rl_stream_tick" cannot fire before "rl_stream_pace":
+      calls to
+	rg_lpace.write vs. rg_lpace.read
+	rg_nb_stream.write vs. rg_nb_stream.read
+    "rl_stream_pace" cannot fire before "rl_stream_tick":
+      calls to rg_lpace.write vs. rg_lpace.read
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_flush_pend" was treated as more urgent than "rl_get". Conflicts:
+    "rl_flush_pend" cannot fire before "rl_get":
+      calls to drainQ.enq vs. drainQ.notEmpty
+    "rl_get" cannot fire before "rl_flush_pend":
+      calls to drainQ.deq vs. drainQ.notFull
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "req" was treated as more urgent than "rl_vload_wait". Conflicts:
+    "req" cannot fire before "rl_vload_wait":
+      calls to
+	rg_state.write vs. rg_state.read
+	rg_vload_vd.write vs. rg_vload_vd.read
+    "rl_vload_wait" cannot fire before "req":
+      calls to
+	vfu.load_raw vs. vfu.set_lane
+	vfu.load_raw vs. vfu.dot
+	vfu.load_raw vs. vfu.red
+	vfu.load_raw vs. vfu.cmp
+	vfu.load_raw vs. vfu.get_lane
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_flush_pend" was treated as more urgent than
+  "rl_vload_wait". Conflicts:
+    "rl_flush_pend" cannot fire before "rl_vload_wait":
+      calls to drainQ.enq vs. drainQ.notEmpty
+    "rl_vload_wait" cannot fire before "rl_flush_pend":
+      calls to drainQ.deq vs. drainQ.notFull
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_drain_merge" was treated as more urgent than
+  "rl_stat_snap". Conflicts:
+    "rl_drain_merge" cannot fire before "rl_stat_snap":
+      calls to mx.get_beat vs. mx.win_count
+    "rl_stat_snap" cannot fire before "rl_drain_merge":
+      calls to mx.clear_perf vs. mx.get_beat
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_stream_tick" was treated as more urgent than
+  "rl_stat_snap". Conflicts:
+    "rl_stream_tick" cannot fire before "rl_stat_snap":
+      calls to
+	px.put vs. px.put_ready
+	px.put vs. px.full_stall_cycles
+	px.put vs. px.put_count
+	rg_perf_frozen.write vs. rg_perf_frozen.read
+	rg_nb_stream.write vs. rg_nb_stream.read
+	rg_beat_xor.write vs. rg_beat_xor.read
+    "rl_stat_snap" cannot fire before "rl_stream_tick":
+      calls to
+	px.clear_perf vs. px.put
+	px.clear_perf vs. px.put_ready
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_cfg_reset" was treated as more urgent than
+  "rl_dma_req_valid". Conflicts:
+    "rl_cfg_reset" cannot fire before "rl_dma_req_valid":
+      calls to
+	rg_n.write vs. rg_n.read
+	rg_nb_stream.write vs. rg_nb_stream.read
+    "rl_dma_req_valid" cannot fire before "rl_cfg_reset":
+      calls to pw_dma_clear.whas vs. pw_dma_clear.wset
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_start_stall" was treated as more urgent than
+  "rl_dma_req_valid". Conflicts:
+    "rl_start_stall" cannot fire before "rl_dma_req_valid":
+      calls to
+	rg_count.write vs. rg_count.read
+	rg_fetch_idx.write vs. rg_fetch_idx.read
+	rg_n.write vs. rg_n.read
+	rg_nb_stream.write vs. rg_nb_stream.read
+    "rl_dma_req_valid" cannot fire before "rl_start_stall":
+      calls to pw_dma_clear.whas vs. pw_dma_clear.wset
+Warning: "../../src_Core/CPU/WindowBuffer.bsv", line 69, column 8: (G0010)
+  Rule "rl_stat_snap" was treated as more urgent than
+  "rl_line_to_merge". Conflicts:
+    "rl_stat_snap" cannot fire before "rl_line_to_merge":
+      calls to
+	px.clear_perf vs. px.get
+	mx.clear_perf vs. mx.put
+    "rl_line_to_merge" cannot fire before "rl_stat_snap":
+      calls to
+	px.get vs. px.put_ready
+	px.get vs. px.full_stall_cycles
+Verilog file created: Verilog_RTL/mkWindowBuffer.v
+Elaborated Verilog module file created: build_dir/mkWindowBuffer.ba
+compiling ../../src_Core/CPU/CPU_Stage2.bsv
+Warning: "../../src_Core/CPU/CPU_Stage2.bsv", line 36, column 8: (T0157)
+  Package `ConfigReg' is imported but not used
+Warning: "../../src_Core/CPU/CPU_Stage2.bsv", line 41, column 8: (T0157)
+  Package `Cur_Cycle' is imported but not used
+Warning: "../../src_Core/CPU/CPU_Stage2.bsv", line 48, column 8: (T0157)
+  Package `TV_Info' is imported but not used
+compiling ../../src_Core/CPU/CPU.bsv
+Warning: "../../src_Core/CPU/CPU.bsv", line 336, column 46: (P0102)
+  Declaration of `mstatus_MXR' shadows previous declaration at
+  "../../src_Core/CPU/CPU.bsv", line 150, column 13
+Warning: "../../src_Core/CPU/CPU.bsv", line 337, column 46: (P0102)
+  Declaration of `sstatus_SUM' shadows previous declaration at
+  "../../src_Core/CPU/CPU.bsv", line 154, column 13
+code generation for mkCPU starts
+Warning: "../../src_Core/CPU/CPU_Fetch_C.bsv", line 166, column 9: (G0023)
+  The condition for rule `imem_c_rl_debug_conds' is always false. Removing...
+Warning: "../../src_Core/CPU/CPU.bsv", line 1235, column 9: (G0023)
+  The condition for rule `rl_stage1_SFENCE_VMA' is always false. Removing...
+Warning: "../../src_Core/CPU/CPU.bsv", line 601, column 9: (G0096)
+  The rule `RL_rl_pipe' requires dynamic scheduling, which is not supported by
+  Bluesim. This is because the rule uses methods which have a rule that
+  executes between them in the static execution order of the separately
+  synthesized submodule. See entry #29 in the KPNS document for more
+  information and possible solutions.
+  The methods and the rules between them are as follows:
+    (stage2_wbuf.req, stage2_wbuf.mem_req_valid)
+      RL_rl_dma_req_valid,
+      RL_rl_stream_tick,
+      px.RL_load_when_P_less_K,
+      RL_rl_stat_snap
+    (stage2_wbuf.req, stage2_wbuf.mem_addr)
+      RL_rl_start_stall
+    (stage2_wbuf.req, stage2_wbuf.mem_rsp)
+      RL_rl_stream_tick, px.RL_load_when_P_less_K, RL_rl_stat_snap
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0010)
+  Rule "rl_WFI_resume" was treated as more urgent than
+  "rl_reset_from_WFI". Conflicts:
+    "rl_WFI_resume" cannot fire before "rl_reset_from_WFI":
+      calls to rg_state.write vs. rg_state.read
+    "rl_reset_from_WFI" cannot fire before "rl_WFI_resume":
+      calls to rg_state.write vs. rg_state.read
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0036)
+  Rule "rl_reset_complete" will appear to fire before "stage1_rl_reset" when
+  both fire in the same clock cycle, affecting:
+    calls to stage1_rg_full.write vs. stage1_rg_full.write
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0036)
+  Rule "rl_trap_fetch" will appear to fire before "stage1_rl_reset" when both
+  fire in the same clock cycle, affecting:
+    calls to stage1_rg_full.write vs. stage1_rg_full.write
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0036)
+  Rule "rl_finish_SFENCE_VMA" will appear to fire before "stage1_rl_reset"
+  when both fire in the same clock cycle, affecting:
+    calls to stage1_rg_full.write vs. stage1_rg_full.write
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0036)
+  Rule "rl_finish_FENCE" will appear to fire before "stage1_rl_reset" when
+  both fire in the same clock cycle, affecting:
+    calls to stage1_rg_full.write vs. stage1_rg_full.write
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0036)
+  Rule "rl_finish_FENCE_I" will appear to fire before "stage1_rl_reset" when
+  both fire in the same clock cycle, affecting:
+    calls to stage1_rg_full.write vs. stage1_rg_full.write
+Warning: "../../src_Core/CPU/CPU.bsv", line 127, column 8: (G0036)
+  Rule "rl_reset_start" will appear to fire before "imem_c_rl_fetch_next_32b"
+  when both fire in the same clock cycle, affecting:
+    calls to imem_c_rg_cache_b16.write vs. imem_c_rg_cache_b16.write
+Verilog file created: Verilog_RTL/mkCPU.v
+Elaborated Verilog module file created: build_dir/mkCPU.ba
+Warning: "../../src_Core/CPU/CPU.bsv", line 30, column 8: (T0157)
+  Package `SpecialFIFOs' is imported but not used
+Warning: "../../src_Core/CPU/CPU.bsv", line 33, column 8: (T0157)
+  Package `Connectable' is imported but not used
+Warning: "../../src_Core/CPU/CPU.bsv", line 40, column 8: (T0157)
+  Package `Semi_FIFOF' is imported but not used
+Warning: "../../src_Core/CPU/CPU.bsv", line 53, column 8: (T0157)
+  Package `TV_Info' is imported but not used
+compiling ../../src_Core/Core/Core.bsv
+code generation for mkCore starts
+Warning: "../../src_Core/Core/Core.bsv", line 92, column 13: (G0015)
+  Instance `cpu' requires the following methods to be always enabled, but the
+  conditions for executing the methods could not be proven to be always True:
+    software_interrupt_req, timer_interrupt_req
+  The behavior of the design will likely be incorrect if the methods are not
+  enabled on every clock cycle.
+Verilog file created: Verilog_RTL/mkCore.v
+Elaborated module file created: build_dir/mkCore.ba
+compiling ../../src_Testbench/SoC/SoC_Top.bsv
+code generation for mkAXI4_Deburster_A starts
+Verilog file created: Verilog_RTL/mkAXI4_Deburster_A.v
+Elaborated module file created: build_dir/mkAXI4_Deburster_A.ba
+code generation for mkSoC_Top starts
+Verilog file created: Verilog_RTL/mkSoC_Top.v
+Elaborated module file created: build_dir/mkSoC_Top.ba
+Warning: "../../src_Testbench/SoC/SoC_Top.bsv", line 19, column 8: (T0157)
+  Package `FIFOF' is imported but not used
+Warning: "../../src_Testbench/SoC/SoC_Top.bsv", line 29, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+compiling ../../src_Testbench/Top/Top_HW_Side.bsv
+code generation for mkTop_HW_Side starts
+Verilog file created: Verilog_RTL/mkTop_HW_Side.v
+Elaborated module file created: build_dir/mkTop_HW_Side.ba
+Warning: "../../src_Testbench/Top/Top_HW_Side.bsv", line 20, column 8: (T0157)
+  Package `GetPut_Aux' is imported but not used
+Warning: "../../src_Testbench/Top/Top_HW_Side.bsv", line 25, column 8: (T0157)
+  Package `ISA_Decls' is imported but not used
+Warning: "../../src_Testbench/Top/Top_HW_Side.bsv", line 26, column 8: (T0157)
+  Package `TV_Info' is imported but not used
+Warning: "../../src_Testbench/Top/Top_HW_Side.bsv", line 28, column 8: (T0157)
+  Package `Mem_Controller' is imported but not used
+Warning: "../../src_Testbench/Top/Top_HW_Side.bsv", line 31, column 8: (T0157)
+  Package `PLIC' is imported but not used
+Warning: "../../src_Testbench/Top/Top_HW_Side.bsv", line 34, column 8: (T0157)
+  Package `External_Control' is imported but not used
+All packages are up to date.
+Warning: Unknown position: (S0080)
+  9 warnings were suppressed.
+INFO: Verilog RTL generation finished
+INFO: Verilating Verilog files (in newly created obj_dir)
+sed  -f ../../builds/Resources/Verilator_resources/sed_script.txt  Verilog_RTL/mkTop_HW_Side.v > tmp1.v
+cat  ../../builds/Resources/Verilator_resources/verilator_config.vlt \
+     ../../builds/Resources/Verilator_resources/import_DPI_C_decls.v \
+     tmp1.v                                     > Verilog_RTL/mkTop_HW_Side_edited.v
+rm   -f  tmp1.v
+verilator \
+	-IVerilog_RTL \
+	-I../../src_bsc_lib_RTL \
+	--stats --x-assign fast --x-initial fast --noassert --no-timing \
+	--cc  mkTop_HW_Side_edited.v \
+	--exe  sim_main.cpp \
+	../../src_Testbench/Top/C_Imported_Functions.c
+INFO: Linking verilated files
+cp  -p  ../../builds/Resources/Verilator_resources/sim_main.cpp  obj_dir/sim_main.cpp
+cd obj_dir; \
+   make -j -f VmkTop_HW_Side_edited.mk  VmkTop_HW_Side_edited || true; \
+   if [ ! -x VmkTop_HW_Side_edited ]; then \
+     echo "INFO: Verilator ALL.a fallback (xargs ARG_MAX)"; \
+     rm -f VmkTop_HW_Side_edited__ALL.a; \
+     for f in VmkTop_HW_Side_edited*.o; do ar -rc VmkTop_HW_Side_edited__ALL.a $f; done; \
+     ar -s VmkTop_HW_Side_edited__ALL.a; \
+     c++ -Wl,-U,__Z15vl_time_stamp64v,-U,__Z13sc_time_stampv \
+       C_Imported_Functions.o sim_main.o verilated.o verilated_dpi.o verilated_threads.o \
+       VmkTop_HW_Side_edited__ALL.a -pthread -lpthread -o VmkTop_HW_Side_edited; \
+   fi; \
+   cp -p  VmkTop_HW_Side_edited  ../exe_HW_sim
+make[1]: Entering directory '/wrk/xhdhdnobkup4/ziaulc/Piccolo/rerun_work/wt_table4/builds/RV32ACIMU_Piccolo_verilator/obj_dir'
+g++  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -Os -c -o C_Imported_Functions.o ../../../src_Testbench/Top/C_Imported_Functions.c
+g++  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -Os -c -o sim_main.o sim_main.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated.o /tool/pandora64/.package/verilator-5.020/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated_dpi.o /tool/pandora64/.package/verilator-5.020/share/verilator/include/verilated_dpi.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -c -o verilated_threads.o /tool/pandora64/.package/verilator-5.020/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -x c++-header VmkTop_HW_Side_edited__pch.h -o VmkTop_HW_Side_edited__pch.h.fast.gch
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -x c++-header VmkTop_HW_Side_edited__pch.h -o VmkTop_HW_Side_edited__pch.h.slow.gch
+echo "" > VmkTop_HW_Side_edited__ALL.verilator_deplist.tmp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited__ConstPool_0.o VmkTop_HW_Side_edited__ConstPool_0.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__Slow.o VmkTop_HW_Side_edited___024root__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__0__Slow.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__0__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__1__Slow.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__1__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__2__Slow.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__2__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__0__Slow.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__0__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__1__Slow.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__1__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__2__Slow.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__2__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024unit__Slow.o VmkTop_HW_Side_edited___024unit__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited___024unit__DepSet_h2132b464__0__Slow.o VmkTop_HW_Side_edited___024unit__DepSet_h2132b464__0__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__Slow.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_h1e8ef6ed__0__Slow.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_h1e8ef6ed__0__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_ha2481282__0__Slow.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_ha2481282__0__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__Slow.o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__DepSet_h161a2c49__0__Slow.o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__DepSet_h161a2c49__0__Slow.cpp
+g++   -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.slow -c -o VmkTop_HW_Side_edited__Syms.o VmkTop_HW_Side_edited__Syms.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited.o VmkTop_HW_Side_edited.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__0.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__0.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__1.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__1.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__2.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__2.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_h47981914__3.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__3.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__0.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__0.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__1.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__1.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__2.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__2.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__3.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__3.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited___024unit__DepSet_h919458f3__0.o VmkTop_HW_Side_edited___024unit__DepSet_h919458f3__0.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_h1e8ef6ed__0.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_h1e8ef6ed__0.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__DepSet_ha45f128c__0.o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__DepSet_ha45f128c__0.cpp
+g++ -Os  -I.  -MMD -I/tool/pandora64/.package/verilator-5.020/share/verilator/include -I/tool/pandora64/.package/verilator-5.020/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable       -include VmkTop_HW_Side_edited__pch.h.fast -c -o VmkTop_HW_Side_edited__Dpi.o VmkTop_HW_Side_edited__Dpi.cpp
+Archive ar -rcs VmkTop_HW_Side_edited__ALL.a VmkTop_HW_Side_edited.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__0.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__1.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__2.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__3.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__0.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__1.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__2.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__3.o VmkTop_HW_Side_edited___024unit__DepSet_h919458f3__0.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_h1e8ef6ed__0.o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__DepSet_ha45f128c__0.o VmkTop_HW_Side_edited__Dpi.o VmkTop_HW_Side_edited__ConstPool_0.o VmkTop_HW_Side_edited___024root__Slow.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__0__Slow.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__1__Slow.o VmkTop_HW_Side_edited___024root__DepSet_h47981914__2__Slow.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__0__Slow.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__1__Slow.o VmkTop_HW_Side_edited___024root__DepSet_hcb36734b__2__Slow.o VmkTop_HW_Side_edited___024unit__Slow.o VmkTop_HW_Side_edited___024unit__DepSet_h2132b464__0__Slow.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__Slow.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_h1e8ef6ed__0__Slow.o VmkTop_HW_Side_edited_mkAXI4_Deburster_A__DepSet_ha2481282__0__Slow.o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__Slow.o VmkTop_HW_Side_edited_SizedFIFO__P2_PB8_PC3_Gz1__DepSet_h161a2c49__0__Slow.o VmkTop_HW_Side_edited__Syms.o
+g++ -L/wrk/xhdhdnobkup4/ziaulc/piccolo_tools/lib     C_Imported_Functions.o sim_main.o verilated.o verilated_dpi.o verilated_threads.o VmkTop_HW_Side_edited__ALL.a    -pthread -lpthread -latomic   -o VmkTop_HW_Side_edited
+rm VmkTop_HW_Side_edited__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/wrk/xhdhdnobkup4/ziaulc/Piccolo/rerun_work/wt_table4/builds/RV32ACIMU_Piccolo_verilator/obj_dir'
+INFO: Created verilator executable:    exe_HW_sim

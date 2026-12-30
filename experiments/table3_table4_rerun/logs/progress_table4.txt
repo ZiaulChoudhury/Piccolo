@@ -1,0 +1,5 @@
+clang version 21.1.8 (https://github.com/conda-forge/clangdev-feedstock 4bdd452b1191c8d699081e2f0b2c168c5a97407b)
+start 16:46:26
+=== Building lb_16x16_k3_p8 ===
+=== Building lb_128x128_k3_p8 ===
+JOB_DONE rc=0 17:00:26
