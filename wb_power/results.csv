@@ -82,6 +82,25 @@ reconf,vectorless,part: stage2_wbuf,72,mW
 reconf,vectorless,junction,26.4,C
 reconf,vectorless,ambient,25.0,C
 reconf,vectorless,confidence,Medium,
+reconf,saif,total,2559,mW
+reconf,saif,static,2471,mW
+reconf,saif,dynamic,88,mW
+reconf,saif,clocks,27,mW
+reconf,saif,signals,31,mW
+reconf,saif,logic,21,mW
+reconf,saif,bram,7,mW
+reconf,saif,dsp,2,mW
+reconf,saif,part: Line buffer,5,mW
+reconf,saif,part: Merge unit,2,mW
+reconf,saif,part: Wrapper,20,mW
+reconf,saif,part: Rest of core,61,mW
+reconf,saif,part: Total,88,mW
+reconf,saif,part: stage2_wbuf,27,mW
+reconf,saif,junction,26.4,C
+reconf,saif,ambient,25.0,C
+reconf,saif,confidence,High,
+reconf,saif,saif_nets_matched,46616,nets
+reconf,saif,saif_nets,46783,nets
 fixed,route,LUT,17749,
 fixed,route,FF,21087,
 fixed,route,BRAM36,6,
@@ -114,6 +133,70 @@ fixed,vectorless,part: stage2_wbuf,84,mW
 fixed,vectorless,junction,26.4,C
 fixed,vectorless,ambient,25.0,C
 fixed,vectorless,confidence,Medium,
+reconf_p24,route,LUT,19898,
+reconf_p24,route,FF,26923,
+reconf_p24,route,BRAM36,6,
+reconf_p24,route,BRAM18,0,
+reconf_p24,route,URAM,0,
+reconf_p24,route,DSP,15,
+reconf_p24,route,WNS,0.553,ns
+reconf_p24,route,TNS,0.0,ns
+reconf_p24,route,WHS,0.01,ns
+reconf_p24,route,THS,0.0,ns
+reconf_p24,route,nets_with_routing_errors,0,
+reconf_p24,synth,LUT,20006,
+reconf_p24,synth,FF,26838,
+reconf_p24,synth,BRAM36,6,
+reconf_p24,synth,WNS,1.846,ns
+reconf_p24,vectorless,total,2613,mW
+reconf_p24,vectorless,static,2472,mW
+reconf_p24,vectorless,dynamic,141,mW
+reconf_p24,vectorless,clocks,33,mW
+reconf_p24,vectorless,signals,50,mW
+reconf_p24,vectorless,logic,51,mW
+reconf_p24,vectorless,bram,5,mW
+reconf_p24,vectorless,dsp,3,mW
+reconf_p24,vectorless,part: Line buffer,5,mW
+reconf_p24,vectorless,part: Merge unit,3,mW
+reconf_p24,vectorless,part: Wrapper,79,mW
+reconf_p24,vectorless,part: Rest of core,54,mW
+reconf_p24,vectorless,part: Total,141,mW
+reconf_p24,vectorless,part: stage2_wbuf,87,mW
+reconf_p24,vectorless,junction,26.4,C
+reconf_p24,vectorless,ambient,25.0,C
+reconf_p24,vectorless,confidence,Medium,
+reconf_p32,route,LUT,21310,
+reconf_p32,route,FF,32759,
+reconf_p32,route,BRAM36,6,
+reconf_p32,route,BRAM18,0,
+reconf_p32,route,URAM,0,
+reconf_p32,route,DSP,15,
+reconf_p32,route,WNS,0.487,ns
+reconf_p32,route,TNS,0.0,ns
+reconf_p32,route,WHS,0.01,ns
+reconf_p32,route,THS,0.0,ns
+reconf_p32,route,nets_with_routing_errors,0,
+reconf_p32,synth,LUT,21385,
+reconf_p32,synth,FF,32657,
+reconf_p32,synth,BRAM36,6,
+reconf_p32,synth,WNS,1.846,ns
+reconf_p32,vectorless,total,2655,mW
+reconf_p32,vectorless,static,2472,mW
+reconf_p32,vectorless,dynamic,183,mW
+reconf_p32,vectorless,clocks,34,mW
+reconf_p32,vectorless,signals,72,mW
+reconf_p32,vectorless,logic,66,mW
+reconf_p32,vectorless,bram,5,mW
+reconf_p32,vectorless,dsp,6,mW
+reconf_p32,vectorless,part: Line buffer,6,mW
+reconf_p32,vectorless,part: Merge unit,4,mW
+reconf_p32,vectorless,part: Wrapper,125,mW
+reconf_p32,vectorless,part: Rest of core,48,mW
+reconf_p32,vectorless,part: Total,183,mW
+reconf_p32,vectorless,part: stage2_wbuf,135,mW
+reconf_p32,vectorless,junction,26.4,C
+reconf_p32,vectorless,ambient,25.0,C
+reconf_p32,vectorless,confidence,Medium,
 stock,saif,cycles,68470,cycles
 stock,saif,frame_time,684.70,us
 stock,saif,energy_per_frame_dynamic,45190,nJ
@@ -122,3 +205,11 @@ stock,saif,energy_per_frame_total,1737084,nJ
 stock,saif,energy_per_window_total,933916,pJ
 stock,saif,energy_per_frame_stage2_wbuf,0,nJ
 stock,saif,energy_per_window_stage2_wbuf,0,pJ
+reconf,saif,cycles,89690,cycles
+reconf,saif,frame_time,896.90,us
+reconf,saif,energy_per_frame_dynamic,78927,nJ
+reconf,saif,energy_per_window_dynamic,42434,pJ
+reconf,saif,energy_per_frame_total,2295167,nJ
+reconf,saif,energy_per_window_total,1233961,pJ
+reconf,saif,energy_per_frame_stage2_wbuf,24216,nJ
+reconf,saif,energy_per_window_stage2_wbuf,13020,pJ

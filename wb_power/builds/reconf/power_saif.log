@@ -1,0 +1,204 @@
+     **** ENVIRONMENT DEBUG INFO ****
+ XILINX_COMMON_TOOLS: ""
+              XILINX: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/ids_lite/ISE"
+          XILINX_HLS: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vitis"
+       XILINX_VIVADO: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+          XILINX_SDK: "/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis"
+         XILINX_PATH: ""
+         RDI_APPROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+         HDI_APPROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+        RDI_BASEROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1"
+         RDI_DATADIR: "/proj/rdi_pure/data/CLs/6775141/data:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/data:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/data"
+          RDI_LIBDIR: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o"
+          RDI_BINDIR: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin"
+        RDI_JAVAROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9"
+     LD_LIBRARY_PATH: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/javafx-sdk-25.0.3/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/lib/:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/lib//server"
+                PATH: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib/python3.13/site-packages:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o::/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/gnu/microblaze/lin/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/ids_lite/ISE/bin/lin64:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/microblaze/lin/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/microblaze/linux_toolchain/lin64_le/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/arm/lin/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch64/lin/aarch64-none/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch64/lin/aarch64-linux/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/wrk/xhdhdnobkup4/ziaulc/piccolo_tools/bin:/wrk/xhdhdnobkup4/ziaulc/bsc/inst/bin:/tool/pandora/.package/verilator-5.020/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin"
+/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin/unwrapped/lnx64.o/vivado -mode batch -nojournal -nolog -source wb_power/tcl/power_saif.tcl -tclargs wb_power/builds/reconf
+INFO: [Common 17-3922] A valid Vivado Design Suite GOLD license has been detected. Your current license is active and will expire on 01-sep-2027.
+
+****** Vivado v2027.1.0 (64-bit)
+  **** SW Build 6775324 on Mon Dec 28 21:39:56 UTC 2026
+  **** IP Build 6766943 on Sun Dec 27 23:01:00 MST 2026
+  **** SharedData Build 6775141 on Mon Dec 28 23:58:33 UTC 2026
+  **** Start of session at: Wed Dec 30 18:14:44 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script '/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/scripts/Vivado_init.tcl'
+Sourcing tcl script '/home/ziaulc/.Xilinx/Vivado/Vivado_init.tcl'
+0 Beta devices matching pattern found, 0 enabled.
+source wb_power/tcl/power_saif.tcl
+# set b [lindex $argv 0]
+# open_checkpoint $b/dcp/post_route.dcp
+INFO: [Common 17-3955] loading device family NANOGEN, Part: xcvu9p-flga2104-2L-e, Family: virtexuplus
+Command: open_checkpoint wb_power/builds/reconf/dcp/post_route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2377.715 ; gain = 0.000 ; free physical = 20708 ; free virtual = 41947
+INFO: [Vivado_Tcl 12-29893] Reading design checkpoint from DCP file '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_power/wb_power/builds/reconf/dcp/post_route.dcp'
+INFO: [Device 21-403] Loading part xcvu9p-flga2104-2L-e
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3544.609 ; gain = 40.020 ; free physical = 19573 ; free virtual = 40807
+INFO: [Netlist 29-17] Analyzing 1451 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2027.1.0
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3590.453 ; gain = 5.250 ; free physical = 19538 ; free virtual = 40772
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3988.074 ; gain = 0.000 ; free physical = 19188 ; free virtual = 40422
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3988.074 ; gain = 0.000 ; free physical = 19186 ; free virtual = 40421
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3988.074 ; gain = 0.000 ; free physical = 19186 ; free virtual = 40421
+Read placeStorage: Time (s): cpu = 00:00:00.52 ; elapsed = 00:00:00.52 . Memory (MB): peak = 4022.691 ; gain = 34.617 ; free physical = 19184 ; free virtual = 40419
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4022.691 ; gain = 0.000 ; free physical = 19184 ; free virtual = 40419
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4293.348 ; gain = 270.656 ; free physical = 18886 ; free virtual = 40121
+Read Physdb Files: Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 4293.348 ; gain = 305.273 ; free physical = 18887 ; free virtual = 40122
+Restored from archive | CPU: 4.920000 secs | Memory: 279.551575 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 4293.348 ; gain = 305.273 ; free physical = 18887 ; free virtual = 40122
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4293.348 ; gain = 0.000 ; free physical = 18886 ; free virtual = 40121
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 94 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 15 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 7 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 3 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 53 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 4 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 12 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2027.1.0 (64-bit) build 6775324
+open_checkpoint: Time (s): cpu = 00:00:15 ; elapsed = 00:00:22 . Memory (MB): peak = 4293.383 ; gain = 1915.668 ; free physical = 18885 ; free virtual = 40120
+# read_saif -strip_path main/top/soc_top/core $b/saif/sobel.saif
+INFO: [Device 21-10194] Starting initialization of Dedicated connectivity table.
+Dedicated connectivity table was initialized: Time (s): cpu = 00:00:07 ; elapsed = 00:00:01 . Memory (MB): peak = 4568.938 ; gain = 40.020 ; free physical = 18699 ; free virtual = 39934
+INFO: [Power 33-167] Parsing SAIF file wb_power/builds/reconf/saif/sobel.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file wb_power/builds/reconf/saif/sobel.saif
+INFO: [Power 33-26] Design nets matched = 46616 of 46783
+read_saif: Time (s): cpu = 00:00:14 ; elapsed = 00:00:06 . Memory (MB): peak = 4585.914 ; gain = 292.531 ; free physical = 18634 ; free virtual = 39869
+# catch {report_switching_activity -average -file $b/reports/switching_activity.rpt [get_nets -hierarchical]}
+CRITICAL WARNING: [Vivado 12-4439] The number of objects collected by the 'objects' option of 'report_switching_activity' is very large: 112971. This may lead to serious performance issues and out-of-memory conditions in handling the results.
+Resolution: Further filtering of the command results, or narrowing the scope of the command is recommended.
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[0]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[10]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[11]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[12]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[13]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[14]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[15]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[16]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[17]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[18]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[19]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[1]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[20]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[21]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[22]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[23]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[24]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[25]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[26]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[27]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[28]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[29]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[2]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[3]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[4]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[5]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[6]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[7]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[8]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net ACOUT[9]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[0]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[10]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[11]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[12]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[13]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[14]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[15]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[16]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[17]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[1]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[2]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[3]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[4]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[5]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[6]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[7]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[8]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net BCOUT[9]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net CARRYCASCOUT
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net CARRYOUT[0]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net CARRYOUT[1]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net CARRYOUT[2]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net CARRYOUT[3]
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALUMODE10
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<0>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<10>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<11>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<12>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<13>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<14>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<15>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<16>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<17>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<18>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<19>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<1>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<20>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<21>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<22>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<23>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<24>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<25>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<26>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<27>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<28>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<29>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<2>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<30>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<31>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<32>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<33>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<34>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<35>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<36>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<37>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<38>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<39>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<3>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<40>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<41>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<42>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<43>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<44>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<45>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<46>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<47>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<4>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<5>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<6>
+WARNING: [Power 33-216] Can not set/reset/report switching activity rate on internal net DSP_ALU.ALU_OUT<7>
+INFO: [Common 17-14] Message 'Power 33-216' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+# if {[catch {report_power -hierarchical_depth 4 -file $b/reports/power_saif.rpt}]} {
+#   report_power -file $b/reports/power_saif.rpt
+# }
+Command: report_power -hierarchical_depth 4 -file wb_power/builds/reconf/reports/power_saif.rpt
+99.643% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+INFO: [Device 93-58] Need to generate LCBE clock regions in config file for current device
+INFO: [Device 93-62] Total runtime for 51840 LCBERegions = 15 seconds
+2 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:38 ; elapsed = 00:00:24 . Memory (MB): peak = 4706.035 ; gain = 120.121 ; free physical = 19039 ; free virtual = 40262
+# puts "SAIF_POWER_DONE"
+SAIF_POWER_DONE
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 30 18:15:46 2026...

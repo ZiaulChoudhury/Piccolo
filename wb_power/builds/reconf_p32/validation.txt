@@ -1,0 +1,13 @@
+reconf_p32: no rule is reported as unable to fire
+--- all_k: must print RECONF PASS
+19 of 19 frames correct
+RECONF PASS
+--- k9_w2048: must print RECONF PASS
+1 of 1 frames correct
+RECONF PASS
+--- bad_pixel: must print RECONF FAIL
+MISMATCH frame=18 sweep=1 col=26 lane=31
+18 of 19 frames correct
+RECONF FAIL
+--- standard ISA tests: 67 of 67 pass
+VALIDATION PASS

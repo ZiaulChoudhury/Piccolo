@@ -1,0 +1,71 @@
+     **** ENVIRONMENT DEBUG INFO ****
+ XILINX_COMMON_TOOLS: ""
+              XILINX: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/ids_lite/ISE"
+          XILINX_HLS: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vitis"
+       XILINX_VIVADO: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+          XILINX_SDK: "/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis"
+         XILINX_PATH: ""
+         RDI_APPROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+         HDI_APPROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+        RDI_BASEROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1"
+         RDI_DATADIR: "/proj/rdi_pure/data/CLs/6775141/data:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/data:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/data"
+          RDI_LIBDIR: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o"
+          RDI_BINDIR: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin"
+        RDI_JAVAROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9"
+     LD_LIBRARY_PATH: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/javafx-sdk-25.0.3/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/lib/:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/lib//server"
+                PATH: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib/python3.13/site-packages:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o::/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/gnu/microblaze/lin/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/ids_lite/ISE/bin/lin64:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/microblaze/lin/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/microblaze/linux_toolchain/lin64_le/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/arm/lin/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch64/lin/aarch64-none/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch64/lin/aarch64-linux/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/wrk/xhdhdnobkup4/ziaulc/piccolo_tools/bin:/wrk/xhdhdnobkup4/ziaulc/bsc/inst/bin:/tool/pandora/.package/verilator-5.020/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin"
+/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin/unwrapped/lnx64.o/xsim snap -tclbatch ../saif.tcl
+
+****** xsim v2027.1.0 (64-bit)
+  **** SW Build 6775324 on Mon Dec 28 21:39:56 UTC 2026
+  **** IP Build 6766943 on Sun Dec 27 23:01:00 MST 2026
+  **** SharedData Build 6775141 on Mon Dec 28 23:58:33 UTC 2026
+  **** Start of session at: Wed Dec 30 18:03:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/snap/xsim_script.tcl
+# xsim {snap} -autoloadwcfg -tclbatch {../saif.tcl}
+Time resolution is 1 ps
+source ../saif.tcl
+## file delete -force start.txt end.txt kernel.saif
+## run all
+================================================================
+Bluespec RISC-V standalone system simulation v1.2
+Copyright (c) 2017-2019 Bluespec, Inc. All Rights Reserved.
+================================================================
+20: main.top.soc_top.boot_rom_axi4_deburster::AXI4_Deburster.rl_reset
+20: main.top.soc_top.mem0_controller_axi4_deburster::AXI4_Deburster.rl_reset
+INFO: watch_tohost = 1, tohost_addr = 0x80000a60
+21000:main.top.soc_top.rl_reset_start_initial ...
+157000: Mem_Controller.set_addr_map: addr_base 0x80000000 addr_lim 0x90000000
+157000:main.top.soc_top.rl_reset_complete_initial
+MARKER START cycle=33827
+$stop called at time : 338260 ns : File "/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_power/wb_power/sim/run_reconf_wb_net/src/tb.v" Line 26
+run: Time (s): cpu = 00:00:00.16 ; elapsed = 00:01:42 . Memory (MB): peak = 1334.391 ; gain = 8.004 ; free physical = 18772 ; free virtual = 39907
+## if {![file exists start.txt]} { puts "ERROR: no start marker"; exit 1 }
+get_objects: Time (s): cpu = 00:02:41 ; elapsed = 00:02:42 . Memory (MB): peak = 1462.391 ; gain = 128.000 ; free physical = 30001 ; free virtual = 51128
+## set objs [get_objects -r /main/top/soc_top/core/*]
+## if {[llength $objs] == 0} { puts "ERROR: no objects under /main/top/soc_top/core"; exit 1 }
+## puts "SAIF objects: [llength $objs]"
+SAIF objects: 31750
+## open_saif kernel.saif
+## log_saif $objs
+## run all
+MARKER END cycle=123517 N=89690
+$stop called at time : 1235160 ns : File "/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_power/wb_power/sim/run_reconf_wb_net/src/tb.v" Line 31
+run: Time (s): cpu = 00:00:00.76 ; elapsed = 00:06:05 . Memory (MB): peak = 1462.391 ; gain = 0.000 ; free physical = 28962 ; free virtual = 50135
+## close_saif
+## if {![file exists end.txt]} { puts "ERROR: no end marker"; exit 1 }
+## run all
+
+POWER PASS W=64 H=32 windows=1860 checksum=4207105645 cycles=89682
+138520000: Mem_Controller.rl_process_wr_req: addr 0x80000a60 (<tohost>) data 0x1
+PASS
+138521000: main.top:.rl_terminate: soc_top status is 0x1 (= 0d1)
+$finish called at time : 1385210 ns
+run: Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:46 . Memory (MB): peak = 1462.391 ; gain = 0.000 ; free physical = 22145 ; free virtual = 43364
+## exit
+INFO: Simulation Memory Usage: 854580 KB (Peak: 903076 KB)
+INFO: Simulation CPU Usage: 507650 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 30 18:14:35 2026...

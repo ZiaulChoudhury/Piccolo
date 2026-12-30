@@ -1,0 +1,24 @@
+// Runtime-reconfigurable buffer: K in {3, 5, 7, 9} and W up to 2048, P fixed at 16.
+// All sizes are for the largest K and W. See wb_reconf/README.md.
+#define WB_RECONF
+#define B 8
+// K_max
+#define KERNL 9
+// P
+#define REPL 24
+// W_max
+#define IMG 2048
+// Rows of the window grid, P + K_max - 1
+#define REPLPADD 32
+// Elements in an overlap word, K_max - 1
+#define OVL 8
+// Elements in one lane of a beat, K_max * K_max
+#define WIN 81
+#define MEMIN 192
+#define MEMOUT 256
+#define OutBits 648
+#define COLBITS 11
+// Cycles between strips in the CPU wrapper. The buffer needs none.
+#ifndef LPACE
+#define LPACE 0
+#endif
