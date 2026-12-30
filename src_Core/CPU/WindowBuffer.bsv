@@ -544,7 +544,9 @@ module mkWindowBuffer (WindowBuffer_IFC);
    method Bool   valid = dw_valid;
    method WordXL word  = dw_result;
 
-   method Bool mem_req_valid = rg_dma_req;
+   // rg_dma_req lags rg_fetch_idx by one cycle: without the second term, one beat
+   // past the end is requested after the last one.
+   method Bool mem_req_valid = rg_dma_req && (rg_fetch_idx < rg_count);
 
    method WordXL mem_addr = rg_base + (rg_fetch_idx << 3);
 
