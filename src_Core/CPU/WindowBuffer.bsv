@@ -174,7 +174,8 @@ module mkWindowBuffer (WindowBuffer_IFC);
 	    $display ("%0d: WindowBuffer: put#%0d (stream probe)",
 		      cur_cycle, rg_put_count + 1);
 #else
-	 Bit #(MEMIN) acc = rg_strip_acc | (zeroExtend (data) << (rg_strip_n * 64));
+	 Bit #(10) shamt = { rg_strip_n, 6'b0 };  // strip index * 64
+	 Bit #(MEMIN) acc = rg_strip_acc | (zeroExtend (data) << shamt);
 	 if (rg_strip_n == fromInteger (STRIP_BEATS - 1)) begin
 	    px.put (acc);
 	    rg_strip_acc <= 0;

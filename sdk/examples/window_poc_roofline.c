@@ -24,6 +24,7 @@
 #define NBAND (IMG / P)
 #define STRIP_BEATS ((P + 7) / 8)
 #define NBEATS (NBAND * IMG * STRIP_BEATS)
+#define NSTRIPS (NBAND * IMG)
 #define REPL1 (P - K + 1)
 #define REPL2 P
 
@@ -511,7 +512,7 @@ static int gate1_before_pack(uint64_t *buf, int frame)
 }
 #endif
 
-#if defined(MODE_C4_INSTR)
+#if defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
 static void sample_complete(void)
 {
     g_complete_polls++;
@@ -629,7 +630,7 @@ static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pa
     if (do_pack_next) {
         if (!gate1_before_pack(next_buf, n + 2))
             return 0;
-#if defined(MODE_C4_INSTR)
+#if defined(MODE_C4_INSTR) || defined(MODE_C4_STRESS)
         preprocess_beats_into_overlap(next_buf);
 #else
         preprocess_beats_into(next_buf);
@@ -664,9 +665,9 @@ static int c4_one_frame(int n, uint64_t *this_buf, uint64_t *next_buf, int do_pa
     c4_fu_xor[n] = __win_beat_xor();
     c4_cpu_xor[n] = beats_checksum(this_buf);
 
-    if (c4_puts[n] != (unsigned)NBEATS || c4_wins[n] != (unsigned)NWIN) {
-        piccolo_printf("GATE5_FAIL frame=%d puts=%u nbeats=%d wins=%u nwin=%d\n",
-                       n + 1, c4_puts[n], NBEATS, c4_wins[n], NWIN);
+    if (c4_puts[n] != (unsigned)NSTRIPS || c4_wins[n] != (unsigned)NWIN) {
+        piccolo_printf("GATE5_FAIL frame=%d puts=%u nstrips=%d wins=%u nwin=%d\n",
+                       n + 1, c4_puts[n], NSTRIPS, c4_wins[n], NWIN);
         c4_gate_fail = 1;
         return 0;
     }
