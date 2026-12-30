@@ -1,0 +1,14 @@
+builds/*/dcp/
+builds/*/netlist/
+builds/*/saif/
+builds/*/rtl_src/
+builds/*/compile.log
+builds/*/verilator.log
+sim/run_*/
+sim/*.elf
+p_sweep/sim_p*
+*.wdb
+*.vcd
+*.pb
+.Xil/
+*.jou

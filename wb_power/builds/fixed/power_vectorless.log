@@ -1,0 +1,97 @@
+     **** ENVIRONMENT DEBUG INFO ****
+ XILINX_COMMON_TOOLS: ""
+              XILINX: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/ids_lite/ISE"
+          XILINX_HLS: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vitis"
+       XILINX_VIVADO: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+          XILINX_SDK: "/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis"
+         XILINX_PATH: ""
+         RDI_APPROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+         HDI_APPROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado"
+        RDI_BASEROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1"
+         RDI_DATADIR: "/proj/rdi_pure/data/CLs/6775141/data:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/data:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/data"
+          RDI_LIBDIR: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o"
+          RDI_BINDIR: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin"
+        RDI_JAVAROOT: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9"
+     LD_LIBRARY_PATH: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/javafx-sdk-25.0.3/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/lib/:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/lib//server"
+                PATH: "/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/python-3.13.0/lib/python3.13/site-packages:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel/8:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o/Rhel:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/lib/lnx64.o::/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/gnu/microblaze/lin/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/tps/lnx64/jre25.0.3_9/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/bin:/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/ids_lite/ISE/bin/lin64:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/microblaze/lin/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/microblaze/linux_toolchain/lin64_le/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/arm/lin/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch64/lin/aarch64-none/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch64/lin/aarch64-linux/bin:/proj/xbuilds/9999.0_daily_latest/installs/lin64/9999.0/Vitis/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/wrk/xhdhdnobkup4/ziaulc/piccolo_tools/bin:/wrk/xhdhdnobkup4/ziaulc/bsc/inst/bin:/tool/pandora/.package/verilator-5.020/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin"
+/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/bin/unwrapped/lnx64.o/vivado -mode batch -nojournal -nolog -source wb_power/tcl/power_vectorless.tcl -tclargs wb_power/builds/fixed
+INFO: [Common 17-3922] A valid Vivado Design Suite GOLD license has been detected. Your current license is active and will expire on 01-sep-2027.
+
+****** Vivado v2027.1.0 (64-bit)
+  **** SW Build 6775324 on Mon Dec 28 21:39:56 UTC 2026
+  **** IP Build 6766943 on Sun Dec 27 23:01:00 MST 2026
+  **** SharedData Build 6775141 on Mon Dec 28 23:58:33 UTC 2026
+  **** Start of session at: Wed Dec 30 18:13:11 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Sourcing tcl script '/proj/primebuilds/9999.0_PRIME_1228_1714/installs/lin64/2027.1/Vivado/scripts/Vivado_init.tcl'
+Sourcing tcl script '/home/ziaulc/.Xilinx/Vivado/Vivado_init.tcl'
+0 Beta devices matching pattern found, 0 enabled.
+source wb_power/tcl/power_vectorless.tcl
+# set b [lindex $argv 0]
+# open_checkpoint $b/dcp/post_route.dcp
+INFO: [Common 17-3955] loading device family NANOGEN, Part: xcvu9p-flga2104-2L-e, Family: virtexuplus
+Command: open_checkpoint wb_power/builds/fixed/dcp/post_route.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2377.754 ; gain = 0.000 ; free physical = 31927 ; free virtual = 53096
+INFO: [Vivado_Tcl 12-29893] Reading design checkpoint from DCP file '/wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_power/wb_power/builds/fixed/dcp/post_route.dcp'
+INFO: [Device 21-403] Loading part xcvu9p-flga2104-2L-e
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3544.672 ; gain = 40.020 ; free physical = 30005 ; free virtual = 51174
+INFO: [Netlist 29-17] Analyzing 1454 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2027.1.0
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3588.516 ; gain = 3.250 ; free physical = 29846 ; free virtual = 51016
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3985.074 ; gain = 0.000 ; free physical = 29502 ; free virtual = 50672
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3985.074 ; gain = 0.000 ; free physical = 29500 ; free virtual = 50670
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3985.074 ; gain = 0.000 ; free physical = 29500 ; free virtual = 50670
+Read placeStorage: Time (s): cpu = 00:00:00.51 ; elapsed = 00:00:00.51 . Memory (MB): peak = 4020.691 ; gain = 35.617 ; free physical = 29487 ; free virtual = 50656
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4020.691 ; gain = 0.000 ; free physical = 29487 ; free virtual = 50657
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4290.246 ; gain = 269.555 ; free physical = 29190 ; free virtual = 50368
+Read Physdb Files: Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 4290.246 ; gain = 305.172 ; free physical = 29189 ; free virtual = 50369
+Restored from archive | CPU: 4.870000 secs | Memory: 278.952492 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:05 ; elapsed = 00:00:04 . Memory (MB): peak = 4290.246 ; gain = 305.172 ; free physical = 29188 ; free virtual = 50370
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4290.246 ; gain = 0.000 ; free physical = 29146 ; free virtual = 50347
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 94 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 15 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 7 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 3 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 53 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 4 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 12 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2027.1.0 (64-bit) build 6775324
+open_checkpoint: Time (s): cpu = 00:00:15 ; elapsed = 00:00:22 . Memory (MB): peak = 4290.281 ; gain = 1912.527 ; free physical = 29194 ; free virtual = 50367
+# if {[catch {report_power -hierarchical_depth 4 -file $b/reports/power_vectorless.rpt}]} {
+#   report_power -file $b/reports/power_vectorless.rpt
+# }
+Command: report_power -hierarchical_depth 4 -file wb_power/builds/fixed/reports/power_vectorless.rpt
+INFO: [Device 21-10194] Starting initialization of Dedicated connectivity table.
+Dedicated connectivity table was initialized: Time (s): cpu = 00:00:08 ; elapsed = 00:00:01 . Memory (MB): peak = 4708.207 ; gain = 141.668 ; free physical = 29003 ; free virtual = 50177
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+INFO: [Device 93-58] Need to generate LCBE clock regions in config file for current device
+INFO: [Device 93-62] Total runtime for 51840 LCBERegions = 16 seconds
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+3 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:55 ; elapsed = 00:00:32 . Memory (MB): peak = 4711.871 ; gain = 421.590 ; free physical = 22425 ; free virtual = 43638
+# report_operating_conditions -file $b/reports/operating_conditions.txt
+# puts "POWER_DONE"
+POWER_DONE
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 30 18:14:18 2026...

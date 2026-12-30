@@ -1,0 +1,124 @@
+build,method,quantity,value,unit
+stock,route,LUT,11969,
+stock,route,FF,6638,
+stock,route,BRAM36,2,
+stock,route,BRAM18,0,
+stock,route,URAM,0,
+stock,route,DSP,15,
+stock,route,WNS,0.759,ns
+stock,route,TNS,0.0,ns
+stock,route,WHS,0.011,ns
+stock,route,THS,0.0,ns
+stock,route,nets_with_routing_errors,0,
+stock,synth,LUT,11982,
+stock,synth,FF,6202,
+stock,synth,BRAM36,2,
+stock,synth,WNS,1.484,ns
+stock,vectorless,total,2522,mW
+stock,vectorless,static,2470,mW
+stock,vectorless,dynamic,52,mW
+stock,vectorless,clocks,15,mW
+stock,vectorless,signals,16,mW
+stock,vectorless,logic,17,mW
+stock,vectorless,bram,1,mW
+stock,vectorless,dsp,3,mW
+stock,vectorless,part: Line buffer,0,mW
+stock,vectorless,part: Merge unit,0,mW
+stock,vectorless,part: Wrapper,0,mW
+stock,vectorless,part: Rest of core,52,mW
+stock,vectorless,part: Total,52,mW
+stock,vectorless,part: stage2_wbuf,0,mW
+stock,vectorless,junction,26.4,C
+stock,vectorless,ambient,25.0,C
+stock,vectorless,confidence,Medium,
+stock,saif,total,2537,mW
+stock,saif,static,2470,mW
+stock,saif,dynamic,66,mW
+stock,saif,clocks,15,mW
+stock,saif,signals,26,mW
+stock,saif,logic,21,mW
+stock,saif,bram,3,mW
+stock,saif,dsp,2,mW
+stock,saif,part: Line buffer,0,mW
+stock,saif,part: Merge unit,0,mW
+stock,saif,part: Wrapper,0,mW
+stock,saif,part: Rest of core,66,mW
+stock,saif,part: Total,66,mW
+stock,saif,part: stage2_wbuf,0,mW
+stock,saif,junction,26.4,C
+stock,saif,ambient,25.0,C
+stock,saif,confidence,High,
+stock,saif,saif_nets_matched,22981,nets
+stock,saif,saif_nets,23052,nets
+reconf,route,LUT,18585,
+reconf,route,FF,21347,
+reconf,route,BRAM36,6,
+reconf,route,BRAM18,0,
+reconf,route,URAM,0,
+reconf,route,DSP,15,
+reconf,route,WNS,0.445,ns
+reconf,route,TNS,0.0,ns
+reconf,route,WHS,0.01,ns
+reconf,route,THS,0.0,ns
+reconf,route,nets_with_routing_errors,0,
+reconf,synth,LUT,18509,
+reconf,synth,FF,20911,
+reconf,synth,BRAM36,6,
+reconf,synth,WNS,1.846,ns
+reconf,vectorless,total,2587,mW
+reconf,vectorless,static,2471,mW
+reconf,vectorless,dynamic,116,mW
+reconf,vectorless,clocks,27,mW
+reconf,vectorless,signals,43,mW
+reconf,vectorless,logic,40,mW
+reconf,vectorless,bram,5,mW
+reconf,vectorless,dsp,2,mW
+reconf,vectorless,part: Line buffer,5,mW
+reconf,vectorless,part: Merge unit,2,mW
+reconf,vectorless,part: Wrapper,65,mW
+reconf,vectorless,part: Rest of core,44,mW
+reconf,vectorless,part: Total,116,mW
+reconf,vectorless,part: stage2_wbuf,72,mW
+reconf,vectorless,junction,26.4,C
+reconf,vectorless,ambient,25.0,C
+reconf,vectorless,confidence,Medium,
+fixed,route,LUT,17749,
+fixed,route,FF,21087,
+fixed,route,BRAM36,6,
+fixed,route,BRAM18,0,
+fixed,route,URAM,0,
+fixed,route,DSP,15,
+fixed,route,WNS,0.322,ns
+fixed,route,TNS,0.0,ns
+fixed,route,WHS,0.01,ns
+fixed,route,THS,0.0,ns
+fixed,route,nets_with_routing_errors,0,
+fixed,synth,LUT,17777,
+fixed,synth,FF,20892,
+fixed,synth,BRAM36,6,
+fixed,synth,WNS,1.846,ns
+fixed,vectorless,total,2603,mW
+fixed,vectorless,static,2471,mW
+fixed,vectorless,dynamic,132,mW
+fixed,vectorless,clocks,28,mW
+fixed,vectorless,signals,48,mW
+fixed,vectorless,logic,49,mW
+fixed,vectorless,bram,5,mW
+fixed,vectorless,dsp,3,mW
+fixed,vectorless,part: Line buffer,5,mW
+fixed,vectorless,part: Merge unit,2,mW
+fixed,vectorless,part: Wrapper,77,mW
+fixed,vectorless,part: Rest of core,48,mW
+fixed,vectorless,part: Total,132,mW
+fixed,vectorless,part: stage2_wbuf,84,mW
+fixed,vectorless,junction,26.4,C
+fixed,vectorless,ambient,25.0,C
+fixed,vectorless,confidence,Medium,
+stock,saif,cycles,68470,cycles
+stock,saif,frame_time,684.70,us
+stock,saif,energy_per_frame_dynamic,45190,nJ
+stock,saif,energy_per_window_dynamic,24296,pJ
+stock,saif,energy_per_frame_total,1737084,nJ
+stock,saif,energy_per_window_total,933916,pJ
+stock,saif,energy_per_frame_stage2_wbuf,0,nJ
+stock,saif,energy_per_window_stage2_wbuf,0,pJ

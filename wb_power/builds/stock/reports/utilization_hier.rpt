@@ -1,0 +1,130 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2027.1.0 (lin64) Build 6775324 Mon Dec 28 21:39:56 UTC 2026
+| Date         : Wed Dec 30 17:57:16 2026
+| Host         : xhdziaulc50x running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_utilization -hierarchical -hierarchical_min_primitive_count 0 -file /wrk/xhdhdnobkup4/ziaulc/Piccolo_wb_power/wb_power/builds/stock/reports/utilization_hier.rpt
+| Design       : mkCore
+| Device       : xcvu9p-flga2104-2L-e
+| Speed File   : -2L
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                   Instance                  |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++---------------------------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| mkCore                                      |                        (top) |      11969 |      11783 |     186 |    0 | 6638 |      2 |      0 |    0 |         15 |
+|   (mkCore)                                  |                        (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   cpu                                       |                        mkCPU |       7578 |       7426 |     152 |    0 | 3118 |      2 |      0 |    0 |         15 |
+|     (cpu)                                   |                        mkCPU |          6 |          6 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|     csr_regfile                             |                mkCSR_RegFile |        542 |        542 |       0 |    0 |  381 |      0 |      0 |    0 |          0 |
+|       (csr_regfile)                         |                mkCSR_RegFile |        379 |        379 |       0 |    0 |  372 |      0 |      0 |    0 |          0 |
+|       csr_mie                               |                    mkCSR_MIE |        150 |        150 |       0 |    0 |    3 |      0 |      0 |    0 |          0 |
+|       csr_mip                               |                    mkCSR_MIP |         15 |         15 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|       f_reset_rsps                          |                    FIFO20_65 |          1 |          1 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     f_reset_reqs                            |                     FIFO2_38 |          5 |          5 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|     f_reset_rsps                            |                     FIFO2_39 |          3 |          3 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|     gpr_regfile                             |                mkGPR_RegFile |         73 |         33 |      40 |    0 |    4 |      0 |      0 |    0 |          0 |
+|       (gpr_regfile)                         |                mkGPR_RegFile |         27 |         27 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|       f_reset_rsps                          |                    FIFO20_64 |          5 |          5 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|       regfile                               |                      RegFile |         41 |          1 |      40 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     near_mem                                |                   mkNear_Mem |       6262 |       6150 |     112 |    0 | 1830 |      2 |      0 |    0 |          0 |
+|       (near_mem)                            |                   mkNear_Mem |          3 |          3 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|       dcache                                |                  mkMMU_Cache |       3363 |       3307 |      56 |    0 |  901 |      1 |      0 |    0 |          0 |
+|         (dcache)                            |                  mkMMU_Cache |        691 |        691 |       0 |    0 |  245 |      0 |      0 |    0 |          0 |
+|         f_fabric_write_reqs                 |     FIFO2__parameterized0_54 |        225 |        225 |       0 |    0 |  198 |      0 |      0 |    0 |          0 |
+|         f_reset_reqs                        |                     FIFO2_55 |         95 |         95 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|         f_reset_rsps                        |                     FIFO2_56 |          5 |          5 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_rd_addr             |     FIFO2__parameterized1_57 |         43 |         43 |       0 |    0 |   74 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_rd_data             |     FIFO2__parameterized2_58 |        908 |        908 |       0 |    0 |  134 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_wr_addr             |     FIFO2__parameterized1_59 |         39 |         39 |       0 |    0 |   71 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_wr_data             |     FIFO2__parameterized3_60 |         77 |         77 |       0 |    0 |  147 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_wr_resp             |     FIFO2__parameterized4_61 |          4 |          4 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|         ram_state_and_ctag_cset             |                     BRAM2_62 |        167 |        111 |      56 |    0 |   22 |      0 |      0 |    0 |          0 |
+|         ram_word64_set                      |     BRAM2__parameterized0_63 |       1161 |       1161 |       0 |    0 |    0 |      1 |      0 |    0 |          0 |
+|       f_reset_rsps                          |                    FIFO20_46 |          6 |          6 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|       icache                                |  mkMMU_Cache__parameterized0 |       2892 |       2836 |      56 |    0 |  925 |      1 |      0 |    0 |          0 |
+|         (icache)                            |  mkMMU_Cache__parameterized0 |         36 |         36 |       0 |    0 |  127 |      0 |      0 |    0 |          0 |
+|         f_fabric_write_reqs                 |        FIFO2__parameterized0 |        116 |        116 |       0 |    0 |  145 |      0 |      0 |    0 |          0 |
+|         f_reset_reqs                        |                     FIFO2_47 |         16 |         16 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|         f_reset_rsps                        |                     FIFO2_48 |          9 |          9 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_rd_addr             |     FIFO2__parameterized1_49 |         45 |         45 |       0 |    0 |   70 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_rd_data             |     FIFO2__parameterized2_50 |       2360 |       2360 |       0 |    0 |  337 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_wr_addr             |     FIFO2__parameterized1_51 |         48 |         48 |       0 |    0 |   67 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_wr_data             |     FIFO2__parameterized3_52 |         77 |         77 |       0 |    0 |  147 |      0 |      0 |    0 |          0 |
+|         master_xactor_f_wr_resp             |     FIFO2__parameterized4_53 |          4 |          4 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|         ram_state_and_ctag_cset             |                        BRAM2 |         86 |         30 |      56 |    0 |   22 |      0 |      0 |    0 |          0 |
+|         ram_word64_set                      |        BRAM2__parameterized0 |        101 |        101 |       0 |    0 |    0 |      1 |      0 |    0 |          0 |
+|     stage1_f_reset_reqs                     |                    FIFO20_40 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     stage1_f_reset_rsps                     |                    FIFO20_41 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     stage2_f_reset_reqs                     |                    FIFO20_42 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     stage2_f_reset_rsps                     |                    FIFO20_43 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     stage2_mbox                             |                 mkRISCV_MBox |        681 |        681 |       0 |    0 |  437 |      0 |      0 |    0 |         15 |
+|     stage3_f_reset_reqs                     |                    FIFO20_44 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     stage3_f_reset_rsps                     |                    FIFO20_45 |          3 |          3 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|   f_reset_reqs                              |                        FIFO2 |          6 |          6 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|   f_reset_rsps                              |                      FIFO2_0 |          9 |          9 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|   fabric_2x3                                |                 mkFabric_2x3 |       2305 |       2271 |      34 |    0 | 2320 |      0 |      0 |    0 |          0 |
+|     (fabric_2x3)                            |                 mkFabric_2x3 |         14 |         14 |       0 |    0 |   33 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_rd_mis_0                     |    SizedFIFO__parameterized0 |         35 |         27 |       8 |    0 |   17 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_rd_mis_1                     | SizedFIFO__parameterized0_12 |         31 |         23 |       8 |    0 |   17 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_rd_mis_2                     | SizedFIFO__parameterized0_13 |         32 |         24 |       8 |    0 |   17 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_rd_sjs_0                     |    SizedFIFO__parameterized1 |        174 |        172 |       2 |    0 |   11 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_wd_tasks_0                   |        FIFO2__parameterized5 |         26 |         26 |       0 |    0 |   22 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_wr_mis_0                     | SizedFIFO__parameterized1_14 |         17 |         15 |       2 |    0 |   10 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_wr_mis_1                     | SizedFIFO__parameterized1_15 |         16 |         14 |       2 |    0 |   10 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_wr_mis_2                     | SizedFIFO__parameterized1_16 |         16 |         14 |       2 |    0 |   10 |      0 |      0 |    0 |          0 |
+|     fabric_v_f_wr_sjs_0                     | SizedFIFO__parameterized1_17 |         16 |         14 |       2 |    0 |   11 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_from_masters_0_f_rd_addr |     FIFO2__parameterized1_18 |        193 |        193 |       0 |    0 |  136 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_from_masters_0_f_rd_data |     FIFO2__parameterized2_19 |          3 |          3 |       0 |    0 |  134 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_from_masters_0_f_wr_addr |     FIFO2__parameterized1_20 |        196 |        196 |       0 |    0 |  134 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_from_masters_0_f_wr_data |     FIFO2__parameterized3_21 |         77 |         77 |       0 |    0 |  148 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_from_masters_0_f_wr_resp |     FIFO2__parameterized4_22 |          3 |          3 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_0_f_rd_addr    |     FIFO2__parameterized1_23 |        198 |        198 |       0 |    0 |  197 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_0_f_rd_data    |     FIFO2__parameterized2_24 |         71 |         71 |       0 |    0 |  136 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_0_f_wr_addr    |     FIFO2__parameterized1_25 |        198 |        198 |       0 |    0 |  197 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_0_f_wr_data    |     FIFO2__parameterized3_26 |        148 |        148 |       0 |    0 |  148 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_0_f_wr_resp    |     FIFO2__parameterized4_27 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_1_f_rd_addr    |     FIFO2__parameterized1_28 |        131 |        131 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_1_f_rd_data    |     FIFO2__parameterized2_29 |         72 |         72 |       0 |    0 |  136 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_1_f_wr_addr    |     FIFO2__parameterized1_30 |        131 |        131 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_1_f_wr_data    |     FIFO2__parameterized3_31 |        146 |        146 |       0 |    0 |  146 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_1_f_wr_resp    |     FIFO2__parameterized4_32 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_2_f_rd_addr    |     FIFO2__parameterized1_33 |        131 |        131 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_2_f_rd_data    |     FIFO2__parameterized2_34 |         29 |         29 |       0 |    0 |   52 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_2_f_wr_addr    |     FIFO2__parameterized1_35 |        131 |        131 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_2_f_wr_data    |     FIFO2__parameterized3_36 |         71 |         71 |       0 |    0 |   70 |      0 |      0 |    0 |          0 |
+|     fabric_xactors_to_slaves_2_f_wr_resp    |     FIFO2__parameterized4_37 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|   near_mem_io                               |           mkNear_Mem_IO_AXI4 |        895 |        895 |       0 |    0 |  685 |      0 |      0 |    0 |          0 |
+|     (near_mem_io)                           |           mkNear_Mem_IO_AXI4 |         45 |         45 |       0 |    0 |  131 |      0 |      0 |    0 |          0 |
+|     f_reset_reqs                            |                     FIFO20_3 |          3 |          3 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     f_reset_rsps                            |                     FIFO20_4 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     f_sw_interrupt_req                      |                      FIFO2_5 |          4 |          4 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|     f_timer_interrupt_req                   |                      FIFO2_6 |         14 |         14 |       0 |    0 |    4 |      0 |      0 |    0 |          0 |
+|     slave_xactor_f_rd_addr                  |      FIFO2__parameterized1_7 |        289 |        289 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     slave_xactor_f_rd_data                  |      FIFO2__parameterized2_8 |        105 |        105 |       0 |    0 |  134 |      0 |      0 |    0 |          0 |
+|     slave_xactor_f_wr_addr                  |      FIFO2__parameterized1_9 |        290 |        290 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     slave_xactor_f_wr_data                  |     FIFO2__parameterized3_10 |        141 |        141 |       0 |    0 |  146 |      0 |      0 |    0 |          0 |
+|     slave_xactor_f_wr_resp                  |     FIFO2__parameterized4_11 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|   plic                                      |                mkPLIC_16_2_7 |       1181 |       1181 |       0 |    0 |  507 |      0 |      0 |    0 |          0 |
+|     (plic)                                  |                mkPLIC_16_2_7 |        115 |        115 |       0 |    0 |  120 |      0 |      0 |    0 |          0 |
+|     m_f_reset_reqs                          |                       FIFO20 |          3 |          3 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     m_f_reset_rsps                          |                     FIFO20_1 |         11 |         11 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
+|     m_slave_xactor_f_rd_addr                |        FIFO2__parameterized1 |        573 |        573 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     m_slave_xactor_f_rd_data                |        FIFO2__parameterized2 |         32 |         32 |       0 |    0 |   51 |      0 |      0 |    0 |          0 |
+|     m_slave_xactor_f_wr_addr                |      FIFO2__parameterized1_2 |        339 |        339 |       0 |    0 |  130 |      0 |      0 |    0 |          0 |
+|     m_slave_xactor_f_wr_data                |        FIFO2__parameterized3 |        110 |        110 |       0 |    0 |   70 |      0 |      0 |    0 |          0 |
+|     m_slave_xactor_f_wr_resp                |        FIFO2__parameterized4 |          2 |          2 |       0 |    0 |    2 |      0 |      0 |    0 |          0 |
++---------------------------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
