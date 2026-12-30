@@ -43,7 +43,11 @@ Reg#(Bit#(32))   rg_busy       <- mkReg(0);
 Reg#(Bit#(32))   rg_idle       <- mkReg(0);
 Reg#(Bit#(32))   rg_puts       <- mkReg(0);
 Reg#(Bit#(32))   rg_wins       <- mkReg(0);
-PulseWire        pw_active     <- mkPulseWire;
+// One wire per pipeline rule: a shared PulseWire serializes the stages.
+PulseWire pw_active[4];
+for (Integer i = 0; i < 4; i = i + 1)
+    pw_active[i] <- mkPulseWire;
+Bool any_active = pw_active[0] || pw_active[1] || pw_active[2] || pw_active[3];
 
 Reg#(int) _clk <- mkReg(0);
 BARRELR barrel_shift <- mkBarrelR;
@@ -96,7 +100,7 @@ endrule
 rule _activate2;
     p1.deq;
     p3.enq(1);
-    pw_active.send;
+    pw_active[0].send;
 endrule
 
 rule _activate11;
@@ -120,7 +124,7 @@ rule _activate11;
         Bit#(OutBits) y = z | zeroExtend(_L3[i]);
         coax[i] <= y;
     end
-    pw_active.send;
+    pw_active[1].send;
 endrule
 
 rule _Load2;
@@ -129,18 +133,18 @@ rule _Load2;
     Vector#(REPLPADD, DataType) x = unpack(_L0);
     for(int i=0; i<REPLPADD; i=i+1)
         _L1[i] <= x[i];
-    pw_active.send;
+    pw_active[2].send;
 endrule
 
 rule _Load;
     let d <- barrel_shift.get;
     _L0 <= (d);
     p0.enq(1);
-    pw_active.send;
+    pw_active[3].send;
 endrule
 
 rule rl_perf_count (rg_configured && rg_perf_enable);
-    if (pw_active)
+    if (any_active)
         rg_busy <= rg_busy + 1;
     else
         rg_idle <= rg_idle + 1;

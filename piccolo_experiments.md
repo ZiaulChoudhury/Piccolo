@@ -1405,3 +1405,25 @@ Every Piccolo measurement in this file that uses `mkLine`/`mkMerge` was taken wi
 - §1–§3 E1 and E3–E7 (and E2) also carry the shared wire in the older pre-E8 RTL, which was not measured here. E7's 12-cycle pacing already exceeds the 4-cycle interval.
 
 E0 (stub), C_PREP and the software baselines (C_sw, SW-Naive, SW-Opt) do not exercise this pipeline.
+
+---
+
+## 12. The `pw_active` fix in SoC snapshots (`2026-12-30`)
+
+This supersedes the "Scope" note of the `f026e85` entry above, which said that the fixed modules had not been built inside the Piccolo SoC.
+
+- `gen_lb_snapshot.py W K P` now writes the fixed schedule (one `pw_active` wire per rule), and so do `--tb fixed` and all 19 checked-in `lb_*` snapshots.
+- `--baseline` and `--tb baseline` restore the legacy schedule. The standalone 128×128, K=3, P=8 run still gives 2,074 cycles fixed and 8,204 cycles baseline, both with 0 mismatches.
+
+**Busy cycles in the SoC** (`window_poc_drain.c`, K=3, P=8, `LPACE=0`, clang 21.1.8, all GOLDEN PASS). These are the new Gate 9 expectations.
+
+| Frame | Drain mode | mkLine busy | mkMerge busy | Unfixed |
+|---|---|---:|---:|---:|
+| 16×16 | scalar | 80 | 107 | 80 / 128 |
+| 16×16 | vector | 80 | 126 | 80 / 128 |
+| 128×128 | scalar | 4,104 | 2,114 | 6,016 / 8,192 |
+| 128×128 | vector | 5,528 | 7,684 | 6,016 / 8,192 |
+
+**Why they stay far above the standalone values (54 / 38 and 2,070 / 2,054).** The stages only overlap when strips arrive close together. In the SoC the D$ delivers a strip every 11 to 14 cycles at P=8, unless the buffer is stalled and strips queue up. The unfixed schedule needs 4 cycles per strip, so it already kept up with the D$. In the standalone testbench, with one strip offered every 4, 6, 8, 12, 13 or 14 cycles, the fixed and the unfixed buffer have the same total and busy cycles; they differ at one strip per cycle.
+
+**A fault the fix exposed.** The wrapper requested one beat past the end of the stream, because `rg_dma_req` lags `rg_fetch_idx` by one cycle. At 128×128 scalar the extra beat was counted in the beat XOR (`XOR_FAIL`), although every window was correct. The same program passes with the unfixed schedule, where the timing hides it. `mem_req_valid` now also checks the beat count.

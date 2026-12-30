@@ -55,7 +55,11 @@ Reg#(Bit#(32))         rg_idle       <- mkReg(0);
 Reg#(Bit#(32))         rg_puts       <- mkReg(0);
 Reg#(Bit#(32))         rg_gets       <- mkReg(0);
 Reg#(Bit#(32))         rg_full_stall <- mkReg(0);
-PulseWire              pw_active     <- mkPulseWire;
+// One wire per pipeline rule: a shared PulseWire serializes the stages.
+PulseWire pw_active[7];
+for (Integer i = 0; i < 7; i = i + 1)
+    pw_active[i] <- mkPulseWire;
+Bool any_active = pw_active[0] || pw_active[1] || pw_active[2] || pw_active[3] || pw_active[4] || pw_active[5] || pw_active[6];
 
 // In/out counts per internal path; drained compares them. Plain registers so
 // reading drained never constrains the load rules (FIFO notEmpty would).
@@ -77,7 +81,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 	rule load_steady_state_overlap_enq (tag == 1 && cx0 >= image_width);	
                         let d <- shift_right2.get;
 			mem.enq(unpack(truncate(d)));
-			pw_active.send;
+			pw_active[0].send;
 			fl_sr2_out <= fl_sr2_out + 1;
 	endrule	
 
@@ -94,7 +98,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                         Bit#(MEMOUT) d3 = d1 | zeroExtend(d2);
 			shorOut0.enq(d3);
 			shift_right2.put(d3);
-			pw_active.send;
+			pw_active[1].send;
 			fl_sl_out <= fl_sl_out + 1; fl_sr2_in <= fl_sr2_in + 1; fl_so_in <= fl_so_in + 1;
 	endrule
 	
@@ -109,7 +113,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
         rule load_when_P_less_K_loop_over_is_1 (tag == 1);
 			let d = inQ.first; inQ.deq;
 			shift_left.put(unpack(zeroExtend(d)));
-			pw_active.send;
+			pw_active[2].send;
         		fl_take <= fl_take + 1; fl_sl_in <= fl_sl_in + 1;
 	endrule
 
@@ -124,7 +128,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
 			let d1 <- shift_right.get;
 			mem.enq(unpack(truncate(d1)));
                         cx0 <= cx0 + 1;
-			pw_active.send;
+			pw_active[3].send;
 			fl_sr_out <= fl_sr_out + 1;
 	endrule
 	
@@ -150,7 +154,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                         end
                         else
                                 cx2 <= cx2 + 1;
-			pw_active.send;
+			pw_active[4].send;
         		fl_take <= fl_take + 1; fl_sr_in <= fl_sr_in + 1; fl_so_in <= fl_so_in + 1;
 	endrule
 
@@ -183,7 +187,7 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                         end
                         else
                                 cx1 <= cx1 + 1;
-			pw_active.send;
+			pw_active[5].send;
         		fl_take <= fl_take + 1;
 	endrule
 
@@ -211,14 +215,14 @@ Reg#(Bit#(16))         fl_so_out     <- mkReg(0);
                                 	tag <= 4;
                         end
                         	cx0 <= cx0 + 1;
-			pw_active.send;
+			pw_active[6].send;
         		fl_take <= fl_take + 1;
 	endrule
 
 	// Count busy vs idle once configured. (No fire_when_enabled: can
 	// CF with inQ.deq in the same cycle when also sampling notFull.)
 	rule rl_perf_count (rg_configured && rg_perf_enable);
-		if (pw_active)
+		if (any_active)
 			rg_busy <= rg_busy + 1;
 		else
 			rg_idle <= rg_idle + 1;
